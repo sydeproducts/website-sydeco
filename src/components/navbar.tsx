@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-2 left-0 right-0 z-50 w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-8 lg:px-16 xl:px-24">
         <div className="relative">
           {/* Glassmorphism background */}
           <div className="absolute inset-0 bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg"></div>
