@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./typography.css" layer(components);
+
+@theme {
+	--text-*: initial;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.5rem;
+	--text-base: 1rem;
+	--text-base--line-height: 1.75rem;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.75rem;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 2rem;
+	--text-2xl: 1.5rem;
+	--text-2xl--line-height: 2.25rem;
+	--text-3xl: 1.75rem;
+	--text-3xl--line-height: 2.25rem;
+	--text-4xl: 2rem;
+	--text-4xl--line-height: 2.5rem;
+	--text-5xl: 2.5rem;
+	--text-5xl--line-height: 3rem;
+	--text-6xl: 3rem;
+	--text-6xl--line-height: 3.5rem;
+	--text-7xl: 4rem;
+	--text-7xl--line-height: 4.5rem;
+
+	--radius-4xl: 2.5rem;
+
+	--font-sans: Mona Sans, ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+	--font-display: Mona Sans, ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+	--font-display--font-variation-settings: "wdth" 125;
+
+	--font-display-length: 2;
+
+	/* Professional Blue Color Scheme */
+	--color-primary-50: #eff6ff;
+	--color-primary-100: #dbeafe;
+	--color-primary-200: #bfdbfe;
+	--color-primary-300: #93c5fd;
+	--color-primary-400: #60a5fa;
+	--color-primary-500: #3b82f6;
+	--color-primary-600: #2563eb;
+	--color-primary-700: #1d4ed8;
+	--color-primary-800: #1e40af;
+	--color-primary-900: #1e3a8a;
+	--color-primary-950: #0f172a;
+
+	--color-secondary-50: #f8fafc;
+	--color-secondary-100: #f1f5f9;
+	--color-secondary-200: #e2e8f0;
+	--color-secondary-300: #cbd5e1;
+	--color-secondary-400: #94a3b8;
+	--color-secondary-500: #64748b;
+	--color-secondary-600: #475569;
+	--color-secondary-700: #334155;
+	--color-secondary-800: #1e293b;
+	--color-secondary-900: #0f172a;
+
+	--color-accent-50: #f0f9ff;
+	--color-accent-100: #e0f2fe;
+	--color-accent-200: #bae6fd;
+	--color-accent-300: #7dd3fc;
+	--color-accent-400: #38bdf8;
+	--color-accent-500: #0ea5e9;
+	--color-accent-600: #0284c7;
+	--color-accent-700: #0369a1;
+	--color-accent-800: #075985;
+	--color-accent-900: #0c4a6e;
+}
+
+/* Custom utility classes for the professional theme */
+.bg-primary {
+	background-color: var(--color-primary-100);
+}
+.bg-primary-light {
+	background-color: var(--color-primary-200);
+}
+.bg-secondary {
+	background-color: var(--color-secondary-50);
+}
+.bg-accent {
+	background-color: var(--color-accent-500);
+}
+
+.text-primary {
+	color: var(--color-primary-950);
+}
+.text-primary-light {
+	color: var(--color-primary-600);
+}
+.text-secondary {
+	color: var(--color-secondary-600);
+}
+.text-accent {
+	color: var(--color-accent-600);
+}
+
+.border-primary {
+	border-color: var(--color-primary-950);
+}
+.border-accent {
+	border-color: var(--color-accent-500);
+}
