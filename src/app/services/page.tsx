@@ -1,3 +1,5 @@
+"use client"
+
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
