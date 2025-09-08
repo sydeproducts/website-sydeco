@@ -3,6 +3,8 @@
 import { Poppins } from "next/font/google";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -50,8 +52,69 @@ const statistics = [
 ];
 
 export default function Team() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.8, rotateY: -15 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      rotateY: 0,
+      transition: {
+        duration: 0.6
+      }
+    }
+  };
+
+  const statsVariants = {
+    hidden: { opacity: 0, scale: 0.5 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.8
+      }
+    }
+  };
+
   return (
-    <section className="relative py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden">
+    <motion.section
+      ref={ref}
+      className="relative py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      variants={containerVariants}
+    >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -61,47 +124,81 @@ export default function Team() {
 
       <div className="container mx-auto px-8 lg:px-16 xl:px-24 relative z-10">
         {/* Header Section */}
-        <div className="text-center mb-16">
-          <Badge variant="secondary" className="w-fit mb-6">
-            <span className="text-orange-500 font-semibold">About Us</span>
-          </Badge>
+        <motion.div className="text-center mb-16" variants={itemVariants}>
+          <motion.div variants={itemVariants}>
+            <Badge variant="secondary" className="w-fit mb-6">
+              <span className="text-orange-500 font-semibold">About Us</span>
+            </Badge>
+          </motion.div>
           
-          <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}>
+          <motion.h2
+            className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
+            variants={itemVariants}
+          >
             Trusted cybersecurity partner for over{" "}
-            <span className="text-orange-500">15 years</span>
+            <motion.span
+              className="text-orange-500"
+              initial={{ scale: 1 }}
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+            >
+              15 years
+            </motion.span>
             <br />
             <span className="text-gray-400 dark:text-gray-500">of security excellence</span>
-          </h2>
-        </div>
+          </motion.h2>
+        </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <div className="space-y-12">
             {/* Team Member Profiles */}
-            <div className="grid grid-cols-2 gap-6">
-              {teamMembers.map((member) => (
-                <Card key={member.id} className="p-6 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300 group">
-                  <div className="flex flex-col items-center text-center space-y-4">
-                    <div className="relative">
-                      <div className="w-20 h-20 rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1">
-                        <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                          <div className="w-12 h-12 bg-gray-400 dark:bg-gray-600 rounded-full opacity-60"></div>
-                        </div>
+            <motion.div
+              className="grid grid-cols-2 gap-6"
+              variants={containerVariants}
+            >
+              {teamMembers.map((member, index) => (
+                <motion.div
+                  key={member.id}
+                  variants={cardVariants}
+                  custom={index}
+                  whileHover={{
+                    scale: 1.05,
+                    y: -10,
+                    transition: { duration: 0.3 }
+                  }}
+                >
+                  <Card className="p-6 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+                    <div className="flex flex-col items-center text-center space-y-4">
+                      <div className="relative">
+                        <motion.div
+                          className="w-20 h-20 rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1"
+                          whileHover={{ rotate: 360 }}
+                          transition={{ duration: 0.8 }}
+                        >
+                          <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <div className="w-12 h-12 bg-gray-400 dark:bg-gray-600 rounded-full opacity-60"></div>
+                          </div>
+                        </motion.div>
+                        <motion.div
+                          className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-800"
+                          animate={{ scale: [1, 1.2, 1] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                        ></motion.div>
                       </div>
-                      <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-800"></div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900 dark:text-white text-sm">
+                          {member.name}
+                        </h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">
+                          {member.role}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white text-sm">
-                        {member.name}
-                      </h4>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">
-                        {member.role}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
+                  </Card>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
             {/* Description */}
             <div className="space-y-6">
@@ -114,24 +211,48 @@ export default function Team() {
               </p>
 
               {/* Statistics */}
-              <div className="grid grid-cols-2 gap-8 pt-8">
+              <motion.div
+                className="grid grid-cols-2 gap-8 pt-8"
+                variants={containerVariants}
+              >
                 {statistics.map((stat, index) => (
-                  <div key={index} className="text-center lg:text-left">
-                    <div className={`text-4xl lg:text-5xl font-bold ${stat.color} mb-2`}>
+                  <motion.div
+                    key={index}
+                    className="text-center lg:text-left"
+                    variants={statsVariants}
+                    custom={index}
+                    whileHover={{ scale: 1.1 }}
+                  >
+                    <motion.div
+                      className={`text-4xl lg:text-5xl font-bold ${stat.color} mb-2`}
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={isInView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
+                      transition={{ delay: 0.5 + index * 0.2, duration: 0.8, ease: "backOut" }}
+                    >
                       {stat.value}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400 leading-tight">
+                    </motion.div>
+                    <motion.div
+                      className="text-sm text-gray-600 dark:text-gray-400 leading-tight"
+                      variants={itemVariants}
+                    >
                       {stat.label}
-                    </div>
-                  </div>
+                    </motion.div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </div>
           </div>
 
           {/* Right Content - Worker Image */}
-          <div className="relative">
-            <Card className="relative overflow-hidden rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
+          <motion.div
+            className="relative"
+            style={{ y, opacity }}
+          >
+            <motion.div
+              whileHover={{ scale: 1.02, rotateY: 5 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="relative overflow-hidden rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
               <div className="aspect-[3/4] relative">
                 {/* Main Worker Image */}
                 <div className="w-full h-full bg-gradient-to-br from-orange-100 to-blue-100 dark:from-orange-900/20 dark:to-blue-900/20 flex items-center justify-center">
@@ -177,27 +298,51 @@ export default function Team() {
                 </div>
 
                 {/* Quality Badge */}
-                <div className="absolute top-6 right-6 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
+                  <motion.div
+                    className="absolute top-6 right-6 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg"
+                    initial={{ opacity: 0, scale: 0, rotate: -45 }}
+                    animate={isInView ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0, rotate: -45 }}
+                    transition={{ delay: 0.8, duration: 0.6, ease: "backOut" }}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
                   <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                      <motion.div
+                        className="w-3 h-3 bg-green-500 rounded-full"
+                        animate={{ scale: [1, 1.3, 1] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                      ></motion.div>
                     <span className="text-xs font-semibold text-gray-900 dark:text-white">
                       ISO 27001 Certified
                     </span>
                   </div>
-                </div>
+                  </motion.div>
 
                 {/* Safety Record Badge */}
-                <div className="absolute bottom-6 left-6 bg-orange-500/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
+                  <motion.div
+                    className="absolute bottom-6 left-6 bg-orange-500/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg"
+                    initial={{ opacity: 0, x: -50, rotate: 45 }}
+                    animate={isInView ? { opacity: 1, x: 0, rotate: 0 } : { opacity: 0, x: -50, rotate: 45 }}
+                    transition={{ delay: 1, duration: 0.6, ease: "backOut" }}
+                    whileHover={{ scale: 1.1, rotate: -5 }}
+                  >
                   <div className="text-center">
-                    <div className="text-lg font-bold text-white">15+</div>
+                      <motion.div
+                        className="text-lg font-bold text-white"
+                        initial={{ scale: 0 }}
+                        animate={isInView ? { scale: 1 } : { scale: 0 }}
+                        transition={{ delay: 1.2, duration: 0.8, ease: [0.68, -0.55, 0.265, 1.55] }}
+                      >
+                        15+
+                      </motion.div>
                     <div className="text-xs text-orange-100">Years Security</div>
                   </div>
-                </div>
+                  </motion.div>
               </div>
             </Card>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

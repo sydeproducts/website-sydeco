@@ -2,17 +2,18 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { name: "Home", href: "#" },
-  { name: "About Us", href: "#" },
-  { name: "Services", href: "#" },
-  { name: "Solutions", href: "#" },
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Solutions", href: "/#solutions" },
 ];
 
 export default function Navbar() {
-  const [activeLink, setActiveLink] = useState("Home");
+  const pathname = usePathname();
 
   return (
     <nav className="fixed top-2 left-0 right-0 z-50 w-full">
@@ -24,7 +25,7 @@ export default function Navbar() {
           {/* Content */}
           <div className="relative flex items-center justify-between h-16 px-6">
             {/* Logo */}
-            <div className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center space-x-2 group">
               {/* <div className="flex items-center justify-center w-8 h-8 bg-orange-400 rounded-lg">
                 <svg
                   className="w-5 h-5 text-white"
@@ -40,30 +41,33 @@ export default function Navbar() {
                   />
                 </svg>
               </div> */}
-              <span className="text-2xl font-bold text-gray-900 dark:text-white">
+              <span className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors duration-300">
                 Sydeco
               </span>
-            </div>
+            </Link>
 
             {/* Navigation Links */}
             <div className="hidden md:flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <button
-                  key={link.name}
-                  onClick={() => setActiveLink(link.name)}
-                  className={cn(
-                    "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white",
-                    activeLink === link.name
-                      ? "text-gray-900 dark:text-white"
-                      : "text-gray-600 dark:text-gray-300"
-                  )}
-                >
-                  {link.name}
-                  {activeLink === link.name && (
-                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gray-900 dark:bg-white rounded-full"></div>
-                  )}
-                </button>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href || (link.href === "/" && pathname === "/");
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={cn(
+                      "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white",
+                      isActive
+                        ? "text-gray-900 dark:text-white"
+                        : "text-gray-600 dark:text-gray-300"
+                    )}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gray-900 dark:bg-white rounded-full"></div>
+                    )}
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Auth Buttons */}

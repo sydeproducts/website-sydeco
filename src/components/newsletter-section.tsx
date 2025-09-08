@@ -97,7 +97,7 @@ export default function NewsletterSection() {
         {/* Large Background Text */}
         <div className="mt-20 relative overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center">
-            <h1 className={`${poppins.className} text-8xl lg:text-9xl xl:text-[12rem] font-bold text-gray-100 dark:text-gray-800/30 select-none leading-none tracking-wider`}>
+            <h1 className={`${poppins.className} text-8xl lg:text-9xl xl:text-[12rem] font-bold text-gray-200 dark:text-gray-800/30 select-none leading-none tracking-wider`}>
               CYBERSEC
             </h1>
           </div>

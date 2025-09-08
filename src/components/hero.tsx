@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -76,11 +77,40 @@ export default function Hero() {
 
   const currentSlideData = heroSlides[currentSlide];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6 }
+    }
+  };
+
+  const slideVariants = {
+    enter: { opacity: 0, x: 100 },
+    center: { opacity: 1, x: 0 },
+    exit: { opacity: 0, x: -100 }
+  };
+
   return (
-    <section 
+    <motion.section 
       className="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
     >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
@@ -92,43 +122,79 @@ export default function Hero() {
       <div className="container mx-auto px-8 lg:px-16 xl:px-24 py-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
-          <div className="space-y-8">
+          <motion.div className="space-y-8" variants={itemVariants}>
             {/* Badge */}
-            <Badge variant="secondary" className="w-fit">
-              <span className="text-orange-500 font-semibold">Security</span>
-            </Badge>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit">
+                <span className="text-orange-500 font-semibold">Security</span>
+              </Badge>
+            </motion.div>
 
             {/* Main Heading */}
-            <div className="space-y-2">
-              <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                <span className={`${poppins.className} text-gray-900 dark:text-white`}>{currentSlideData.title}</span>
-                <br />
-                <span className={`${poppins.className} text-gray-400 dark:text-gray-500`}>{currentSlideData.subtitle}</span>
-              </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
-                {currentSlideData.tagline}
-              </p>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                className="space-y-2"
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+              >
+                <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
+                  <span className={`${poppins.className} text-gray-900 dark:text-white`}>{currentSlideData.title}</span>
+                  <br />
+                  <span className={`${poppins.className} text-gray-400 dark:text-gray-500`}>{currentSlideData.subtitle}</span>
+                </h1>
+                <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
+                  {currentSlideData.tagline}
+                </p>
+              </motion.div>
+            </AnimatePresence>
 
             {/* Description */}
-            <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed max-w-md">
-              {currentSlideData.description}
-            </p>
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={`desc-${currentSlide}`}
+                className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed max-w-md"
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.5, ease: "easeInOut", delay: 0.1 }}
+              >
+                {currentSlideData.description}
+              </motion.p>
+            </AnimatePresence>
 
             {/* CTA Button */}
-            <Button 
-              size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
-            >
-              Get in touch
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </div>
+            <motion.div variants={itemVariants}>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  size="lg"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
+                >
+                  Get in touch
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </motion.div>
+            </motion.div>
+          </motion.div>
 
           {/* Right Content */}
-          <div className="relative">
+          <motion.div
+            className="relative"
+            variants={itemVariants}
+          >
             {/* Main Image Card */}
-            <Card className="relative overflow-hidden rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
+            <motion.div
+              whileHover={{ scale: 1.02, rotate: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="relative overflow-hidden rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
               <div className="aspect-[4/3] relative">
                 {/* Placeholder for industrial workers image */}
                 <div className="w-full h-full bg-gradient-to-br from-orange-100 to-blue-100 dark:from-orange-900/20 dark:to-blue-900/20 flex items-center justify-center">
@@ -155,22 +221,35 @@ export default function Hero() {
                 </div>
 
                 {/* Feature Callout */}
-                <div className="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg max-w-xs">
-                  <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                    {currentSlideData.features}
-                  </p>
-                </div>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`feature-${currentSlide}`}
+                      className="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg max-w-xs"
+                      initial={{ opacity: 0, scale: 0.8, y: -20 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                      transition={{ duration: 0.4, delay: 0.2 }}
+                    >
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                        {currentSlideData.features}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
               </div>
-            </Card>
-          </div>
+              </Card>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Bottom Navigation */}
-        <div className="flex items-center justify-between mt-16">
+        <motion.div
+          className="flex items-center justify-between mt-16"
+          variants={itemVariants}
+        >
           {/* Process Steps */}
           <div className="flex items-center space-x-8">
             {heroSlides.map((_, index) => (
-              <button
+              <motion.button
                 key={index}
                 onClick={() => setCurrentSlide(index)}
                 className={`flex items-center space-x-3 transition-all duration-300 ${
@@ -178,55 +257,90 @@ export default function Hero() {
                     ? 'text-gray-900 dark:text-white' 
                     : 'text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400'
                 }`}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <span className={`text-2xl font-bold ${
                   index === currentSlide ? 'text-blue-600' : ''
                 }`}>
                   0{index + 1}
                 </span>
-                {index === currentSlide && (
-                  <span className="text-sm font-medium">
-                    {currentSlideData.stepTitle}
-                  </span>
-                )}
-              </button>
+                <AnimatePresence>
+                  {index === currentSlide && (
+                    <motion.span
+                      className="text-sm font-medium"
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: "auto" }}
+                      exit={{ opacity: 0, width: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {currentSlideData.stepTitle}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
             ))}
           </div>
 
           {/* Learn More Button */}
-          <Button 
-            variant="outline" 
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border-gray-200 dark:border-gray-700 hover:bg-white/80 dark:hover:bg-gray-800/80 transition-all duration-300"
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
-            Learn More About Our Process
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </div>
+            <Button
+              variant="outline"
+              className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border-gray-200 dark:border-gray-700 hover:bg-white/80 dark:hover:bg-gray-800/80 transition-all duration-300"
+            >
+              Learn More About Our Process
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </motion.div>
+        </motion.div>
 
         {/* Carousel Controls */}
-        <div className="absolute right-8 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={prevSlide}
-            className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
+        <motion.div
+          className="absolute right-8 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1, duration: 0.5 }}
+        >
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
           >
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={nextSlide}
-            className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={prevSlide}
+              className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </Button>
+          </motion.div>
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
           >
-            <ChevronRight className="h-5 w-5" />
-          </Button>
-        </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={nextSlide}
+              className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </Button>
+          </motion.div>
+        </motion.div>
 
         {/* Slide Indicators */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+        <motion.div
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.5 }}
+        >
           {heroSlides.map((_, index) => (
-            <button
+            <motion.button
               key={index}
               onClick={() => setCurrentSlide(index)}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
@@ -234,10 +348,12 @@ export default function Hero() {
                   ? 'bg-blue-600 scale-125' 
                   : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
               }`}
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.8 }}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }
