@@ -218,37 +218,208 @@ export default function AboutPage() {
       {/* Mission & Vision */}
       <motion.section
         ref={missionRef}
-        className="py-20 bg-white dark:bg-gray-900"
+        className="py-20 bg-gradient-to-br from-gray-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800"
         initial="hidden"
         animate={missionInView ? "visible" : "hidden"}
         variants={containerVariants}
       >
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div className="space-y-8" variants={itemVariants}>
-              <motion.div variants={itemVariants}>
-                <h2 className={`${poppins.className} text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
-                  Our Mission
-                </h2>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                  To empower businesses with robust cybersecurity solutions that protect their digital assets, ensure compliance, and enable secure digital transformation in an ever-evolving threat landscape.
-                </p>
-              </motion.div>
-              
-              <motion.div variants={itemVariants}>
-                <h2 className={`${poppins.className} text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
-                  Our Vision
-                </h2>
-                <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                  To be the leading cybersecurity partner in Southeast Asia, known for our innovation, expertise, and unwavering commitment to protecting our clients&apos; digital future.
-                </p>
-              </motion.div>
+          <motion.div className="text-center mb-16" variants={itemVariants}>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit mb-6">
+                <span className="text-orange-500 font-semibold">Our Purpose</span>
+              </Badge>
             </motion.div>
 
-            <motion.div
-              className="grid grid-cols-2 gap-6"
-              variants={containerVariants}
+            <motion.h2
+              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
+              variants={itemVariants}
             >
+              Mission & Vision
+            </motion.h2>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            {/* Mission Card */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{
+                scale: 1.02,
+                y: -10,
+                transition: { duration: 0.3 }
+              }}
+            >
+              <Card className="relative p-8 h-full overflow-hidden group hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/10 border-orange-200 dark:border-orange-800/30">
+                {/* Background Pattern */}
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute inset-0" style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f97316' fill-opacity='0.3'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+                  }} />
+                </div>
+
+                {/* Mission Icon */}
+                <motion.div
+                  className="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-600 transition-all duration-300"
+                  whileHover={{ rotate: 360, scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <Target className="h-8 w-8 text-white" />
+                </motion.div>
+
+                <div className="relative z-10">
+                  <motion.h3
+                    className={`${poppins.className} text-2xl font-bold text-gray-900 dark:text-white mb-4`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={missionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    Our Mission
+                  </motion.h3>
+
+                  <motion.div
+                    className="space-y-4"
+                    initial={{ opacity: 0 }}
+                    animate={missionInView ? { opacity: 1 } : { opacity: 0 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
+                      To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.
+                    </p>
+
+                    {/* Company Info */}
+                    <div className="pt-4 border-t border-orange-200 dark:border-orange-700/50">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-lg font-bold text-orange-600 dark:text-orange-400">PT. SYDECO</p>
+                          <p className="text-sm text-orange-500 dark:text-orange-300">www.syde.co</p>
+                        </div>
+                        <motion.div
+                          className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center"
+                          animate={{ rotate: [0, 360] }}
+                          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                        >
+                          <Shield className="h-6 w-6 text-orange-500" />
+                        </motion.div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </div>
+
+                {/* Decorative Elements */}
+                <motion.div
+                  className="absolute top-4 right-4 w-20 h-20 bg-orange-200/50 dark:bg-orange-800/30 rounded-full opacity-30"
+                  animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
+                  transition={{ duration: 8, repeat: Infinity }}
+                />
+                <motion.div
+                  className="absolute bottom-4 left-4 w-12 h-12 bg-orange-300/50 dark:bg-orange-700/30 rounded-full opacity-30"
+                  animate={{ scale: [1.2, 1, 1.2], rotate: [360, 180, 0] }}
+                  transition={{ duration: 6, repeat: Infinity }}
+                />
+              </Card>
+            </motion.div>
+
+            {/* Vision Card */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{
+                scale: 1.02,
+                y: -10,
+                transition: { duration: 0.3 }
+              }}
+            >
+              <Card className="relative p-8 h-full overflow-hidden group hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/10 border-blue-200 dark:border-blue-800/30">
+                {/* Background Pattern */}
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute inset-0" style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.3'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+                  }} />
+                </div>
+
+                {/* Vision Icon */}
+                <motion.div
+                  className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-all duration-300"
+                  whileHover={{ rotate: 360, scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <Globe className="h-8 w-8 text-white" />
+                </motion.div>
+
+                <div className="relative z-10">
+                  <motion.h3
+                    className={`${poppins.className} text-2xl font-bold text-gray-900 dark:text-white mb-4`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={missionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                    transition={{ delay: 0.4 }}
+                  >
+                    Our Vision
+                  </motion.h3>
+
+                  <motion.div
+                    className="space-y-4"
+                    initial={{ opacity: 0 }}
+                    animate={missionInView ? { opacity: 1 } : { opacity: 0 }}
+                    transition={{ delay: 0.6 }}
+                  >
+                    <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
+                      To be a global leader in cybersecurity, empowering businesses to thrive in a secure digital ecosystem while fostering trust and resilience in the digital age.
+                    </p>
+
+                    {/* Key Points */}
+                    <div className="pt-4 border-t border-blue-200 dark:border-blue-700/50">
+                      <div className="space-y-2">
+                        {[
+                          "Global Leadership",
+                          "Business Empowerment",
+                          "Digital Trust",
+                          "Future Resilience"
+                        ].map((point, index) => (
+                          <motion.div
+                            key={index}
+                            className="flex items-center space-x-2"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={missionInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                            transition={{ delay: 0.7 + index * 0.1 }}
+                          >
+                            <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
+                            <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">{point}</span>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                </div>
+
+                {/* Decorative Elements */}
+                <motion.div
+                  className="absolute top-4 right-4 w-20 h-20 bg-blue-200/50 dark:bg-blue-800/30 rounded-full opacity-30"
+                  animate={{ scale: [1, 1.2, 1], rotate: [0, -180, -360] }}
+                  transition={{ duration: 10, repeat: Infinity }}
+                />
+                <motion.div
+                  className="absolute bottom-4 left-4 w-12 h-12 bg-blue-300/50 dark:bg-blue-700/30 rounded-full opacity-30"
+                  animate={{ scale: [1.2, 1, 1.2], rotate: [-360, -180, 0] }}
+                  transition={{ duration: 8, repeat: Infinity }}
+                />
+              </Card>
+            </motion.div>
+          </div>
+
+          {/* Achievements Section */}
+          <motion.div
+            className="mt-20 pt-16 border-t border-gray-200 dark:border-gray-700"
+            variants={containerVariants}
+          >
+            <motion.div className="text-center mb-12" variants={itemVariants}>
+              <h3 className={`${poppins.className} text-3xl font-bold text-gray-900 dark:text-white mb-4`}>
+                Our Achievements
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Proven track record of excellence in cybersecurity solutions and client satisfaction
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
               {achievements.map((achievement, index) => {
                 const IconComponent = achievement.icon;
                 return (
@@ -261,26 +432,26 @@ export default function AboutPage() {
                       transition: { duration: 0.3 }
                     }}
                   >
-                    <Card className="p-6 text-center hover:shadow-lg transition-all duration-300">
+                    <Card className="p-6 text-center hover:shadow-lg transition-all duration-300 group">
                       <motion.div
-                        className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4"
+                        className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-500/20 transition-all duration-300"
                         whileHover={{ rotate: 360 }}
                         transition={{ duration: 0.6 }}
                       >
                         <IconComponent className="h-8 w-8 text-orange-500" />
                       </motion.div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                      <h4 className="font-semibold text-gray-900 dark:text-white mb-2 text-sm">
                         {achievement.title}
-                      </h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      </h4>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">
                         {achievement.description}
                       </p>
                     </Card>
                   </motion.div>
                 );
               })}
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
       </motion.section>
 
