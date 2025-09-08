@@ -15,7 +15,7 @@ const navigationItems = [
   { name: "Home", active: true },
   { name: "About Us", active: false },
   { name: "Services", active: false },
-  { name: "Process", active: false },
+  { name: "Solutions", active: false },
 ];
 
 export default function NewsletterSection() {
@@ -36,9 +36,9 @@ export default function NewsletterSection() {
           <div className="space-y-8">
             <div className="space-y-6">
               <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight`}>
-                Building Tomorrow&apos;s
+                Securing Tomorrow&apos;s
                 <br />
-                Success Stories
+                Digital Future
               </h2>
               
               <div className="space-y-4">
@@ -56,7 +56,7 @@ export default function NewsletterSection() {
                 </div>
                 <div className="flex items-center space-x-4">
                   <div className="w-2 h-2 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
-                  <span className="text-gray-600 dark:text-gray-400">Process</span>
+                  <span className="text-gray-600 dark:text-gray-400">Solutions</span>
                 </div>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function NewsletterSection() {
         <div className="mt-20 relative overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center">
             <h1 className={`${poppins.className} text-8xl lg:text-9xl xl:text-[12rem] font-bold text-gray-100 dark:text-gray-800/30 select-none leading-none tracking-wider`}>
-              MANUFACTURER
+              CYBERSEC
             </h1>
           </div>
           
@@ -107,7 +107,7 @@ export default function NewsletterSection() {
             <div className="text-center space-y-4">
               <div className="inline-flex items-center space-x-2 text-gray-600 dark:text-gray-400">
                 <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                <span className="text-sm">Building Excellence Since 2003</span>
+                <span className="text-sm">Securing Excellence Since 2009</span>
               </div>
             </div>
           </div>

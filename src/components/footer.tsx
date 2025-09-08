@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="text-center">
           <div className="text-2xl font-bold mb-2">PT. Sydeco</div>
           <div className="text-gray-400 text-sm">
-            Excellence in Manufacturing Solutions
+            Excellence in Cybersecurity Solutions
           </div>
         </div>
       </div>

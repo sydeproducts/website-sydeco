@@ -4,11 +4,11 @@ import { Poppins } from "next/font/google";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { 
-  Settings, 
-  Layers, 
-  Hammer, 
-  Package, 
-  Zap,
+  Shield,
+  Lock,
+  Eye,
+  AlertTriangle,
+  Users,
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
@@ -22,33 +22,33 @@ const poppins = Poppins({
 const services = [
   {
     id: 1,
-    title: "Custom CNC Machining",
-    description: "Precision machining services for complex components with tight tolerances.",
-    icon: Settings,
+    title: "Network Security",
+    description: "Advanced firewall protection and network monitoring to safeguard your infrastructure.",
+    icon: Shield,
   },
   {
     id: 2,
-    title: "Injection Molding",
-    description: "High-volume plastic injection molding for automotive and consumer products.",
-    icon: Layers,
+    title: "Data Encryption",
+    description: "End-to-end encryption solutions protecting sensitive data across all platforms.",
+    icon: Lock,
   },
   {
     id: 3,
-    title: "Metal Fabrication",
-    description: "Complete metal fabrication services including welding and assembly.",
-    icon: Hammer,
+    title: "Threat Monitoring",
+    description: "24/7 security operations center with real-time threat detection and response.",
+    icon: Eye,
   },
   {
     id: 4,
-    title: "Assembly & Packaging",
-    description: "End-to-end assembly and packaging solutions for finished products.",
-    icon: Package,
+    title: "Incident Response",
+    description: "Rapid incident response and forensic analysis to minimize security breaches.",
+    icon: AlertTriangle,
   },
   {
     id: 5,
-    title: "Quality Testing",
-    description: "Comprehensive quality control and testing throughout production process.",
-    icon: Zap,
+    title: "Security Training",
+    description: "Comprehensive cybersecurity awareness training for your team and employees.",
+    icon: Users,
   },
 ];
 
@@ -96,7 +96,7 @@ export default function Services() {
           <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight max-w-2xl`}>
             Comprehensive
             <br />
-            Manufacturing
+            Cybersecurity
             <br />
             Services
           </h2>

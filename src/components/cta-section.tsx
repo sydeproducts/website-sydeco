@@ -25,20 +25,20 @@ export default function CTASection() {
           <div className="space-y-8">
             <div className="space-y-6">
               <p className="text-orange-500 font-semibold text-lg">
-                Start your next
+                Secure your digital
               </p>
               <p className="text-gray-600 dark:text-gray-400 text-lg">
-                manufacturing project
+                infrastructure today
               </p>
               
               <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight`}>
-                Ready To Start
+                Ready To Secure
                 <br />
-                Your Project?
+                Your Business?
               </h2>
               
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-md">
-                Get in touch with our team to discuss your manufacturing needs and discover how we can help bring your vision to life.
+                Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.
               </p>
             </div>
 
@@ -126,19 +126,19 @@ export default function CTASection() {
           <div className="space-y-2">
             <div className="text-3xl font-bold text-orange-500">24/7</div>
             <div className="text-gray-600 dark:text-gray-400 text-sm">
-              Customer Support
+              Security Monitoring
             </div>
           </div>
           <div className="space-y-2">
             <div className="text-3xl font-bold text-blue-600">ISO</div>
             <div className="text-gray-600 dark:text-gray-400 text-sm">
-              Quality Certified
+              27001 Certified
             </div>
           </div>
           <div className="space-y-2">
             <div className="text-3xl font-bold text-green-500">99%</div>
             <div className="text-gray-600 dark:text-gray-400 text-sm">
-              Client Satisfaction
+              Threat Detection Rate
             </div>
           </div>
         </div>

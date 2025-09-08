@@ -8,7 +8,7 @@ const navLinks = [
   { name: "Home", href: "#" },
   { name: "About Us", href: "#" },
   { name: "Services", href: "#" },
-  { name: "Process", href: "#" },
+  { name: "Solutions", href: "#" },
 ];
 
 export default function Navbar() {

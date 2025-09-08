@@ -13,38 +13,38 @@ const teamMembers = [
   {
     id: 1,
     name: "John Anderson",
-    role: "Senior Engineer",
+    role: "Security Architect",
     image: "/api/placeholder/80/80",
   },
   {
     id: 2,
     name: "Sarah Wilson",
-    role: "Project Manager",
+    role: "SOC Manager",
     image: "/api/placeholder/80/80",
   },
   {
     id: 3,
     name: "Michael Chen",
-    role: "Quality Specialist",
+    role: "Penetration Tester",
     image: "/api/placeholder/80/80",
   },
   {
     id: 4,
     name: "Emma Rodriguez",
-    role: "Safety Coordinator",
+    role: "Compliance Officer",
     image: "/api/placeholder/80/80",
   },
 ];
 
 const statistics = [
   {
-    value: "10M+",
-    label: "In annual revenue last year",
+    value: "99.9%",
+    label: "Security uptime guarantee",
     color: "text-orange-500",
   },
   {
-    value: "98%",
-    label: "On-time delivery rate yearly",
+    value: "24/7",
+    label: "Threat monitoring coverage",
     color: "text-blue-600",
   },
 ];
@@ -67,10 +67,10 @@ export default function Team() {
           </Badge>
           
           <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}>
-            Trusted partner for over{" "}
-            <span className="text-orange-500">20 years</span>
+            Trusted cybersecurity partner for over{" "}
+            <span className="text-orange-500">15 years</span>
             <br />
-            <span className="text-gray-400 dark:text-gray-500">of industry excellence</span>
+            <span className="text-gray-400 dark:text-gray-500">of security excellence</span>
           </h2>
         </div>
 
@@ -106,11 +106,11 @@ export default function Team() {
             {/* Description */}
             <div className="space-y-6">
               <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                We&apos;re committed to quality, innovation, and customer satisfaction.
+                We&apos;re committed to security, innovation, and protecting your digital assets.
               </p>
               
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                Our company specializes in delivering precision manufacturing services tailored to meet the diverse needs of industries, from automotive to aerospace.
+                Our company specializes in delivering comprehensive cybersecurity solutions tailored to meet the diverse needs of enterprises, from financial services to healthcare.
               </p>
 
               {/* Statistics */}
@@ -167,10 +167,10 @@ export default function Team() {
                     
                     <div className="space-y-2">
                       <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                        Professional Excellence
+                        Security Excellence
                       </p>
                       <p className="text-xs text-gray-600 dark:text-gray-400">
-                        Safety-first approach in all operations
+                        Security-first approach in all operations
                       </p>
                     </div>
                   </div>
@@ -181,7 +181,7 @@ export default function Team() {
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                     <span className="text-xs font-semibold text-gray-900 dark:text-white">
-                      Quality Certified
+                      ISO 27001 Certified
                     </span>
                   </div>
                 </div>
@@ -189,8 +189,8 @@ export default function Team() {
                 {/* Safety Record Badge */}
                 <div className="absolute bottom-6 left-6 bg-orange-500/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg">
                   <div className="text-center">
-                    <div className="text-lg font-bold text-white">20+</div>
-                    <div className="text-xs text-orange-100">Years Safety</div>
+                    <div className="text-lg font-bold text-white">15+</div>
+                    <div className="text-xs text-orange-100">Years Security</div>
                   </div>
                 </div>
               </div>

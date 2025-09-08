@@ -14,28 +14,28 @@ const customerStories = [
   {
     id: 1,
     name: "Emily Davis",
-    title: "CEO at",
-    company: "Manufacturing Solutions",
+    title: "CISO at",
+    company: "FinSecure Bank",
     image: "/api/placeholder/200/200",
-    quote: "Exploring the Transformative Impact of Our Solutions on Manufacturing Excellence",
+    quote: "Exploring the Transformative Impact of Advanced Cybersecurity on Digital Banking Excellence",
     isVideo: true,
   },
   {
     id: 2,
     name: "John Smith",
-    title: "Operations Manager",
+    title: "IT Security Manager",
     company: "TechCorp Industries",
     image: "/api/placeholder/200/200",
-    quote: "Their precision and attention to detail exceeded our expectations in every project.",
+    quote: "Their proactive threat detection and rapid response exceeded our security expectations.",
     isVideo: false,
   },
   {
     id: 3,
     name: "Jane Doe",
-    title: "Production Director",
-    company: "AutoParts Inc",
+    title: "Compliance Director",
+    company: "Healthcare Plus",
     image: "/api/placeholder/200/200",
-    quote: "Outstanding quality control and delivery timelines. A true partner in our success.",
+    quote: "Outstanding security compliance and incident response. A true partner in our protection.",
     isVideo: false,
   },
 ];
@@ -73,7 +73,7 @@ export default function CustomerStories() {
             <div className="w-8 h-2 bg-orange-500 rounded-full transform rotate-12"></div>
           </div>
           <p className="text-gray-600 dark:text-gray-400 mt-6 max-w-md">
-            Exploring the Transformative Impact of Our Solutions on Manufacturing Excellence
+            Exploring the Transformative Impact of Advanced Cybersecurity on Business Excellence
           </p>
         </div>
 

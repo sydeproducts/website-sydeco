@@ -15,38 +15,38 @@ const poppins = Poppins({
 const heroSlides = [
   {
     id: 1,
-    title: "Crafting",
+    title: "Securing",
     subtitle: "Tomorrow",
-    tagline: "Worldwide Industry Solutions",
-    description: "High-quality, cost-effective manufacturing solutions for electronic products.",
+    tagline: "Advanced Cybersecurity Solutions",
+    description: "Comprehensive IT security services protecting your digital assets from evolving cyber threats.",
     image: "/api/placeholder/600/400",
-    features: "Advanced CAD and rapid prototyping for optimal results",
+    features: "24/7 threat monitoring and advanced security protocols",
     currentStep: "01",
-    stepTitle: "Design & Prototyping",
+    stepTitle: "Threat Assessment",
     totalSteps: "04"
   },
   {
     id: 2,
-    title: "Building",
-    subtitle: "Future",
-    tagline: "Advanced Manufacturing Solutions",
-    description: "Innovative production processes with cutting-edge technology and precision engineering.",
+    title: "Protecting",
+    subtitle: "Assets",
+    tagline: "Enterprise Security Framework",
+    description: "Robust security infrastructure with cutting-edge technology and expert threat intelligence.",
     image: "/api/placeholder/600/400",
-    features: "State-of-the-art manufacturing facilities for superior quality",
+    features: "Multi-layered defense systems for complete protection",
     currentStep: "02",
-    stepTitle: "Production & Assembly",
+    stepTitle: "Security Implementation",
     totalSteps: "04"
   },
   {
     id: 3,
-    title: "Delivering",
+    title: "Defending",
     subtitle: "Excellence",
-    tagline: "Quality Assurance & Testing",
-    description: "Comprehensive quality control and testing procedures ensuring optimal performance.",
+    tagline: "Continuous Security Monitoring",
+    description: "Real-time threat detection and incident response ensuring your business stays secure.",
     image: "/api/placeholder/600/400",
-    features: "Rigorous testing protocols and quality certification processes",
+    features: "Proactive monitoring and rapid incident response protocols",
     currentStep: "03",
-    stepTitle: "Quality Control",
+    stepTitle: "Threat Response",
     totalSteps: "04"
   }
 ];
@@ -95,7 +95,7 @@ export default function Hero() {
           <div className="space-y-8">
             {/* Badge */}
             <Badge variant="secondary" className="w-fit">
-              <span className="text-orange-500 font-semibold">Quality</span>
+              <span className="text-orange-500 font-semibold">Security</span>
             </Badge>
 
             {/* Main Heading */}
@@ -149,7 +149,7 @@ export default function Hero() {
                     </div>
                     
                     <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                      Industrial Workers Collaboration
+                      Cybersecurity Operations Center
                     </p>
                   </div>
                 </div>
