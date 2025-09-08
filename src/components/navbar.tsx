@@ -4,16 +4,23 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
-  { name: "Solutions", href: "/#solutions" },
+  { name: "Products", href: "/products" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
 
   return (
     <nav className="fixed top-2 left-0 right-0 z-50 w-full">
@@ -70,48 +77,60 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Auth Buttons */}
-            <div className="flex items-center space-x-3">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
-              >
-                Login
-              </Button>
-              <Button
-                size="sm"
-                className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
-              >
-                Register
-              </Button>
-            </div>
-
             {/* Mobile menu button */}
             <div className="md:hidden">
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-gray-700 dark:text-gray-300"
+                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                onClick={toggleMobileMenu}
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </Button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Mobile Navigation Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden fixed top-20 left-0 right-0 z-40">
+          <div className="container mx-auto px-8">
+            <div className="relative">
+              {/* Glassmorphism background */}
+              <div className="absolute inset-0 bg-white/95 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg dark:bg-gray-900/95"></div>
+
+              {/* Mobile Menu Content */}
+              <div className="relative py-6 px-6">
+                <nav className="space-y-4">
+                  {navLinks.map((link) => {
+                    const isActive = pathname === link.href || (link.href === "/" && pathname === "/");
+                    return (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        className={cn(
+                          "block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200",
+                          isActive
+                            ? "text-white bg-orange-500 shadow-md"
+                            : "text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
+                        )}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.name}
+                      </Link>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
