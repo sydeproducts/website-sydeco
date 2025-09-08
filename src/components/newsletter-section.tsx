@@ -11,12 +11,6 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-const navigationItems = [
-  { name: "Home", active: true },
-  { name: "About Us", active: false },
-  { name: "Services", active: false },
-  { name: "Solutions", active: false },
-];
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");

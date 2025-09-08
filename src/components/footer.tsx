@@ -25,8 +25,7 @@ export default function Footer() {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.5,
-        ease: [0.25, 0.1, 0.25, 1]
+        duration: 0.5
       }
     }
   };
@@ -37,8 +36,7 @@ export default function Footer() {
       opacity: 1,
       scale: 1,
       transition: {
-        duration: 0.4,
-        ease: [0.68, -0.55, 0.265, 1.55]
+        duration: 0.4
       }
     }
   };
