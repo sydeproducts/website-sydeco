@@ -1,9 +1,13 @@
+"use client"
+
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Shield, Users, Award, Target, CheckCircle, Globe } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -118,12 +122,59 @@ const milestones = [
 ];
 
 export default function AboutPage() {
+  const heroRef = useRef(null);
+  const missionRef = useRef(null);
+  const timelineRef = useRef(null);
+  const teamRef = useRef(null);
+  const valuesRef = useRef(null);
+
+  const heroInView = useInView(heroRef, { once: true, margin: "-100px" });
+  const missionInView = useInView(missionRef, { once: true, margin: "-100px" });
+  const timelineInView = useInView(timelineRef, { once: true, margin: "-100px" });
+  const teamInView = useInView(teamRef, { once: true, margin: "-100px" });
+  const valuesInView = useInView(valuesRef, { once: true, margin: "-100px" });
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6 }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.5 }
+    }
+  };
+
   return (
     <div className="font-sans">
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden">
+      <motion.section
+        ref={heroRef}
+        className="relative pt-32 pb-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
+        initial="hidden"
+        animate={heroInView ? "visible" : "hidden"}
+        variants={containerVariants}
+      >
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
@@ -132,165 +183,284 @@ export default function AboutPage() {
 
         <div className="container mx-auto px-8 lg:px-16 xl:px-24 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="w-fit mb-6">
-              <span className="text-orange-500 font-semibold">About PT. Sydeco</span>
-            </Badge>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit mb-6">
+                <span className="text-orange-500 font-semibold">About PT. Sydeco</span>
+              </Badge>
+            </motion.div>
             
-            <h1 className={`${poppins.className} text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}>
+            <motion.h1
+              className={`${poppins.className} text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
+              variants={itemVariants}
+            >
               Trusted Cybersecurity Partner
               <br />
-              <span className="text-orange-500">Since 2009</span>
-            </h1>
+              <motion.span
+                className="text-orange-500"
+                initial={{ scale: 1 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+              >
+                Since 2009
+              </motion.span>
+            </motion.h1>
             
-            <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+            <motion.p
+              className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto"
+              variants={itemVariants}
+            >
               We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and cutting-edge technology.
-            </p>
+            </motion.p>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-white dark:bg-gray-900">
+      <motion.section
+        ref={missionRef}
+        className="py-20 bg-white dark:bg-gray-900"
+        initial="hidden"
+        animate={missionInView ? "visible" : "hidden"}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <div>
+            <motion.div className="space-y-8" variants={itemVariants}>
+              <motion.div variants={itemVariants}>
                 <h2 className={`${poppins.className} text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
                   Our Mission
                 </h2>
                 <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                   To empower businesses with robust cybersecurity solutions that protect their digital assets, ensure compliance, and enable secure digital transformation in an ever-evolving threat landscape.
                 </p>
-              </div>
+              </motion.div>
               
-              <div>
+              <motion.div variants={itemVariants}>
                 <h2 className={`${poppins.className} text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
                   Our Vision
                 </h2>
                 <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                  To be the leading cybersecurity partner in Southeast Asia, known for our innovation, expertise, and unwavering commitment to protecting our clients' digital future.
+                  To be the leading cybersecurity partner in Southeast Asia, known for our innovation, expertise, and unwavering commitment to protecting our clients&apos; digital future.
                 </p>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="grid grid-cols-2 gap-6">
+            <motion.div
+              className="grid grid-cols-2 gap-6"
+              variants={containerVariants}
+            >
               {achievements.map((achievement, index) => {
                 const IconComponent = achievement.icon;
                 return (
-                  <Card key={index} className="p-6 text-center hover:shadow-lg transition-all duration-300">
-                    <div className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                      <IconComponent className="h-8 w-8 text-orange-500" />
-                    </div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                      {achievement.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      {achievement.description}
-                    </p>
-                  </Card>
+                  <motion.div
+                    key={index}
+                    variants={cardVariants}
+                    whileHover={{
+                      scale: 1.05,
+                      y: -10,
+                      transition: { duration: 0.3 }
+                    }}
+                  >
+                    <Card className="p-6 text-center hover:shadow-lg transition-all duration-300">
+                      <motion.div
+                        className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4"
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.6 }}
+                      >
+                        <IconComponent className="h-8 w-8 text-orange-500" />
+                      </motion.div>
+                      <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                        {achievement.title}
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {achievement.description}
+                      </p>
+                    </Card>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Company Timeline */}
-      <section className="py-20 bg-gray-900 dark:bg-black">
+      <motion.section
+        ref={timelineRef}
+        className="py-20 bg-gray-900 dark:bg-black"
+        initial="hidden"
+        animate={timelineInView ? "visible" : "hidden"}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="w-fit mb-6 bg-orange-500/20 border-orange-500/30">
-              <span className="text-orange-400 font-semibold">Our Journey</span>
-            </Badge>
+          <motion.div className="text-center mb-16" variants={itemVariants}>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit mb-6 bg-orange-500/20 border-orange-500/30">
+                <span className="text-orange-400 font-semibold">Our Journey</span>
+              </Badge>
+            </motion.div>
             
-            <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}>
+            <motion.h2
+              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
+              variants={itemVariants}
+            >
               15 Years of Security Excellence
-            </h2>
-          </div>
+            </motion.h2>
+          </motion.div>
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-orange-500 to-blue-600 hidden lg:block"></div>
+            <motion.div
+              className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-orange-500 to-blue-600 hidden lg:block"
+              initial={{ scaleY: 0 }}
+              animate={timelineInView ? { scaleY: 1 } : { scaleY: 0 }}
+              transition={{ duration: 1.5, delay: 0.5 }}
+              style={{ originY: 0 }}
+            ></motion.div>
             
             <div className="space-y-12">
               {milestones.map((milestone, index) => (
-                <div key={index} className={`flex items-center ${index % 2 === 0 ? 'lg:flex-row-reverse' : ''} flex-col lg:flex-row`}>
+                <motion.div
+                  key={index}
+                  className={`flex items-center ${index % 2 === 0 ? 'lg:flex-row-reverse' : ''} flex-col lg:flex-row`}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? 100 : -100 }}
+                  animate={timelineInView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? 100 : -100 }}
+                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                >
                   <div className={`lg:w-1/2 ${index % 2 === 0 ? 'lg:pl-12' : 'lg:pr-12'}`}>
-                    <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300">
-                      <div className="flex items-center space-x-4 mb-4">
-                        <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
-                          <span className="text-white font-bold text-sm">{milestone.year}</span>
+                    <motion.div
+                      whileHover={{ scale: 1.03, y: -5 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300">
+                        <div className="flex items-center space-x-4 mb-4">
+                          <motion.div
+                            className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center"
+                            whileHover={{ rotate: 360, scale: 1.1 }}
+                            transition={{ duration: 0.6 }}
+                          >
+                            <span className="text-white font-bold text-sm">{milestone.year}</span>
+                          </motion.div>
+                          <h3 className="text-xl font-semibold text-white">{milestone.title}</h3>
                         </div>
-                        <h3 className="text-xl font-semibold text-white">{milestone.title}</h3>
-                      </div>
-                      <p className="text-gray-300">{milestone.description}</p>
-                    </Card>
+                        <p className="text-gray-300">{milestone.description}</p>
+                      </Card>
+                    </motion.div>
                   </div>
                   
                   {/* Timeline dot */}
-                  <div className="hidden lg:block w-4 h-4 bg-orange-500 rounded-full border-4 border-gray-900 z-10"></div>
+                  <motion.div
+                    className="hidden lg:block w-4 h-4 bg-orange-500 rounded-full border-4 border-gray-900 z-10"
+                    initial={{ scale: 0 }}
+                    animate={timelineInView ? { scale: 1 } : { scale: 0 }}
+                    transition={{ duration: 0.4, delay: index * 0.2 + 0.3 }}
+                  ></motion.div>
                   
                   <div className="lg:w-1/2"></div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Team Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+      <motion.section
+        ref={teamRef}
+        className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800"
+        initial="hidden"
+        animate={teamInView ? "visible" : "hidden"}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="w-fit mb-6">
-              <span className="text-orange-500 font-semibold">Our Team</span>
-            </Badge>
+          <motion.div className="text-center mb-16" variants={itemVariants}>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit mb-6">
+                <span className="text-orange-500 font-semibold">Our Team</span>
+              </Badge>
+            </motion.div>
             
-            <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}>
+            <motion.h2
+              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
+              variants={itemVariants}
+            >
               Security Experts You Can Trust
-            </h2>
+            </motion.h2>
             
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <motion.p
+              className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+              variants={itemVariants}
+            >
               Our team consists of certified cybersecurity professionals with decades of combined experience in protecting enterprises from sophisticated cyber threats.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member) => (
-              <Card key={member.id} className="p-6 text-center hover:shadow-xl transition-all duration-300 group">
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1">
-                    <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                      <div className="w-16 h-16 bg-gray-400 dark:bg-gray-600 rounded-full opacity-60"></div>
-                    </div>
+            {teamMembers.map((member, index) => (
+              <motion.div
+                key={member.id}
+                variants={cardVariants}
+                custom={index}
+                whileHover={{
+                  scale: 1.05,
+                  y: -10,
+                  transition: { duration: 0.3 }
+                }}
+              >
+                <Card className="p-6 text-center hover:shadow-xl transition-all duration-300 group">
+                  <div className="relative mb-6">
+                    <motion.div
+                      className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1"
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.8 }}
+                    >
+                      <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                        <div className="w-16 h-16 bg-gray-400 dark:bg-gray-600 rounded-full opacity-60"></div>
+                      </div>
+                    </motion.div>
+                    <motion.div
+                      className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-800"
+                      animate={{ scale: [1, 1.2, 1] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    ></motion.div>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-800"></div>
-                </div>
-                
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
-                  {member.name}
-                </h3>
-                <p className="text-orange-500 font-medium mb-2">{member.role}</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{member.experience}</p>
-                <p className="text-sm text-gray-500 dark:text-gray-500">{member.expertise}</p>
-              </Card>
+
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
+                    {member.name}
+                  </h3>
+                  <p className="text-orange-500 font-medium mb-2">{member.role}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{member.experience}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">{member.expertise}</p>
+                </Card>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Values Section */}
-      <section className="py-20 bg-white dark:bg-gray-900">
+      <motion.section
+        ref={valuesRef}
+        className="py-20 bg-white dark:bg-gray-900"
+        initial="hidden"
+        animate={valuesInView ? "visible" : "hidden"}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="w-fit mb-6">
-              <span className="text-orange-500 font-semibold">Our Values</span>
-            </Badge>
+          <motion.div className="text-center mb-16" variants={itemVariants}>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit mb-6">
+                <span className="text-orange-500 font-semibold">Our Values</span>
+              </Badge>
+            </motion.div>
             
-            <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}>
+            <motion.h2
+              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
+              variants={itemVariants}
+            >
               What Drives Us Forward
-            </h2>
-          </div>
+            </motion.h2>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
@@ -317,22 +487,35 @@ export default function AboutPage() {
             ].map((value, index) => {
               const IconComponent = value.icon;
               return (
-                <div key={index} className="text-center space-y-4">
-                  <div className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto">
+                <motion.div
+                  key={index}
+                  className="text-center space-y-4"
+                  variants={cardVariants}
+                  whileHover={{
+                    scale: 1.05,
+                    y: -10,
+                    transition: { duration: 0.3 }
+                  }}
+                >
+                  <motion.div
+                    className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto"
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
                     <IconComponent className="h-8 w-8 text-orange-500" />
-                  </div>
+                  </motion.div>
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                     {value.title}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
                     {value.description}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       <Footer />
     </div>
