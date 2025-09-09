@@ -13,7 +13,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
 
 const poppins = Poppins({
@@ -57,6 +57,7 @@ const services = [
 export default function Services() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   
@@ -70,7 +71,26 @@ export default function Services() {
     
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
-  
+
+  // Auto-play carousel
+  useEffect(() => {
+    if (!isAutoPlaying || !isLargeScreen) return;
+
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => {
+        const next = (prev + 1) % Math.ceil(services.length / 4);
+        // Reset to beginning for smooth infinite loop
+        if (next === 0) {
+          setTimeout(() => setCurrentIndex(0), 500);
+          return Math.ceil(services.length / 4);
+        }
+        return next;
+      });
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [isAutoPlaying, isLargeScreen]);
+
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % Math.ceil(services.length / 4));
   };
@@ -79,7 +99,33 @@ export default function Services() {
     setCurrentIndex((prev) => (prev - 1 + Math.ceil(services.length / 4)) % Math.ceil(services.length / 4));
   };
 
-  const visibleServices = isLargeScreen ? services.slice(currentIndex * 4, currentIndex * 4 + 4) : services.slice(0, 4);
+  // Create infinite loop by duplicating services
+  const createInfiniteServices = () => {
+    const infiniteServices = [];
+
+    // Add services multiple times for smooth infinite loop
+    for (let i = 0; i < 3; i++) {
+      infiniteServices.push(...services);
+    }
+
+    return infiniteServices;
+  };
+
+  const infiniteServices = createInfiniteServices();
+  const itemsPerSlide = isLargeScreen ? 4 : 4;
+  const totalSlides = Math.ceil(services.length / itemsPerSlide);
+
+  // Calculate visible services with proper infinite loop
+  const getVisibleServices = () => {
+    if (!isLargeScreen) {
+      return services.slice(0, 4);
+    }
+
+    const startIndex = totalSlides + currentIndex;
+    return infiniteServices.slice(startIndex * itemsPerSlide, (startIndex + 1) * itemsPerSlide);
+  };
+
+  const visibleServices = getVisibleServices();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -152,7 +198,12 @@ export default function Services() {
         </motion.div>
 
         {/* Services Grid */}
-        <motion.div className="relative" variants={itemVariants}>
+        <motion.div
+          className="relative"
+          variants={itemVariants}
+          onMouseEnter={() => setIsAutoPlaying(false)}
+          onMouseLeave={() => setIsAutoPlaying(true)}
+        >
           {/* Navigation Arrows */}
           <motion.button
             onClick={prevSlide}
@@ -174,47 +225,53 @@ export default function Services() {
 
           {/* Services Cards */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {visibleServices.map((service, index) => {
-              const IconComponent = service.icon;
-              return (
-                <motion.div
-                  key={service.id}
-                  variants={cardVariants}
-                  custom={index}
-                  whileHover={{
-                    scale: 1.05,
-                    rotateY: 5,
-                    transition: { duration: 0.3 }
-                  }}
-                >
-                  <Card className="p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300 group h-full">
-                    <div className="space-y-6">
-                      {/* Icon */}
-                      <motion.div
-                        className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-orange-500/20 transition-all duration-300"
-                        whileHover={{ rotate: 360 }}
-                        transition={{ duration: 0.6 }}
-                      >
-                        <IconComponent className="h-8 w-8 text-white group-hover:text-orange-400 transition-all duration-300" />
-                      </motion.div>
+            <AnimatePresence mode="wait">
+              {visibleServices.map((service, index) => {
+                const IconComponent = service.icon;
+                return (
+                  <motion.div
+                    key={`${service.id}-${currentIndex}-${index}`}
+                    variants={cardVariants}
+                    custom={index}
+                    initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -30, scale: 0.95 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    whileHover={{
+                      scale: 1.05,
+                      rotateY: 5,
+                      transition: { duration: 0.3 }
+                    }}
+                  >
+                    <Card className="p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300 group h-full">
+                      <div className="space-y-6">
+                        {/* Icon */}
+                        <motion.div
+                          className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-orange-500/20 transition-all duration-300"
+                          whileHover={{ rotate: 360 }}
+                          transition={{ duration: 0.6 }}
+                        >
+                          <IconComponent className="h-8 w-8 text-white group-hover:text-orange-400 transition-all duration-300" />
+                        </motion.div>
 
-                      {/* Content */}
-                      <div className="space-y-3">
-                        <h3 className="text-xl font-semibold text-white group-hover:text-orange-400 transition-colors duration-300">
-                          {service.title}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed">
-                          {service.description}
-                        </p>
+                        {/* Content */}
+                        <div className="space-y-3">
+                          <h3 className="text-xl font-semibold text-white group-hover:text-orange-400 transition-colors duration-300">
+                            {service.title}
+                          </h3>
+                          <p className="text-gray-400 text-sm leading-relaxed">
+                            {service.description}
+                          </p>
+                        </div>
+
+                        {/* Hover indicator */}
+                        <div className="w-12 h-1 bg-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0"></div>
                       </div>
-
-                      {/* Hover indicator */}
-                      <div className="w-12 h-1 bg-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0"></div>
-                    </div>
-                  </Card>
-                </motion.div>
-              );
-            })}
+                    </Card>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
 
           {/* Mobile: Show 5th service in second row */}
