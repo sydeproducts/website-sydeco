@@ -90,34 +90,49 @@ const achievements = [
 
 const milestones = [
   {
-    year: "2009",
+    year: "2013",
     title: "Company Founded",
-    description: "PT. Sydeco established with a vision to secure digital infrastructure"
+    description: "PT. Sydeco established in Yogyakarta 20 December 2013, focus on IT security"
   },
   {
-    year: "2012",
-    title: "First Major Contract",
-    description: "Secured our first enterprise client in financial services sector"
+    year: "2016",
+    title: "SSP",
+    description: "To protect all mobile transaction against cyber attacks and hackers' activity"
   },
   {
-    year: "2015",
-    title: "ISO 27001 Certification",
-    description: "Achieved international security management certification"
+    year: "2017",
+    title: "SST",
+    description: "Post quantum encryption system without key"
   },
   {
     year: "2018",
-    title: "24/7 SOC Launch",
-    description: "Launched our Security Operations Center for round-the-clock monitoring"
+    title: "Archangel",
+    description: "Next Generation Firewall With Antivirus, Artificial Intelligence and VPN server"
   },
   {
-    year: "2020",
-    title: "Cloud Security Expansion",
-    description: "Expanded services to include comprehensive cloud security solutions"
+    year: "2019",
+    title: "Sydecloud",
+    description: "No third party. Your personal home private cloud.You share your data with whom you want in total security."
   },
   {
-    year: "2024",
-    title: "AI-Powered Threat Detection",
-    description: "Integrated advanced AI and machine learning for threat detection"
+    year: "2021",
+    title: "SP-One",
+    description: "The Ultimate protection of Source Codes and Program"
+  },
+  {
+    year: "2021",
+    title: "SydeChat",
+    description: "Profesional messenger E2E ZERO TRUST"
+  },
+  {
+    year: "2025",
+    title: "SecMonitor",
+    description: "Security Monitoring and Reporting of all activities in your network"
+  },
+  {
+    year: "2025",
+    title: "RitAPI",
+    description: "Comprehensive Web Application Firewall"
   }
 ];
 
@@ -201,7 +216,7 @@ export default function AboutPage() {
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
               >
-                Since 2009
+                Since 2013
               </motion.span>
             </motion.h1>
             
@@ -475,7 +490,7 @@ export default function AboutPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
               variants={itemVariants}
             >
-              15 Years of Security Excellence
+              12 Years of Security Excellence
             </motion.h2>
           </motion.div>
 
