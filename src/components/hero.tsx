@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ const heroSlides = [
     subtitle: "Tomorrow",
     tagline: "Advanced Cybersecurity Solutions",
     description: "Comprehensive IT security services protecting your digital assets from evolving cyber threats.",
-    image: "/api/placeholder/600/400",
+    image: "/securing-tomorrow.png",
     features: "24/7 threat monitoring and advanced security protocols",
     currentStep: "01",
     stepTitle: "Threat Assessment",
@@ -32,7 +33,7 @@ const heroSlides = [
     subtitle: "Assets",
     tagline: "Enterprise Security Framework",
     description: "Robust security infrastructure with cutting-edge technology and expert threat intelligence.",
-    image: "/api/placeholder/600/400",
+    image: "/protecting-assets.png",
     features: "Multi-layered defense systems for complete protection",
     currentStep: "02",
     stepTitle: "Security Implementation",
@@ -44,7 +45,7 @@ const heroSlides = [
     subtitle: "Excellence",
     tagline: "Continuous Security Monitoring",
     description: "Real-time threat detection and incident response ensuring your business stays secure.",
-    image: "/api/placeholder/600/400",
+    image: "/defending-excellence.png",
     features: "Proactive monitoring and rapid incident response protocols",
     currentStep: "03",
     stepTitle: "Threat Response",
@@ -194,45 +195,56 @@ export default function Hero() {
               whileHover={{ scale: 1.02, rotate: 1 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className="relative overflow-hidden rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
-              <div className="aspect-[4/3] relative">
-                {/* Placeholder for industrial workers image */}
-                <div className="w-full h-full bg-gradient-to-br from-orange-100 to-blue-100 dark:from-orange-900/20 dark:to-blue-900/20 flex items-center justify-center">
-                  <div className="text-center space-y-4 p-8">
-                    {/* Industrial Workers Illustration */}
-                    <div className="flex justify-center space-x-4 mb-6">
-                      <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center">
-                        <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
-                      </div>
-                      <div className="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center">
-                        <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
-                      </div>
-                    </div>
-                    
-                    {/* Tablet/Device Mockup */}
-                    <div className="w-24 h-16 bg-gray-800 rounded-lg mx-auto flex items-center justify-center">
-                      <div className="w-20 h-12 bg-blue-500 rounded opacity-80"></div>
-                    </div>
-                    
-                    <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                      Cybersecurity Operations Center
-                    </p>
-                  </div>
-                </div>
-
-                {/* Feature Callout */}
+              <Card className="relative overflow-hidden p-0 rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
+                <div className="aspect-[4/3] relative">
+                  {/* Main Image */}
                   <AnimatePresence mode="wait">
                     <motion.div
-                      key={`feature-${currentSlide}`}
-                      className="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg max-w-xs"
-                      initial={{ opacity: 0, scale: 0.8, y: -20 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.8, y: -20 }}
-                      transition={{ duration: 0.4, delay: 0.2 }}
+                      key={`image-${currentSlide}`}
+                      className="w-full h-full relative"
+                      initial={{ opacity: 0, scale: 1.1 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
                     >
-                      <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                        {currentSlideData.features}
-                      </p>
+                      <Image
+                        src={currentSlideData.image}
+                        alt={`${currentSlideData.title} ${currentSlideData.subtitle}`}
+                        fill
+                        className="object-cover"
+                        onError={(e) => {
+                          // Fallback to placeholder if image fails to load
+                          const target = e.currentTarget as HTMLImageElement;
+                          target.style.display = 'none';
+                          const fallback = target.nextElementSibling as HTMLElement;
+                          if (fallback) {
+                            fallback.style.display = 'flex';
+                          }
+                        }}
+                      />
+                      {/* Fallback placeholder */}
+                      <div className="w-full h-full bg-gradient-to-br from-orange-100 to-blue-100 dark:from-orange-900/20 dark:to-blue-900/20 flex items-center justify-center absolute inset-0" style={{ display: 'none' }}>
+                        <div className="text-center space-y-4 p-8">
+                          {/* Cybersecurity Illustration */}
+                          <div className="flex justify-center space-x-4 mb-6">
+                            <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center">
+                              <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
+                            </div>
+                            <div className="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center">
+                              <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
+                            </div>
+                          </div>
+
+                          {/* Security Shield/Device Mockup */}
+                          <div className="w-24 h-16 bg-gray-800 rounded-lg mx-auto flex items-center justify-center">
+                            <div className="w-20 h-12 bg-blue-500 rounded opacity-80"></div>
+                          </div>
+
+                          <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                            {currentSlideData.tagline}
+                          </p>
+                        </div>
+                      </div>
                     </motion.div>
                   </AnimatePresence>
               </div>

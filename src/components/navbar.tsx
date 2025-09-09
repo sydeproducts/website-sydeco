@@ -27,7 +27,7 @@ export default function Navbar() {
       <div className="container mx-auto px-8 lg:px-16 xl:px-24">
         <div className="relative">
           {/* Glassmorphism background */}
-          <div className="absolute inset-0 bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg"></div>
+          <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-2xl shadow-lg"></div>
           
           {/* Content */}
           <div className="relative flex items-center justify-between h-16 px-6">
@@ -48,7 +48,7 @@ export default function Navbar() {
                   />
                 </svg>
               </div> */}
-              <span className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors duration-300">
+              <span className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors duration-300 drop-shadow-sm">
                 Sydeco
               </span>
             </Link>
@@ -62,10 +62,10 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     className={cn(
-                      "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white",
+                      "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm",
                       isActive
-                        ? "text-gray-900 dark:text-white"
-                        : "text-gray-600 dark:text-gray-300"
+                        ? "text-gray-900 dark:text-white font-semibold"
+                        : "text-gray-700 dark:text-gray-200"
                     )}
                   >
                     {link.name}
@@ -82,7 +82,7 @@ export default function Navbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                className="text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm"
                 onClick={toggleMobileMenu}
               >
                 {isMobileMenuOpen ? (
@@ -102,7 +102,7 @@ export default function Navbar() {
           <div className="container mx-auto px-8">
             <div className="relative">
               {/* Glassmorphism background */}
-              <div className="absolute inset-0 bg-white/95 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg dark:bg-gray-900/95"></div>
+              <div className="absolute inset-0 bg-white/95 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg dark:bg-gray-900/95 dark:border-gray-700/50"></div>
 
               {/* Mobile Menu Content */}
               <div className="relative py-6 px-6">
@@ -114,10 +114,10 @@ export default function Navbar() {
                         key={link.name}
                         href={link.href}
                         className={cn(
-                          "block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200",
+                          "block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm",
                           isActive
-                            ? "text-white bg-orange-500 shadow-md"
-                            : "text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
+                            ? "text-white bg-orange-500 shadow-md font-semibold"
+                            : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
                         )}
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
