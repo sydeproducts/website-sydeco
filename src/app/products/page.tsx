@@ -10,17 +10,9 @@ import {
   Shield, 
   Lock, 
   Eye, 
-  AlertTriangle, 
-  Server,
-  Cloud,
-  Smartphone,
-  FileText,
-  Settings,
   CheckCircle,
   ArrowRight,
   Download,
-  Star,
-  Users,
   Zap
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
@@ -94,12 +86,10 @@ const featuredProducts = [
 export default function ProductsPage() {
   const heroRef = useRef(null);
   const featuredRef = useRef(null);
-  const catalogRef = useRef(null);
   const ctaRef = useRef(null);
 
   const heroInView = useInView(heroRef, { once: true, margin: "-100px" });
   const featuredInView = useInView(featuredRef, { once: true, margin: "-100px" });
-  const catalogInView = useInView(catalogRef, { once: true, margin: "-100px" });
   const ctaInView = useInView(ctaRef, { once: true, margin: "-100px" });
 
   const containerVariants = {
