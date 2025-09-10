@@ -3,8 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PT. Sydeco",
-  description: "PT. Sydeco",
+  title: "PT. Sydeco - Trusted Security Solutions",
+  description: "PT. Sydeco as a trusted security solutions provider, we offer a wide range of security solutions to protect your digital assets from evolving cyber threats.",
 };
 
 const font = Geist({
