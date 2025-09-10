@@ -7,9 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
-  Shield, 
-  Lock, 
-  Eye, 
   CheckCircle,
   ArrowRight,
   Download,
@@ -17,71 +14,13 @@ import {
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
+import { featuredProducts } from "@/data/products";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
-
-const featuredProducts = [
-  {
-    id: 1,
-    name: "Archangel",
-    category: "Firewall",
-    description: "The intelligent firewall solution with AI-driven threat detection and real-time monitoring.",
-    price: "$299/month",
-    rating: 4.9,
-    reviews: 1250,
-    features: [
-      "AI-Powered Threat Detection",
-      "Real-time Network Monitoring",
-      "Advanced Firewall Protection",
-      "Intrusion Prevention System",
-      "24/7 Security Operations Center"
-    ],
-    icon: Shield,
-    badge: "Most Popular",
-    image: "/api/placeholder/400/250"
-  },
-  {
-    id: 2,
-    name: "Sydecloud",
-    category: "Private Cloud Storage",
-    description: "The secure and scalable cloud storage solution with end-to-end encryption and real-time monitoring.",
-    price: "$199/month",
-    rating: 4.8,
-    reviews: 890,
-    features: [
-      "End-to-End Encryption",
-      "Automated Backup Systems",
-      "Compliance Management",
-      "Data Loss Prevention",
-      "Secure Cloud Storage"
-    ],
-    icon: Lock,
-    badge: "Enterprise Choice",
-    image: "/api/placeholder/400/250"
-  },
-  {
-    id: 3,
-    name: "RitAPI",
-    category: "Web Application Firewall",
-    description: "The comprehensive web application firewall with advanced threat intelligence and real-time monitoring.",
-    price: "$399/month",
-    rating: 4.9,
-    reviews: 675,
-    features: [
-      "360° Threat Visibility",
-      "Proactive Threat Hunting",
-      "Behavioral Analytics",
-      "Incident Response Automation",
-      "Threat Intelligence Feeds"
-    ],
-    icon: Eye,
-    badge: "Premium",
-    image: "/api/placeholder/400/250"
-  }
-];
 
 export default function ProductsPage() {
   const heroRef = useRef(null);
@@ -210,7 +149,8 @@ export default function ProductsPage() {
                     transition: { duration: 0.3 }
                   }}
                 >
-                  <Card className="relative p-6 hover:shadow-xl transition-all duration-300 group h-full overflow-hidden">
+                  <Link href={`/products/${product.slug}`}>
+                    <Card className="relative p-6 hover:shadow-xl transition-all duration-300 group h-full overflow-hidden cursor-pointer">
                     {/* Badge */}
                     <div className="absolute top-4 right-4">
                       <Badge variant="secondary" className="bg-orange-500 text-white">
@@ -275,13 +215,14 @@ export default function ProductsPage() {
                           whileTap={{ scale: 0.95 }}
                         >
                           <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-                            Get Started
+                              View Details
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                         </motion.div>
                       </div>
                     </div>
                   </Card>
+                  </Link>
                 </motion.div>
               );
             })}
