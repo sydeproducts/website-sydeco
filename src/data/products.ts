@@ -28,21 +28,22 @@ export const featuredProducts: Product[] = [
     name: "Archangel",
     category: "Firewall",
     description: "The intelligent firewall solution with AI-driven threat detection and real-time monitoring.",
-    longDescription: "Archangel represents the next generation of firewall technology, combining advanced artificial intelligence with traditional security measures to provide unparalleled protection for your network infrastructure. Our cutting-edge solution uses machine learning algorithms to adapt to new threats in real-time, ensuring your business stays protected against both known and emerging cyber threats.",
+    longDescription: "ARCHANGEL© 2.0 Next Generation Firewall is a very sophisticated protection system, much more than simple peripheral protection: It protects in depth against any attack coming from the outside as well as against those coming from within the private network.",
     price: "$299/month",
     rating: 4.9,
     reviews: 1250,
     features: [
-      "AI-Powered Threat Detection",
-      "Real-time Network Monitoring", 
+      "AI-Powered Threat Detection & Protection",
+      "Real-time Network Monitoring & Protection", 
       "Advanced Firewall Protection",
       "Intrusion Prevention System",
       "24/7 Security Operations Center",
-      "Automated Response System",
+      "Traffic Scanning",
       "Deep Packet Inspection",
       "Geolocation Blocking",
       "Application Control",
-      "VPN Support"
+      "VPN Support",
+      "NIDS / HIDS / IPS / DPI"
     ],
     specifications: {
       "Throughput": "10 Gbps",
