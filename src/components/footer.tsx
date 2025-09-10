@@ -87,7 +87,6 @@ export default function Footer() {
           variants={itemVariants}
         >
           {[
-            "© Copyright 2024. All Rights Reserved",
             "Privacy Policy",
             "Terms & Conditions",
             "Support"
@@ -99,7 +98,7 @@ export default function Footer() {
               variants={itemVariants}
             >
               {link}
-              {index < 3 && <span className="text-gray-600 ml-8">•</span>}
+              {index < 2 && <span className="text-gray-600 ml-8">•</span>}
             </motion.span>
           ))}
         </motion.div>
@@ -117,7 +116,7 @@ export default function Footer() {
             className="text-gray-400 text-sm"
             variants={itemVariants}
           >
-            Excellence in Cybersecurity Solutions
+            © Copyright {new Date().getFullYear()}. All Rights Reserved
           </motion.div>
         </motion.div>
       </div>
