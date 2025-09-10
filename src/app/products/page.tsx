@@ -245,11 +245,6 @@ export default function ProductsPage() {
                           <Badge variant="outline" className="text-xs">
                             {product.category}
                           </Badge>
-                          <div className="flex items-center space-x-1">
-                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                            <span className="text-sm font-medium">{product.rating}</span>
-                            <span className="text-sm text-gray-500">({product.reviews})</span>
-                          </div>
                         </div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                           {product.name}
