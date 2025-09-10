@@ -34,9 +34,9 @@ const poppins = Poppins({
 const featuredProducts = [
   {
     id: 1,
-    name: "SecureGuard Enterprise",
-    category: "Network Security",
-    description: "Comprehensive network protection suite with AI-powered threat detection and real-time monitoring capabilities.",
+    name: "Archangel",
+    category: "Firewall",
+    description: "The intelligent firewall solution with AI-driven threat detection and real-time monitoring.",
     price: "$299/month",
     rating: 4.9,
     reviews: 1250,
@@ -53,9 +53,9 @@ const featuredProducts = [
   },
   {
     id: 2,
-    name: "DataVault Pro",
-    category: "Data Protection",
-    description: "Enterprise-grade data encryption and backup solution ensuring complete data integrity and compliance.",
+    name: "Sydecloud",
+    category: "Private Cloud Storage",
+    description: "The secure and scalable cloud storage solution with end-to-end encryption and real-time monitoring.",
     price: "$199/month",
     rating: 4.8,
     reviews: 890,
@@ -72,9 +72,9 @@ const featuredProducts = [
   },
   {
     id: 3,
-    name: "ThreatWatch 360",
-    category: "Threat Intelligence",
-    description: "Advanced threat intelligence platform providing comprehensive visibility and proactive threat hunting.",
+    name: "RitAPI",
+    category: "Web Application Firewall",
+    description: "The comprehensive web application firewall with advanced threat intelligence and real-time monitoring.",
     price: "$399/month",
     rating: 4.9,
     reviews: 675,
@@ -89,76 +89,6 @@ const featuredProducts = [
     badge: "Premium",
     image: "/api/placeholder/400/250"
   }
-];
-
-const allProducts = [
-  {
-    id: 4,
-    name: "CloudSecure",
-    category: "Cloud Security",
-    description: "Multi-cloud security platform for hybrid environments",
-    price: "$149/month",
-    icon: Cloud,
-    features: ["Multi-Cloud Support", "Container Security", "CSPM", "CWPP"]
-  },
-  {
-    id: 5,
-    name: "MobileDefend",
-    category: "Mobile Security",
-    description: "Enterprise mobile device and application security",
-    price: "$89/month",
-    icon: Smartphone,
-    features: ["MDM/EMM", "App Security", "Mobile Threat Defense", "BYOD Support"]
-  },
-  {
-    id: 6,
-    name: "ComplianceHub",
-    category: "Compliance",
-    description: "Automated compliance management and reporting",
-    price: "$179/month",
-    icon: FileText,
-    features: ["Automated Audits", "Policy Management", "Risk Assessment", "Reporting"]
-  },
-  {
-    id: 7,
-    name: "SecurityOps",
-    category: "Security Operations",
-    description: "Centralized security operations and incident management",
-    price: "$249/month",
-    icon: Settings,
-    features: ["SIEM Integration", "Incident Management", "Workflow Automation", "Analytics"]
-  },
-  {
-    id: 8,
-    name: "VulnScanner Pro",
-    category: "Vulnerability Management",
-    description: "Comprehensive vulnerability assessment and management",
-    price: "$129/month",
-    icon: AlertTriangle,
-    features: ["Automated Scanning", "Risk Prioritization", "Patch Management", "Reporting"]
-  },
-  {
-    id: 9,
-    name: "ServerShield",
-    category: "Server Security",
-    description: "Advanced server protection and hardening solution",
-    price: "$199/month",
-    icon: Server,
-    features: ["Server Hardening", "Runtime Protection", "Log Analysis", "Performance Monitoring"]
-  }
-];
-
-const categories = [
-  "All Products",
-  "Network Security", 
-  "Data Protection",
-  "Threat Intelligence",
-  "Cloud Security",
-  "Mobile Security",
-  "Compliance",
-  "Security Operations",
-  "Vulnerability Management",
-  "Server Security"
 ];
 
 export default function ProductsPage() {
@@ -365,115 +295,6 @@ export default function ProductsPage() {
                           </Button>
                         </motion.div>
                       </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </motion.section>
-
-      {/* Product Catalog */}
-      <motion.section 
-        ref={catalogRef}
-        className="py-20 bg-gray-900 dark:bg-black"
-        initial="hidden"
-        animate={catalogInView ? "visible" : "hidden"}
-        variants={containerVariants}
-      >
-        <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <motion.div className="text-center mb-16" variants={itemVariants}>
-            <motion.div variants={itemVariants}>
-              <Badge variant="secondary" className="w-fit mb-6 bg-orange-500/20 border-orange-500/30">
-                <span className="text-orange-400 font-semibold">Complete Catalog</span>
-              </Badge>
-            </motion.div>
-            
-            <motion.h2 
-              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
-              variants={itemVariants}
-            >
-              All Security Products
-            </motion.h2>
-            <motion.p 
-              className="text-lg text-gray-300 max-w-3xl mx-auto"
-              variants={itemVariants}
-            >
-              Explore our complete range of cybersecurity products designed for every aspect of your digital infrastructure.
-            </motion.p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {allProducts.map((product, index) => {
-              const IconComponent = product.icon;
-              return (
-                <motion.div
-                  key={product.id}
-                  variants={cardVariants}
-                  whileHover={{ 
-                    scale: 1.05,
-                    y: -10,
-                    transition: { duration: 0.3 }
-                  }}
-                >
-                  <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300 group h-full">
-                    <div className="flex items-start space-x-4 mb-4">
-                      <motion.div 
-                        className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center group-hover:bg-orange-500/30 transition-all duration-300"
-                        whileHover={{ rotate: 360 }}
-                        transition={{ duration: 0.6 }}
-                      >
-                        <IconComponent className="h-6 w-6 text-orange-400" />
-                      </motion.div>
-                      <div className="flex-1">
-                        <Badge variant="outline" className="text-xs text-orange-400 border-orange-400/30 mb-2">
-                          {product.category}
-                        </Badge>
-                        <h3 className="text-lg font-semibold text-white mb-2">
-                          {product.name}
-                        </h3>
-                        <p className="text-gray-400 text-sm mb-3">
-                          {product.description}
-                        </p>
-                        <p className="text-orange-400 font-semibold text-lg mb-3">
-                          {product.price}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2 mb-4">
-                      <div className="flex flex-wrap gap-1">
-                        {product.features.map((feature, featureIndex) => (
-                          <Badge 
-                            key={featureIndex}
-                            variant="secondary" 
-                            className="text-xs bg-white/10 text-gray-300 border-white/20"
-                          >
-                            {feature}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex space-x-2">
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex-1"
-                      >
-                        <Button variant="outline" className="w-full border-orange-500/30 text-orange-400 hover:bg-orange-500/10">
-                          Learn More
-                        </Button>
-                      </motion.div>
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Button size="sm" className="bg-orange-500 hover:bg-orange-600 text-white">
-                          <Download className="h-4 w-4" />
-                        </Button>
-                      </motion.div>
                     </div>
                   </Card>
                 </motion.div>
