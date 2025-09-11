@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
@@ -14,54 +15,36 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-const teamMembers = [
+const boardMembers = [
   {
     id: 1,
-    name: "John Anderson",
-    role: "Security Architect",
-    experience: "15+ years",
-    expertise: "Network Security, Penetration Testing",
-    image: "/api/placeholder/120/120",
+    name: "Patrick HOUYOUX, LL.M.",
+    role: "President - Director & Major Shareholder",
+    image: "/person/patrick-haouyux.png",
   },
   {
     id: 2,
-    name: "Sarah Wilson",
-    role: "SOC Manager",
-    experience: "12+ years",
-    expertise: "Threat Detection, Incident Response",
-    image: "/api/placeholder/120/120",
+    name: "Rizal Hendra Wardana",
+    role: "Managing Director and shareholder",
+    image: "/person/rizal-hendra-wardana.jpg",
   },
   {
     id: 3,
-    name: "Michael Chen",
-    role: "Penetration Tester",
-    experience: "10+ years",
-    expertise: "Ethical Hacking, Vulnerability Assessment",
-    image: "/api/placeholder/120/120",
+    name: "Sydney Guy Patrick HOUYOUX",
+    role: "Deputy Director",
+    image: "/person/sydney-guy.png",
   },
   {
     id: 4,
-    name: "Emma Rodriguez",
-    role: "Compliance Officer",
-    experience: "8+ years",
-    expertise: "ISO 27001, GDPR Compliance",
-    image: "/api/placeholder/120/120",
+    name: "Arya Khoirul Hammam",
+    role: "Shareholder",
+    image: "/person/arya-khoirul-hammam.png",
   },
   {
     id: 5,
-    name: "David Kumar",
-    role: "Cybersecurity Analyst",
-    experience: "7+ years",
-    expertise: "Malware Analysis, Digital Forensics",
-    image: "/api/placeholder/120/120",
-  },
-  {
-    id: 6,
-    name: "Lisa Zhang",
-    role: "Security Consultant",
-    experience: "9+ years",
-    expertise: "Risk Assessment, Security Architecture",
-    image: "/api/placeholder/120/120",
+    name: "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN. ENG",
+    role: "Commissioner and shareholder",
+    image: "/person/ali-agus.png",
   },
 ];
 
@@ -550,7 +533,7 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Team Section */}
+      {/* Board of Directors Section */}
       <motion.section
         ref={teamRef}
         className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800"
@@ -562,7 +545,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Team</span>
+                <span className="text-orange-500 font-semibold">Board of Directors</span>
               </Badge>
             </motion.div>
             
@@ -570,19 +553,19 @@ export default function AboutPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Security Experts You Can Trust
+              Leadership & Governance
             </motion.h2>
             
             <motion.p
               className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Our team consists of certified cybersecurity professionals with decades of combined experience in protecting enterprises from sophisticated cyber threats.
+              Our Board of Directors consists of experienced leaders and industry experts who provide strategic guidance and governance to ensure PT. Sydeco&apos;s continued growth and success.
             </motion.p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, index) => (
+            {boardMembers.map((member, index) => (
               <motion.div
                 key={member.id}
                 variants={cardVariants}
@@ -595,28 +578,25 @@ export default function AboutPage() {
               >
                 <Card className="p-6 text-center hover:shadow-xl transition-all duration-300 group">
                   <div className="relative mb-6">
-                    <motion.div
-                      className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1"
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.8 }}
+                    <div
+                      className="w-64 h-64 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1"
                     >
                       <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                        <div className="w-16 h-16 bg-gray-400 dark:bg-gray-600 rounded-full opacity-60"></div>
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          width={96}
+                          height={96}
+                          className="w-full h-full object-cover rounded-full"
+                        />
                       </div>
-                    </motion.div>
-                    <motion.div
-                      className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-800"
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    ></motion.div>
+                    </div>
                   </div>
 
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
                     {member.name}
                   </h3>
                   <p className="text-orange-500 font-medium mb-2">{member.role}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{member.experience}</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">{member.expertise}</p>
                 </Card>
               </motion.div>
             ))}
