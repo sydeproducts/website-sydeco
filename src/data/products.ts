@@ -64,7 +64,7 @@ export const featuredProducts: Product[] = [
     ],
     icon: Shield,
     badge: "Most Popular",
-    image: "/api/placeholder/800/400",
+    image: "/products/Archangel.png",
     gallery: [
       "/api/placeholder/800/400",
       "/api/placeholder/600/400", 
@@ -115,7 +115,7 @@ export const featuredProducts: Product[] = [
     ],
     icon: Lock,
     badge: "Enterprise Choice",
-    image: "/api/placeholder/800/400",
+    image: "/products/SydeCloud.png",
     gallery: [
       "/api/placeholder/800/400",
       "/api/placeholder/600/400",
@@ -166,7 +166,7 @@ export const featuredProducts: Product[] = [
     ],
     icon: Eye,
     badge: "Premium",
-    image: "/api/placeholder/800/400",
+    image: "/products/RitAPI.png",
     gallery: [
       "/api/placeholder/800/400",
       "/api/placeholder/600/400",

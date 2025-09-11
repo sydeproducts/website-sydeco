@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
@@ -138,7 +139,6 @@ export default function ProductsPage() {
 
           <div className="grid lg:grid-cols-3 gap-8">
             {featuredProducts.map((product, index) => {
-              const IconComponent = product.icon;
               return (
                 <motion.div
                   key={product.id}
@@ -160,12 +160,7 @@ export default function ProductsPage() {
 
                     {/* Product Image Placeholder */}
                     <div className="w-full h-48 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 rounded-lg mb-6 flex items-center justify-center">
-                      <motion.div
-                        whileHover={{ rotate: 360 }}
-                        transition={{ duration: 0.6 }}
-                      >
-                        <IconComponent className="h-16 w-16 text-orange-500" />
-                      </motion.div>
+                        <Image src={product.image} alt={product.name} width={300} height={300} />
                     </div>
 
                     {/* Product Info */}

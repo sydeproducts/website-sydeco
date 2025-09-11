@@ -24,6 +24,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import Image from "next/image";
 
 const poppins = Poppins({
     subsets: ["latin"],
@@ -193,29 +194,19 @@ export default function ProductDetailPage() {
                         </motion.div>
 
                         {/* Product Image */}
-                        <motion.div
-                            className="relative"
+                        <motion.div 
+                            className="flex justify-center lg:justify-end"
                             variants={itemVariants}
                         >
-                            <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 rounded-2xl p-12 shadow-2xl">
-                                <motion.div
-                                    className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-blue-500/10 rounded-2xl"
-                                    animate={{
-                                        background: [
-                                            "linear-gradient(to bottom right, rgba(249, 115, 22, 0.1), rgba(59, 130, 246, 0.1))",
-                                            "linear-gradient(to bottom right, rgba(59, 130, 246, 0.1), rgba(249, 115, 22, 0.1))",
-                                            "linear-gradient(to bottom right, rgba(249, 115, 22, 0.1), rgba(59, 130, 246, 0.1))"
-                                        ]
-                                    }}
-                                    transition={{ duration: 4, repeat: Infinity }}
+                            <div className="relative w-full max-w-md lg:max-w-lg">
+                                <Image
+                                    src={product.image}
+                                    alt={product.name}
+                                    width={600}
+                                    height={600}
+                                    className="w-full h-auto object-contain rounded-2xl shadow-2xl"
+                                    priority
                                 />
-                                <motion.div
-                                    className="flex items-center justify-center relative z-10"
-                                    whileHover={{ scale: 1.05, rotate: 5 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    <IconComponent className="h-32 w-32 text-orange-500" />
-                                </motion.div>
                             </div>
                         </motion.div>
                     </div>
