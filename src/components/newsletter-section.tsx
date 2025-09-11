@@ -34,25 +34,6 @@ export default function NewsletterSection() {
                 <br />
                 Digital Future
               </h2>
-              
-              <div className="space-y-4">
-                <div className="flex items-center space-x-4">
-                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                  <span className="text-gray-600 dark:text-gray-400">Home</span>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="w-2 h-2 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
-                  <span className="text-gray-600 dark:text-gray-400">About Us</span>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="w-2 h-2 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
-                  <span className="text-gray-600 dark:text-gray-400">Services</span>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="w-2 h-2 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
-                  <span className="text-gray-600 dark:text-gray-400">Solutions</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -101,7 +82,7 @@ export default function NewsletterSection() {
             <div className="text-center space-y-4">
               <div className="inline-flex items-center space-x-2 text-gray-600 dark:text-gray-400">
                 <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                <span className="text-sm">Securing Excellence Since 2009</span>
+                <span className="text-sm">Securing Excellence Since 2013</span>
               </div>
             </div>
           </div>

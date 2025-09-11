@@ -12,7 +12,6 @@ export default function Home() {
     <div className="font-sans">
       <Navbar />
       <Hero />
-      <Team />
       <Services />
       <CustomerStories />
       <CTASection />
