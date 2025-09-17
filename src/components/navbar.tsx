@@ -10,6 +10,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
+  { name: "Blog", href: "/blog" },
   { name: "Services", href: "/services" },
 ];
 
