@@ -25,7 +25,7 @@ const boardMembers = [
   {
     id: 2,
     name: "Rizal Hendra Wardana",
-    role: "Managing Director and shareholder",
+    role: "Chief Executive Officer",
     image: "/person/rizal-hendra-wardana.jpg",
   },
   {
