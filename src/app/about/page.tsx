@@ -258,7 +258,7 @@ export default function AboutPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">About PT. Sydeco</span>
+                <span className="text-blue-500 font-semibold">About PT. Sydeco</span>
               </Badge>
             </motion.div>
             
@@ -269,7 +269,7 @@ export default function AboutPage() {
               Trusted Cybersecurity Partner
               <br />
               <motion.span
-                className="text-orange-500"
+                className="text-blue-500"
                 initial={{ scale: 1 }}
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
@@ -300,7 +300,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Purpose</span>
+                <span className="text-blue-500 font-semibold">Our Purpose</span>
               </Badge>
             </motion.div>
 
@@ -313,168 +313,43 @@ export default function AboutPage() {
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {/* Mission Card */}
+            {/* Left: Mission & Vision Text Blocks */}
+            <div className="space-y-12">
+              {/* Mission */}
+              <motion.div variants={itemVariants}>
+                <h3 className={`${poppins.className} text-4xl font-extrabold text-gray-900 dark:text-white mb-4`}>
+                  <span className="underline underline-offset-8 decoration-4 decoration-gray-900 dark:decoration-white">Our Mission</span>
+                </h3>
+                <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                  To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.
+                </p>
+              </motion.div>
+
+              {/* Vision */}
+              <motion.div variants={itemVariants}>
+                <h3 className={`${poppins.className} text-4xl font-extrabold text-gray-900 dark:text-white mb-4`}>
+                  <span className="underline underline-offset-8 decoration-4 decoration-gray-900 dark:decoration-white">Our Vision</span>
+                </h3>
+                <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                  To be a global leader in cybersecurity, empowering businesses to thrive in a secure digital ecosystem while fostering trust and resilience in the digital age.
+                </p>
+              </motion.div>
+            </div>
+
+            {/* Right: Illustration Image */}
             <motion.div
+              className="relative h-[420px] rounded-2xl overflow-hidden shadow-2xl"
               variants={cardVariants}
-              whileHover={{
-                scale: 1.02,
-                y: -10,
-                transition: { duration: 0.3 }
-              }}
+              whileHover={{ scale: 1.01 }}
             >
-              <Card className="relative p-8 h-full overflow-hidden group hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/10 border-orange-200 dark:border-orange-800/30">
-                {/* Background Pattern */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute inset-0" style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f97316' fill-opacity='0.3'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-                  }} />
-                </div>
-
-                {/* Mission Icon */}
-                <motion.div
-                  className="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-600 transition-all duration-300"
-                  whileHover={{ rotate: 360, scale: 1.1 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <Target className="h-8 w-8 text-white" />
-                </motion.div>
-
-                <div className="relative z-10">
-                  <motion.h3
-                    className={`${poppins.className} text-2xl font-bold text-gray-900 dark:text-white mb-4`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={missionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    Our Mission
-                  </motion.h3>
-
-                  <motion.div
-                    className="space-y-4"
-                    initial={{ opacity: 0 }}
-                    animate={missionInView ? { opacity: 1 } : { opacity: 0 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
-                      To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.
-                    </p>
-
-                    {/* Company Info */}
-                    <div className="pt-4 border-t border-orange-200 dark:border-orange-700/50">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-lg font-bold text-orange-600 dark:text-orange-400">PT. SYDECO</p>
-                          <p className="text-sm text-orange-500 dark:text-orange-300">www.syde.co</p>
-                        </div>
-                        <motion.div
-                          className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center"
-                          animate={{ rotate: [0, 360] }}
-                          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                        >
-                          <Shield className="h-6 w-6 text-orange-500" />
-                        </motion.div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Decorative Elements */}
-                <motion.div
-                  className="absolute top-4 right-4 w-20 h-20 bg-orange-200/50 dark:bg-orange-800/30 rounded-full opacity-30"
-                  animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
-                  transition={{ duration: 8, repeat: Infinity }}
-                />
-                <motion.div
-                  className="absolute bottom-4 left-4 w-12 h-12 bg-orange-300/50 dark:bg-orange-700/30 rounded-full opacity-30"
-                  animate={{ scale: [1.2, 1, 1.2], rotate: [360, 180, 0] }}
-                  transition={{ duration: 6, repeat: Infinity }}
-                />
-              </Card>
-            </motion.div>
-
-            {/* Vision Card */}
-            <motion.div
-              variants={cardVariants}
-              whileHover={{
-                scale: 1.02,
-                y: -10,
-                transition: { duration: 0.3 }
-              }}
-            >
-              <Card className="relative p-8 h-full overflow-hidden group hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/10 border-blue-200 dark:border-blue-800/30">
-                {/* Background Pattern */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute inset-0" style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.3'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-                  }} />
-                </div>
-
-                {/* Vision Icon */}
-                <motion.div
-                  className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-all duration-300"
-                  whileHover={{ rotate: 360, scale: 1.1 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <Globe className="h-8 w-8 text-white" />
-                </motion.div>
-
-                <div className="relative z-10">
-                  <motion.h3
-                    className={`${poppins.className} text-2xl font-bold text-gray-900 dark:text-white mb-4`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={missionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    Our Vision
-                  </motion.h3>
-
-                  <motion.div
-                    className="space-y-4"
-                    initial={{ opacity: 0 }}
-                    animate={missionInView ? { opacity: 1 } : { opacity: 0 }}
-                    transition={{ delay: 0.6 }}
-                  >
-                    <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
-                      To be a global leader in cybersecurity, empowering businesses to thrive in a secure digital ecosystem while fostering trust and resilience in the digital age.
-                    </p>
-
-                    {/* Key Points */}
-                    <div className="pt-4 border-t border-blue-200 dark:border-blue-700/50">
-                      <div className="space-y-2">
-                        {[
-                          "Global Leadership",
-                          "Business Empowerment",
-                          "Digital Trust",
-                          "Future Resilience"
-                        ].map((point, index) => (
-                          <motion.div
-                            key={index}
-                            className="flex items-center space-x-2"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={missionInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                            transition={{ delay: 0.7 + index * 0.1 }}
-                          >
-                            <CheckCircle className="h-4 w-4 text-blue-500 flex-shrink-0" />
-                            <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">{point}</span>
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Decorative Elements */}
-                <motion.div
-                  className="absolute top-4 right-4 w-20 h-20 bg-blue-200/50 dark:bg-blue-800/30 rounded-full opacity-30"
-                  animate={{ scale: [1, 1.2, 1], rotate: [0, -180, -360] }}
-                  transition={{ duration: 10, repeat: Infinity }}
-                />
-                <motion.div
-                  className="absolute bottom-4 left-4 w-12 h-12 bg-blue-300/50 dark:bg-blue-700/30 rounded-full opacity-30"
-                  animate={{ scale: [1.2, 1, 1.2], rotate: [-360, -180, 0] }}
-                  transition={{ duration: 8, repeat: Infinity }}
-                />
-              </Card>
+              <Image
+                src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Team collaboration"
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/10 to-transparent" />
             </motion.div>
           </div>
 
@@ -497,20 +372,20 @@ export default function AboutPage() {
               {/* Navigation Buttons */}
               <motion.button
                 onClick={prevSlide}
-                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:bg-orange-50 dark:hover:bg-orange-900/20"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:bg-blue-50 dark:hover:bg-blue-900/20"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 dark:text-gray-400 group-hover:text-orange-500" />
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 dark:text-gray-400 group-hover:text-blue-500" />
               </motion.button>
 
               <motion.button
                 onClick={nextSlide}
-                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:bg-orange-50 dark:hover:bg-orange-900/20"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group hover:bg-blue-50 dark:hover:bg-blue-900/20"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 dark:text-gray-400 group-hover:text-orange-500" />
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 dark:text-gray-400 group-hover:text-blue-500" />
               </motion.button>
 
               {/* Slider Content */}
@@ -558,7 +433,7 @@ export default function AboutPage() {
 
                         {/* Achievement Content */}
                         <div className="space-y-2 sm:space-y-3">
-                          <h4 className={`${poppins.className} text-lg sm:text-xl font-bold text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors duration-300`}>
+                          <h4 className={`${poppins.className} text-lg sm:text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors duration-300`}>
                             {achievement.title}
                           </h4>
                           <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -570,7 +445,7 @@ export default function AboutPage() {
 
                         {/* Decorative Element */}
                         <motion.div
-                          className="absolute top-3 sm:top-4 right-3 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 bg-orange-500/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                          className="absolute top-3 sm:top-4 right-3 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 bg-blue-500/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                           animate={{ rotate: 360 }}
                           transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                         />
@@ -587,8 +462,8 @@ export default function AboutPage() {
                     key={index}
                     onClick={() => setCurrentSlide(index)}
                     className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${currentSlide === index
-                      ? 'bg-orange-500 w-6 sm:w-8'
-                      : 'bg-gray-300 dark:bg-gray-600 hover:bg-orange-300 dark:hover:bg-orange-700'
+                      ? 'bg-blue-500 w-6 sm:w-8'
+                      : 'bg-gray-300 dark:bg-gray-600 hover:bg-blue-300 dark:hover:bg-blue-700'
                       }`}
                     whileHover={{ scale: 1.2 }}
                     whileTap={{ scale: 0.9 }}
@@ -611,8 +486,8 @@ export default function AboutPage() {
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
-              <Badge variant="secondary" className="w-fit mb-6 bg-orange-500/20 border-orange-500/30">
-                <span className="text-orange-400 font-semibold">Our Journey</span>
+              <Badge variant="secondary" className="w-fit mb-6 bg-blue-500/20 border-blue-500/30">
+                <span className="text-blue-400 font-semibold">Our Journey</span>
               </Badge>
             </motion.div>
             
@@ -627,7 +502,7 @@ export default function AboutPage() {
           <div className="relative">
             {/* Timeline line */}
             <motion.div
-              className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-orange-500 to-blue-600 hidden lg:block"
+              className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-500 to-blue-600 hidden lg:block"
               initial={{ scaleY: 0 }}
               animate={timelineInView ? { scaleY: 1 } : { scaleY: 0 }}
               transition={{ duration: 1.5, delay: 0.5 }}
@@ -651,7 +526,7 @@ export default function AboutPage() {
                       <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300">
                         <div className="flex items-center space-x-4 mb-4">
                           <motion.div
-                            className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center"
+                            className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center"
                             whileHover={{ rotate: 360, scale: 1.1 }}
                             transition={{ duration: 0.6 }}
                           >
@@ -666,7 +541,7 @@ export default function AboutPage() {
                   
                   {/* Timeline dot */}
                   <motion.div
-                    className="hidden lg:block w-4 h-4 bg-orange-500 rounded-full border-4 border-gray-900 z-10"
+                    className="hidden lg:block w-4 h-4 bg-blue-500 rounded-full border-4 border-gray-900 z-10"
                     initial={{ scale: 0 }}
                     animate={timelineInView ? { scale: 1 } : { scale: 0 }}
                     transition={{ duration: 0.4, delay: index * 0.2 + 0.3 }}
@@ -692,7 +567,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Board of Directors</span>
+                <span className="text-blue-500 font-semibold">Board of Directors</span>
               </Badge>
             </motion.div>
             
@@ -726,7 +601,7 @@ export default function AboutPage() {
                 <Card className="p-6 text-center hover:shadow-xl transition-all duration-300 group">
                   <div className="relative mb-6">
                     <div
-                      className="w-64 h-64 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-blue-500 p-1"
+                      className="w-64 h-64 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-blue-400 to-blue-500 p-1"
                     >
                       <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                         <Image
@@ -743,7 +618,7 @@ export default function AboutPage() {
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
                     {member.name}
                   </h3>
-                  <p className="text-orange-500 font-medium mb-2">{member.role}</p>
+                  <p className="text-blue-500 font-medium mb-2">{member.role}</p>
                 </Card>
               </motion.div>
             ))}
@@ -763,7 +638,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Values</span>
+                <span className="text-blue-500 font-semibold">Our Values</span>
               </Badge>
             </motion.div>
             
@@ -811,11 +686,11 @@ export default function AboutPage() {
                   }}
                 >
                   <motion.div
-                    className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto"
+                    className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto"
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.6 }}
                   >
-                    <IconComponent className="h-8 w-8 text-orange-500" />
+                    <IconComponent className="h-8 w-8 text-blue-500" />
                   </motion.div>
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                     {value.title}

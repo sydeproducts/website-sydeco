@@ -81,7 +81,7 @@ export default function NewsletterSection() {
           <div className="relative z-10 py-16">
             <div className="text-center space-y-4">
               <div className="inline-flex items-center space-x-2 text-gray-600 dark:text-gray-400">
-                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                 <span className="text-sm">Securing Excellence Since 2013</span>
               </div>
             </div>

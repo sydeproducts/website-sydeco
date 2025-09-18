@@ -127,7 +127,7 @@ export default function Hero() {
             {/* Badge */}
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit">
-                <span className="text-orange-500 font-semibold">Security</span>
+                <span className="text-blue-500 font-semibold">Security</span>
               </Badge>
             </motion.div>
 
@@ -223,11 +223,11 @@ export default function Hero() {
                         }}
                       />
                       {/* Fallback placeholder */}
-                      <div className="w-full h-full bg-gradient-to-br from-orange-100 to-blue-100 dark:from-orange-900/20 dark:to-blue-900/20 flex items-center justify-center absolute inset-0" style={{ display: 'none' }}>
+                      <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-100 dark:from-blue-900/20 dark:to-blue-900/20 flex items-center justify-center absolute inset-0" style={{ display: 'none' }}>
                         <div className="text-center space-y-4 p-8">
                           {/* Cybersecurity Illustration */}
                           <div className="flex justify-center space-x-4 mb-6">
-                            <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center">
+                            <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center">
                               <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
                             </div>
                             <div className="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center">

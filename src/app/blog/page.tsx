@@ -73,7 +73,7 @@ export default function BlogPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Blog</span>
+                <span className="text-blue-500 font-semibold">Our Blog</span>
               </Badge>
             </motion.div>
 
@@ -84,7 +84,7 @@ export default function BlogPage() {
               Insights &
               <br />
               <motion.span
-                className="text-orange-500"
+                className="text-blue-500"
                 initial={{ scale: 1 }}
                 animate={{ scale: [1, 1.02, 1] }}
                 transition={{ duration: 3, repeat: Infinity }}
@@ -304,7 +304,7 @@ export default function BlogPage() {
                 placeholder="Enter your email"
                 className="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-300 focus:outline-none"
               />
-              <button className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg transition-colors">
+              <button className="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors">
                 Subscribe
               </button>
             </motion.div>

@@ -66,7 +66,7 @@ export default function Navbar() {
           <div className="relative flex items-center justify-between h-16 px-6">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2 group">
-              {/* <div className="flex items-center justify-center w-8 h-8 bg-orange-400 rounded-lg">
+              {/* <div className="flex items-center justify-center w-8 h-8 bg-blue-400 rounded-lg">
                 <svg
                   className="w-5 h-5 text-white"
                   fill="none"
@@ -81,7 +81,7 @@ export default function Navbar() {
                   />
                 </svg>
               </div> */}
-              <span className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-orange-500 transition-colors duration-300 drop-shadow-sm">
+              <span className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors duration-300 drop-shadow-sm">
                 Sydeco
               </span>
             </Link>
@@ -143,7 +143,7 @@ export default function Navbar() {
                           className={cn(
                             "block px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
                             isActive
-                              ? "text-orange-500 bg-orange-50/50 dark:bg-orange-900/20 font-medium"
+                              ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
                               : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
                           )}
                         >
@@ -195,7 +195,7 @@ export default function Navbar() {
                         className={cn(
                           "block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm",
                           isActive
-                            ? "text-white bg-orange-500 shadow-md font-semibold"
+                            ? "text-white bg-blue-500 shadow-md font-semibold"
                             : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
                         )}
                         onClick={() => setIsMobileMenuOpen(false)}
@@ -211,7 +211,7 @@ export default function Navbar() {
                       className={cn(
                         "w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm text-left",
                         pathname.startsWith("/products")
-                          ? "text-white bg-orange-500 shadow-md font-semibold"
+                          ? "text-white bg-blue-500 shadow-md font-semibold"
                           : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
                       )}
                       onClick={() => setIsProductsDropdownOpen(!isProductsDropdownOpen)}
@@ -235,7 +235,7 @@ export default function Navbar() {
                               className={cn(
                                 "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
                                 isActive
-                                  ? "text-orange-500 bg-orange-50/50 dark:bg-orange-900/20 font-medium"
+                                  ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
                                   : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
                               )}
                               onClick={() => setIsMobileMenuOpen(false)}

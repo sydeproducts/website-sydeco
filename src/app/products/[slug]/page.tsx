@@ -91,12 +91,12 @@ export default function ProductDetailPage() {
             <div className="pt-32 pb-4 bg-gray-50 dark:bg-gray-900">
                 <div className="container mx-auto px-8 lg:px-16 xl:px-24">
                     <nav className="flex items-center space-x-2 text-sm">
-                        <Link href="/" className="flex items-center text-gray-500 hover:text-orange-500 transition-colors">
+                        <Link href="/" className="flex items-center text-gray-500 hover:text-blue-500 transition-colors">
                             <Home className="h-4 w-4 mr-1" />
                             Home
                         </Link>
                         <ChevronRight className="h-4 w-4 text-gray-400" />
-                        <Link href="/products" className="text-gray-500 hover:text-orange-500 transition-colors">
+                        <Link href="/products" className="text-gray-500 hover:text-blue-500 transition-colors">
                             Products
                         </Link>
                         <ChevronRight className="h-4 w-4 text-gray-400" />
@@ -118,7 +118,7 @@ export default function ProductDetailPage() {
                         {/* Product Info */}
                         <motion.div variants={itemVariants}>
                             <div className="flex items-center space-x-4 mb-6">
-                                <Badge variant="secondary" className="bg-orange-500 text-white">
+                                <Badge variant="secondary" className="bg-blue-500 text-white">
                                     {product.badge}
                                 </Badge>
                                 <Badge variant="outline">
@@ -175,7 +175,7 @@ export default function ProductDetailPage() {
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
                                     >
-                                        <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white">
+                                        <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
                                             Get Started
                                             <Zap className="ml-2 h-5 w-5" />
                                         </Button>
@@ -280,7 +280,7 @@ export default function ProductDetailPage() {
                         >
                             <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-xl">
                                 <div className="flex items-center space-x-4 mb-6">
-                                    <Award className="h-8 w-8 text-orange-500" />
+                                    <Award className="h-8 w-8 text-blue-500" />
                                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                                         Industry Leading
                                     </h3>
@@ -373,7 +373,7 @@ export default function ProductDetailPage() {
                             >
                                 <Card className="p-6 hover:shadow-lg transition-all duration-300">
                                     <div className="flex items-start space-x-4">
-                                        <Shield className="h-6 w-6 text-orange-500 flex-shrink-0 mt-1" />
+                                        <Shield className="h-6 w-6 text-blue-500 flex-shrink-0 mt-1" />
                                         <span className="text-gray-900 dark:text-white font-medium leading-relaxed">
                                             {benefit}
                                         </span>
@@ -388,7 +388,7 @@ export default function ProductDetailPage() {
             {/* CTA Section */}
             <motion.section
                 ref={ctaRef}
-                className="py-20 bg-gradient-to-br from-orange-500 to-red-600"
+                className="py-20 bg-gradient-to-br from-blue-500 to-red-600"
                 initial="hidden"
                 animate={ctaInView ? "visible" : "hidden"}
                 variants={containerVariants}
@@ -403,7 +403,7 @@ export default function ProductDetailPage() {
                         </motion.h2>
 
                         <motion.p
-                            className="text-xl text-orange-100 mb-8 leading-relaxed"
+                            className="text-xl text-blue-100 mb-8 leading-relaxed"
                             variants={itemVariants}
                         >
                             Join thousands of organizations who trust {product.name} to protect their critical assets.
@@ -417,7 +417,7 @@ export default function ProductDetailPage() {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                <Button size="lg" className="bg-white text-orange-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
+                                <Button size="lg" className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
                                     Start Free Trial
                                     <Zap className="ml-2 h-5 w-5" />
                                 </Button>
@@ -429,7 +429,7 @@ export default function ProductDetailPage() {
                                 <Button
                                     variant="outline"
                                     size="lg"
-                                    className="border-white text-white hover:bg-white hover:text-orange-500 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
+                                    className="border-white text-white hover:bg-white hover:text-blue-500 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
                                 >
                                     Download Datasheet
                                     <Download className="ml-2 h-5 w-5" />
@@ -438,10 +438,10 @@ export default function ProductDetailPage() {
                         </motion.div>
 
                         <motion.div
-                            className="mt-12 pt-8 border-t border-orange-400/30"
+                            className="mt-12 pt-8 border-t border-blue-400/30"
                             variants={itemVariants}
                         >
-                            <p className="text-orange-100 text-sm">
+                            <p className="text-blue-100 text-sm">
                                 Need help choosing the right plan? <span className="text-white font-semibold">Contact our experts</span> for a personalized consultation.
                             </p>
                         </motion.div>

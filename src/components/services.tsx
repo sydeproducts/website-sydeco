@@ -180,8 +180,8 @@ export default function Services() {
         {/* Header Section */}
         <motion.div className="mb-16" variants={itemVariants}>
           <motion.div variants={itemVariants}>
-            <Badge variant="secondary" className="w-fit mb-6 bg-orange-500/20 border-orange-500/30">
-              <span className="text-orange-400 font-semibold">Our Services</span>
+            <Badge variant="secondary" className="w-fit mb-6 bg-blue-500/20 border-blue-500/30">
+              <span className="text-blue-400 font-semibold">Our Services</span>
             </Badge>
           </motion.div>
           
@@ -247,16 +247,16 @@ export default function Services() {
                       <div className="space-y-6">
                         {/* Icon */}
                         <motion.div
-                          className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-orange-500/20 transition-all duration-300"
+                          className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-blue-500/20 transition-all duration-300"
                           whileHover={{ rotate: 360 }}
                           transition={{ duration: 0.6 }}
                         >
-                          <IconComponent className="h-8 w-8 text-white group-hover:text-orange-400 transition-all duration-300" />
+                          <IconComponent className="h-8 w-8 text-white group-hover:text-blue-400 transition-all duration-300" />
                         </motion.div>
 
                         {/* Content */}
                         <div className="space-y-3">
-                          <h3 className="text-xl font-semibold text-white group-hover:text-orange-400 transition-colors duration-300">
+                          <h3 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors duration-300">
                             {service.title}
                           </h3>
                           <p className="text-gray-400 text-sm leading-relaxed">
@@ -265,7 +265,7 @@ export default function Services() {
                         </div>
 
                         {/* Hover indicator */}
-                        <div className="w-12 h-1 bg-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0"></div>
+                        <div className="w-12 h-1 bg-blue-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0"></div>
                       </div>
                     </Card>
                   </motion.div>
@@ -284,13 +284,13 @@ export default function Services() {
                     <Card className="p-8 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300 group">
                       <div className="space-y-6">
                         {/* Icon */}
-                        <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-orange-500/20 transition-all duration-300 mx-auto">
-                          <FifthServiceIcon className="h-8 w-8 text-white group-hover:text-orange-400 transition-all duration-300" />
+                        <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-blue-500/20 transition-all duration-300 mx-auto">
+                          <FifthServiceIcon className="h-8 w-8 text-white group-hover:text-blue-400 transition-all duration-300" />
                         </div>
                         
                         {/* Content */}
                         <div className="space-y-3 text-center">
-                          <h3 className="text-xl font-semibold text-white group-hover:text-orange-400 transition-colors duration-300">
+                          <h3 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors duration-300">
                             {services[4].title}
                           </h3>
                           <p className="text-gray-400 text-sm leading-relaxed">
@@ -299,7 +299,7 @@ export default function Services() {
                         </div>
                         
                         {/* Hover indicator */}
-                        <div className="w-12 h-1 bg-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 mx-auto"></div>
+                        <div className="w-12 h-1 bg-blue-500 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 mx-auto"></div>
                       </div>
                     </Card>
                   );
@@ -318,7 +318,7 @@ export default function Services() {
                 onClick={() => setCurrentIndex(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
                   index === currentIndex 
-                    ? 'bg-orange-500 scale-125' 
+                  ? 'bg-blue-500 scale-125' 
                     : 'bg-white/30 hover:bg-white/50'
                 }`}
               />

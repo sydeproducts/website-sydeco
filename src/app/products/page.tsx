@@ -83,7 +83,7 @@ export default function ProductsPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Products</span>
+                <span className="text-blue-500 font-semibold">Our Products</span>
               </Badge>
             </motion.div>
             
@@ -94,7 +94,7 @@ export default function ProductsPage() {
               Advanced
               <br />
               <motion.span 
-                className="text-orange-500"
+                className="text-blue-500"
                 initial={{ scale: 1 }}
                 animate={{ scale: [1, 1.02, 1] }}
                 transition={{ duration: 3, repeat: Infinity }}
@@ -153,7 +153,7 @@ export default function ProductsPage() {
                     <Card className="relative p-6 hover:shadow-xl transition-all duration-300 group h-full overflow-hidden cursor-pointer">
                     {/* Badge */}
                     <div className="absolute top-4 right-4">
-                      <Badge variant="secondary" className="bg-orange-500 text-white">
+                        <Badge variant="secondary" className="bg-blue-500 text-white">
                         {product.badge}
                       </Badge>
                     </div>
@@ -209,7 +209,7 @@ export default function ProductsPage() {
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
-                          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+                            <Button className="bg-blue-500 hover:bg-blue-600 text-white">
                               View Details
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
@@ -257,7 +257,7 @@ export default function ProductsPage() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
+                <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
                   Request Demo
                   <Zap className="ml-2 h-5 w-5" />
                 </Button>
@@ -282,7 +282,7 @@ export default function ProductsPage() {
               variants={containerVariants}
             >
               {[
-                { value: "50+", label: "Security Products", color: "text-orange-500" },
+                { value: "50+", label: "Security Products", color: "text-blue-500" },
                 { value: "10K+", label: "Active Deployments", color: "text-blue-600" },
                 { value: "99.9%", label: "Customer Satisfaction", color: "text-green-500" }
               ].map((stat, index) => (

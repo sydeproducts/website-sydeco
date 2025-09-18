@@ -69,7 +69,7 @@ export default function CTASection() {
           <motion.div className="space-y-8" variants={itemVariants}>
             <motion.div className="space-y-6" variants={itemVariants}>
               <motion.p
-                className="text-orange-500 font-semibold text-lg"
+                className="text-blue-500 font-semibold text-lg"
                 variants={itemVariants}
               >
                 Secure your digital
@@ -119,7 +119,7 @@ export default function CTASection() {
             <div className="grid grid-cols-2 gap-6">
               {/* Left Worker */}
               <div className="relative">
-                <div className="aspect-[3/4] bg-gradient-to-br from-blue-100 to-orange-100 dark:from-blue-900/20 dark:to-orange-900/20 rounded-3xl shadow-2xl overflow-hidden">
+                <div className="aspect-[3/4] bg-gradient-to-br from-blue-100 to-blue-100 dark:from-blue-900/20 dark:to-blue-900/20 rounded-3xl shadow-2xl overflow-hidden">
                   <div className="w-full h-full flex items-center justify-center">
                     <div className="relative">
                       {/* Worker with blue uniform */}
@@ -149,13 +149,13 @@ export default function CTASection() {
 
               {/* Right Worker */}
               <div className="relative mt-8">
-                <div className="aspect-[3/4] bg-gradient-to-br from-orange-100 to-red-100 dark:from-orange-900/20 dark:to-red-900/20 rounded-3xl shadow-2xl overflow-hidden">
+                <div className="aspect-[3/4] bg-gradient-to-br from-blue-100 to-red-100 dark:from-blue-900/20 dark:to-red-900/20 rounded-3xl shadow-2xl overflow-hidden">
                   <div className="w-full h-full flex items-center justify-center">
                     <div className="relative">
-                      {/* Worker with orange safety vest */}
-                      <div className="w-28 h-36 bg-gradient-to-b from-orange-500 to-orange-600 rounded-t-full rounded-b-lg flex flex-col items-center justify-end pb-4 shadow-lg">
+                      {/* Worker with blue safety vest */}
+                      <div className="w-28 h-36 bg-gradient-to-b from-blue-500 to-blue-600 rounded-t-full rounded-b-lg flex flex-col items-center justify-end pb-4 shadow-lg">
                         {/* Head */}
-                        <div className="w-14 h-14 bg-orange-200 rounded-full mb-3 flex items-center justify-center">
+                        <div className="w-14 h-14 bg-blue-200 rounded-full mb-3 flex items-center justify-center">
                           <div className="w-10 h-10 bg-white rounded-full opacity-80"></div>
                         </div>
                         {/* Safety vest details */}
@@ -179,7 +179,7 @@ export default function CTASection() {
             </div>
 
             {/* Background decoration */}
-            <div className="absolute -z-10 top-8 right-8 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute -z-10 top-8 right-8 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
             <div className="absolute -z-10 bottom-8 left-8 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl"></div>
           </div>
         </div>
@@ -190,7 +190,7 @@ export default function CTASection() {
           variants={containerVariants}
         >
           {[
-            { value: "24/7", label: "Security Monitoring", color: "text-orange-500" },
+            { value: "24/7", label: "Security Monitoring", color: "text-blue-500" },
             { value: "ISO", label: "27001 Certified", color: "text-blue-600" },
             { value: "99%", label: "Threat Detection Rate", color: "text-green-500" }
           ].map((stat, index) => (

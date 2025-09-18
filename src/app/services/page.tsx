@@ -225,7 +225,7 @@ export default function ServicesPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Services</span>
+                <span className="text-blue-500 font-semibold">Our Services</span>
               </Badge>
             </motion.div>
             
@@ -236,7 +236,7 @@ export default function ServicesPage() {
               Comprehensive
               <br />
               <motion.span
-                className="text-orange-500"
+                className="text-blue-500"
                 initial={{ scale: 1 }}
                 animate={{ scale: [1, 1.02, 1] }}
                 transition={{ duration: 3, repeat: Infinity }}
@@ -295,11 +295,11 @@ export default function ServicesPage() {
                   <Card className="p-8 hover:shadow-xl transition-all duration-300 group h-full">
                     <div className="flex items-start space-x-4 mb-6">
                       <motion.div
-                        className="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center group-hover:bg-orange-500/20 transition-all duration-300 flex-shrink-0"
+                        className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center group-hover:bg-blue-500/20 transition-all duration-300 flex-shrink-0"
                         whileHover={{ rotate: 360 }}
                         transition={{ duration: 0.6 }}
                       >
-                        <IconComponent className="h-8 w-8 text-orange-500" />
+                        <IconComponent className="h-8 w-8 text-blue-500" />
                       </motion.div>
                       <div className="flex-1">
                         <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">
@@ -338,7 +338,7 @@ export default function ServicesPage() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >
-                        <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+                        <Button className="bg-blue-500 hover:bg-blue-600 text-white">
                           Learn More
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
@@ -363,8 +363,8 @@ export default function ServicesPage() {
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
-              <Badge variant="secondary" className="w-fit mb-6 bg-orange-500/20 border-orange-500/30">
-                <span className="text-orange-400 font-semibold">Additional Services</span>
+              <Badge variant="secondary" className="w-fit mb-6 bg-blue-500/20 border-blue-500/30">
+                <span className="text-blue-400 font-semibold">Additional Services</span>
               </Badge>
             </motion.div>
             
@@ -391,11 +391,11 @@ export default function ServicesPage() {
                 >
                   <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300 group text-center">
                     <motion.div
-                      className="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-500/30 transition-all duration-300"
+                      className="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500/30 transition-all duration-300"
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.6 }}
                     >
-                      <IconComponent className="h-8 w-8 text-orange-400" />
+                      <IconComponent className="h-8 w-8 text-blue-400" />
                     </motion.div>
                     <h3 className="text-xl font-semibold text-white mb-3">
                       {service.title}
@@ -423,7 +423,7 @@ export default function ServicesPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-orange-500 font-semibold">Our Process</span>
+                <span className="text-blue-500 font-semibold">Our Process</span>
               </Badge>
             </motion.div>
             
@@ -455,7 +455,7 @@ export default function ServicesPage() {
               >
                 <Card className="p-6 text-center hover:shadow-lg transition-all duration-300">
                   <motion.div
-                    className="w-16 h-16 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold"
+                    className="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold"
                     initial={{ scale: 0, rotate: -180 }}
                     animate={processInView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
                     transition={{ delay: index * 0.2, duration: 0.6 }}
@@ -507,7 +507,7 @@ export default function ServicesPage() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
+                <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
                   Get Free Security Assessment
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
@@ -531,7 +531,7 @@ export default function ServicesPage() {
               variants={containerVariants}
             >
               {[
-                { value: "24/7", label: "Security Monitoring", color: "text-orange-500" },
+                { value: "24/7", label: "Security Monitoring", color: "text-blue-500" },
                 { value: "99.9%", label: "Uptime Guarantee", color: "text-blue-600" },
                 { value: "500+", label: "Protected Clients", color: "text-green-500" }
               ].map((stat, index) => (
