@@ -329,11 +329,7 @@ export default function ServicesPage() {
                       </ul>
                     </div>
 
-                    <div className="flex items-center justify-between pt-6 border-t border-gray-200 dark:border-gray-700">
-                      <div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">Pricing</p>
-                        <p className="text-lg font-semibold text-gray-900 dark:text-white">{service.pricing}</p>
-                      </div>
+                    <div className="flex items-center justify-end pt-6 border-t border-gray-200 dark:border-gray-700">
                       <motion.div
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}

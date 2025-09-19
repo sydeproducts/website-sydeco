@@ -199,12 +199,7 @@ export default function ProductsPage() {
                       </div>
 
                       {/* Price and Action */}
-                      <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <div>
-                          <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                            {product.price}
-                          </p>
-                        </div>
+                        <div className="flex items-center justify-end pt-4 border-t border-gray-200 dark:border-gray-700">
                         <motion.div
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}

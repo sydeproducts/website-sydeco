@@ -141,8 +141,8 @@ export default function CustomerStories() {
         {/* Header */}
         <motion.div className="mb-16" variants={itemVariants}>
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="secondary" className="w-fit bg-blue-500/20 border-blue-500/30">
-              <span className="text-blue-600 font-semibold">Testimonials</span>
+            <Badge variant="secondary" className="w-fit bg-bluew-500/20 border-bluew-500/30">
+              <span className="text-bluew-600 font-semibold">Testimonials</span>
             </Badge>
           </motion.div>
 
@@ -156,7 +156,7 @@ export default function CustomerStories() {
             <h2 className={`${poppins.className} text-4xl lg:text-6xl font-bold text-gray-400 dark:text-gray-500`}>
               Stories
             </h2>
-            <div className="w-8 h-2 bg-blue-500 rounded-full transform rotate-12"></div>
+            <div className="w-8 h-2 bg-bluew-500 rounded-full transform rotate-12"></div>
           </motion.div>
           <motion.p
             className="text-gray-600 dark:text-gray-400 mt-6 max-w-2xl text-lg leading-relaxed"
@@ -256,7 +256,7 @@ export default function CustomerStories() {
 
                       {/* Quote */}
                       <blockquote className="text-lg leading-relaxed mb-6">
-                        <Quote className="h-6 w-6 text-blue-400 mb-2" />
+                        <Quote className="h-6 w-6 text-bluew-400 mb-2" />
                         <p className="italic">&ldquo;{story.quote}&rdquo;</p>
                       </blockquote>
 
@@ -273,7 +273,7 @@ export default function CustomerStories() {
                         <div>
                           <h3 className="font-semibold text-lg">{story.name}</h3>
                           <p className="text-gray-200 text-sm">{story.title}</p>
-                          <p className="text-blue-400 text-sm font-medium">{story.company}</p>
+                          <p className="text-bluew-400 text-sm font-medium">{story.company}</p>
                         </div>
                       </div>
                     </div>

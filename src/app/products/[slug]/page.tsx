@@ -167,9 +167,6 @@ export default function ProductDetailPage() {
                                 className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6"
                                 variants={itemVariants}
                             >
-                                <div className="text-3xl font-bold text-gray-900 dark:text-white">
-                                    {product.price}
-                                </div>
                                 <div className="flex space-x-4">
                                     <motion.div
                                         whileHover={{ scale: 1.05 }}
