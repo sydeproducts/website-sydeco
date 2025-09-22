@@ -157,8 +157,9 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
-
-              {/* Language Switcher */}
+            </div>
+            {/* Language Switcher */}
+            <div className="hidden md:block">
               <LanguageSwitcher />
             </div>
 
