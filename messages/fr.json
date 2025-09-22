@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "about": "À Propos",
+    "blog": "Blog",
+    "services": "Services",
+    "products": "Produits",
+    "allProducts": "Tous les Produits"
+  },
+  "products": {
+    "archangel": "Archangel",
+    "sydecloud": "Sydecloud",
+    "ritapi": "RitAPI"
+  },
+  "footer": {
+    "privacyPolicy": "Politique de Confidentialité",
+    "termsConditions": "Conditions Générales",
+    "support": "Support",
+    "company": "PT. Sydeco",
+    "copyright": "© Copyright {year}. Tous Droits Réservés"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "readMore": "Lire Plus",
+    "getStarted": "Commencer",
+    "learnMore": "En Savoir Plus",
+    "contactUs": "Nous Contacter"
+  },
+  "hero": {
+    "title": "Solutions de Sécurité de Confiance",
+    "subtitle": "Protégez vos actifs numériques contre les cybermenaces évolutives avec nos solutions de sécurité complètes",
+    "ctaButton": "Commencer"
+  },
+  "services": {
+    "title": "Nos Services",
+    "subtitle": "Solutions de sécurité complètes pour votre entreprise"
+  },
+  "meta": {
+    "title": "PT. Sydeco - Solutions de Sécurité de Confiance",
+    "description": "PT. Sydeco en tant que fournisseur de solutions de sécurité de confiance, nous proposons une large gamme de solutions de sécurité pour protéger vos actifs numériques contre les cybermenaces évolutives."
+  }
+}

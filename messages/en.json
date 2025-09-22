@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About Us",
+    "blog": "Blog",
+    "services": "Services",
+    "products": "Products",
+    "allProducts": "All Products"
+  },
+  "products": {
+    "archangel": "Archangel",
+    "sydecloud": "Sydecloud",
+    "ritapi": "RitAPI"
+  },
+  "footer": {
+    "privacyPolicy": "Privacy Policy",
+    "termsConditions": "Terms & Conditions",
+    "support": "Support",
+    "company": "PT. Sydeco",
+    "copyright": "© Copyright {year}. All Rights Reserved"
+  },
+  "common": {
+    "loading": "Loading...",
+    "readMore": "Read More",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us"
+  },
+  "hero": {
+    "title": "Trusted Security Solutions",
+    "subtitle": "Protect your digital assets from evolving cyber threats with our comprehensive security solutions",
+    "ctaButton": "Get Started"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Comprehensive security solutions for your business"
+  },
+  "meta": {
+    "title": "PT. Sydeco - Trusted Security Solutions",
+    "description": "PT. Sydeco as a trusted security solutions provider, we offer a wide range of security solutions to protect your digital assets from evolving cyber threats."
+  }
+}

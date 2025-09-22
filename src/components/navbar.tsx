@@ -2,30 +2,33 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from '@/i18n/navigation';
+import { usePathname } from '@/i18n/navigation';
 import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
-
-const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
-  { name: "Blog", href: "/blog" },
-  { name: "Services", href: "/services" },
-];
-
-const productLinks = [
-  { name: "All Products", href: "/products" },
-  { name: "Archangel", href: "/products/archangel" },
-  { name: "Sydecloud", href: "/products/sydecloud" },
-  { name: "RitAPI", href: "/products/ritapi" },
-];
+import { useTranslations } from 'next-intl';
+import LanguageSwitcher from './language-switcher';
 
 export default function Navbar() {
+  const t = useTranslations();
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
   const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
+
+  const navLinks = [
+    { name: t('navigation.home'), href: "/" },
+    { name: t('navigation.about'), href: "/about" },
+    { name: t('navigation.blog'), href: "/blog" },
+    { name: t('navigation.services'), href: "/services" },
+  ];
+
+  const productLinks = [
+    { name: t('navigation.allProducts'), href: "/products" },
+    { name: t('products.archangel'), href: "/products/archangel" },
+    { name: t('products.sydecloud'), href: "/products/sydecloud" },
+    { name: t('products.ritapi'), href: "/products/ritapi" },
+  ];
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -87,7 +90,7 @@ export default function Navbar() {
             </Link>
 
             {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-6">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href || (link.href === "/" && pathname === "/");
                 return (
@@ -154,6 +157,9 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
+
+              {/* Language Switcher */}
+              <LanguageSwitcher />
             </div>
 
             {/* Mobile menu button */}
@@ -216,7 +222,7 @@ export default function Navbar() {
                       )}
                       onClick={() => setIsProductsDropdownOpen(!isProductsDropdownOpen)}
                     >
-                      <span>Products</span>
+                      <span>{t('navigation.products')}</span>
                       <ChevronDown className={cn(
                         "w-4 h-4 transition-transform duration-200",
                         isProductsDropdownOpen ? "rotate-180" : ""
@@ -246,6 +252,11 @@ export default function Navbar() {
                         })}
                       </div>
                     )}
+                  </div>
+
+                  {/* Mobile Language Switcher */}
+                  <div className="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-700/50">
+                    <LanguageSwitcher />
                   </div>
                 </nav>
               </div>

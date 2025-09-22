@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "blog": "Blog",
+    "services": "Layanan",
+    "products": "Produk",
+    "allProducts": "Semua Produk"
+  },
+  "products": {
+    "archangel": "Archangel",
+    "sydecloud": "Sydecloud",
+    "ritapi": "RitAPI"
+  },
+  "footer": {
+    "privacyPolicy": "Kebijakan Privasi",
+    "termsConditions": "Syarat & Ketentuan",
+    "support": "Dukungan",
+    "company": "PT. Sydeco",
+    "copyright": "© Hak Cipta {year}. Semua Hak Dilindungi"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "readMore": "Baca Selengkapnya",
+    "getStarted": "Mulai Sekarang",
+    "learnMore": "Pelajari Lebih Lanjut",
+    "contactUs": "Hubungi Kami"
+  },
+  "hero": {
+    "title": "Solusi Keamanan Terpercaya",
+    "subtitle": "Lindungi aset digital Anda dari ancaman siber yang berkembang dengan solusi keamanan komprehensif kami",
+    "ctaButton": "Mulai Sekarang"
+  },
+  "services": {
+    "title": "Layanan Kami",
+    "subtitle": "Solusi keamanan komprehensif untuk bisnis Anda"
+  },
+  "meta": {
+    "title": "PT. Sydeco - Solusi Keamanan Terpercaya",
+    "description": "PT. Sydeco sebagai penyedia solusi keamanan terpercaya, kami menawarkan berbagai solusi keamanan untuk melindungi aset digital Anda dari ancaman siber yang berkembang."
+  }
+}

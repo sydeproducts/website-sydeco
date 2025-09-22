@@ -3,8 +3,10 @@
 import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from 'next-intl';
 
 export default function Footer() {
+  const t = useTranslations();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -87,9 +89,9 @@ export default function Footer() {
           variants={itemVariants}
         >
           {[
-            "Privacy Policy",
-            "Terms & Conditions",
-            "Support"
+            t('footer.privacyPolicy'),
+            t('footer.termsConditions'),
+            t('footer.support')
           ].map((link, index) => (
             <motion.span
               key={link}
@@ -110,13 +112,13 @@ export default function Footer() {
             whileHover={{ scale: 1.1, color: "#f97316" }}
             transition={{ duration: 0.3 }}
           >
-            PT. Sydeco
+            {t('footer.company')}
           </motion.div>
           <motion.div
             className="text-gray-400 text-sm"
             variants={itemVariants}
           >
-            © Copyright {new Date().getFullYear()}. All Rights Reserved
+            {t('footer.copyright', { year: new Date().getFullYear() })}
           </motion.div>
         </motion.div>
       </div>
