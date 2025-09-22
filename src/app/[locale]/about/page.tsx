@@ -6,9 +6,10 @@ import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Shield, Users, Target, CheckCircle, Globe, ChevronLeft, ChevronRight } from "lucide-react";
+import { Shield, Users, Target, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import React, { useRef, useState } from "react";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -125,6 +126,7 @@ const milestones = [
 ];
 
 export default function AboutPage() {
+  const t = useTranslations();
   const heroRef = useRef(null);
   const missionRef = useRef(null);
   const timelineRef = useRef(null);
@@ -258,7 +260,7 @@ export default function AboutPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">About PT. Sydeco</span>
+                <span className="text-blue-500 font-semibold">{t('aboutPage.hero.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -266,23 +268,19 @@ export default function AboutPage() {
               className={`${poppins.className} text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
               variants={itemVariants}
             >
-              Trusted Cybersecurity Partner
-              <br />
-              <motion.span
-                className="text-blue-500"
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-              >
-                Since 2013
-              </motion.span>
+              {t('aboutPage.hero.title').split('\n').map((line, index) => (
+                <span key={index}>
+                  {line}
+                  {index < t('aboutPage.hero.title').split('\n').length - 1 && <br />}
+                </span>
+              ))}
             </motion.h1>
             
             <motion.p
               className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and cutting-edge technology.
+              {t('aboutPage.hero.description')}
             </motion.p>
           </div>
         </div>
@@ -300,7 +298,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">Our Purpose</span>
+                <span className="text-blue-500 font-semibold">{t('aboutPage.mission.badge')}</span>
               </Badge>
             </motion.div>
 
@@ -308,7 +306,7 @@ export default function AboutPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Mission & Vision
+              {t('aboutPage.mission.title')}
             </motion.h2>
           </motion.div>
 
@@ -318,20 +316,20 @@ export default function AboutPage() {
               {/* Mission */}
               <motion.div variants={itemVariants}>
                 <h3 className={`${poppins.className} text-4xl font-extrabold text-gray-900 dark:text-white mb-4`}>
-                  <span className="underline underline-offset-8 decoration-4 decoration-gray-900 dark:decoration-white">Our Mission</span>
+                  <span className="underline underline-offset-8 decoration-4 decoration-gray-900 dark:decoration-white">{t('aboutPage.mission.missionTitle')}</span>
                 </h3>
                 <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                  To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.
+                  {t('aboutPage.mission.missionContent')}
                 </p>
               </motion.div>
 
               {/* Vision */}
               <motion.div variants={itemVariants}>
                 <h3 className={`${poppins.className} text-4xl font-extrabold text-gray-900 dark:text-white mb-4`}>
-                  <span className="underline underline-offset-8 decoration-4 decoration-gray-900 dark:decoration-white">Our Vision</span>
+                  <span className="underline underline-offset-8 decoration-4 decoration-gray-900 dark:decoration-white">{t('aboutPage.mission.visionTitle')}</span>
                 </h3>
                 <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                  To be a global leader in cybersecurity, empowering businesses to thrive in a secure digital ecosystem while fostering trust and resilience in the digital age.
+                  {t('aboutPage.mission.visionContent')}
                 </p>
               </motion.div>
             </div>
@@ -360,10 +358,10 @@ export default function AboutPage() {
           >
             <motion.div className="text-center mb-12" variants={itemVariants}>
               <h3 className={`${poppins.className} text-3xl font-bold text-gray-900 dark:text-white mb-4`}>
-                Our Achievements
+                {t('aboutPage.mission.achievementsTitle')}
               </h3>
               <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                Proven track record of excellence in cybersecurity solutions and client satisfaction
+                {t('aboutPage.mission.achievementsDescription')}
               </p>
             </motion.div>
 
@@ -487,7 +485,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6 bg-blue-500/20 border-blue-500/30">
-                <span className="text-blue-400 font-semibold">Our Journey</span>
+                <span className="text-blue-400 font-semibold">{t('aboutPage.timeline.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -495,7 +493,7 @@ export default function AboutPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
               variants={itemVariants}
             >
-              12 Years of Security Excellence
+              {t('aboutPage.timeline.title')}
             </motion.h2>
           </motion.div>
 
@@ -567,7 +565,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">Board of Directors</span>
+                <span className="text-blue-500 font-semibold">{t('aboutPage.board.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -575,14 +573,14 @@ export default function AboutPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Leadership & Governance
+              {t('aboutPage.board.title')}
             </motion.h2>
             
             <motion.p
               className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Our Board of Directors consists of experienced leaders and industry experts who provide strategic guidance and governance to ensure PT. Sydeco&apos;s continued growth and success.
+              {t('aboutPage.board.description')}
             </motion.p>
           </motion.div>
 
@@ -638,7 +636,7 @@ export default function AboutPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">Our Values</span>
+                <span className="text-blue-500 font-semibold">{t('aboutPage.values.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -646,7 +644,7 @@ export default function AboutPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              What Drives Us Forward
+              {t('aboutPage.values.title')}
             </motion.h2>
           </motion.div>
 
@@ -654,23 +652,23 @@ export default function AboutPage() {
             {[
               {
                 icon: Shield,
-                title: "Security First",
-                description: "We prioritize security in every solution we deliver, ensuring the highest level of protection for our clients."
+                title: t('aboutPage.values.securityFirst.title'),
+                description: t('aboutPage.values.securityFirst.description')
               },
               {
                 icon: Target,
-                title: "Excellence",
-                description: "We strive for excellence in all our services, continuously improving our capabilities and expertise."
+                title: t('aboutPage.values.excellence.title'),
+                description: t('aboutPage.values.excellence.description')
               },
               {
                 icon: Users,
-                title: "Client Focus",
-                description: "Our clients' success is our success. We build long-term partnerships based on trust and results."
+                title: t('aboutPage.values.clientFocus.title'),
+                description: t('aboutPage.values.clientFocus.description')
               },
               {
                 icon: CheckCircle,
-                title: "Integrity",
-                description: "We conduct business with the highest ethical standards and transparency in all our interactions."
+                title: t('aboutPage.values.integrity.title'),
+                description: t('aboutPage.values.integrity.description')
               }
             ].map((value, index) => {
               const IconComponent = value.icon;

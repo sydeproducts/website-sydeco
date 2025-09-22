@@ -17,6 +17,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { featuredProducts } from "@/data/products";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -24,6 +25,7 @@ const poppins = Poppins({
 });
 
 export default function ProductsPage() {
+  const t = useTranslations();
   const heroRef = useRef(null);
   const featuredRef = useRef(null);
   const ctaRef = useRef(null);
@@ -83,7 +85,7 @@ export default function ProductsPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">Our Products</span>
+                <span className="text-blue-500 font-semibold">{t('productsPage.hero.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -91,23 +93,30 @@ export default function ProductsPage() {
               className={`${poppins.className} text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
               variants={itemVariants}
             >
-              Advanced
-              <br />
-              <motion.span 
-                className="text-blue-500"
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.02, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-              >
-                Cybersecurity Products
-              </motion.span>
+              {t('productsPage.hero.title').split('\n').map((line, index) => (
+                <span key={index}>
+                  {index === 1 ? (
+                    <motion.span
+                      className="text-blue-500"
+                      initial={{ scale: 1 }}
+                      animate={{ scale: [1, 1.02, 1] }}
+                      transition={{ duration: 3, repeat: Infinity }}
+                    >
+                      {line}
+                    </motion.span>
+                  ) : (
+                    line
+                  )}
+                  {index < t('productsPage.hero.title').split('\n').length - 1 && <br />}
+                </span>
+              ))}
             </motion.h1>
             
             <motion.p 
               className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Discover our comprehensive suite of cybersecurity products designed to protect your business from evolving threats with cutting-edge technology and innovative solutions.
+              {t('productsPage.hero.description')}
             </motion.p>
           </div>
         </div>
@@ -127,13 +136,13 @@ export default function ProductsPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Featured Products
+              {t('productsPage.featured.title')}
             </motion.h2>
             <motion.p 
               className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Our most popular and powerful cybersecurity solutions trusted by enterprises worldwide.
+              {t('productsPage.featured.description')}
             </motion.p>
           </motion.div>
 
@@ -181,7 +190,7 @@ export default function ProductsPage() {
 
                       {/* Features */}
                       <div className="space-y-2">
-                        <h4 className="font-medium text-gray-900 dark:text-white text-sm">Key Features:</h4>
+                          <h4 className="font-medium text-gray-900 dark:text-white text-sm">{t('productsPage.featured.keyFeatures')}</h4>
                         <ul className="space-y-1">
                           {product.features.slice(0, 3).map((feature, featureIndex) => (
                             <motion.li 
@@ -205,7 +214,7 @@ export default function ProductsPage() {
                           whileTap={{ scale: 0.95 }}
                         >
                             <Button className="bg-blue-500 hover:bg-blue-600 text-white">
-                              View Details
+                              {t('productsPage.featured.viewDetails')}
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                         </motion.div>
@@ -234,14 +243,14 @@ export default function ProductsPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Ready to Protect Your Business?
+              {t('productsPage.cta.title')}
             </motion.h2>
             
             <motion.p 
               className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed"
               variants={itemVariants}
             >
-              Contact our experts to find the perfect cybersecurity products for your organization&apos;s unique needs.
+              {t('productsPage.cta.description')}
             </motion.p>
 
             <motion.div 
@@ -253,7 +262,7 @@ export default function ProductsPage() {
                 whileTap={{ scale: 0.95 }}
               >
                 <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
-                  Request Demo
+                  {t('productsPage.cta.requestDemo')}
                   <Zap className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>
@@ -266,7 +275,7 @@ export default function ProductsPage() {
                   size="lg"
                   className="border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
                 >
-                  Download Catalog
+                  {t('productsPage.cta.downloadCatalog')}
                   <Download className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>
@@ -277,9 +286,9 @@ export default function ProductsPage() {
               variants={containerVariants}
             >
               {[
-                { value: "50+", label: "Security Products", color: "text-blue-500" },
-                { value: "10K+", label: "Active Deployments", color: "text-blue-600" },
-                { value: "99.9%", label: "Customer Satisfaction", color: "text-green-500" }
+                { value: t('productsPage.cta.stats.products.value'), label: t('productsPage.cta.stats.products.label'), color: "text-blue-500" },
+                { value: t('productsPage.cta.stats.deployments.value'), label: t('productsPage.cta.stats.deployments.label'), color: "text-blue-600" },
+                { value: t('productsPage.cta.stats.satisfaction.value'), label: t('productsPage.cta.stats.satisfaction.label'), color: "text-green-500" }
               ].map((stat, index) => (
                 <motion.div 
                   key={index}

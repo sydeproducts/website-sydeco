@@ -26,11 +26,6 @@
     "learnMore": "Pelajari Lebih Lanjut",
     "contactUs": "Hubungi Kami"
   },
-  "hero": {
-    "title": "Solusi Keamanan Terpercaya",
-    "subtitle": "Lindungi aset digital Anda dari ancaman siber yang berkembang dengan solusi keamanan komprehensif kami",
-    "ctaButton": "Mulai Sekarang"
-  },
   "services": {
     "title": "Layanan Kami",
     "subtitle": "Solusi keamanan komprehensif untuk bisnis Anda"
@@ -38,5 +33,338 @@
   "meta": {
     "title": "PT. Sydeco - Solusi Keamanan Terpercaya",
     "description": "PT. Sydeco sebagai penyedia solusi keamanan terpercaya, kami menawarkan berbagai solusi keamanan untuk melindungi aset digital Anda dari ancaman siber yang berkembang."
+  },
+  "hero": {
+    "slides": {
+      "securing": {
+        "title": "Mengamankan",
+        "subtitle": "Masa Depan",
+        "tagline": "Solusi Keamanan Siber Canggih",
+        "description": "Layanan keamanan IT komprehensif yang melindungi aset digital Anda dari ancaman siber yang berkembang.",
+        "features": "Pemantauan ancaman 24/7 dan protokol keamanan canggih",
+        "stepTitle": "Penilaian Ancaman"
+      },
+      "protecting": {
+        "title": "Melindungi",
+        "subtitle": "Aset",
+        "tagline": "Framework Keamanan Perusahaan",
+        "description": "Infrastruktur keamanan yang kuat dengan teknologi terdepan dan intelijen ancaman ahli.",
+        "features": "Sistem pertahanan berlapis untuk perlindungan menyeluruh",
+        "stepTitle": "Implementasi Keamanan"
+      },
+      "defending": {
+        "title": "Mempertahankan",
+        "subtitle": "Keunggulan",
+        "tagline": "Pemantauan Keamanan Berkelanjutan",
+        "description": "Deteksi ancaman real-time dan respons insiden memastikan bisnis Anda tetap aman.",
+        "features": "Pemantauan proaktif dan protokol respons insiden yang cepat",
+        "stepTitle": "Respons Ancaman"
+      }
+    },
+    "cta": "Hubungi kami",
+    "learnMore": "Pelajari Lebih Lanjut Tentang Proses Kami",
+    "security": "Keamanan"
+  },
+  "servicesSection": {
+    "badge": "Layanan Kami",
+    "title": "Layanan\nKeamanan Siber\nKomprehensif",
+    "services": {
+      "networkSecurity": {
+        "title": "Keamanan Jaringan",
+        "description": "Perlindungan firewall canggih dan pemantauan jaringan untuk melindungi infrastruktur Anda."
+      },
+      "dataEncryption": {
+        "title": "Enkripsi Data",
+        "description": "Solusi enkripsi end-to-end yang melindungi data sensitif di semua platform."
+      },
+      "threatMonitoring": {
+        "title": "Pemantauan Ancaman",
+        "description": "Pusat operasi keamanan 24/7 dengan deteksi dan respons ancaman real-time."
+      },
+      "incidentResponse": {
+        "title": "Respons Insiden",
+        "description": "Respons insiden cepat dan analisis forensik untuk meminimalkan pelanggaran keamanan."
+      },
+      "securityTraining": {
+        "title": "Pelatihan Keamanan",
+        "description": "Pelatihan kesadaran keamanan siber komprehensif untuk tim dan karyawan Anda."
+      }
+    }
+  },
+  "team": {
+    "badge": "Tentang Kami",
+    "title": "Mitra keamanan siber terpercaya selama lebih dari {years} tahun keunggulan keamanan",
+    "years": "15",
+    "description1": "Kami berkomitmen pada keamanan, inovasi, dan melindungi aset digital Anda.",
+    "description2": "Perusahaan kami mengkhususkan diri dalam memberikan solusi keamanan siber komprehensif yang disesuaikan untuk memenuhi kebutuhan beragam perusahaan, dari layanan keuangan hingga kesehatan.",
+    "stats": {
+      "uptime": {
+        "value": "99.9%",
+        "label": "Jaminan uptime keamanan"
+      },
+      "monitoring": {
+        "value": "24/7",
+        "label": "Cakupan pemantauan ancaman"
+      }
+    },
+    "qualityBadge": "Bersertifikat ISO 27001",
+    "experienceBadge": "Tahun Keamanan",
+    "securityExcellence": "Keunggulan Keamanan",
+    "securityApproach": "Pendekatan mengutamakan keamanan dalam semua operasi",
+    "members": {
+      "johnAnderson": {
+        "name": "John Anderson",
+        "role": "Arsitek Keamanan"
+      },
+      "sarahWilson": {
+        "name": "Sarah Wilson",
+        "role": "Manajer SOC"
+      },
+      "michaelChen": {
+        "name": "Michael Chen",
+        "role": "Penetration Tester"
+      },
+      "emmaRodriguez": {
+        "name": "Emma Rodriguez",
+        "role": "Petugas Kepatuhan"
+      }
+    }
+  },
+  "customerStories": {
+    "badge": "Testimoni",
+    "title": "Cerita",
+    "titleGray": "Pelanggan",
+    "description": "Temukan bagaimana solusi keamanan siber kami telah mengubah bisnis di berbagai industri. Cerita nyata dari pelanggan nyata yang mempercayai kami dengan keamanan digital mereka.",
+    "pagination": "{current} dari {total}",
+    "stories": {
+      "emilyDavis": {
+        "name": "Emily Davis",
+        "title": "CISO di",
+        "company": "FinSecure Bank",
+        "quote": "Kemampuan deteksi ancaman canggih dan respons cepat SyDeCo telah mengubah postur keamanan kami. Pemantauan 24/7 mereka memberikan kami ketenangan pikiran dalam lanskap ancaman yang semakin kompleks.",
+        "industry": "Perbankan & Keuangan"
+      },
+      "johnSmith": {
+        "name": "John Smith",
+        "title": "Manajer Keamanan IT",
+        "company": "TechCorp Industries",
+        "quote": "Deteksi ancaman proaktif dan respons cepat mereka melampaui ekspektasi keamanan kami. Keahlian tim tidak tertandingi.",
+        "industry": "Teknologi"
+      },
+      "janeDoe": {
+        "name": "Jane Doe",
+        "title": "Direktur Kepatuhan",
+        "company": "Healthcare Plus",
+        "quote": "Kepatuhan keamanan dan respons insiden yang luar biasa. Mitra sejati dalam perjalanan perlindungan kami.",
+        "industry": "Kesehatan"
+      },
+      "michaelChenCustomer": {
+        "name": "Michael Chen",
+        "title": "CTO",
+        "company": "RetailMax",
+        "quote": "Framework keamanan komprehensif yang mereka implementasikan telah secara signifikan mengurangi eksposur risiko kami sambil mempertahankan efisiensi operasional.",
+        "industry": "Ritel"
+      },
+      "sarahWilsonCustomer": {
+        "name": "Sarah Wilson",
+        "title": "Direktur Keamanan",
+        "company": "Manufacturing Corp",
+        "quote": "Solusi keamanan siber industri mereka telah mengubah permainan untuk operasi manufaktur kami. Sangat merekomendasikan layanan mereka.",
+        "industry": "Manufaktur"
+      }
+    }
+  },
+  "cta": {
+    "preTitle": "Amankan digital",
+    "preSubtitle": "infrastruktur Anda hari ini",
+    "title": "Siap Mengamankan\nBisnis Anda?",
+    "description": "Hubungi ahli keamanan siber kami untuk mendiskusikan kebutuhan keamanan Anda dan temukan bagaimana kami dapat melindungi aset digital Anda.",
+    "button": "Hubungi kami",
+    "stats": {
+      "monitoring": {
+        "value": "24/7",
+        "label": "Pemantauan Keamanan"
+      },
+      "certification": {
+        "value": "ISO",
+        "label": "27001 Bersertifikat"
+      },
+      "detection": {
+        "value": "99%",
+        "label": "Tingkat Deteksi Ancaman"
+      }
+    }
+  },
+  "newsletter": {
+    "title": "Mengamankan Masa Depan\nDigital Esok Hari",
+    "subscribeTitle": "Berlangganan\nnewsletter kami",
+    "emailPlaceholder": "Masukkan email Anda",
+    "backgroundText": "CYBERSEC",
+    "tagline": "Keunggulan Keamanan Sejak 2013"
+  },
+  "aboutPage": {
+    "hero": {
+      "badge": "Tentang PT. Sydeco",
+      "title": "Mitra Keamanan Siber Terpercaya\nSejak 2013",
+      "description": "Kami berdedikasi untuk melindungi bisnis dari ancaman siber yang berkembang melalui solusi keamanan komprehensif, konsultasi ahli, dan teknologi terdepan."
+    },
+    "mission": {
+      "badge": "Tujuan Kami",
+      "title": "Misi & Visi",
+      "missionTitle": "Misi Kami",
+      "missionContent": "Menyediakan solusi keamanan siber yang inovatif dan kuat yang melindungi organisasi dari ancaman digital yang berkembang, memastikan integritas data, privasi, dan ketenangan pikiran.",
+      "visionTitle": "Visi Kami",
+      "visionContent": "Menjadi pemimpin global dalam keamanan siber, memberdayakan bisnis untuk berkembang dalam ekosistem digital yang aman sambil memupuk kepercayaan dan ketahanan di era digital.",
+      "achievementsTitle": "Pencapaian Kami",
+      "achievementsDescription": "Rekam jejak terbukti keunggulan dalam solusi keamanan siber dan kepuasan klien"
+    },
+    "timeline": {
+      "badge": "Perjalanan Kami",
+      "title": "12 Tahun Keunggulan Keamanan"
+    },
+    "board": {
+      "badge": "Dewan Direksi",
+      "title": "Kepemimpinan & Tata Kelola",
+      "description": "Dewan Direksi kami terdiri dari pemimpin berpengalaman dan ahli industri yang memberikan panduan strategis dan tata kelola untuk memastikan pertumbuhan berkelanjutan dan kesuksesan PT. Sydeco."
+    },
+    "values": {
+      "badge": "Nilai-Nilai Kami",
+      "title": "Yang Mendorong Kami Maju",
+      "securityFirst": {
+        "title": "Keamanan Utama",
+        "description": "Kami mengutamakan keamanan dalam setiap solusi yang kami berikan, memastikan tingkat perlindungan tertinggi untuk klien kami."
+      },
+      "excellence": {
+        "title": "Keunggulan",
+        "description": "Kami berusaha untuk keunggulan dalam semua layanan kami, terus meningkatkan kemampuan dan keahlian kami."
+      },
+      "clientFocus": {
+        "title": "Fokus Klien",
+        "description": "Kesuksesan klien kami adalah kesuksesan kami. Kami membangun kemitraan jangka panjang berdasarkan kepercayaan dan hasil."
+      },
+      "integrity": {
+        "title": "Integritas",
+        "description": "Kami menjalankan bisnis dengan standar etika tertinggi dan transparansi dalam semua interaksi kami."
+      }
+    }
+  },
+  "servicesPage": {
+    "hero": {
+      "badge": "Layanan Kami",
+      "title": "Solusi Keamanan Siber\nKomprehensif",
+      "description": "Lindungi bisnis Anda dengan rangkaian lengkap layanan keamanan siber kami yang dirancang untuk bertahan melawan ancaman yang berkembang dan memastikan kontinuitas bisnis."
+    },
+    "mainServices": {
+      "title": "Layanan Keamanan Inti",
+      "description": "Layanan keamanan siber unggulan kami menyediakan perlindungan komprehensif untuk infrastruktur digital Anda.",
+      "keyFeatures": "Fitur Utama:",
+      "learnMore": "Pelajari Lebih Lanjut"
+    },
+    "additionalServices": {
+      "badge": "Layanan Tambahan",
+      "title": "Solusi Keamanan Khusus"
+    },
+    "process": {
+      "badge": "Proses Kami",
+      "title": "Bagaimana Kami Mengamankan Bisnis Anda",
+      "description": "Metodologi terbukti kami memastikan implementasi keamanan komprehensif yang disesuaikan dengan kebutuhan bisnis spesifik Anda."
+    },
+    "cta": {
+      "title": "Siap Mengamankan Bisnis Anda?",
+      "description": "Hubungi ahli keamanan siber kami untuk mendiskusikan kebutuhan keamanan Anda dan temukan bagaimana kami dapat melindungi aset digital Anda.",
+      "freeAssessment": "Dapatkan Penilaian Keamanan Gratis",
+      "contactSales": "Hubungi Tim Penjualan",
+      "stats": {
+        "monitoring": {
+          "value": "24/7",
+          "label": "Pemantauan Keamanan"
+        },
+        "uptime": {
+          "value": "99.9%",
+          "label": "Jaminan Uptime"
+        },
+        "clients": {
+          "value": "500+",
+          "label": "Klien Terlindungi"
+        }
+      }
+    }
+  },
+  "productsPage": {
+    "hero": {
+      "badge": "Produk Kami",
+      "title": "Produk Keamanan Siber\nCanggih",
+      "description": "Temukan rangkaian lengkap produk keamanan siber kami yang dirancang untuk melindungi bisnis Anda dari ancaman yang berkembang dengan teknologi terdepan dan solusi inovatif."
+    },
+    "featured": {
+      "title": "Produk Unggulan",
+      "description": "Solusi keamanan siber kami yang paling populer dan kuat, dipercaya oleh perusahaan di seluruh dunia.",
+      "keyFeatures": "Fitur Utama:",
+      "viewDetails": "Lihat Detail"
+    },
+    "cta": {
+      "title": "Siap Melindungi Bisnis Anda?",
+      "description": "Hubungi ahli kami untuk menemukan produk keamanan siber yang sempurna untuk kebutuhan unik organisasi Anda.",
+      "requestDemo": "Minta Demo",
+      "downloadCatalog": "Unduh Katalog",
+      "stats": {
+        "products": {
+          "value": "50+",
+          "label": "Produk Keamanan"
+        },
+        "deployments": {
+          "value": "10K+",
+          "label": "Deployment Aktif"
+        },
+        "satisfaction": {
+          "value": "99.9%",
+          "label": "Kepuasan Pelanggan"
+        }
+      }
+    }
+  },
+  "productDetail": {
+    "breadcrumb": {
+      "home": "Beranda",
+      "products": "Produk"
+    },
+    "hero": {
+      "getStarted": "Mulai Sekarang",
+      "viewDemo": "Lihat Demo",
+      "reviewsLabel": "ulasan"
+    },
+    "features": {
+      "title": "Fitur Utama",
+      "description": "Temukan apa yang membuat {productName} solusi sempurna untuk kebutuhan keamanan siber Anda."
+    },
+    "about": {
+      "title": "Tentang {productName}",
+      "industryLeading": "Pemimpin Industri",
+      "trustedByOrgs": "Dipercaya oleh lebih dari 10.000+ organisasi di seluruh dunia untuk operasi keamanan yang sangat penting."
+    },
+    "specifications": {
+      "title": "Spesifikasi Teknis",
+      "description": "Informasi teknis detail tentang kemampuan dan persyaratan {productName}."
+    },
+    "benefits": {
+      "title": "Manfaat Bisnis",
+      "description": "Lihat bagaimana {productName} dapat mengubah operasi bisnis dan postur keamanan Anda."
+    },
+    "cta": {
+      "title": "Siap Untuk Memulai?",
+      "description": "Bergabunglah dengan ribuan organisasi yang mempercayai {productName} untuk melindungi aset penting mereka.",
+      "startTrial": "Mulai Uji Coba Gratis",
+      "downloadDatasheet": "Unduh Lembar Data",
+      "needHelp": "Butuh bantuan memilih paket yang tepat?",
+      "contactExperts": "Hubungi ahli kami",
+      "consultation": "untuk konsultasi yang dipersonalisasi."
+    }
+  },
+  "breadcrumb": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "products": "Produk",
+    "blog": "Blog"
   }
 }

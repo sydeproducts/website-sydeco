@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -13,6 +14,7 @@ const poppins = Poppins({
 
 
 export default function NewsletterSection() {
+  const t = useTranslations();
   const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -30,9 +32,12 @@ export default function NewsletterSection() {
           <div className="space-y-8">
             <div className="space-y-6">
               <h2 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight`}>
-                Securing Tomorrow&apos;s
-                <br />
-                Digital Future
+                {t('newsletter.title').split('\n').map((line, index) => (
+                  <span key={index}>
+                    {line}
+                    {index < t('newsletter.title').split('\n').length - 1 && <br />}
+                  </span>
+                ))}
               </h2>
             </div>
           </div>
@@ -41,16 +46,19 @@ export default function NewsletterSection() {
           <div className="space-y-8">
             <div className="space-y-4">
               <h3 className="text-2xl font-semibold text-gray-900 dark:text-white">
-                Subscribe to
-                <br />
-                our newsletter
+                {t('newsletter.subscribeTitle').split('\n').map((line, index) => (
+                  <span key={index}>
+                    {line}
+                    {index < t('newsletter.subscribeTitle').split('\n').length - 1 && <br />}
+                  </span>
+                ))}
               </h3>
               
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="relative">
                   <Input
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder={t('newsletter.emailPlaceholder')}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="pr-12 py-6 text-lg bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 focus:border-blue-500 dark:focus:border-blue-500 rounded-xl"
@@ -73,7 +81,7 @@ export default function NewsletterSection() {
         <div className="mt-20 relative overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center">
             <h1 className={`${poppins.className} text-8xl lg:text-9xl xl:text-[12rem] font-bold text-gray-200 dark:text-gray-800/30 select-none leading-none tracking-wider`}>
-              CYBERSEC
+              {t('newsletter.backgroundText')}
             </h1>
           </div>
           
@@ -82,7 +90,7 @@ export default function NewsletterSection() {
             <div className="text-center space-y-4">
               <div className="inline-flex items-center space-x-2 text-gray-600 dark:text-gray-400">
                 <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                <span className="text-sm">Securing Excellence Since 2013</span>
+                <span className="text-sm">{t('newsletter.tagline')}</span>
               </div>
             </div>
           </div>

@@ -7,73 +7,76 @@ import { ChevronLeft, ChevronRight, Play, Quote, Star } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const customerStories = [
-  {
-    id: 1,
-    name: "Emily Davis",
-    title: "CISO at",
-    company: "FinSecure Bank",
-    image: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote: "SyDeCo's advanced threat detection and rapid response capabilities have transformed our security posture. Their 24/7 monitoring gives us peace of mind in an increasingly complex threat landscape.",
-    isVideo: true,
-    rating: 5,
-    industry: "Banking & Finance"
-  },
-  {
-    id: 2,
-    name: "John Smith",
-    title: "IT Security Manager",
-    company: "TechCorp Industries",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
-    quote: "Their proactive threat detection and rapid response exceeded our security expectations. The team's expertise is unmatched.",
-    isVideo: false,
-    rating: 5,
-    industry: "Technology"
-  },
-  {
-    id: 3,
-    name: "Jane Doe",
-    title: "Compliance Director",
-    company: "Healthcare Plus",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
-    quote: "Outstanding security compliance and incident response. A true partner in our protection journey.",
-    isVideo: false,
-    rating: 5,
-    industry: "Healthcare"
-  },
-  {
-    id: 4,
-    name: "Michael Chen",
-    title: "CTO",
-    company: "RetailMax",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
-    quote: "The comprehensive security framework they implemented has significantly reduced our risk exposure while maintaining operational efficiency.",
-    isVideo: false,
-    rating: 5,
-    industry: "Retail"
-  },
-  {
-    id: 5,
-    name: "Sarah Wilson",
-    title: "Security Director",
-    company: "Manufacturing Corp",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
-    quote: "Their industrial cybersecurity solutions have been game-changing for our manufacturing operations. Highly recommend their services.",
-    isVideo: false,
-    rating: 5,
-    industry: "Manufacturing"
-  },
-];
 
 export default function CustomerStories() {
+  const t = useTranslations();
   const [currentStory, setCurrentStory] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  const customerStories = [
+    {
+      id: 1,
+      name: t('customerStories.stories.emilyDavis.name'),
+      title: t('customerStories.stories.emilyDavis.title'),
+      company: t('customerStories.stories.emilyDavis.company'),
+      image: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      quote: t('customerStories.stories.emilyDavis.quote'),
+      isVideo: true,
+      rating: 5,
+      industry: t('customerStories.stories.emilyDavis.industry')
+    },
+    {
+      id: 2,
+      name: t('customerStories.stories.johnSmith.name'),
+      title: t('customerStories.stories.johnSmith.title'),
+      company: t('customerStories.stories.johnSmith.company'),
+      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
+      quote: t('customerStories.stories.johnSmith.quote'),
+      isVideo: false,
+      rating: 5,
+      industry: t('customerStories.stories.johnSmith.industry')
+    },
+    {
+      id: 3,
+      name: t('customerStories.stories.janeDoe.name'),
+      title: t('customerStories.stories.janeDoe.title'),
+      company: t('customerStories.stories.janeDoe.company'),
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
+      quote: t('customerStories.stories.janeDoe.quote'),
+      isVideo: false,
+      rating: 5,
+      industry: t('customerStories.stories.janeDoe.industry')
+    },
+    {
+      id: 4,
+      name: t('customerStories.stories.michaelChenCustomer.name'),
+      title: t('customerStories.stories.michaelChenCustomer.title'),
+      company: t('customerStories.stories.michaelChenCustomer.company'),
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
+      quote: t('customerStories.stories.michaelChenCustomer.quote'),
+      isVideo: false,
+      rating: 5,
+      industry: t('customerStories.stories.michaelChenCustomer.industry')
+    },
+    {
+      id: 5,
+      name: t('customerStories.stories.sarahWilsonCustomer.name'),
+      title: t('customerStories.stories.sarahWilsonCustomer.title'),
+      company: t('customerStories.stories.sarahWilsonCustomer.company'),
+      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80",
+      quote: t('customerStories.stories.sarahWilsonCustomer.quote'),
+      isVideo: false,
+      rating: 5,
+      industry: t('customerStories.stories.sarahWilsonCustomer.industry')
+    },
+  ];
 
   // Auto-play carousel
   useEffect(() => {
@@ -141,8 +144,8 @@ export default function CustomerStories() {
         {/* Header */}
         <motion.div className="mb-16" variants={itemVariants}>
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="secondary" className="w-fit bg-bluew-500/20 border-bluew-500/30">
-              <span className="text-bluew-600 font-semibold">Testimonials</span>
+            <Badge variant="secondary" className="w-fit bg-blue-500/20 border-blue-500/30">
+              <span className="text-blue-600 font-semibold">{t('customerStories.badge')}</span>
             </Badge>
           </motion.div>
 
@@ -150,20 +153,19 @@ export default function CustomerStories() {
             className={`${poppins.className} text-4xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-2`}
             variants={itemVariants}
           >
-            Customer
+            {t('customerStories.title')}
           </motion.h2>
           <motion.div className="flex items-center space-x-3" variants={itemVariants}>
             <h2 className={`${poppins.className} text-4xl lg:text-6xl font-bold text-gray-400 dark:text-gray-500`}>
-              Stories
+              {t('customerStories.titleGray')}
             </h2>
-            <div className="w-8 h-2 bg-bluew-500 rounded-full transform rotate-12"></div>
+            <div className="w-8 h-2 bg-blue-500 rounded-full transform rotate-12"></div>
           </motion.div>
           <motion.p
             className="text-gray-600 dark:text-gray-400 mt-6 max-w-2xl text-lg leading-relaxed"
             variants={itemVariants}
           >
-            Discover how our cybersecurity solutions have transformed businesses across industries.
-            Real stories from real customers who trust us with their digital security.
+            {t('customerStories.description')}
           </motion.p>
         </motion.div>
 
@@ -193,7 +195,7 @@ export default function CustomerStories() {
 
           <div className="text-right">
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              {currentStory + 1} of {customerStories.length}
+              {t('customerStories.pagination', { current: currentStory + 1, total: customerStories.length })}
             </p>
           </div>
         </motion.div>

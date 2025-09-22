@@ -26,11 +26,6 @@
     "learnMore": "En Savoir Plus",
     "contactUs": "Nous Contacter"
   },
-  "hero": {
-    "title": "Solutions de Sécurité de Confiance",
-    "subtitle": "Protégez vos actifs numériques contre les cybermenaces évolutives avec nos solutions de sécurité complètes",
-    "ctaButton": "Commencer"
-  },
   "services": {
     "title": "Nos Services",
     "subtitle": "Solutions de sécurité complètes pour votre entreprise"
@@ -38,5 +33,338 @@
   "meta": {
     "title": "PT. Sydeco - Solutions de Sécurité de Confiance",
     "description": "PT. Sydeco en tant que fournisseur de solutions de sécurité de confiance, nous proposons une large gamme de solutions de sécurité pour protéger vos actifs numériques contre les cybermenaces évolutives."
+  },
+  "hero": {
+    "slides": {
+      "securing": {
+        "title": "Sécuriser",
+        "subtitle": "Demain",
+        "tagline": "Solutions de Cybersécurité Avancées",
+        "description": "Services de sécurité informatique complets protégeant vos actifs numériques contre les cybermenaces évolutives.",
+        "features": "Surveillance des menaces 24/7 et protocoles de sécurité avancés",
+        "stepTitle": "Évaluation des Menaces"
+      },
+      "protecting": {
+        "title": "Protéger",
+        "subtitle": "Actifs",
+        "tagline": "Cadre de Sécurité d'Entreprise",
+        "description": "Infrastructure de sécurité robuste avec technologie de pointe et renseignement expert sur les menaces.",
+        "features": "Systèmes de défense multicouches pour une protection complète",
+        "stepTitle": "Mise en Œuvre de la Sécurité"
+      },
+      "defending": {
+        "title": "Défendre",
+        "subtitle": "Excellence",
+        "tagline": "Surveillance Continue de la Sécurité",
+        "description": "Détection des menaces en temps réel et réponse aux incidents pour assurer la sécurité de votre entreprise.",
+        "features": "Surveillance proactive et protocoles de réponse rapide aux incidents",
+        "stepTitle": "Réponse aux Menaces"
+      }
+    },
+    "cta": "Prendre contact",
+    "learnMore": "En Savoir Plus Sur Notre Processus",
+    "security": "Sécurité"
+  },
+  "servicesSection": {
+    "badge": "Nos Services",
+    "title": "Services de\nCybersécurité\nComplets",
+    "services": {
+      "networkSecurity": {
+        "title": "Sécurité Réseau",
+        "description": "Protection pare-feu avancée et surveillance réseau pour protéger votre infrastructure."
+      },
+      "dataEncryption": {
+        "title": "Chiffrement des Données",
+        "description": "Solutions de chiffrement de bout en bout protégeant les données sensibles sur toutes les plateformes."
+      },
+      "threatMonitoring": {
+        "title": "Surveillance des Menaces",
+        "description": "Centre d'opérations de sécurité 24/7 avec détection et réponse aux menaces en temps réel."
+      },
+      "incidentResponse": {
+        "title": "Réponse aux Incidents",
+        "description": "Réponse rapide aux incidents et analyse judiciaire pour minimiser les violations de sécurité."
+      },
+      "securityTraining": {
+        "title": "Formation en Sécurité",
+        "description": "Formation complète de sensibilisation à la cybersécurité pour votre équipe et vos employés."
+      }
+    }
+  },
+  "team": {
+    "badge": "À Propos de Nous",
+    "title": "Partenaire de cybersécurité de confiance depuis plus de {years} années d'excellence en sécurité",
+    "years": "15",
+    "description1": "Nous nous engageons dans la sécurité, l'innovation et la protection de vos actifs numériques.",
+    "description2": "Notre entreprise se spécialise dans la fourniture de solutions de cybersécurité complètes adaptées aux divers besoins des entreprises, des services financiers aux soins de santé.",
+    "stats": {
+      "uptime": {
+        "value": "99.9%",
+        "label": "Garantie de disponibilité sécurisée"
+      },
+      "monitoring": {
+        "value": "24/7",
+        "label": "Couverture de surveillance des menaces"
+      }
+    },
+    "qualityBadge": "Certifié ISO 27001",
+    "experienceBadge": "Années de Sécurité",
+    "securityExcellence": "Excellence en Sécurité",
+    "securityApproach": "Approche axée sur la sécurité dans toutes les opérations",
+    "members": {
+      "johnAnderson": {
+        "name": "John Anderson",
+        "role": "Architecte de Sécurité"
+      },
+      "sarahWilson": {
+        "name": "Sarah Wilson",
+        "role": "Gestionnaire SOC"
+      },
+      "michaelChen": {
+        "name": "Michael Chen",
+        "role": "Testeur de Pénétration"
+      },
+      "emmaRodriguez": {
+        "name": "Emma Rodriguez",
+        "role": "Responsable de Conformité"
+      }
+    }
+  },
+  "customerStories": {
+    "badge": "Témoignages",
+    "title": "Histoires",
+    "titleGray": "Clients",
+    "description": "Découvrez comment nos solutions de cybersécurité ont transformé les entreprises dans tous les secteurs. De vraies histoires de vrais clients qui nous font confiance pour leur sécurité numérique.",
+    "pagination": "{current} sur {total}",
+    "stories": {
+      "emilyDavis": {
+        "name": "Emily Davis",
+        "title": "RSSI chez",
+        "company": "FinSecure Bank",
+        "quote": "Les capacités avancées de détection des menaces et de réponse rapide de SyDeCo ont transformé notre posture de sécurité. Leur surveillance 24/7 nous donne la tranquillité d'esprit dans un paysage de menaces de plus en plus complexe.",
+        "industry": "Banque & Finance"
+      },
+      "johnSmith": {
+        "name": "John Smith",
+        "title": "Gestionnaire de Sécurité IT",
+        "company": "TechCorp Industries",
+        "quote": "Leur détection proactive des menaces et leur réponse rapide ont dépassé nos attentes en matière de sécurité. L'expertise de l'équipe est inégalée.",
+        "industry": "Technologie"
+      },
+      "janeDoe": {
+        "name": "Jane Doe",
+        "title": "Directrice de Conformité",
+        "company": "Healthcare Plus",
+        "quote": "Conformité de sécurité et réponse aux incidents exceptionnelles. Un vrai partenaire dans notre parcours de protection.",
+        "industry": "Soins de Santé"
+      },
+      "michaelChenCustomer": {
+        "name": "Michael Chen",
+        "title": "CTO",
+        "company": "RetailMax",
+        "quote": "Le cadre de sécurité complet qu'ils ont mis en place a considérablement réduit notre exposition aux risques tout en maintenant l'efficacité opérationnelle.",
+        "industry": "Commerce de Détail"
+      },
+      "sarahWilsonCustomer": {
+        "name": "Sarah Wilson",
+        "title": "Directrice de Sécurité",
+        "company": "Manufacturing Corp",
+        "quote": "Leurs solutions de cybersécurité industrielle ont été révolutionnaires pour nos opérations manufacturières. Je recommande vivement leurs services.",
+        "industry": "Fabrication"
+      }
+    }
+  },
+  "cta": {
+    "preTitle": "Sécurisez votre",
+    "preSubtitle": "infrastructure numérique aujourd'hui",
+    "title": "Prêt à Sécuriser\nVotre Entreprise?",
+    "description": "Contactez nos experts en cybersécurité pour discuter de vos besoins de sécurité et découvrir comment nous pouvons protéger vos actifs numériques.",
+    "button": "Prendre contact",
+    "stats": {
+      "monitoring": {
+        "value": "24/7",
+        "label": "Surveillance de Sécurité"
+      },
+      "certification": {
+        "value": "ISO",
+        "label": "27001 Certifié"
+      },
+      "detection": {
+        "value": "99%",
+        "label": "Taux de Détection des Menaces"
+      }
+    }
+  },
+  "newsletter": {
+    "title": "Sécuriser l'Avenir\nNumérique de Demain",
+    "subscribeTitle": "Abonnez-vous à\nnotre newsletter",
+    "emailPlaceholder": "Entrez votre email",
+    "backgroundText": "CYBERSEC",
+    "tagline": "Excellence en Sécurité Depuis 2013"
+  },
+  "aboutPage": {
+    "hero": {
+      "badge": "À Propos de PT. Sydeco",
+      "title": "Partenaire de Cybersécurité de Confiance\nDepuis 2013",
+      "description": "Nous nous consacrons à protéger les entreprises contre les cybermenaces évolutives grâce à des solutions de sécurité complètes, des conseils d'experts et une technologie de pointe."
+    },
+    "mission": {
+      "badge": "Notre Objectif",
+      "title": "Mission & Vision",
+      "missionTitle": "Notre Mission",
+      "missionContent": "Fournir des solutions de cybersécurité innovantes et robustes qui protègent les organisations contre les menaces numériques évolutives, garantissant l'intégrité des données, la confidentialité et la tranquillité d'esprit.",
+      "visionTitle": "Notre Vision",
+      "visionContent": "Être un leader mondial en cybersécurité, permettant aux entreprises de prospérer dans un écosystème numérique sécurisé tout en favorisant la confiance et la résilience à l'ère numérique.",
+      "achievementsTitle": "Nos Réalisations",
+      "achievementsDescription": "Historique prouvé d'excellence en solutions de cybersécurité et satisfaction client"
+    },
+    "timeline": {
+      "badge": "Notre Parcours",
+      "title": "12 Années d'Excellence en Sécurité"
+    },
+    "board": {
+      "badge": "Conseil d'Administration",
+      "title": "Direction & Gouvernance",
+      "description": "Notre Conseil d'Administration se compose de dirigeants expérimentés et d'experts de l'industrie qui fournissent des conseils stratégiques et une gouvernance pour assurer la croissance continue et le succès de PT. Sydeco."
+    },
+    "values": {
+      "badge": "Nos Valeurs",
+      "title": "Ce Qui Nous Fait Avancer",
+      "securityFirst": {
+        "title": "Sécurité d'Abord",
+        "description": "Nous priorisons la sécurité dans chaque solution que nous livrons, garantissant le plus haut niveau de protection pour nos clients."
+      },
+      "excellence": {
+        "title": "Excellence",
+        "description": "Nous visons l'excellence dans tous nos services, améliorant continuellement nos capacités et notre expertise."
+      },
+      "clientFocus": {
+        "title": "Focus Client",
+        "description": "Le succès de nos clients est notre succès. Nous construisons des partenariats à long terme basés sur la confiance et les résultats."
+      },
+      "integrity": {
+        "title": "Intégrité",
+        "description": "Nous menons nos affaires avec les plus hauts standards éthiques et la transparence dans toutes nos interactions."
+      }
+    }
+  },
+  "servicesPage": {
+    "hero": {
+      "badge": "Nos Services",
+      "title": "Solutions de\nCybersécurité Complètes",
+      "description": "Protégez votre entreprise avec notre suite complète de services de cybersécurité conçus pour défendre contre les menaces évolutives et assurer la continuité d'activité."
+    },
+    "mainServices": {
+      "title": "Services de Sécurité Principaux",
+      "description": "Nos services de cybersécurité phares fournissent une protection complète pour votre infrastructure numérique.",
+      "keyFeatures": "Caractéristiques Principales:",
+      "learnMore": "En Savoir Plus"
+    },
+    "additionalServices": {
+      "badge": "Services Additionnels",
+      "title": "Solutions de Sécurité Spécialisées"
+    },
+    "process": {
+      "badge": "Notre Processus",
+      "title": "Comment Nous Sécurisons Votre Entreprise",
+      "description": "Notre méthodologie éprouvée garantit une implémentation de sécurité complète adaptée aux besoins spécifiques de votre entreprise."
+    },
+    "cta": {
+      "title": "Prêt à Sécuriser Votre Entreprise?",
+      "description": "Contactez nos experts en cybersécurité pour discuter de vos besoins de sécurité et découvrir comment nous pouvons protéger vos actifs numériques.",
+      "freeAssessment": "Obtenir une Évaluation de Sécurité Gratuite",
+      "contactSales": "Contacter l'Équipe de Vente",
+      "stats": {
+        "monitoring": {
+          "value": "24/7",
+          "label": "Surveillance de Sécurité"
+        },
+        "uptime": {
+          "value": "99.9%",
+          "label": "Garantie de Disponibilité"
+        },
+        "clients": {
+          "value": "500+",
+          "label": "Clients Protégés"
+        }
+      }
+    }
+  },
+  "productsPage": {
+    "hero": {
+      "badge": "Nos Produits",
+      "title": "Produits de\nCybersécurité Avancés",
+      "description": "Découvrez notre suite complète de produits de cybersécurité conçus pour protéger votre entreprise contre les menaces évolutives avec une technologie de pointe et des solutions innovantes."
+    },
+    "featured": {
+      "title": "Produits Vedettes",
+      "description": "Nos solutions de cybersécurité les plus populaires et puissantes, approuvées par les entreprises du monde entier.",
+      "keyFeatures": "Caractéristiques Principales:",
+      "viewDetails": "Voir les Détails"
+    },
+    "cta": {
+      "title": "Prêt à Protéger Votre Entreprise?",
+      "description": "Contactez nos experts pour trouver les produits de cybersécurité parfaits pour les besoins uniques de votre organisation.",
+      "requestDemo": "Demander une Démo",
+      "downloadCatalog": "Télécharger le Catalogue",
+      "stats": {
+        "products": {
+          "value": "50+",
+          "label": "Produits de Sécurité"
+        },
+        "deployments": {
+          "value": "10K+",
+          "label": "Déploiements Actifs"
+        },
+        "satisfaction": {
+          "value": "99.9%",
+          "label": "Satisfaction Client"
+        }
+      }
+    }
+  },
+  "productDetail": {
+    "breadcrumb": {
+      "home": "Accueil",
+      "products": "Produits"
+    },
+    "hero": {
+      "getStarted": "Commencer",
+      "viewDemo": "Voir la Démo",
+      "reviewsLabel": "avis"
+    },
+    "features": {
+      "title": "Caractéristiques Principales",
+      "description": "Découvrez ce qui fait de {productName} la solution parfaite pour vos besoins de cybersécurité."
+    },
+    "about": {
+      "title": "À Propos de {productName}",
+      "industryLeading": "Leader de l'Industrie",
+      "trustedByOrgs": "Approuvé par plus de 10 000+ organisations dans le monde pour des opérations de sécurité critiques."
+    },
+    "specifications": {
+      "title": "Spécifications Techniques",
+      "description": "Informations techniques détaillées sur les capacités et exigences de {productName}."
+    },
+    "benefits": {
+      "title": "Avantages Business",
+      "description": "Voyez comment {productName} peut transformer vos opérations business et votre posture de sécurité."
+    },
+    "cta": {
+      "title": "Prêt à Commencer?",
+      "description": "Rejoignez des milliers d'organisations qui font confiance à {productName} pour protéger leurs actifs critiques.",
+      "startTrial": "Commencer l'Essai Gratuit",
+      "downloadDatasheet": "Télécharger la Fiche Technique",
+      "needHelp": "Besoin d'aide pour choisir le bon plan?",
+      "contactExperts": "Contactez nos experts",
+      "consultation": "pour une consultation personnalisée."
+    }
+  },
+  "breadcrumb": {
+    "home": "Accueil",
+    "about": "À Propos",
+    "services": "Services",
+    "products": "Produits",
+    "blog": "Blog"
   }
 }

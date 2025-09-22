@@ -25,6 +25,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
     subsets: ["latin"],
@@ -32,6 +33,7 @@ const poppins = Poppins({
 });
 
 export default function ProductDetailPage() {
+    const t = useTranslations();
     const params = useParams();
     const slug = params.slug as string;
     const product = getProductBySlug(slug);
@@ -93,11 +95,11 @@ export default function ProductDetailPage() {
                     <nav className="flex items-center space-x-2 text-sm">
                         <Link href="/" className="flex items-center text-gray-500 hover:text-blue-500 transition-colors">
                             <Home className="h-4 w-4 mr-1" />
-                            Home
+                            {t('productDetail.breadcrumb.home')}
                         </Link>
                         <ChevronRight className="h-4 w-4 text-gray-400" />
                         <Link href="/products" className="text-gray-500 hover:text-blue-500 transition-colors">
-                            Products
+                            {t('productDetail.breadcrumb.products')}
                         </Link>
                         <ChevronRight className="h-4 w-4 text-gray-400" />
                         <span className="text-gray-900 dark:text-white font-medium">{product.name}</span>
@@ -158,7 +160,7 @@ export default function ProductDetailPage() {
                                 </div>
                                 <div className="flex items-center space-x-2 text-gray-500">
                                     <Users className="h-4 w-4" />
-                                    <span>{product.reviews.toLocaleString()} reviews</span>
+                                    <span>{product.reviews.toLocaleString()} {t('productDetail.hero.reviewsLabel')}</span>
                                 </div>
                             </motion.div>
 
@@ -173,7 +175,7 @@ export default function ProductDetailPage() {
                                         whileTap={{ scale: 0.95 }}
                                     >
                                         <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
-                                            Get Started
+                                            {t('productDetail.hero.getStarted')}
                                             <Zap className="ml-2 h-5 w-5" />
                                         </Button>
                                     </motion.div>
@@ -183,7 +185,7 @@ export default function ProductDetailPage() {
                                     >
                                         <Button variant="outline" size="lg">
                                             <Play className="mr-2 h-4 w-4" />
-                                            View Demo
+                                            {t('productDetail.hero.viewDemo')}
                                         </Button>
                                     </motion.div>
                                 </div>
@@ -224,13 +226,13 @@ export default function ProductDetailPage() {
                             className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
                             variants={itemVariants}
                         >
-                            Key Features
+                            {t('productDetail.features.title')}
                         </motion.h2>
                         <motion.p
                             className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
                             variants={itemVariants}
                         >
-                            Discover what makes {product.name} the perfect solution for your cybersecurity needs.
+                            {t('productDetail.features.description', { productName: product.name })}
                         </motion.p>
                     </motion.div>
 
@@ -264,7 +266,7 @@ export default function ProductDetailPage() {
                             transition={{ duration: 0.6 }}
                         >
                             <h2 className={`${poppins.className} text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
-                                About {product.name}
+                                {t('productDetail.about.title', { productName: product.name })}
                             </h2>
                             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                                 {product.longDescription}
@@ -279,11 +281,11 @@ export default function ProductDetailPage() {
                                 <div className="flex items-center space-x-4 mb-6">
                                     <Award className="h-8 w-8 text-blue-500" />
                                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                                        Industry Leading
+                                        {t('productDetail.about.industryLeading')}
                                     </h3>
                                 </div>
                                 <p className="text-gray-600 dark:text-gray-300">
-                                    Trusted by over 10,000+ organizations worldwide for mission-critical security operations.
+                                    {t('productDetail.about.trustedByOrgs')}
                                 </p>
                             </div>
                         </motion.div>
@@ -305,13 +307,13 @@ export default function ProductDetailPage() {
                             className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
                             variants={itemVariants}
                         >
-                            Technical Specifications
+                            {t('productDetail.specifications.title')}
                         </motion.h2>
                         <motion.p
                             className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
                             variants={itemVariants}
                         >
-                            Detailed technical information about {product.name} capabilities and requirements.
+                            {t('productDetail.specifications.description', { productName: product.name })}
                         </motion.p>
                     </motion.div>
 
@@ -350,13 +352,13 @@ export default function ProductDetailPage() {
                             className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
                             variants={itemVariants}
                         >
-                            Business Benefits
+                            {t('productDetail.benefits.title')}
                         </motion.h2>
                         <motion.p
                             className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
                             variants={itemVariants}
                         >
-                            See how {product.name} can transform your business operations and security posture.
+                            {t('productDetail.benefits.description', { productName: product.name })}
                         </motion.p>
                     </motion.div>
 
@@ -396,14 +398,14 @@ export default function ProductDetailPage() {
                             className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
                             variants={itemVariants}
                         >
-                            Ready to Get Started?
+                            {t('productDetail.cta.title')}
                         </motion.h2>
 
                         <motion.p
                             className="text-xl text-blue-100 mb-8 leading-relaxed"
                             variants={itemVariants}
                         >
-                            Join thousands of organizations who trust {product.name} to protect their critical assets.
+                            {t('productDetail.cta.description', { productName: product.name })}
                         </motion.p>
 
                         <motion.div
@@ -415,7 +417,7 @@ export default function ProductDetailPage() {
                                 whileTap={{ scale: 0.95 }}
                             >
                                 <Button size="lg" className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
-                                    Start Free Trial
+                                    {t('productDetail.cta.startTrial')}
                                     <Zap className="ml-2 h-5 w-5" />
                                 </Button>
                             </motion.div>
@@ -428,7 +430,7 @@ export default function ProductDetailPage() {
                                     size="lg"
                                     className="border-white text-white hover:bg-white hover:text-blue-500 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
                                 >
-                                    Download Datasheet
+                                    {t('productDetail.cta.downloadDatasheet')}
                                     <Download className="ml-2 h-5 w-5" />
                                 </Button>
                             </motion.div>
@@ -439,7 +441,7 @@ export default function ProductDetailPage() {
                             variants={itemVariants}
                         >
                             <p className="text-blue-100 text-sm">
-                                Need help choosing the right plan? <span className="text-white font-semibold">Contact our experts</span> for a personalized consultation.
+                                {t('productDetail.cta.needHelp')} <span className="text-white font-semibold">{t('productDetail.cta.contactExperts')}</span> {t('productDetail.cta.consultation')}
                             </p>
                         </motion.div>
                     </div>

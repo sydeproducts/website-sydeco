@@ -8,54 +8,57 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const heroSlides = [
-  {
-    id: 1,
-    title: "Securing",
-    subtitle: "Tomorrow",
-    tagline: "Advanced Cybersecurity Solutions",
-    description: "Comprehensive IT security services protecting your digital assets from evolving cyber threats.",
-    image: "/securing-tomorrow.png",
-    features: "24/7 threat monitoring and advanced security protocols",
-    currentStep: "01",
-    stepTitle: "Threat Assessment",
-    totalSteps: "04"
-  },
-  {
-    id: 2,
-    title: "Protecting",
-    subtitle: "Assets",
-    tagline: "Enterprise Security Framework",
-    description: "Robust security infrastructure with cutting-edge technology and expert threat intelligence.",
-    image: "/protecting-assets.png",
-    features: "Multi-layered defense systems for complete protection",
-    currentStep: "02",
-    stepTitle: "Security Implementation",
-    totalSteps: "04"
-  },
-  {
-    id: 3,
-    title: "Defending",
-    subtitle: "Excellence",
-    tagline: "Continuous Security Monitoring",
-    description: "Real-time threat detection and incident response ensuring your business stays secure.",
-    image: "/defending-excellence.png",
-    features: "Proactive monitoring and rapid incident response protocols",
-    currentStep: "03",
-    stepTitle: "Threat Response",
-    totalSteps: "04"
-  }
-];
 
 export default function Hero() {
+  const t = useTranslations();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  const heroSlides = [
+    {
+      id: 1,
+      title: t('hero.slides.securing.title'),
+      subtitle: t('hero.slides.securing.subtitle'),
+      tagline: t('hero.slides.securing.tagline'),
+      description: t('hero.slides.securing.description'),
+      image: "/securing-tomorrow.png",
+      features: t('hero.slides.securing.features'),
+      currentStep: "01",
+      stepTitle: t('hero.slides.securing.stepTitle'),
+      totalSteps: "04"
+    },
+    {
+      id: 2,
+      title: t('hero.slides.protecting.title'),
+      subtitle: t('hero.slides.protecting.subtitle'),
+      tagline: t('hero.slides.protecting.tagline'),
+      description: t('hero.slides.protecting.description'),
+      image: "/protecting-assets.png",
+      features: t('hero.slides.protecting.features'),
+      currentStep: "02",
+      stepTitle: t('hero.slides.protecting.stepTitle'),
+      totalSteps: "04"
+    },
+    {
+      id: 3,
+      title: t('hero.slides.defending.title'),
+      subtitle: t('hero.slides.defending.subtitle'),
+      tagline: t('hero.slides.defending.tagline'),
+      description: t('hero.slides.defending.description'),
+      image: "/defending-excellence.png",
+      features: t('hero.slides.defending.features'),
+      currentStep: "03",
+      stepTitle: t('hero.slides.defending.stepTitle'),
+      totalSteps: "04"
+    }
+  ];
 
   // Auto-play carousel
   useEffect(() => {
@@ -127,7 +130,7 @@ export default function Hero() {
             {/* Badge */}
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit">
-                <span className="text-blue-500 font-semibold">Security</span>
+                <span className="text-blue-500 font-semibold">{t('hero.security')}</span>
               </Badge>
             </motion.div>
 
@@ -178,7 +181,7 @@ export default function Hero() {
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
                 >
-                  Get in touch
+                  {t('hero.cta')}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </motion.div>
@@ -303,7 +306,7 @@ export default function Hero() {
               variant="outline"
               className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border-gray-200 dark:border-gray-700 hover:bg-white/80 dark:hover:bg-gray-800/80 transition-all duration-300"
             >
-              Learn More About Our Process
+              {t('hero.learnMore')}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </motion.div>

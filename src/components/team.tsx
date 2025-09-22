@@ -5,59 +5,62 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const teamMembers = [
-  {
-    id: 1,
-    name: "John Anderson",
-    role: "Security Architect",
-    image: "/api/placeholder/80/80",
-  },
-  {
-    id: 2,
-    name: "Sarah Wilson",
-    role: "SOC Manager",
-    image: "/api/placeholder/80/80",
-  },
-  {
-    id: 3,
-    name: "Michael Chen",
-    role: "Penetration Tester",
-    image: "/api/placeholder/80/80",
-  },
-  {
-    id: 4,
-    name: "Emma Rodriguez",
-    role: "Compliance Officer",
-    image: "/api/placeholder/80/80",
-  },
-];
-
-const statistics = [
-  {
-    value: "99.9%",
-    label: "Security uptime guarantee",
-    color: "text-orange-500",
-  },
-  {
-    value: "24/7",
-    label: "Threat monitoring coverage",
-    color: "text-blue-600",
-  },
-];
 
 export default function Team() {
+  const t = useTranslations();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"]
   });
+
+  const teamMembers = [
+    {
+      id: 1,
+      name: t('team.members.johnAnderson.name'),
+      role: t('team.members.johnAnderson.role'),
+      image: "/api/placeholder/80/80",
+    },
+    {
+      id: 2,
+      name: t('team.members.sarahWilson.name'),
+      role: t('team.members.sarahWilson.role'),
+      image: "/api/placeholder/80/80",
+    },
+    {
+      id: 3,
+      name: t('team.members.michaelChen.name'),
+      role: t('team.members.michaelChen.role'),
+      image: "/api/placeholder/80/80",
+    },
+    {
+      id: 4,
+      name: t('team.members.emmaRodriguez.name'),
+      role: t('team.members.emmaRodriguez.role'),
+      image: "/api/placeholder/80/80",
+    },
+  ];
+
+  const statistics = [
+    {
+      value: t('team.stats.uptime.value'),
+      label: t('team.stats.uptime.label'),
+      color: "text-orange-500",
+    },
+    {
+      value: t('team.stats.monitoring.value'),
+      label: t('team.stats.monitoring.label'),
+      color: "text-blue-600",
+    },
+  ];
 
   const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
@@ -127,7 +130,7 @@ export default function Team() {
         <motion.div className="text-center mb-16" variants={itemVariants}>
           <motion.div variants={itemVariants}>
             <Badge variant="secondary" className="w-fit mb-6">
-              <span className="text-orange-500 font-semibold">About Us</span>
+              <span className="text-orange-500 font-semibold">{t('team.badge')}</span>
             </Badge>
           </motion.div>
           
@@ -142,7 +145,7 @@ export default function Team() {
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
             >
-              15 years
+              {t('team.years')} years
             </motion.span>
             <br />
             <span className="text-gray-400 dark:text-gray-500">of security excellence</span>
@@ -203,11 +206,11 @@ export default function Team() {
             {/* Description */}
             <div className="space-y-6">
               <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                We&apos;re committed to security, innovation, and protecting your digital assets.
+                {t('team.description1')}
               </p>
               
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                Our company specializes in delivering comprehensive cybersecurity solutions tailored to meet the diverse needs of enterprises, from financial services to healthcare.
+                {t('team.description2')}
               </p>
 
               {/* Statistics */}
@@ -288,10 +291,10 @@ export default function Team() {
                     
                     <div className="space-y-2">
                       <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                        Security Excellence
+                          {t('team.securityExcellence')}
                       </p>
                       <p className="text-xs text-gray-600 dark:text-gray-400">
-                        Security-first approach in all operations
+                          {t('team.securityApproach')}
                       </p>
                     </div>
                   </div>
@@ -312,7 +315,7 @@ export default function Team() {
                         transition={{ duration: 2, repeat: Infinity }}
                       ></motion.div>
                     <span className="text-xs font-semibold text-gray-900 dark:text-white">
-                      ISO 27001 Certified
+                        {t('team.qualityBadge')}
                     </span>
                   </div>
                   </motion.div>
@@ -332,9 +335,9 @@ export default function Team() {
                         animate={isInView ? { scale: 1 } : { scale: 0 }}
                         transition={{ delay: 1.2, duration: 0.8, ease: [0.68, -0.55, 0.265, 1.55] }}
                       >
-                        15+
+                        {t('team.years')}+
                       </motion.div>
-                    <div className="text-xs text-orange-100">Years Security</div>
+                      <div className="text-xs text-orange-100">{t('team.experienceBadge')}</div>
                   </div>
                   </motion.div>
               </div>

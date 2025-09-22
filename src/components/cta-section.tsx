@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,6 +13,7 @@ const poppins = Poppins({
 });
 
 export default function CTASection() {
+  const t = useTranslations();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -72,29 +74,32 @@ export default function CTASection() {
                 className="text-blue-500 font-semibold text-lg"
                 variants={itemVariants}
               >
-                Secure your digital
+                {t('cta.preTitle')}
               </motion.p>
               <motion.p
                 className="text-gray-600 dark:text-gray-400 text-lg"
                 variants={itemVariants}
               >
-                infrastructure today
+                {t('cta.preSubtitle')}
               </motion.p>
               
               <motion.h2
                 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight`}
                 variants={itemVariants}
               >
-                Ready To Secure
-                <br />
-                Your Business?
+                {t('cta.title').split('\n').map((line, index) => (
+                  <span key={index}>
+                    {line}
+                    {index < t('cta.title').split('\n').length - 1 && <br />}
+                  </span>
+                ))}
               </motion.h2>
               
               <motion.p
                 className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-md"
                 variants={itemVariants}
               >
-                Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.
+                {t('cta.description')}
               </motion.p>
             </motion.div>
 
@@ -107,7 +112,7 @@ export default function CTASection() {
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
                 >
-                  Get in touch
+                  {t('cta.button')}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </motion.div>
@@ -190,9 +195,9 @@ export default function CTASection() {
           variants={containerVariants}
         >
           {[
-            { value: "24/7", label: "Security Monitoring", color: "text-blue-500" },
-            { value: "ISO", label: "27001 Certified", color: "text-blue-600" },
-            { value: "99%", label: "Threat Detection Rate", color: "text-green-500" }
+            { value: t('cta.stats.monitoring.value'), label: t('cta.stats.monitoring.label'), color: "text-blue-500" },
+            { value: t('cta.stats.certification.value'), label: t('cta.stats.certification.label'), color: "text-blue-600" },
+            { value: t('cta.stats.detection.value'), label: t('cta.stats.detection.label'), color: "text-green-500" }
           ].map((stat, index) => (
             <motion.div
               key={index}

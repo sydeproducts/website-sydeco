@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -162,6 +163,7 @@ const processSteps = [
 ];
 
 export default function ServicesPage() {
+  const t = useTranslations();
   const heroRef = useRef(null);
   const mainServicesRef = useRef(null);
   const additionalRef = useRef(null);
@@ -225,7 +227,7 @@ export default function ServicesPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">Our Services</span>
+                <span className="text-blue-500 font-semibold">{t('servicesPage.hero.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -233,23 +235,30 @@ export default function ServicesPage() {
               className={`${poppins.className} text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
               variants={itemVariants}
             >
-              Comprehensive
-              <br />
-              <motion.span
-                className="text-blue-500"
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.02, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-              >
-                Cybersecurity Solutions
-              </motion.span>
+              {t('servicesPage.hero.title').split('\n').map((line, index) => (
+                <span key={index}>
+                  {index === 1 ? (
+                    <motion.span
+                      className="text-blue-500"
+                      initial={{ scale: 1 }}
+                      animate={{ scale: [1, 1.02, 1] }}
+                      transition={{ duration: 3, repeat: Infinity }}
+                    >
+                      {line}
+                    </motion.span>
+                  ) : (
+                    line
+                  )}
+                  {index < t('servicesPage.hero.title').split('\n').length - 1 && <br />}
+                </span>
+              ))}
             </motion.h1>
             
             <motion.p
               className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Protect your business with our comprehensive suite of cybersecurity services designed to defend against evolving threats and ensure business continuity.
+              {t('servicesPage.hero.description')}
             </motion.p>
           </div>
         </div>
@@ -269,13 +278,13 @@ export default function ServicesPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Core Security Services
+              {t('servicesPage.mainServices.title')}
             </motion.h2>
             <motion.p
               className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Our flagship cybersecurity services provide comprehensive protection for your digital infrastructure.
+              {t('servicesPage.mainServices.description')}
             </motion.p>
           </motion.div>
 
@@ -312,7 +321,7 @@ export default function ServicesPage() {
                     </div>
 
                     <div className="space-y-4 mb-6">
-                      <h4 className="font-semibold text-gray-900 dark:text-white">Key Features:</h4>
+                      <h4 className="font-semibold text-gray-900 dark:text-white">{t('servicesPage.mainServices.keyFeatures')}</h4>
                       <ul className="space-y-2">
                         {service.features.map((feature, featureIndex) => (
                           <motion.li
@@ -335,7 +344,7 @@ export default function ServicesPage() {
                         whileTap={{ scale: 0.95 }}
                       >
                         <Button className="bg-blue-500 hover:bg-blue-600 text-white">
-                          Learn More
+                          {t('servicesPage.mainServices.learnMore')}
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       </motion.div>
@@ -360,7 +369,7 @@ export default function ServicesPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6 bg-blue-500/20 border-blue-500/30">
-                <span className="text-blue-400 font-semibold">Additional Services</span>
+                <span className="text-blue-400 font-semibold">{t('servicesPage.additionalServices.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -368,7 +377,7 @@ export default function ServicesPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
               variants={itemVariants}
             >
-              Specialized Security Solutions
+              {t('servicesPage.additionalServices.title')}
             </motion.h2>
           </motion.div>
 
@@ -419,7 +428,7 @@ export default function ServicesPage() {
           <motion.div className="text-center mb-16" variants={itemVariants}>
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">Our Process</span>
+                <span className="text-blue-500 font-semibold">{t('servicesPage.process.badge')}</span>
               </Badge>
             </motion.div>
             
@@ -427,14 +436,14 @@ export default function ServicesPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              How We Secure Your Business
+              {t('servicesPage.process.title')}
             </motion.h2>
             
             <motion.p
               className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              Our proven methodology ensures comprehensive security implementation tailored to your specific business needs.
+              {t('servicesPage.process.description')}
             </motion.p>
           </motion.div>
 
@@ -485,14 +494,14 @@ export default function ServicesPage() {
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
-              Ready to Secure Your Business?
+              {t('servicesPage.cta.title')}
             </motion.h2>
             
             <motion.p
               className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed"
               variants={itemVariants}
             >
-              Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.
+              {t('servicesPage.cta.description')}
             </motion.p>
 
             <motion.div
@@ -504,7 +513,7 @@ export default function ServicesPage() {
                 whileTap={{ scale: 0.95 }}
               >
                 <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
-                  Get Free Security Assessment
+                  {t('servicesPage.cta.freeAssessment')}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>
@@ -517,7 +526,7 @@ export default function ServicesPage() {
                   size="lg"
                   className="border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
                 >
-                  Contact Sales Team
+                  {t('servicesPage.cta.contactSales')}
                 </Button>
               </motion.div>
             </motion.div>
@@ -527,9 +536,9 @@ export default function ServicesPage() {
               variants={containerVariants}
             >
               {[
-                { value: "24/7", label: "Security Monitoring", color: "text-blue-500" },
-                { value: "99.9%", label: "Uptime Guarantee", color: "text-blue-600" },
-                { value: "500+", label: "Protected Clients", color: "text-green-500" }
+                { value: t('servicesPage.cta.stats.monitoring.value'), label: t('servicesPage.cta.stats.monitoring.label'), color: "text-blue-500" },
+                { value: t('servicesPage.cta.stats.uptime.value'), label: t('servicesPage.cta.stats.uptime.label'), color: "text-blue-600" },
+                { value: t('servicesPage.cta.stats.clients.value'), label: t('servicesPage.cta.stats.clients.label'), color: "text-green-500" }
               ].map((stat, index) => (
                 <motion.div
                   key={index}

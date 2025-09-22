@@ -15,51 +15,54 @@ import {
 import { useState, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from 'next-intl';
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const services = [
-  {
-    id: 1,
-    title: "Network Security",
-    description: "Advanced firewall protection and network monitoring to safeguard your infrastructure.",
-    icon: Shield,
-  },
-  {
-    id: 2,
-    title: "Data Encryption",
-    description: "End-to-end encryption solutions protecting sensitive data across all platforms.",
-    icon: Lock,
-  },
-  {
-    id: 3,
-    title: "Threat Monitoring",
-    description: "24/7 security operations center with real-time threat detection and response.",
-    icon: Eye,
-  },
-  {
-    id: 4,
-    title: "Incident Response",
-    description: "Rapid incident response and forensic analysis to minimize security breaches.",
-    icon: AlertTriangle,
-  },
-  {
-    id: 5,
-    title: "Security Training",
-    description: "Comprehensive cybersecurity awareness training for your team and employees.",
-    icon: Users,
-  },
-];
 
 export default function Services() {
+  const t = useTranslations();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const services = [
+    {
+      id: 1,
+      title: t('servicesSection.services.networkSecurity.title'),
+      description: t('servicesSection.services.networkSecurity.description'),
+      icon: Shield,
+    },
+    {
+      id: 2,
+      title: t('servicesSection.services.dataEncryption.title'),
+      description: t('servicesSection.services.dataEncryption.description'),
+      icon: Lock,
+    },
+    {
+      id: 3,
+      title: t('servicesSection.services.threatMonitoring.title'),
+      description: t('servicesSection.services.threatMonitoring.description'),
+      icon: Eye,
+    },
+    {
+      id: 4,
+      title: t('servicesSection.services.incidentResponse.title'),
+      description: t('servicesSection.services.incidentResponse.description'),
+      icon: AlertTriangle,
+    },
+    {
+      id: 5,
+      title: t('servicesSection.services.securityTraining.title'),
+      description: t('servicesSection.services.securityTraining.description'),
+      icon: Users,
+    },
+  ];
   
   useEffect(() => {
     const checkScreenSize = () => {
@@ -181,7 +184,7 @@ export default function Services() {
         <motion.div className="mb-16" variants={itemVariants}>
           <motion.div variants={itemVariants}>
             <Badge variant="secondary" className="w-fit mb-6 bg-blue-500/20 border-blue-500/30">
-              <span className="text-blue-400 font-semibold">Our Services</span>
+              <span className="text-blue-400 font-semibold">{t('servicesSection.badge')}</span>
             </Badge>
           </motion.div>
           
@@ -189,11 +192,12 @@ export default function Services() {
             className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight max-w-2xl`}
             variants={itemVariants}
           >
-            Comprehensive
-            <br />
-            Cybersecurity
-            <br />
-            Services
+            {t('servicesSection.title').split('\n').map((line, index) => (
+              <span key={index}>
+                {line}
+                {index < t('servicesSection.title').split('\n').length - 1 && <br />}
+              </span>
+            ))}
           </motion.h2>
         </motion.div>
 
