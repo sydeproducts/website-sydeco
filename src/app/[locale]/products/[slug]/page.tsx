@@ -256,6 +256,94 @@ export default function ProductDetailPage() {
                 </div>
             </motion.section>
 
+            {/* Bundle Details Section - Only show for bundle products */}
+            {product.bundledProducts && (
+                <motion.section
+                    className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700"
+                    initial="hidden"
+                    animate={featuresInView ? "visible" : "hidden"}
+                    variants={containerVariants}
+                >
+                    <div className="container mx-auto px-8 lg:px-16 xl:px-24">
+                        <motion.div className="text-center mb-16" variants={itemVariants}>
+                            <motion.h2
+                                className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
+                                variants={itemVariants}
+                            >
+                                Bundle Details
+                            </motion.h2>
+                            <motion.p
+                                className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+                                variants={itemVariants}
+                            >
+                                This comprehensive security suite includes {product.bundledProducts.length} powerful products, each designed to protect different aspects of your digital infrastructure.
+                            </motion.p>
+                        </motion.div>
+
+                        <div className="grid lg:grid-cols-2 gap-8">
+                            {product.bundledProducts.map((bundledProduct, index) => (
+                                <motion.div
+                                    key={index}
+                                    variants={cardVariants}
+                                    whileHover={{ scale: 1.02, y: -5 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <Card className="p-8 hover:shadow-xl transition-all duration-300 h-full">
+                                        {/* Header */}
+                                        <div className="flex items-center justify-between mb-6">
+                                            <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                                                {bundledProduct.name}
+                                            </h3>
+                                        </div>
+
+                                        {/* Description */}
+                                        <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                            {bundledProduct.description}
+                                        </p>
+
+                                        {/* Key Features */}
+                                        <div className="mb-6">
+                                            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Key Features:</h4>
+                                            <div className="grid grid-cols-1 gap-2">
+                                                {bundledProduct.keyFeatures.slice(0, 4).map((feature, featureIndex) => (
+                                                    <div key={featureIndex} className="flex items-center space-x-2">
+                                                        <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                                                        <span className="text-sm text-gray-600 dark:text-gray-400">{feature}</span>
+                                                    </div>
+                                                ))}
+                                                {bundledProduct.keyFeatures.length > 4 && (
+                                                    <div className="text-sm text-blue-600 dark:text-blue-400 font-medium">
+                                                        +{bundledProduct.keyFeatures.length - 4} more features
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* Specifications */}
+                                        <div className="space-y-2">
+                                            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Specifications:</h4>
+                                            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                                                {Object.entries(bundledProduct.specifications).slice(0, 3).map(([key, value], specIndex) => (
+                                                    <div key={specIndex} className="flex justify-between items-center py-1">
+                                                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{key}</span>
+                                                        <span className="text-sm text-gray-600 dark:text-gray-400">{value}</span>
+                                                    </div>
+                                                ))}
+                                                {Object.entries(bundledProduct.specifications).length > 3 && (
+                                                    <div className="text-sm text-blue-600 dark:text-blue-400 font-medium pt-2">
+                                                        View all specifications →
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </Card>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </motion.section>
+            )}
+
             {/* Product Description */}
             <motion.section className="py-20 bg-gray-50 dark:bg-gray-800">
                 <div className="container mx-auto px-8 lg:px-16 xl:px-24">

@@ -146,7 +146,7 @@ export default function ProductsPage() {
             </motion.p>
           </motion.div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {featuredProducts.map((product, index) => {
               return (
                 <motion.div

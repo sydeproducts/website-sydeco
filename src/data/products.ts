@@ -1,5 +1,13 @@
 import { Shield, Lock, Eye, LucideIcon } from "lucide-react";
 
+export interface BundledProduct {
+  name: string;
+  description: string;
+  keyFeatures: string[];
+  specifications: { [key: string]: string };
+  individualPrice: string;
+}
+
 export interface Product {
   id: number;
   slug: string;
@@ -19,6 +27,7 @@ export interface Product {
   gallery: string[];
   downloadUrl?: string;
   demoUrl?: string;
+  bundledProducts?: BundledProduct[];
 }
 
 export const featuredProducts: Product[] = [
@@ -175,6 +184,158 @@ export const featuredProducts: Product[] = [
     ],
     downloadUrl: "#",
     demoUrl: "#"
+  },
+  {
+    id: 4,
+    slug: "all-in-one",
+    name: "All In One",
+    category: "Security Suite Bundle",
+    description: "Complete cybersecurity solution bundle including Archangel 2.0 MiniFW-AI_Sectors, Sydecloud, SP One, and SST for comprehensive enterprise protection.",
+    longDescription: "The All In One bundle provides the ultimate cybersecurity solution by combining our most powerful products: Archangel firewall protection, Sydecloud secure storage, SP One system protection, and SST (Secure System of Transmission) for complete data transmission security. This comprehensive suite offers enterprise-grade protection across all critical security domains, ensuring your organization has layered defense against modern cyber threats.",
+    price: "$799/month",
+    rating: 5.0,
+    reviews: 450,
+    features: [
+      "Complete Firewall Protection (Archangel 2.0 MiniFW-AI_Sectors)",
+      "Secure Cloud Storage (Sydecloud)",
+      "System Protection (SP One)",
+      "Secure Transmission (SST)",
+      "AI-Powered Threat Detection",
+      "End-to-End Encryption",
+      "Real-time Monitoring",
+      "24/7 Security Operations Center",
+      "Automated Backup Systems",
+      "Compliance Management",
+      "Intrusion Prevention System",
+      "Data Loss Prevention",
+      "Multi-Layer Security Architecture",
+      "Centralized Management Dashboard",
+      "Priority Support & Training"
+    ],
+    specifications: {
+      "Bundle Components": "4 Products",
+      "Total Throughput": "10+ Gbps",
+      "Storage Capacity": "Unlimited",
+      "Encryption": "Military-grade AES-256",
+      "Uptime": "99.99%",
+      "Concurrent Sessions": "1,000,000+",
+      "Geographic Coverage": "Global",
+      "Support Level": "Premium 24/7",
+      "Implementation": "Guided Setup"
+    },
+    benefits: [
+      "Save 30% compared to individual product purchases",
+      "Unified security management across all domains",
+      "Comprehensive protection against all threat vectors",
+      "Simplified deployment and maintenance",
+      "Single point of contact for support",
+      "Enhanced integration between security components",
+      "Priority access to new features and updates"
+    ],
+    icon: Shield,
+    badge: "Best Value",
+    image: "/products/AllInOne.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "#",
+    demoUrl: "#",
+    bundledProducts: [
+      {
+        name: "Archangel 2.0 MiniFW-AI_Sectors",
+        description: "Next Generation Firewall with AI-driven threat detection and real-time network monitoring for comprehensive perimeter protection.",
+        keyFeatures: [
+          "AI-Powered Threat Detection & Protection",
+          "Real-time Network Monitoring & Protection",
+          "Advanced Firewall Protection",
+          "Intrusion Prevention System (IPS)",
+          "Deep Packet Inspection (DPI)",
+          "Geolocation Blocking",
+          "VPN Support",
+          "NIDS / HIDS / IPS / DPI"
+        ],
+        specifications: {
+          "Throughput": "10 Gbps",
+          "Concurrent Sessions": "1,000,000",
+          "VPN Tunnels": "5,000",
+          "Users": "Unlimited",
+          "High Availability": "Active/Passive & Active/Active"
+        },
+        individualPrice: "$299/month"
+      },
+      {
+        name: "Sydecloud",
+        description: "Enterprise-grade private cloud storage with military-level encryption and complete data sovereignty for secure data management.",
+        keyFeatures: [
+          "End-to-End Encryption (AES-256)",
+          "Automated Backup Systems",
+          "Compliance Management",
+          "Data Loss Prevention",
+          "Multi-Region Replication",
+          "Advanced Access Controls",
+          "Audit Trail & Reporting",
+          "API Integration"
+        ],
+        specifications: {
+          "Storage Capacity": "Unlimited",
+          "Encryption": "AES-256",
+          "Uptime": "99.99%",
+          "Backup Frequency": "Real-time",
+          "Retention Period": "Configurable",
+          "Geographic Regions": "Multiple"
+        },
+        individualPrice: "$199/month"
+      },
+      {
+        name: "SP One",
+        description: "Advanced system protection solution providing comprehensive endpoint security and system monitoring for enterprise environments.",
+        keyFeatures: [
+          "Endpoint Detection & Response (EDR)",
+          "Real-time System Monitoring",
+          "Malware Protection",
+          "Behavioral Analysis",
+          "System Vulnerability Assessment",
+          "Automated Threat Response",
+          "Configuration Management",
+          "Patch Management"
+        ],
+        specifications: {
+          "Supported OS": "Windows, Linux, macOS",
+          "Endpoints": "Unlimited",
+          "Response Time": "< 5 seconds",
+          "Detection Accuracy": "99.8%",
+          "Update Frequency": "Real-time",
+          "Integration": "SIEM/SOAR Compatible"
+        },
+        individualPrice: "$149/month"
+      },
+      {
+        name: "SST (Secure System of Transmission)",
+        description: "Military-grade secure transmission system ensuring end-to-end encrypted communication and data transfer across all networks.",
+        keyFeatures: [
+          "End-to-End Encrypted Communication",
+          "Secure File Transfer Protocol",
+          "Multi-Channel Encryption",
+          "Certificate Management",
+          "Secure VoIP Communication",
+          "Data Integrity Verification",
+          "Network Traffic Encryption",
+          "Zero-Trust Network Access"
+        ],
+        specifications: {
+          "Encryption Standard": "Military-grade AES-256",
+          "Protocols": "TLS 1.3, IPSec, SRTP",
+          "Bandwidth": "Unlimited",
+          "Concurrent Connections": "10,000+",
+          "Latency": "< 2ms overhead",
+          "Compliance": "FIPS 140-2 Level 3"
+        },
+        individualPrice: "$199/month"
+      }
+    ]
   }
 ];
 
