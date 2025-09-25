@@ -167,9 +167,13 @@ export default function ProductsPage() {
                       </Badge>
                     </div>
 
-                    {/* Product Image Placeholder */}
+                      {/* Product Image/Icon */}
                     <div className="w-full h-48 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 rounded-lg mb-6 flex items-center justify-center">
-                        <Image src={product.image} alt={product.name} width={300} height={300} />
+                        {product.useIconInsteadOfImage ? (
+                          <product.icon className="h-24 w-24 text-blue-500" />
+                        ) : (
+                            <Image src={product.image} alt={product.name} width={300} height={300} />
+                        )}
                     </div>
 
                     {/* Product Info */}

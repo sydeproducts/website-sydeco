@@ -192,20 +192,26 @@ export default function ProductDetailPage() {
                             </motion.div>
                         </motion.div>
 
-                        {/* Product Image */}
+                        {/* Product Image/Icon */}
                         <motion.div 
                             className="flex justify-center lg:justify-end"
                             variants={itemVariants}
                         >
                             <div className="relative w-full max-w-md lg:max-w-lg">
-                                <Image
-                                    src={product.image}
-                                    alt={product.name}
-                                    width={600}
-                                    height={600}
-                                    className="w-full h-auto object-contain rounded-2xl shadow-2xl"
-                                    priority
-                                />
+                                {product.useIconInsteadOfImage ? (
+                                    <div className="flex items-center justify-center h-96 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 rounded-2xl shadow-2xl">
+                                        <IconComponent className="h-48 w-48 text-blue-500" />
+                                    </div>
+                                ) : (
+                                        <Image
+                                            src={product.image}
+                                            alt={product.name}
+                                            width={600}
+                                            height={600}
+                                            className="w-full h-auto object-contain rounded-2xl shadow-2xl"
+                                            priority
+                                        />
+                                )}
                             </div>
                         </motion.div>
                     </div>

@@ -1,4 +1,4 @@
-import { Shield, Lock, Eye, LucideIcon } from "lucide-react";
+import { Shield, Lock, Eye, LucideIcon, Package } from "lucide-react";
 
 export interface BundledProduct {
   name: string;
@@ -28,6 +28,7 @@ export interface Product {
   downloadUrl?: string;
   demoUrl?: string;
   bundledProducts?: BundledProduct[];
+  useIconInsteadOfImage?: boolean;
 }
 
 export const featuredProducts: Product[] = [
@@ -232,9 +233,10 @@ export const featuredProducts: Product[] = [
       "Enhanced integration between security components",
       "Priority access to new features and updates"
     ],
-    icon: Shield,
+    icon: Package,
     badge: "Best Value",
     image: "/products/AllInOne.png",
+    useIconInsteadOfImage: true,
     gallery: [
       "/api/placeholder/800/400",
       "/api/placeholder/600/400",
