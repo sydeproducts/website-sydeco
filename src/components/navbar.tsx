@@ -25,6 +25,7 @@ export default function Navbar() {
 
   const productLinks = [
     { name: t('navigation.allProducts'), href: "/products" },
+    { name: t('products.all-in-one'), href: "/products/all-in-one" },
     { name: t('products.archangel'), href: "/products/archangel" },
     { name: t('products.sydecloud'), href: "/products/sydecloud" },
     { name: t('products.ritapi'), href: "/products/ritapi" },

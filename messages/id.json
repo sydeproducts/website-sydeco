@@ -8,6 +8,7 @@
     "allProducts": "Semua Produk"
   },
   "products": {
+    "all-in-one": "All in One",
     "archangel": "Archangel",
     "sydecloud": "Sydecloud",
     "ritapi": "RitAPI"
