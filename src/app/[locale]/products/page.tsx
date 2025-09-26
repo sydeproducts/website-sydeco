@@ -177,7 +177,7 @@ export default function ProductsPage() {
                     </div>
 
                     {/* Product Info */}
-                    <div className="space-y-4">
+                      <div className="flex flex-col h-full space-y-4">
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <Badge variant="outline" className="text-xs">
@@ -193,7 +193,7 @@ export default function ProductsPage() {
                       </div>
 
                       {/* Features */}
-                      <div className="space-y-2">
+                        <div className="space-y-2 flex-grow">
                           <h4 className="font-medium text-gray-900 dark:text-white text-sm">{t('productsPage.featured.keyFeatures')}</h4>
                         <ul className="space-y-1">
                           {product.features.slice(0, 3).map((feature, featureIndex) => (
@@ -212,7 +212,7 @@ export default function ProductsPage() {
                       </div>
 
                       {/* Price and Action */}
-                        <div className="flex items-center justify-end pt-4 border-t border-gray-200 dark:border-gray-700">
+                        <div className="flex items-center justify-end pt-4 border-t border-gray-200 dark:border-gray-700 mt-auto">
                         <motion.div
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}

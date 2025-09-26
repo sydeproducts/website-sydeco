@@ -119,15 +119,6 @@ export default function ProductDetailPage() {
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         {/* Product Info */}
                         <motion.div variants={itemVariants}>
-                            <div className="flex items-center space-x-4 mb-6">
-                                <Badge variant="secondary" className="bg-blue-500 text-white">
-                                    {product.badge}
-                                </Badge>
-                                <Badge variant="outline">
-                                    {product.category}
-                                </Badge>
-                            </div>
-
                             <motion.h1
                                 className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
                                 variants={itemVariants}
@@ -141,28 +132,6 @@ export default function ProductDetailPage() {
                             >
                                 {product.description}
                             </motion.p>
-
-                            {/* Rating and Reviews */}
-                            <motion.div
-                                className="flex items-center space-x-6 mb-8"
-                                variants={itemVariants}
-                            >
-                                <div className="flex items-center space-x-2">
-                                    <div className="flex items-center">
-                                        {[...Array(5)].map((_, i) => (
-                                            <Star
-                                                key={i}
-                                                className={`h-5 w-5 ${i < Math.floor(product.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
-                                            />
-                                        ))}
-                                    </div>
-                                    <span className="text-gray-900 dark:text-white font-semibold">{product.rating}</span>
-                                </div>
-                                <div className="flex items-center space-x-2 text-gray-500">
-                                    <Users className="h-4 w-4" />
-                                    <span>{product.reviews.toLocaleString()} {t('productDetail.hero.reviewsLabel')}</span>
-                                </div>
-                            </motion.div>
 
                             {/* Price and Actions */}
                             <motion.div
@@ -249,9 +218,10 @@ export default function ProductDetailPage() {
                                 variants={cardVariants}
                                 whileHover={{ scale: 1.02, y: -5 }}
                                 transition={{ duration: 0.3 }}
+                                className="h-full"
                             >
-                                <Card className="p-6 hover:shadow-lg transition-all duration-300">
-                                    <div className="flex items-center space-x-3">
+                                <Card className="p-6 hover:shadow-lg transition-all duration-300 h-full min-h-[100px] flex flex-col justify-center items-center">
+                                    <div className="flex items-center space-x-3 w-full">
                                         <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0" />
                                         <span className="font-medium text-gray-900 dark:text-white">{feature}</span>
                                     </div>
