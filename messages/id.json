@@ -367,5 +367,189 @@
     "services": "Layanan",
     "products": "Produk",
     "blog": "Blog"
+  },
+  "privacyPage": {
+    "hero": {
+      "badge": "Kebijakan Privasi",
+      "title": "Kebijakan Privasi\nPT. Sydeco",
+      "description": "Kami menghargai privasi Anda dan berkomitmen untuk melindungi informasi pribadi yang Anda berikan kepada kami. Kebijakan privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi data Anda."
+    },
+    "sections": {
+      "informationCollection": {
+        "title": "Pengumpulan Informasi",
+        "content": "Kami mengumpulkan informasi yang Anda berikan secara sukarela ketika menggunakan layanan kami, seperti nama, alamat email, nomor telepon, dan informasi perusahaan. Kami juga dapat mengumpulkan informasi teknis secara otomatis, termasuk alamat IP, jenis browser, dan pola penggunaan website."
+      },
+      "informationUsage": {
+        "title": "Penggunaan Informasi",
+        "content": "Informasi yang dikumpulkan digunakan untuk menyediakan layanan keamanan siber, memberikan dukungan pelanggan, mengirimkan pembaruan produk, dan meningkatkan kualitas layanan kami. Kami tidak akan menjual atau menyewakan informasi pribadi Anda kepada pihak ketiga tanpa persetujuan Anda."
+      },
+      "dataProtection": {
+        "title": "Perlindungan Data",
+        "content": "Kami menerapkan langkah-langkah keamanan teknis dan organisasi yang sesuai untuk melindungi informasi pribadi Anda dari akses yang tidak sah, perubahan, pengungkapan, atau penghancuran. Data Anda disimpan di server yang aman dengan enkripsi tingkat enterprise."
+      },
+      "dataSharing": {
+        "title": "Pembagian Data",
+        "content": "Kami tidak membagikan informasi pribadi Anda kepada pihak ketiga, kecuali jika diperlukan untuk menyediakan layanan yang Anda minta, mematuhi kewajiban hukum, atau dengan persetujuan eksplisit Anda. Partner bisnis yang bekerja sama dengan kami diwajibkan untuk mematuhi standar perlindungan data yang sama."
+      },
+      "cookies": {
+        "title": "Cookie dan Teknologi Pelacakan",
+        "content": "Website kami menggunakan cookie untuk meningkatkan pengalaman pengguna, menganalisis lalu lintas website, dan menyediakan konten yang relevan. Anda dapat mengatur browser Anda untuk menolak cookie, namun hal ini mungkin mempengaruhi fungsionalitas website."
+      },
+      "userRights": {
+        "title": "Hak Pengguna",
+        "content": "Anda memiliki hak untuk mengakses, memperbarui, atau menghapus informasi pribadi Anda yang kami simpan. Anda juga dapat meminta pembatasan pemrosesan data atau menolak pemrosesan data tertentu. Untuk menggunakan hak-hak ini, silakan hubungi kami melalui informasi kontak yang tersedia."
+      },
+      "updates": {
+        "title": "Pembaruan Kebijakan",
+        "content": "Kebijakan privasi ini dapat diperbarui dari waktu ke waktu untuk mencerminkan perubahan dalam praktik kami atau persyaratan hukum. Kami akan memberitahukan Anda tentang perubahan signifikan melalui email atau pemberitahuan di website kami."
+      },
+      "contact": {
+        "title": "Kontak",
+        "content": "Jika Anda memiliki pertanyaan atau kekhawatiran tentang kebijakan privasi ini atau praktik perlindungan data kami, silakan hubungi kami di privacy@sydeco.co.id atau melalui informasi kontak yang tersedia di website kami."
+      }
+    }
+  },
+  "termsPage": {
+    "hero": {
+      "badge": "Syarat & Ketentuan",
+      "title": "Syarat & Ketentuan\nPT. Sydeco",
+      "description": "Dengan menggunakan layanan PT. Sydeco, Anda menyetujui syarat dan ketentuan berikut. Harap baca dengan seksama sebelum menggunakan layanan kami."
+    },
+    "sections": {
+      "serviceTerms": {
+        "title": "Ketentuan Layanan",
+        "content": "Layanan keamanan siber PT. Sydeco disediakan sesuai dengan spesifikasi yang disepakati dalam kontrak layanan. Kami berkomitmen untuk memberikan layanan berkualitas tinggi sesuai dengan standar industri dan praktik terbaik keamanan siber."
+      },
+      "userResponsibilities": {
+        "title": "Tanggung Jawab Pengguna",
+        "content": "Pengguna bertanggung jawab untuk menyediakan informasi yang akurat, menjaga kerahasiaan kredensial akses, dan menggunakan layanan sesuai dengan tujuan yang dimaksudkan. Pengguna juga wajib melaporkan insiden keamanan atau dugaan pelanggaran segera kepada tim kami."
+      },
+      "intellectualProperty": {
+        "title": "Hak Kekayaan Intelektual",
+        "content": "Semua produk, layanan, teknologi, dan materi yang disediakan oleh PT. Sydeco dilindungi oleh hak kekayaan intelektual. Pengguna tidak diperkenankan untuk menyalin, memodifikasi, atau mendistribusikan materi kami tanpa izin tertulis."
+      },
+      "limitation": {
+        "title": "Batasan Tanggung Jawab",
+        "content": "PT. Sydeco tidak bertanggung jawab atas kerugian tidak langsung, insidental, atau konsekuensial yang mungkin timbul dari penggunaan layanan kami. Tanggung jawab kami terbatas pada nilai kontrak layanan yang disepakati."
+      },
+      "confidentiality": {
+        "title": "Kerahasiaan",
+        "content": "Kedua belah pihak sepakat untuk menjaga kerahasiaan informasi sensitif yang diperoleh selama pelaksanaan layanan. Informasi ini tidak boleh diungkapkan kepada pihak ketiga tanpa persetujuan tertulis dari pemilik informasi."
+      },
+      "termination": {
+        "title": "Penghentian Layanan",
+        "content": "Kontrak layanan dapat dihentikan oleh salah satu pihak dengan pemberitahuan tertulis sesuai dengan periode yang disepakati dalam kontrak. Penghentian tidak mempengaruhi hak dan kewajiban yang telah timbul sebelum tanggal penghentian."
+      },
+      "governingLaw": {
+        "title": "Hukum yang Berlaku",
+        "content": "Syarat dan ketentuan ini diatur oleh hukum Republik Indonesia. Setiap sengketa yang timbul akan diselesaikan melalui musyawarah, dan jika tidak tercapai kesepakatan, akan diselesaikan melalui arbitrase atau pengadilan yang berwenang di Jakarta."
+      },
+      "updates": {
+        "title": "Perubahan Syarat & Ketentuan",
+        "content": "PT. Sydeco berhak mengubah syarat dan ketentuan ini dengan pemberitahuan 30 hari sebelumnya. Perubahan akan berlaku efektif setelah periode pemberitahuan berakhir. Penggunaan layanan setelah perubahan menandakan persetujuan terhadap syarat dan ketentuan yang baru."
+      }
+    }
+  },
+  "supportPage": {
+    "hero": {
+      "badge": "Dukungan Pelanggan",
+      "title": "Pusat Dukungan\nPT. Sydeco",
+      "description": "Tim dukungan ahli kami siap membantu Anda 24/7 dengan pertanyaan teknis, panduan implementasi, dan dukungan keamanan siber yang Anda butuhkan."
+    },
+    "contactMethods": {
+      "title": "Metode Kontak",
+      "description": "Pilih metode kontak yang paling sesuai dengan kebutuhan Anda",
+      "emergency": {
+        "title": "Dukungan Darurat",
+        "description": "Untuk insiden keamanan kritis yang memerlukan respons segera",
+        "phone": "+62 274 123-4567",
+        "availability": "24/7"
+      },
+      "technical": {
+        "title": "Dukungan Teknis",
+        "description": "Bantuan teknis untuk implementasi dan konfigurasi produk",
+        "email": "support@sydeco.co.id",
+        "availability": "Senin-Jumat, 08:00-18:00 WIB"
+      },
+      "sales": {
+        "title": "Dukungan Penjualan",
+        "description": "Informasi produk, harga, dan konsultasi solusi keamanan",
+        "email": "sales@sydeco.co.id",
+        "phone": "+62 274 987-6543",
+        "availability": "Senin-Jumat, 09:00-17:00 WIB"
+      }
+    },
+    "supportTypes": {
+      "title": "Jenis Dukungan",
+      "items": {
+        "incident": {
+          "title": "Respons Insiden",
+          "description": "Tanggap darurat untuk insiden keamanan dan pelanggaran data"
+        },
+        "maintenance": {
+          "title": "Pemeliharaan Sistem",
+          "description": "Pemeliharaan rutin dan pembaruan sistem keamanan"
+        },
+        "consultation": {
+          "title": "Konsultasi Keamanan",
+          "description": "Penilaian risiko dan rekomendasi peningkatan keamanan"
+        },
+        "training": {
+          "title": "Pelatihan & Edukasi",
+          "description": "Pelatihan tim dan program kesadaran keamanan siber"
+        }
+      }
+    },
+    "sla": {
+      "title": "Service Level Agreement (SLA)",
+      "description": "Komitmen kami untuk memberikan dukungan berkualitas tinggi",
+      "levels": {
+        "critical": {
+          "title": "Kritis",
+          "responseTime": "< 30 menit",
+          "description": "Sistem down, insiden keamanan mayor"
+        },
+        "high": {
+          "title": "Tinggi",
+          "responseTime": "< 2 jam",
+          "description": "Fungsionalitas terganggu, ancaman keamanan"
+        },
+        "medium": {
+          "title": "Sedang",
+          "responseTime": "< 8 jam",
+          "description": "Masalah kinerja, pertanyaan konfigurasi"
+        },
+        "low": {
+          "title": "Rendah",
+          "responseTime": "< 24 jam",
+          "description": "Pertanyaan umum, permintaan informasi"
+        }
+      }
+    },
+    "resources": {
+      "title": "Sumber Daya Dukungan",
+      "items": {
+        "documentation": {
+          "title": "Dokumentasi Teknis",
+          "description": "Panduan lengkap implementasi dan penggunaan produk",
+          "link": "#"
+        },
+        "knowledgeBase": {
+          "title": "Knowledge Base",
+          "description": "Artikel solusi dan pertanyaan yang sering diajukan",
+          "link": "#"
+        },
+        "tutorials": {
+          "title": "Tutorial Video",
+          "description": "Panduan video step-by-step untuk berbagai fitur produk",
+          "link": "#"
+        },
+        "community": {
+          "title": "Forum Komunitas",
+          "description": "Diskusi dengan pengguna lain dan berbagi pengalaman",
+          "link": "#"
+        }
+      }
+    }
   }
 }

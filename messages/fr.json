@@ -367,5 +367,189 @@
     "services": "Services",
     "products": "Produits",
     "blog": "Blog"
+  },
+  "privacyPage": {
+    "hero": {
+      "badge": "Politique de Confidentialité",
+      "title": "Politique de Confidentialité\nPT. Sydeco",
+      "description": "Nous valorisons votre vie privée et nous nous engageons à protéger les informations personnelles que vous nous fournissez. Cette politique de confidentialité explique comment nous collectons, utilisons et protégeons vos données."
+    },
+    "sections": {
+      "informationCollection": {
+        "title": "Collecte d'Informations",
+        "content": "Nous collectons les informations que vous fournissez volontairement lors de l'utilisation de nos services, telles que votre nom, adresse e-mail, numéro de téléphone et informations d'entreprise. Nous pouvons également collecter automatiquement des informations techniques, y compris les adresses IP, types de navigateurs et modèles d'utilisation du site web."
+      },
+      "informationUsage": {
+        "title": "Utilisation des Informations",
+        "content": "Les informations collectées sont utilisées pour fournir des services de cybersécurité, offrir un support client, envoyer des mises à jour de produits et améliorer la qualité de nos services. Nous ne vendrons ni ne louerons vos informations personnelles à des tiers sans votre consentement."
+      },
+      "dataProtection": {
+        "title": "Protection des Données",
+        "content": "Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations personnelles contre l'accès non autorisé, l'altération, la divulgation ou la destruction. Vos données sont stockées sur des serveurs sécurisés avec un chiffrement de niveau entreprise."
+      },
+      "dataSharing": {
+        "title": "Partage de Données",
+        "content": "Nous ne partageons pas vos informations personnelles avec des tiers, sauf lorsque c'est nécessaire pour fournir les services que vous avez demandés, respecter les obligations légales ou avec votre consentement explicite. Les partenaires commerciaux qui travaillent avec nous sont tenus de maintenir les mêmes normes de protection des données."
+      },
+      "cookies": {
+        "title": "Cookies et Technologies de Suivi",
+        "content": "Notre site web utilise des cookies pour améliorer l'expérience utilisateur, analyser le trafic du site web et fournir du contenu pertinent. Vous pouvez configurer votre navigateur pour rejeter les cookies, mais cela peut affecter la fonctionnalité du site web."
+      },
+      "userRights": {
+        "title": "Droits des Utilisateurs",
+        "content": "Vous avez le droit d'accéder, de mettre à jour ou de supprimer vos informations personnelles que nous stockons. Vous pouvez également demander des restrictions sur le traitement des données ou vous opposer à certains traitements de données. Pour exercer ces droits, veuillez nous contacter en utilisant les informations de contact fournies."
+      },
+      "updates": {
+        "title": "Mises à Jour de la Politique",
+        "content": "Cette politique de confidentialité peut être mise à jour de temps à autre pour refléter les changements dans nos pratiques ou les exigences légales. Nous vous informerons des changements significatifs par e-mail ou par avis sur notre site web."
+      },
+      "contact": {
+        "title": "Contact",
+        "content": "Si vous avez des questions ou des préoccupations concernant cette politique de confidentialité ou nos pratiques de protection des données, veuillez nous contacter à privacy@sydeco.co.id ou via les informations de contact disponibles sur notre site web."
+      }
+    }
+  },
+  "termsPage": {
+    "hero": {
+      "badge": "Conditions Générales",
+      "title": "Conditions Générales\nPT. Sydeco",
+      "description": "En utilisant les services PT. Sydeco, vous acceptez les conditions générales suivantes. Veuillez lire attentivement avant d'utiliser nos services."
+    },
+    "sections": {
+      "serviceTerms": {
+        "title": "Conditions de Service",
+        "content": "Les services de cybersécurité PT. Sydeco sont fournis selon les spécifications convenues dans le contrat de service. Nous nous engageons à fournir des services de haute qualité conformément aux normes de l'industrie et aux meilleures pratiques de cybersécurité."
+      },
+      "userResponsibilities": {
+        "title": "Responsabilités de l'Utilisateur",
+        "content": "Les utilisateurs sont responsables de fournir des informations exactes, de maintenir la confidentialité des identifiants d'accès et d'utiliser les services à leur fin prévue. Les utilisateurs doivent également signaler promptement les incidents de sécurité ou les violations suspectées à notre équipe."
+      },
+      "intellectualProperty": {
+        "title": "Droits de Propriété Intellectuelle",
+        "content": "Tous les produits, services, technologies et matériaux fournis par PT. Sydeco sont protégés par des droits de propriété intellectuelle. Les utilisateurs ne sont pas autorisés à copier, modifier ou distribuer nos matériaux sans permission écrite."
+      },
+      "limitation": {
+        "title": "Limitation de Responsabilité",
+        "content": "PT. Sydeco n'est pas responsable des dommages indirects, accessoires ou consécutifs qui peuvent découler de l'utilisation de nos services. Notre responsabilité est limitée à la valeur du contrat de service convenu."
+      },
+      "confidentiality": {
+        "title": "Confidentialité",
+        "content": "Les deux parties conviennent de maintenir la confidentialité des informations sensibles obtenues pendant la prestation de services. Ces informations ne doivent pas être divulguées à des tiers sans le consentement écrit du propriétaire de l'information."
+      },
+      "termination": {
+        "title": "Résiliation du Service",
+        "content": "Le contrat de service peut être résilié par l'une ou l'autre partie avec un préavis écrit selon la période convenue dans le contrat. La résiliation n'affecte pas les droits et obligations qui ont surgi avant la date de résiliation."
+      },
+      "governingLaw": {
+        "title": "Loi Applicable",
+        "content": "Ces conditions générales sont régies par les lois de la République d'Indonésie. Tout différend qui surgit sera résolu par consultation, et si aucun accord n'est atteint, par arbitrage ou tribunaux compétents à Jakarta."
+      },
+      "updates": {
+        "title": "Modifications des Conditions Générales",
+        "content": "PT. Sydeco se réserve le droit de modifier ces conditions générales avec un préavis de 30 jours. Les modifications prendront effet après la fin de la période de préavis. L'utilisation des services après les modifications indique l'acceptation des nouvelles conditions générales."
+      }
+    }
+  },
+  "supportPage": {
+    "hero": {
+      "badge": "Support Client",
+      "title": "Centre de Support\nPT. Sydeco",
+      "description": "Notre équipe de support experte est prête à vous aider 24/7 avec les questions techniques, les conseils d'implémentation et le support de cybersécurité dont vous avez besoin."
+    },
+    "contactMethods": {
+      "title": "Méthodes de Contact",
+      "description": "Choisissez la méthode de contact qui convient le mieux à vos besoins",
+      "emergency": {
+        "title": "Support d'Urgence",
+        "description": "Pour les incidents de sécurité critiques nécessitant une réponse immédiate",
+        "phone": "+62 274 123-4567",
+        "availability": "24/7"
+      },
+      "technical": {
+        "title": "Support Technique",
+        "description": "Assistance technique pour l'implémentation et la configuration des produits",
+        "email": "support@sydeco.co.id",
+        "availability": "Lundi-Vendredi, 08:00-18:00 WIB"
+      },
+      "sales": {
+        "title": "Support Commercial",
+        "description": "Informations sur les produits, tarification et consultation sur les solutions de sécurité",
+        "email": "sales@sydeco.co.id",
+        "phone": "+62 274 987-6543",
+        "availability": "Lundi-Vendredi, 09:00-17:00 WIB"
+      }
+    },
+    "supportTypes": {
+      "title": "Types de Support",
+      "items": {
+        "incident": {
+          "title": "Réponse aux Incidents",
+          "description": "Réponse d'urgence pour les incidents de sécurité et les violations de données"
+        },
+        "maintenance": {
+          "title": "Maintenance Système",
+          "description": "Maintenance de routine et mises à jour du système de sécurité"
+        },
+        "consultation": {
+          "title": "Consultation Sécurité",
+          "description": "Évaluation des risques et recommandations d'amélioration de la sécurité"
+        },
+        "training": {
+          "title": "Formation & Éducation",
+          "description": "Formation d'équipe et programmes de sensibilisation à la cybersécurité"
+        }
+      }
+    },
+    "sla": {
+      "title": "Accord de Niveau de Service (SLA)",
+      "description": "Notre engagement à fournir un support de haute qualité",
+      "levels": {
+        "critical": {
+          "title": "Critique",
+          "responseTime": "< 30 minutes",
+          "description": "Système en panne, incident de sécurité majeur"
+        },
+        "high": {
+          "title": "Élevé",
+          "responseTime": "< 2 heures",
+          "description": "Fonctionnalité altérée, menace de sécurité"
+        },
+        "medium": {
+          "title": "Moyen",
+          "responseTime": "< 8 heures",
+          "description": "Problèmes de performance, questions de configuration"
+        },
+        "low": {
+          "title": "Faible",
+          "responseTime": "< 24 heures",
+          "description": "Questions générales, demandes d'information"
+        }
+      }
+    },
+    "resources": {
+      "title": "Ressources de Support",
+      "items": {
+        "documentation": {
+          "title": "Documentation Technique",
+          "description": "Guides complets d'implémentation et d'utilisation des produits",
+          "link": "#"
+        },
+        "knowledgeBase": {
+          "title": "Base de Connaissances",
+          "description": "Articles de solutions et questions fréquemment posées",
+          "link": "#"
+        },
+        "tutorials": {
+          "title": "Tutoriels Vidéo",
+          "description": "Guides vidéo étape par étape pour diverses fonctionnalités de produits",
+          "link": "#"
+        },
+        "community": {
+          "title": "Forum Communautaire",
+          "description": "Discuter avec d'autres utilisateurs et partager des expériences",
+          "link": "#"
+        }
+      }
+    }
   }
 }

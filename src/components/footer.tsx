@@ -88,21 +88,32 @@ export default function Footer() {
           className="flex flex-wrap justify-center items-center space-x-8 mb-8 text-sm text-gray-400"
           variants={itemVariants}
         >
-          {[
-            t('footer.privacyPolicy'),
-            t('footer.termsConditions'),
-            t('footer.support')
-          ].map((link, index) => (
-            <motion.span
-              key={link}
-              className="hover:text-white transition-colors cursor-pointer"
-              whileHover={{ scale: 1.05, color: "#f97316" }}
-              variants={itemVariants}
-            >
-              {link}
-              {index < 2 && <span className="text-gray-600 ml-8">•</span>}
-            </motion.span>
-          ))}
+          <motion.a
+            href="/privacy"
+            className="hover:text-white transition-colors cursor-pointer"
+            whileHover={{ scale: 1.05, color: "#f97316" }}
+            variants={itemVariants}
+          >
+            {t('footer.privacyPolicy')}
+          </motion.a>
+          <span className="text-gray-600">•</span>
+          <motion.a
+            href="/terms-conditions"
+            className="hover:text-white transition-colors cursor-pointer"
+            whileHover={{ scale: 1.05, color: "#f97316" }}
+            variants={itemVariants}
+          >
+            {t('footer.termsConditions')}
+          </motion.a>
+          <span className="text-gray-600">•</span>
+          <motion.a
+            href="/support"
+            className="hover:text-white transition-colors cursor-pointer"
+            whileHover={{ scale: 1.05, color: "#f97316" }}
+            variants={itemVariants}
+          >
+            {t('footer.support')}
+          </motion.a>
         </motion.div>
 
         {/* Company Info */}
