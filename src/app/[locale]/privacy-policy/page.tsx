@@ -3,14 +3,9 @@
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { Shield, Lock, Eye, UserCheck, Cookie, Settings, RefreshCw, Mail } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { useTranslations } from 'next-intl';
-
 export default function PrivacyPage() {
-  const t = useTranslations();
   const heroRef = useRef(null);
   const sectionsRef = useRef(null);
 
@@ -46,48 +41,6 @@ export default function PrivacyPage() {
     }
   };
 
-  const sections = [
-    {
-      key: 'informationCollection',
-      icon: Eye,
-      color: 'blue'
-    },
-    {
-      key: 'informationUsage',
-      icon: Settings,
-      color: 'green'
-    },
-    {
-      key: 'dataProtection',
-      icon: Shield,
-      color: 'purple'
-    },
-    {
-      key: 'dataSharing',
-      icon: UserCheck,
-      color: 'orange'
-    },
-    {
-      key: 'cookies',
-      icon: Cookie,
-      color: 'yellow'
-    },
-    {
-      key: 'userRights',
-      icon: Lock,
-      color: 'red'
-    },
-    {
-      key: 'updates',
-      icon: RefreshCw,
-      color: 'indigo'
-    },
-    {
-      key: 'contact',
-      icon: Mail,
-      color: 'pink'
-    }
-  ];
 
   return (
     <div className="font-sans">
@@ -111,7 +64,7 @@ export default function PrivacyPage() {
           <div className="text-center max-w-4xl mx-auto">
             <motion.div variants={itemVariants}>
               <Badge variant="secondary" className="w-fit mb-6">
-                <span className="text-blue-500 font-semibold">{t('privacyPage.hero.badge')}</span>
+                <span className="text-blue-500 font-semibold">Privacy Policy</span>
               </Badge>
             </motion.div>
             
@@ -119,25 +72,20 @@ export default function PrivacyPage() {
               className="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight"
               variants={itemVariants}
             >
-              {t('privacyPage.hero.title').split('\n').map((line, index) => (
-                <span key={index}>
-                  {line}
-                  {index < t('privacyPage.hero.title').split('\n').length - 1 && <br />}
-                </span>
-              ))}
+              Privacy Policy<br />PT. Sydeco
             </motion.h1>
             
             <motion.p
               className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              {t('privacyPage.hero.description')}
+              We value your privacy and are committed to protecting the personal information you provide to us. This privacy policy explains how we collect, use, and protect your data.
             </motion.p>
           </div>
         </div>
       </motion.section>
 
-      {/* Privacy Policy Sections */}
+      {/* Privacy Policy Content */}
       <motion.section
         ref={sectionsRef}
         className="py-20 bg-white dark:bg-gray-900"
@@ -146,50 +94,38 @@ export default function PrivacyPage() {
         variants={containerVariants}
       >
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="grid gap-8 max-w-4xl mx-auto">
-            {sections.map((section, index) => {
-              const IconComponent = section.icon;
-              const colorClasses = {
-                blue: 'text-blue-500 bg-blue-500/10',
-                green: 'text-green-500 bg-green-500/10',
-                purple: 'text-purple-500 bg-purple-500/10',
-                orange: 'text-orange-500 bg-orange-500/10',
-                yellow: 'text-yellow-500 bg-yellow-500/10',
-                red: 'text-red-500 bg-red-500/10',
-                indigo: 'text-indigo-500 bg-indigo-500/10',
-                pink: 'text-pink-500 bg-pink-500/10'
-              };
-
-              return (
-                <motion.div
-                  key={section.key}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.02, y: -5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Card className="p-8 hover:shadow-xl transition-all duration-300 group">
-                    <div className="flex items-start space-x-6">
-                      <motion.div
-                        className={`flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center ${colorClasses[section.color as keyof typeof colorClasses]}`}
-                        whileHover={{ rotate: 360 }}
-                        transition={{ duration: 0.6 }}
-                      >
-                        <IconComponent className="h-8 w-8" />
-                      </motion.div>
-                      
-                      <div className="flex-1">
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-blue-500 transition-colors duration-300">
-                          {t(`privacyPage.sections.${section.key}.title`)}
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
-                          {t(`privacyPage.sections.${section.key}.content`)}
-                        </p>
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              );
-            })}
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              variants={cardVariants}
+              className="prose prose-lg max-w-none dark:prose-invert"
+            >
+              <div 
+                className="text-gray-700 dark:text-gray-300 leading-relaxed"
+                dangerouslySetInnerHTML={{
+                  __html: `
+                    <h5 align="justify">
+                      Privacy Policy
+                      <br>
+                      <br>
+                      In general we never collect your personal data when you visit our websites or when you buy a product of PT SYDECO because you are the owner of the servers that will be installed in your premises and in which you will enter any data, private or not that you want.
+                      <br>
+                      <br>
+                      PT SYDECO has no access to such data and in general to any device that is sold except the automatic update of the firewalls.
+                      <br>
+                      <br>
+                      However data that you are giving when buying a product of PT SYDECO, such as your address, name, phone number or email address and bank references are deemed confidential and are never used by any third party or even by PT SYDECO unless you authorize such use as stipulated in the next section. They are kept safely in our company and will never leave it unless you claim to have them back.
+                      <br>
+                      <br>
+                      You agree that we use your phone numbers and email addresses, to be able to contact you, send information on products and services that you might have interests on, or invite you to our promotions or surveys. You may request us to no longer us your Data for promotions or surveys by contacting&nbsp;our email address <a href="mailto:info@sydecloud.com">info@sydecloud.com</a>.
+                      <br>
+                      <br>
+                      <b>Contact Us</b><br>
+                      If you have other inquiries, comments, or suggestions, please send them via email to&nbsp;address info@sydecloud.com.
+                    </h5>
+                  `
+                }}
+              />
+            </motion.div>
           </div>
         </div>
       </motion.section>
@@ -211,7 +147,7 @@ export default function PrivacyPage() {
             viewport={{ once: true }}
           >
             <p className="text-gray-500 dark:text-gray-400">
-              Terakhir diperbarui: {new Date().toLocaleDateString('id-ID', { 
+              Last updated: {new Date().toLocaleDateString('en-US', { 
                 year: 'numeric', 
                 month: 'long', 
                 day: 'numeric' 

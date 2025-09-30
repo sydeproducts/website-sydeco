@@ -89,7 +89,7 @@ export default function Footer() {
           variants={itemVariants}
         >
           <motion.a
-            href="/privacy"
+            href="/privacy-policy"
             className="hover:text-white transition-colors cursor-pointer"
             whileHover={{ scale: 1.05, color: "#f97316" }}
             variants={itemVariants}
@@ -98,7 +98,7 @@ export default function Footer() {
           </motion.a>
           <span className="text-gray-600">•</span>
           <motion.a
-            href="/terms-conditions"
+            href="/terms-of-use"
             className="hover:text-white transition-colors cursor-pointer"
             whileHover={{ scale: 1.05, color: "#f97316" }}
             variants={itemVariants}
@@ -107,12 +107,12 @@ export default function Footer() {
           </motion.a>
           <span className="text-gray-600">•</span>
           <motion.a
-            href="/support"
+            href="/license"
             className="hover:text-white transition-colors cursor-pointer"
             whileHover={{ scale: 1.05, color: "#f97316" }}
             variants={itemVariants}
           >
-            {t('footer.support')}
+            {t('footer.license')}
           </motion.a>
         </motion.div>
 
