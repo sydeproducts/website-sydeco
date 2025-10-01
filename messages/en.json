@@ -196,12 +196,20 @@
       }
     }
   },
-  "newsletter": {
-    "title": "Securing Tomorrow's\nDigital Future",
-    "subscribeTitle": "Subscribe to\nour newsletter",
-    "emailPlaceholder": "Enter your email",
-    "backgroundText": "CYBERSEC",
-    "tagline": "Securing Excellence Since 2013"
+  "contactForm": {
+    "title": "Get In Touch\nWith Our Experts",
+    "formTitle": "Contact Us\nToday",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "subjectPlaceholder": "Subject",
+    "messagePlaceholder": "Your Message",
+    "submitButton": "Send Message",
+    "backgroundText": "CONTACT",
+    "tagline": "Expert Support Since 2013",
+    "successMessage": "Message sent successfully! We'll get back to you soon.",
+    "errorMessage": "Failed to send message. Please try again.",
+    "sendingMessage": "Sending...",
+    "networkError": "Network error. Please check your connection and try again."
   },
   "aboutPage": {
     "hero": {

@@ -196,12 +196,20 @@
       }
     }
   },
-  "newsletter": {
-    "title": "Mengamankan Masa Depan\nDigital Esok Hari",
-    "subscribeTitle": "Berlangganan\nnewsletter kami",
-    "emailPlaceholder": "Masukkan email Anda",
-    "backgroundText": "CYBERSEC",
-    "tagline": "Keunggulan Keamanan Sejak 2013"
+  "contactForm": {
+    "title": "Hubungi Ahli\nKami",
+    "formTitle": "Hubungi Kami\nHari Ini",
+    "namePlaceholder": "Nama Anda",
+    "emailPlaceholder": "Email Anda",
+    "subjectPlaceholder": "Subjek",
+    "messagePlaceholder": "Pesan Anda",
+    "submitButton": "Kirim Pesan",
+    "backgroundText": "KONTAK",
+    "tagline": "Dukungan Ahli Sejak 2013",
+    "successMessage": "Pesan berhasil dikirim! Kami akan segera menghubungi Anda.",
+    "errorMessage": "Gagal mengirim pesan. Silakan coba lagi.",
+    "sendingMessage": "Mengirim...",
+    "networkError": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi."
   },
   "aboutPage": {
     "hero": {

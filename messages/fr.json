@@ -196,12 +196,20 @@
       }
     }
   },
-  "newsletter": {
-    "title": "Sécuriser l'Avenir\nNumérique de Demain",
-    "subscribeTitle": "Abonnez-vous à\nnotre newsletter",
-    "emailPlaceholder": "Entrez votre email",
-    "backgroundText": "CYBERSEC",
-    "tagline": "Excellence en Sécurité Depuis 2013"
+  "contactForm": {
+    "title": "Contactez Nos\nExperts",
+    "formTitle": "Contactez-Nous\nAujourd'hui",
+    "namePlaceholder": "Votre Nom",
+    "emailPlaceholder": "Votre Email",
+    "subjectPlaceholder": "Sujet",
+    "messagePlaceholder": "Votre Message",
+    "submitButton": "Envoyer le Message",
+    "backgroundText": "CONTACT",
+    "tagline": "Support Expert Depuis 2013",
+    "successMessage": "Message envoyé avec succès ! Nous vous recontacterons bientôt.",
+    "errorMessage": "Échec de l'envoi du message. Veuillez réessayer.",
+    "sendingMessage": "Envoi en cours...",
+    "networkError": "Erreur réseau. Veuillez vérifier votre connexion et réessayer."
   },
   "aboutPage": {
     "hero": {
