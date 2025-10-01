@@ -455,8 +455,8 @@ export const featuredProducts: Product[] = [
     ],
     icon: Eye,
     badge: "Edge AI",
-    image: "/products/ArtificialIntelligence.png",
-    useIconInsteadOfImage: true,
+    image: "/artificial-intelligence.jpeg",
+    useIconInsteadOfImage: false,
     gallery: [
       "/api/placeholder/800/400",
       "/api/placeholder/600/400",
