@@ -75,9 +75,9 @@
     "security": "Security",
     "ctaButtons": {
       "primary": {
-        "text": "Get in touch",
-        "url": "https://sydeco.taplink.id/",
-        "type": "external"
+        "text": "Learn More",
+        "url": "/products/sydeco-light-machine-learning-engine",
+        "type": "internal"
       },
       "secondary": {
         "text": "Learn More About Our Process",
@@ -90,9 +90,9 @@
         "type": "anchor"
       },
       "demo": {
-        "text": "Request Demo",
-        "url": "#contact-form",
-        "type": "anchor"
+        "text": "Get in touch",
+        "url": "https://sydeco.taplink.id/",
+        "type": "external"
       }
     }
   },

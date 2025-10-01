@@ -188,29 +188,19 @@ export default function Hero() {
 
             {/* Dynamic CTA Buttons */}
             <motion.div variants={itemVariants} className="space-y-4">
-              {currentSlide === 0 ? (
-                <Button
-                  size="lg"
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
-                  onClick={() => setShowUnderConstruction(true)}
-                >
-                  {t('hero.cta')}
-                </Button>
-              ) : (
-                ctaCombinations[`heroSlide${currentSlide + 1}` as keyof typeof ctaCombinations]?.map((buttonType, index) => {
-                  const config = getCTAConfig('hero', buttonType, t);
-                  return (
-                    <AnimatedCTAButton
-                      key={`${currentSlide}-${buttonType}-${index}`}
-                      text={config.text}
-                      url={config.url}
-                      type={config.type}
-                      variant={config.variant}
-                      size={config.size}
-                    />
-                  );
-                })
-              )}
+              {ctaCombinations[`heroSlide${currentSlide + 1}` as keyof typeof ctaCombinations]?.map((buttonType, index) => {
+                const config = getCTAConfig('hero', buttonType, t);
+                return (
+                  <AnimatedCTAButton
+                    key={`${currentSlide}-${buttonType}-${index}`}
+                    text={config.text}
+                    url={config.url}
+                    type={config.type}
+                    variant={config.variant}
+                    size={config.size}
+                  />
+                );
+              })}
             </motion.div>
           </motion.div>
 
