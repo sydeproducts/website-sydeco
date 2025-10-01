@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     // Email content
     const mailOptions = {
       from:"Sydeco Contact Form" + ' <' + process.env.SMTP_USER + '>',
-      to: 'erwinalam4@gmail.com',
+      to: 'info@syde.co',
       subject: `Contact Form: ${subject}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
