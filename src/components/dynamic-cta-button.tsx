@@ -72,9 +72,22 @@ export default function DynamicCTAButton({
     }
   };
 
+  const getButtonSize = () => {
+    switch (size) {
+      case 'sm':
+        return 'sm';
+      case 'md':
+        return 'default';
+      case 'lg':
+        return 'lg';
+      default:
+        return 'lg';
+    }
+  };
+
   const renderButton = () => (
     <Button
-      size={size}
+      size={getButtonSize()}
       className={`${getButtonStyles()} ${getSizeStyles()} ${className}`}
       onClick={handleClick}
     >
