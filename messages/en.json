@@ -72,7 +72,29 @@
     },
     "cta": "Get in touch",
     "learnMore": "Learn More About Our Process",
-    "security": "Security"
+    "security": "Security",
+    "ctaButtons": {
+      "primary": {
+        "text": "Get in touch",
+        "url": "https://sydeco.taplink.id/",
+        "type": "external"
+      },
+      "secondary": {
+        "text": "Learn More About Our Process",
+        "url": "/about",
+        "type": "internal"
+      },
+      "contact": {
+        "text": "Contact Us",
+        "url": "#contact",
+        "type": "anchor"
+      },
+      "demo": {
+        "text": "Request Demo",
+        "url": "#contact-form",
+        "type": "anchor"
+      }
+    }
   },
   "servicesSection": {
     "badge": "Our Services",

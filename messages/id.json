@@ -72,7 +72,29 @@
     },
     "cta": "Hubungi kami",
     "learnMore": "Pelajari Lebih Lanjut Tentang Proses Kami",
-    "security": "Keamanan"
+    "security": "Keamanan",
+    "ctaButtons": {
+      "primary": {
+        "text": "Hubungi kami",
+        "url": "https://sydeco.taplink.id/",
+        "type": "external"
+      },
+      "secondary": {
+        "text": "Pelajari Lebih Lanjut Tentang Proses Kami",
+        "url": "/about",
+        "type": "internal"
+      },
+      "contact": {
+        "text": "Hubungi Kami",
+        "url": "#contact",
+        "type": "anchor"
+      },
+      "demo": {
+        "text": "Minta Demo",
+        "url": "#contact-form",
+        "type": "anchor"
+      }
+    }
   },
   "servicesSection": {
     "badge": "Layanan Kami",

@@ -1,15 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { Poppins } from "next/font/google";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useTranslations } from 'next-intl';
+import { AnimatedCTAButton } from "@/components/dynamic-cta-button";
+import { getCTAConfig, ctaCombinations } from "@/data/cta-config";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -21,6 +22,7 @@ export default function Hero() {
   const t = useTranslations();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [showUnderConstruction, setShowUnderConstruction] = useState(false);
 
   const heroSlides = [
     {
@@ -82,7 +84,7 @@ export default function Hero() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, heroSlides.length]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
@@ -184,22 +186,31 @@ export default function Hero() {
               </motion.p>
             </AnimatePresence>
 
-            {/* CTA Button */}
-            <motion.div variants={itemVariants}>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link href="https://sydeco.taplink.id/">
-                  <Button
-                    size="lg"
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
-                  >
-                    {t('hero.cta')}
-                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
-              </motion.div>
+            {/* Dynamic CTA Buttons */}
+            <motion.div variants={itemVariants} className="space-y-4">
+              {currentSlide === 3 ? (
+                <Button
+                  size="lg"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
+                  onClick={() => setShowUnderConstruction(true)}
+                >
+                  {t('hero.cta')}
+                </Button>
+              ) : (
+                ctaCombinations[`heroSlide${currentSlide + 1}` as keyof typeof ctaCombinations]?.map((buttonType, index) => {
+                  const config = getCTAConfig('hero', buttonType, t);
+                  return (
+                    <AnimatedCTAButton
+                      key={`${currentSlide}-${buttonType}-${index}`}
+                      text={config.text}
+                      url={config.url}
+                      type={config.type}
+                      variant={config.variant}
+                      size={config.size}
+                    />
+                  );
+                })
+              )}
             </motion.div>
           </motion.div>
 
@@ -313,18 +324,14 @@ export default function Hero() {
           </div>
 
           {/* Learn More Button */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              variant="outline"
-              className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border-gray-200 dark:border-gray-700 hover:bg-white/80 dark:hover:bg-gray-800/80 transition-all duration-300"
-            >
-              {t('hero.learnMore')}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </motion.div>
+          <AnimatedCTAButton
+            text={t('hero.learnMore')}
+            url="/about"
+            type="internal"
+            variant="outline"
+            size="md"
+            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border-gray-200 dark:border-gray-700 hover:bg-white/80 dark:hover:bg-gray-800/80"
+          />
         </motion.div>
 
         {/* Carousel Controls */}
@@ -384,6 +391,28 @@ export default function Hero() {
           ))}
         </motion.div>
       </div>
+      {/* Under Construction Modal */}
+      {showUnderConstruction && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setShowUnderConstruction(false)} />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="relative z-10 w-full max-w-md mx-auto bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 p-6"
+          >
+            <div className="space-y-3 text-center">
+              <h3 className={`${poppins.className} text-2xl font-bold text-gray-900 dark:text-white`}>Under Construction</h3>
+              <p className="text-gray-600 dark:text-gray-300">This feature is currently under development. Please check back soon.</p>
+              <div className="pt-2">
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setShowUnderConstruction(false)}>
+                  OK
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </motion.section>
   );
 }
