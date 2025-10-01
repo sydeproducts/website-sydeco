@@ -37,6 +37,14 @@
   },
   "hero": {
     "slides": {
+      "ai": {
+        "title": "Artificial Intelligence",
+        "subtitle": "PT SYDECO",
+        "tagline": "a déjà créé son propre AI",
+        "description": "SYDECO Light Machine Learning Engine & SYDECO Deep Machine Learning.",
+        "features": "Artificial Intelligence",
+        "stepTitle": "Artificial Intelligence"
+      },
       "securing": {
         "title": "Sécuriser",
         "subtitle": "Demain",
@@ -60,14 +68,6 @@
         "description": "Détection des menaces en temps réel et réponse aux incidents pour assurer la sécurité de votre entreprise.",
         "features": "Surveillance proactive et protocoles de réponse rapide aux incidents",
         "stepTitle": "Réponse aux Menaces"
-      },
-      "ai": {
-        "title": "Artificial Intelligence",
-        "subtitle": "PT SYDECO",
-        "tagline": "a déjà créé son propre AI",
-        "description": "SYDECO Light Machine Learning Engine & SYDECO Deep Machine Learning.",
-        "features": "Artificial Intelligence",
-        "stepTitle": "Artificial Intelligence"
       }
     },
     "cta": "Prendre contact",

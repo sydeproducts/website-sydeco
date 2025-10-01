@@ -27,50 +27,50 @@ export default function Hero() {
   const heroSlides = [
     {
       id: 1,
-      title: t('hero.slides.securing.title'),
-      subtitle: t('hero.slides.securing.subtitle'),
-      tagline: t('hero.slides.securing.tagline'),
-      description: t('hero.slides.securing.description'),
-      image: "/securing-tomorrow.png",
-      features: t('hero.slides.securing.features'),
-      currentStep: "01",
-      stepTitle: t('hero.slides.securing.stepTitle'),
-      totalSteps: "04"
-    },
-    {
-      id: 2,
-      title: t('hero.slides.protecting.title'),
-      subtitle: t('hero.slides.protecting.subtitle'),
-      tagline: t('hero.slides.protecting.tagline'),
-      description: t('hero.slides.protecting.description'),
-      image: "/protecting-assets.png",
-      features: t('hero.slides.protecting.features'),
-      currentStep: "02",
-      stepTitle: t('hero.slides.protecting.stepTitle'),
-      totalSteps: "04"
-    },
-    {
-      id: 3,
-      title: t('hero.slides.defending.title'),
-      subtitle: t('hero.slides.defending.subtitle'),
-      tagline: t('hero.slides.defending.tagline'),
-      description: t('hero.slides.defending.description'),
-      image: "/defending-excellence.png",
-      features: t('hero.slides.defending.features'),
-      currentStep: "03",
-      stepTitle: t('hero.slides.defending.stepTitle'),
-      totalSteps: "04"
-    },
-    {
-      id: 4,
       title: t('hero.slides.ai.title'),
       subtitle: t('hero.slides.ai.subtitle'),
       tagline: t('hero.slides.ai.tagline'),
       description: t('hero.slides.ai.description'),
       image: "/artificial-intelligence.jpeg",
       features: t('hero.slides.ai.features'),
-      currentStep: "04",
+      currentStep: "01",
       stepTitle: t('hero.slides.ai.stepTitle'),
+      totalSteps: "04"
+    },
+    {
+      id: 2,
+      title: t('hero.slides.securing.title'),
+      subtitle: t('hero.slides.securing.subtitle'),
+      tagline: t('hero.slides.securing.tagline'),
+      description: t('hero.slides.securing.description'),
+      image: "/securing-tomorrow.png",
+      features: t('hero.slides.securing.features'),
+      currentStep: "02",
+      stepTitle: t('hero.slides.securing.stepTitle'),
+      totalSteps: "04"
+    },
+    {
+      id: 3,
+      title: t('hero.slides.protecting.title'),
+      subtitle: t('hero.slides.protecting.subtitle'),
+      tagline: t('hero.slides.protecting.tagline'),
+      description: t('hero.slides.protecting.description'),
+      image: "/protecting-assets.png",
+      features: t('hero.slides.protecting.features'),
+      currentStep: "03",
+      stepTitle: t('hero.slides.protecting.stepTitle'),
+      totalSteps: "04"
+    },
+    {
+      id: 4,
+      title: t('hero.slides.defending.title'),
+      subtitle: t('hero.slides.defending.subtitle'),
+      tagline: t('hero.slides.defending.tagline'),
+      description: t('hero.slides.defending.description'),
+      image: "/defending-excellence.png",
+      features: t('hero.slides.defending.features'),
+      currentStep: "04",
+      stepTitle: t('hero.slides.defending.stepTitle'),
       totalSteps: "04"
     }
   ];
@@ -188,7 +188,7 @@ export default function Hero() {
 
             {/* Dynamic CTA Buttons */}
             <motion.div variants={itemVariants} className="space-y-4">
-              {currentSlide === 3 ? (
+              {currentSlide === 0 ? (
                 <Button
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 group"
