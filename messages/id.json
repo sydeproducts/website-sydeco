@@ -60,6 +60,14 @@
         "description": "Deteksi ancaman real-time dan respons insiden memastikan bisnis Anda tetap aman.",
         "features": "Pemantauan proaktif dan protokol respons insiden yang cepat",
         "stepTitle": "Respons Ancaman"
+      },
+      "ai": {
+        "title": "Kecerdasan Buatan",
+        "subtitle": "PT SYDECO",
+        "tagline": "telah membuat AI sendiri",
+        "description": "SYDECO Light Machine Learning Engine & SYDECO Deep Machine Learning.",
+        "features": "Kecerdasan Buatan",
+        "stepTitle": "Kecerdasan Buatan"
       }
     },
     "cta": "Hubungi kami",

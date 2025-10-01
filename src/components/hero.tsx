@@ -58,6 +58,18 @@ export default function Hero() {
       currentStep: "03",
       stepTitle: t('hero.slides.defending.stepTitle'),
       totalSteps: "04"
+    },
+    {
+      id: 4,
+      title: t('hero.slides.ai.title'),
+      subtitle: t('hero.slides.ai.subtitle'),
+      tagline: t('hero.slides.ai.tagline'),
+      description: t('hero.slides.ai.description'),
+      image: "/artificial-intelligence.jpeg",
+      features: t('hero.slides.ai.features'),
+      currentStep: "04",
+      stepTitle: t('hero.slides.ai.stepTitle'),
+      totalSteps: "04"
     }
   ];
 
