@@ -14,6 +14,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
+  const [isAIDropdownOpen, setIsAIDropdownOpen] = useState(false);
   const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
 
   const navLinks = [
@@ -29,6 +30,11 @@ export default function Navbar() {
     { name: t('products.archangel'), href: "/products/archangel" },
     { name: t('products.sydecloud'), href: "/products/sydecloud" },
     { name: t('products.ritapi'), href: "/products/ritapi" },
+  ];
+
+  const aiProductLinks = [
+    { name: "Sydeco LightML Engine", href: "/products/sydeco-light-machine-learning-engine" },
+    { name: "Sydeco Deep Learning Machine", href: "/products/sydeco-deep-learning-machine" },
   ];
 
   const toggleMobileMenu = () => {
@@ -137,7 +143,8 @@ export default function Navbar() {
 
                 {/* Dropdown Menu */}
                 {isProductsDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-lg shadow-lg overflow-hidden">
+                  <div className="absolute top-full left-0 mt-1 w-64 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-lg shadow-lg overflow-hidden">
+                    {/* Flat product links */}
                     {productLinks.map((product) => {
                       const isActive = pathname === product.href;
                       return (
@@ -155,6 +162,42 @@ export default function Navbar() {
                         </Link>
                       );
                     })}
+
+                    {/* AI nested group */}
+                    <button
+                      type="button"
+                      className={cn(
+                        "w-full flex items-center justify-between px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 border-t border-gray-200/40 dark:border-gray-800/40",
+                        pathname.includes("sydeco-light-machine-learning-engine") || pathname.includes("sydeco-deep-learning-machine")
+                          ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                          : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
+                      )}
+                      onClick={() => setIsAIDropdownOpen(!isAIDropdownOpen)}
+                    >
+                      <span>Artificial Intelligence</span>
+                      <ChevronDown className={cn("w-4 h-4 transition-transform", isAIDropdownOpen ? "rotate-180" : "")} />
+                    </button>
+                    {isAIDropdownOpen && (
+                      <div className="pb-2">
+                        {aiProductLinks.map((product) => {
+                          const isActive = pathname === product.href;
+                          return (
+                            <Link
+                              key={product.name}
+                              href={product.href}
+                              className={cn(
+                                "block px-6 py-2 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
+                                isActive
+                                  ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                                  : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
+                              )}
+                            >
+                              {product.name}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -252,6 +295,13 @@ export default function Navbar() {
                             </Link>
                           );
                         })}
+
+                        {/* Mobile AI Nested Dropdown */}
+                        <MobileAIDropdown
+                          pathname={pathname}
+                          onNavigate={() => setIsMobileMenuOpen(false)}
+                          aiProductLinks={aiProductLinks}
+                        />
                       </div>
                     )}
                   </div>
@@ -267,5 +317,55 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+  );
+}
+
+function MobileAIDropdown({
+  pathname,
+  onNavigate,
+  aiProductLinks
+}: {
+  pathname: string;
+  onNavigate: () => void;
+  aiProductLinks: { name: string; href: string }[];
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-2">
+      <button
+        className={cn(
+          "w-full flex items-center justify-between px-4 py-2 text-sm rounded-lg transition-all duration-200 text-left",
+          pathname.includes("sydeco-light-machine-learning-engine") || pathname.includes("sydeco-deep-learning-machine")
+            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+            : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
+        )}
+        onClick={() => setOpen(!open)}
+      >
+        <span>Artificial Intelligence</span>
+        <ChevronDown className={cn("w-4 h-4 transition-transform", open ? "rotate-180" : "")} />
+      </button>
+      {open && (
+        <div className="ml-4 mt-1 space-y-1">
+          {aiProductLinks.map((product) => {
+            const isActive = pathname === product.href;
+            return (
+              <Link
+                key={product.name}
+                href={product.href}
+                className={cn(
+                  "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
+                  isActive
+                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                    : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
+                )}
+                onClick={onNavigate}
+              >
+                {product.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }

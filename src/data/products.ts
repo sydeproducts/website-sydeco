@@ -339,6 +339,132 @@ export const featuredProducts: Product[] = [
       }
     ]
   }
+  ,
+  {
+    id: 5,
+    slug: "sydeco-deep-learning-machine",
+    name: "Sydeco Deep Learning Machine",
+    category: "Artificial Intelligence",
+    description: "SYDECO Deep Learning Machine — the intelligent engine behind AI innovation for document analysis, cybersecurity, education, and decision support.",
+    longDescription: "The SYDECO Deep Learning Machine is a modular AI system built to reliably and securely handle complex tasks. Combining high performance with a modular architecture, it enables legal document analysis, cybersecurity event correlation, teaching and learning support, and decision-making across sectors. Proudly built in Indonesia, it can operate fully offline or integrate with existing systems, and is easy to deploy in on‑premises or private cloud environments.",
+    price: "Contact Sales",
+    rating: 4.9,
+    reviews: 320,
+    features: [
+      // Core Capabilities
+      "Legal Document Analysis",
+      "Cybersecurity Event Correlation",
+      "Learning and Education Tools",
+      "Decision Support",
+      // Technical Capabilities
+      "Optimized Training & Inference Pipelines",
+      "Model Serving with Autoscaling",
+      "Support for CNN/RNN/Transformers",
+      "Integrated Data Pipeline & Feature Store",
+      "GPU/CPU Hybrid Execution",
+      "MLOps Integration (Model CI/CD)"
+    ],
+    specifications: {
+      "Supported Frameworks": "TensorFlow, PyTorch, ONNX",
+      "Acceleration": "GPU/CPU Hybrid",
+      "Deployment": "On-Prem / Private Cloud",
+      "Autoscaling": "Horizontal & Vertical",
+      "Monitoring": "Latency, Throughput, Drift"
+    },
+    benefits: [
+      // Use Cases
+      "LegalTech Platform",
+      "Cyber Defense Systems",
+      "Smart Cities & Public Policy",
+      "Schools and EdTech Solutions",
+      // Why Choose
+      "Multilingual Support",
+      "Works Offline or Integrated",
+      "Modular and Secure",
+      "Easy Integration",
+      "Proudly Built in Indonesia"
+    ],
+    icon: Eye,
+    badge: "AI Platform",
+    image: "/products/ArtificialIntelligence.png",
+    useIconInsteadOfImage: true,
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "#",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 6,
+    slug: "sydeco-light-machine-learning-engine",
+    name: "Sydeco Light Machine Learning Engine",
+    category: "Artificial Intelligence",
+    description: "Modular, efficient, and multi-purpose ML engine designed for local CPU execution on modest hardware—fast, cloud-independent, and easy to integrate.",
+    longDescription: "Sydeco LightML Engine is a modular machine learning platform engineered for local execution without cloud dependency. Optimized for low-resource environments, it supports multiple input types and produces interpretable outputs. The engine powers real-time use cases across cybersecurity, legal tech, document verification, and education, and can be embedded on desktops or scaled to servers as needs evolve.",
+    price: "Contact Sales",
+    rating: 4.8,
+    reviews: 210,
+    features: [
+      "Modular architecture with pluggable models per task",
+      "Supports text, image, and structured data inputs",
+      "Outputs labels, scores, and explanations (where applicable)",
+      "CPU-only runtime optimized for low-resource environments",
+      "Real-time on-device inference with low power consumption",
+      "Offline operation with optional intermittent connectivity",
+      "Model quantization and pruning for efficiency",
+      "Secure, signed update mechanism",
+      "Traffic Behavior Classifier (e.g., MiniFW-AI) — real-time on school firewalls",
+      "YouTube Shorts vs Long Classifier — metadata-based, production-proven",
+      "Legal Document Verifier — clauses, jurisdiction, risk checks (CPU-compatible)",
+      "AI Text / Plagiarism Detection — DistilBERT/TF-IDF class of models",
+      "Document Sorter for Schools — topic grouping & plagiarism checks",
+      "Offensive Content Detector — fast keyword/ML-based filtering"
+    ],
+    specifications: {
+      "Runtime": "CPU-only (optimized for desktops and industrial PCs)",
+      "Architecture": "Modular, pluggable model pipeline",
+      "Inputs": "Text, Images, Structured Data",
+      "Outputs": "Labels, Scores, Explanations",
+      "Memory Footprint": "< 50 MB typical (model-dependent)",
+      "Connectivity": "Offline-first; optional MQTT/HTTP integration",
+      "Deployment": "Local desktop, on-prem server; no cloud required",
+      "Security": "Signed model and configuration updates"
+    },
+    benefits: [
+      // Functions fully supported on current PC (CPU)
+      "Real-time Traffic Behavior Classifier (MiniFW-AI)",
+      "YouTube Shorts vs Long Classifier (flow metadata)",
+      "Legal Document Verifier (clauses, jurisdiction, risk)",
+      "AI Text / Plagiarism Detection (DistilBERT/TF-IDF class)",
+      "Document Sorter for Schools (topic & plagiarism checks)",
+      "Offensive Content Detector (keyword/ML filtering)",
+      // Functions supported with optimization
+      "Virus File Scanner (binary-to-image, light CNN)",
+      "Custom File Policy Engine (NLP + rules)",
+      // Functions needing GPU/upgrade
+      "Hoax/Fake News Detector (claim validation, embeddings)",
+      "Online Certificate Validator (layout/stamp detection)",
+      // Strategic recommendations
+      "Optimize for CPU; avoid heavy LLMs unless offloaded",
+      "Use batch/queues for large workloads",
+      "Separate lightweight desktop vs advanced server modules",
+      "Offer add-ons/upgrades for full hoax/certificate validation"
+    ],
+    icon: Eye,
+    badge: "Edge AI",
+    image: "/products/ArtificialIntelligence.png",
+    useIconInsteadOfImage: true,
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "#",
+    demoUrl: "#"
+  }
 ];
 
 export function getProductById(id: number): Product | undefined {
