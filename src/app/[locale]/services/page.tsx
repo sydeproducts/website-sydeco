@@ -23,6 +23,7 @@ import {
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useTranslations } from 'next-intl';
+import Link from "next/link";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -337,18 +338,6 @@ export default function ServicesPage() {
                         ))}
                       </ul>
                     </div>
-
-                    <div className="flex items-center justify-end pt-6 border-t border-gray-200 dark:border-gray-700">
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Button className="bg-blue-500 hover:bg-blue-600 text-white">
-                          {t('servicesPage.mainServices.learnMore')}
-                          <ArrowRight className="ml-2 h-4 w-4" />
-                        </Button>
-                      </motion.div>
-                    </div>
                   </Card>
                 </motion.div>
               );
@@ -521,13 +510,15 @@ export default function ServicesPage() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
-                >
-                  {t('servicesPage.cta.contactSales')}
-                </Button>
+                <Link href="https://sydeco.taplink.id/">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
+                  >
+                    {t('servicesPage.cta.contactSales')}
+                  </Button>
+                </Link>
               </motion.div>
             </motion.div>
 
