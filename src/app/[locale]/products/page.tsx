@@ -270,19 +270,19 @@ export default function ProductsPage() {
                   <Zap className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>
-              <motion.div
+              {/* <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="lg"
                   className="border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
                 >
                   {t('productsPage.cta.downloadCatalog')}
                   <Download className="ml-2 h-5 w-5" />
                 </Button>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
 
             <motion.div 

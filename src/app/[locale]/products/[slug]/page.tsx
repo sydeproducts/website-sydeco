@@ -485,7 +485,7 @@ export default function ProductDetailPage() {
                                     <Zap className="ml-2 h-5 w-5" />
                                 </Button>
                             </motion.div>
-                            <motion.div
+                            {/* <motion.div
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
@@ -497,7 +497,7 @@ export default function ProductDetailPage() {
                                     {t('productDetail.cta.downloadDatasheet')}
                                     <Download className="ml-2 h-5 w-5" />
                                 </Button>
-                            </motion.div>
+                            </motion.div> */}
                         </motion.div>
 
                         <motion.div
