@@ -4,16 +4,13 @@ import { notFound } from "next/navigation";
 import { Poppins } from "next/font/google";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import { Badge } from "@/components/ui/badge";
+// import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
 import {
-    Star,
     CheckCircle,
-    Download,
     Play,
-    Users,
     Award,
     Shield,
     Zap,

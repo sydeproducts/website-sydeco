@@ -7,7 +7,7 @@ import Footer from '@/components/footer';
 import { Poppins } from 'next/font/google';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { getBlogPostBySlug, getRelatedPosts, blogPosts } from '@/data/blog';
+// Fetch detail from external API
 import { CalendarDays, Clock, ArrowLeft, Share2 } from 'lucide-react';
 import '@/styles/blog.css';
 
@@ -22,43 +22,55 @@ interface BlogPostPageProps {
   };
 }
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
-}
+// No static params; page is generated dynamically
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const post = getBlogPostBySlug(params.slug);
-  
-  if (!post) {
+  try {
+    const res = await fetch(`https://blog.ritapi.io/api/blogs/${encodeURIComponent(params.slug)}`, { next: { revalidate: 300 } });
+    if (!res.ok) return { title: 'Post Not Found | Sydeco Blog' };
+    const json = await res.json();
+    const post = json?.data as { title: string; thumbnail: string; content: string } | undefined;
+    if (!post) return { title: 'Post Not Found | Sydeco Blog' };
+    const desc = post.content?.slice(0, 150);
     return {
-      title: 'Post Not Found | Sydeco Blog',
+      title: `${post.title} | Sydeco Blog`,
+      description: desc,
+      openGraph: {
+        title: post.title,
+        description: desc,
+        images: [post.thumbnail],
+        type: 'article',
+      },
     };
+  } catch {
+    return { title: 'Post Not Found | Sydeco Blog' };
   }
-
-  return {
-    title: `${post.title} | Sydeco Blog`,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [post.coverImage],
-      type: 'article',
-      publishedTime: post.publishedAt,
-      authors: [post.author.name],
-    },
-  };
 }
 
-export default function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = getBlogPostBySlug(params.slug);
+async function fetchDetail(slug: string) {
+  try {
+    const res = await fetch(`https://blog.ritapi.io/api/blogs/${encodeURIComponent(slug)}`, { next: { revalidate: 300 } });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.data as {
+      title: string;
+      slug: string;
+      writer: string;
+      thumbnail: string;
+      content: string;
+      lang: string;
+      created_at: string;
+    } | null;
+  } catch {
+    return null;
+  }
+}
 
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const post = await fetchDetail(params.slug);
   if (!post) {
     notFound();
   }
-
-  const relatedPosts = getRelatedPosts(post);
 
   return (
     <div className="font-sans">
@@ -81,11 +93,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="mb-8">
               <div className="flex flex-wrap items-center gap-4 mb-4">
                 <Badge variant="outline" className="text-blue-600 border-blue-600">
-                  {post.category}
+                  {post.lang.toUpperCase()}
                 </Badge>
-                {post.featured && (
-                  <Badge variant="secondary">Featured</Badge>
-                )}
               </div>
 
               <h1 className={`${poppins.className} text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}>
@@ -93,27 +102,27 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </h1>
 
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                {post.excerpt}
+                {post.content?.slice(0, 160)}
               </p>
 
               {/* Author and Meta Information */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 py-6 border-t border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center gap-4">
-                  <Image src={post.author.avatar} alt={post.author.name} width={48} height={48} className="rounded-full" />
+                  <Image src={"/person/sydney-guy.png"} alt={post.writer} width={48} height={48} className="rounded-full" />
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white">{post.author.name}</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">{post.author.bio}</p>
+                    <h3 className="font-semibold text-gray-900 dark:text-white">{post.writer}</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">&nbsp;</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-6 text-sm text-gray-500 dark:text-gray-400">
                   <div className="flex items-center gap-1">
                     <CalendarDays size={16} />
-                    <span>{new Date(post.publishedAt).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                    <span>{new Date(post.created_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Clock size={16} />
-                    <span>{post.readingTime} min read</span>
+                    <span>~5 min read</span>
                   </div>
                   <button className="flex items-center gap-1 hover:text-blue-600 transition-colors">
                     <Share2 size={16} />
@@ -132,7 +141,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="max-w-4xl mx-auto">
           <div className="relative h-64 md:h-96 rounded-xl overflow-hidden shadow-2xl">
             <Image
-              src={post.coverImage}
+                src={post.thumbnail}
               alt={post.title}
               fill
               className="object-cover"
@@ -173,17 +182,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             />
           </div>
 
-          {/* Tags */}
-          <div className="mt-12 pt-8 border-t border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Tags</h3>
-            <div className="flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </div>
+            {/* No tags available from API */}
           </div>
         </div>
       </section>
@@ -196,18 +195,18 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             <CardContent className="p-8">
               <div className="flex flex-col sm:flex-row gap-6">
                 <Image
-                  src={post.author.avatar}
-                  alt={post.author.name}
+                    src={"/person/sydney-guy.png"}
+                    alt={post.writer}
                   width={80}
                   height={80}
                   className="rounded-full mx-auto sm:mx-0"
                 />
                 <div className="text-center sm:text-left">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    About {post.author.name}
+                      About {post.writer}
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
-                    {post.author.bio}
+                      &nbsp;
                   </p>
                 </div>
               </div>
@@ -217,57 +216,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </section>
 
-      {/* Related Posts */}
-      {relatedPosts.length > 0 && (
-        <section className="py-16 bg-gray-50 dark:bg-gray-900">
-          <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-              Related Posts
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {relatedPosts.map((relatedPost) => (
-                <Card key={relatedPost.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white border-0">
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={relatedPost.coverImage}
-                      alt={relatedPost.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-3 text-sm text-gray-500 mb-3">
-                      <div className="flex items-center gap-1">
-                        <CalendarDays size={14} />
-                        <span>{new Date(relatedPost.publishedAt).toLocaleDateString('id-ID', {
-                          year: 'numeric',
-                          month: 'short',
-                          day: 'numeric'
-                        })}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock size={14} />
-                        <span>{relatedPost.readingTime} min</span>
-                      </div>
-                    </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                      <Link href={`/blog/${relatedPost.slug}`} className="hover:underline">
-                        {relatedPost.title}
-                      </Link>
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                      {relatedPost.excerpt}
-                    </p>
-                    <Badge variant="outline" className="text-xs">
-                      {relatedPost.category}
-                    </Badge>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Related Posts removed (not available from API) */}
 
       {/* CTA Section */}
       <section className="py-16 bg-gradient-to-r from-blue-600 to-purple-600">

@@ -10,7 +10,8 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { blogPosts, blogCategories, featuredPosts } from '@/data/blog';
+import { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { CalendarDays, Clock } from 'lucide-react';
 
 
@@ -19,6 +20,17 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
 });
+
+type ApiBlog = {
+  id: number;
+  title: string;
+  slug: string;
+  lang: string;
+  writer: string;
+  thumbnail: string;
+  content: string;
+  created_at: string;
+};
 
 export default function BlogPage() {
   const heroRef = useRef(null);
@@ -46,6 +58,36 @@ export default function BlogPage() {
     hidden: { opacity: 0, scale: 0.95 },
     visible: { opacity: 1, scale: 1, transition: { duration: 0.5 } },
   };
+
+  const params = useParams<{ locale: string }>();
+  const [posts, setPosts] = useState<ApiBlog[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const lang = params?.locale?.toString() || '';
+    const fetchBlogs = async () => {
+      try {
+        setLoading(true);
+        const query = new URLSearchParams({ page: '1', perpage: '10', lang });
+        const res = await fetch(`/api/blogs?${query.toString()}`, { signal: controller.signal });
+        const json = await res.json();
+        setPosts(json?.data ?? []);
+      } catch (e: unknown) {
+        if (typeof e === 'object' && e && 'name' in e && (e as { name?: string }).name !== 'AbortError') {
+          console.error(e);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogs();
+    return () => controller.abort();
+  }, [params?.locale]);
+
+  const featured = useMemo(() => posts.slice(0, 2), [posts]);
+  const all = posts;
+  const categories = useMemo(() => ['All'], []);
 
   return (
     <div className="font-sans">
@@ -128,9 +170,9 @@ export default function BlogPage() {
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-8">
-            {featuredPosts.map((post, index) => (
+            {featured.map((post) => (
               <motion.div
-                key={post.id}
+                key={post.slug}
                 variants={cardVariants}
                 whileHover={{ scale: 1.02, y: -5, transition: { duration: 0.3 } }}
               >
@@ -138,7 +180,7 @@ export default function BlogPage() {
                   <Card className="relative overflow-hidden hover:shadow-xl transition-all duration-300 group h-full cursor-pointer">
                     <div className="relative h-64 overflow-hidden">
                       <Image
-                        src={post.coverImage}
+                        src={post.thumbnail}
                         alt={post.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -154,26 +196,26 @@ export default function BlogPage() {
                       <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                         <div className="flex items-center gap-1">
                           <CalendarDays size={16} />
-                          <span>{new Date(post.publishedAt).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                          <span>{new Date(post.created_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <Clock size={16} />
-                          <span>{post.readingTime} min read</span>
+                          <span>~5 min read</span>
                         </div>
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 transition-colors">
                         {post.title}
                       </h3>
                       <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
-                        {post.excerpt}
+                        {post.content?.slice(0, 140)}...
                       </p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <Image src={post.author.avatar} alt={post.author.name} width={32} height={32} className="rounded-full" />
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{post.author.name}</span>
+                          <Image src={"/person/sydney-guy.png"} alt={post.writer} width={32} height={32} className="rounded-full" />
+                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{post.writer}</span>
                         </div>
                         <Badge variant="outline" className="text-xs">
-                          {post.category}
+                          {post.lang.toUpperCase()}
                         </Badge>
                       </div>
                     </CardContent>
@@ -199,7 +241,7 @@ export default function BlogPage() {
             <motion.div className="lg:w-64 space-y-4" variants={itemVariants}>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Categories</h3>
               <div className="space-y-2">
-                {blogCategories.map((category) => (
+                {categories.map((category) => (
                   <button
                     key={category}
                     className="block w-full text-left px-4 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-white hover:shadow-sm dark:hover:bg-gray-800 transition-all duration-200"
@@ -216,9 +258,12 @@ export default function BlogPage() {
                 All Posts
               </motion.h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {blogPosts.map((post, index) => (
+                {loading && (
+                  <div className="text-gray-500">Loading...</div>
+                )}
+                {!loading && all.map((post) => (
                   <motion.div
-                    key={post.id}
+                    key={post.slug}
                     variants={cardVariants}
                     whileHover={{ scale: 1.02, y: -5, transition: { duration: 0.3 } }}
                   >
@@ -226,7 +271,7 @@ export default function BlogPage() {
                       <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white dark:bg-gray-900 border-0 h-full cursor-pointer">
                         <div className="relative h-48 overflow-hidden">
                           <Image
-                            src={post.coverImage}
+                            src={post.thumbnail}
                             alt={post.title}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -237,34 +282,27 @@ export default function BlogPage() {
                           <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-3">
                             <div className="flex items-center gap-1">
                               <CalendarDays size={14} />
-                              <span>{new Date(post.publishedAt).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                              <span>{new Date(post.created_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                             </div>
                             <div className="flex items-center gap-1">
                               <Clock size={14} />
-                              <span>{post.readingTime} min</span>
+                              <span>~5 min</span>
                             </div>
                           </div>
                           <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 transition-colors">
                             {post.title}
                           </h3>
                           <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
-                            {post.excerpt}
+                            {post.content?.slice(0, 120)}...
                           </p>
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <Image src={post.author.avatar} alt={post.author.name} width={24} height={24} className="rounded-full" />
-                              <span className="text-xs text-gray-600 dark:text-gray-300">{post.author.name}</span>
+                              <Image src={"/person/sydney-guy.png"} alt={post.writer} width={24} height={24} className="rounded-full" />
+                              <span className="text-xs text-gray-600 dark:text-gray-300">{post.writer}</span>
                             </div>
                             <Badge variant="outline" className="text-xs">
-                              {post.category}
+                              {post.lang.toUpperCase()}
                             </Badge>
-                          </div>
-                          <div className="flex flex-wrap gap-1 mt-3">
-                            {post.tags.slice(0, 3).map((tag) => (
-                              <Badge key={tag} variant="secondary" className="text-xs">
-                                {tag}
-                              </Badge>
-                            ))}
                           </div>
                         </CardContent>
                       </Card>

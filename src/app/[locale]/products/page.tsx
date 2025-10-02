@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { 
   CheckCircle,
   ArrowRight,
-  Download,
   Zap
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";

@@ -92,7 +92,7 @@ export default function Services() {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying, isLargeScreen]);
+  }, [isAutoPlaying, isLargeScreen, services.length]);
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % Math.ceil(services.length / 4));

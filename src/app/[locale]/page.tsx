@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
-import Team from "@/components/team";
+// import Team from "@/components/team";
 import Services from "@/components/services";
 import CustomerStories from "@/components/customer-stories";
 import CTASection from "@/components/cta-section";

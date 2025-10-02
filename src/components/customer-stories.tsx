@@ -87,7 +87,7 @@ export default function CustomerStories() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, customerStories.length]);
 
   const nextStory = () => {
     setCurrentStory((prev) => (prev + 1) % customerStories.length);
