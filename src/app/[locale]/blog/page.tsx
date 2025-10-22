@@ -179,12 +179,66 @@ export default function BlogPage() {
                 <Link href={`/blog/${post.slug}`}>
                   <Card className="relative overflow-hidden hover:shadow-xl transition-all duration-300 group h-full cursor-pointer">
                     <div className="relative h-64 overflow-hidden">
-                      <Image
-                        src={post.thumbnail}
-                        alt={post.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
+                      {post.thumbnail ? (
+                        <Image
+                          src={post.thumbnail}
+                          alt={post.title}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                          <svg
+                            width="100"
+                            height="100"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            className="text-white opacity-80"
+                          >
+                            <path
+                              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <polyline
+                              points="14,2 14,8 20,8"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <line
+                              x1="16"
+                              y1="13"
+                              x2="8"
+                              y2="13"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <line
+                              x1="16"
+                              y1="17"
+                              x2="8"
+                              y2="17"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <polyline
+                              points="10,9 9,9 8,9"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                       <div className="absolute top-4 left-4">
                         <Badge variant="secondary" className="bg-white/90 text-gray-900">
@@ -270,12 +324,66 @@ export default function BlogPage() {
                     <Link href={`/blog/${post.slug}`}>
                       <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white dark:bg-gray-900 border-0 h-full cursor-pointer">
                         <div className="relative h-48 overflow-hidden">
-                          <Image
-                            src={post.thumbnail}
-                            alt={post.title}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
+                          {post.thumbnail ? (
+                            <Image
+                              src={post.thumbnail}
+                              alt={post.title}
+                              fill
+                              className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                              <svg
+                                width="80"
+                                height="80"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                className="text-white opacity-80"
+                              >
+                                <path
+                                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <polyline
+                                  points="14,2 14,8 20,8"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <line
+                                  x1="16"
+                                  y1="13"
+                                  x2="8"
+                                  y2="13"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <line
+                                  x1="16"
+                                  y1="17"
+                                  x2="8"
+                                  y2="17"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <polyline
+                                  points="10,9 9,9 8,9"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </div>
+                          )}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                         </div>
                         <CardContent className="p-6">
@@ -292,9 +400,6 @@ export default function BlogPage() {
                           <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 transition-colors">
                             {post.title}
                           </h3>
-                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
-                            {post.content?.slice(0, 120)}...
-                          </p>
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <Image src={"/person/sydney-guy.png"} alt={post.writer} width={24} height={24} className="rounded-full" />
