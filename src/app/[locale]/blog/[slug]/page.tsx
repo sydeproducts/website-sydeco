@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="relative h-64 md:h-96 rounded-xl overflow-hidden shadow-2xl">
                 {post.thumbnail ? (
                   <Image
-                src={post.thumbnail}
+                    src={"https://blog.ritapi.io/storage/" + post.thumbnail}
                     alt={post.title}
                     fill
                     className="object-cover"

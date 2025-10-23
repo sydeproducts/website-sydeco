@@ -181,7 +181,7 @@ export default function BlogPage() {
                     <div className="relative h-64 overflow-hidden">
                       {post.thumbnail ? (
                         <Image
-                          src={post.thumbnail}
+                          src={"https://blog.ritapi.io/storage/" + post.thumbnail}
                           alt={post.title}
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -260,9 +260,6 @@ export default function BlogPage() {
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 transition-colors">
                         {post.title}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
-                        {post.content?.slice(0, 140)}...
-                      </p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <Image src={"/person/sydney-guy.png"} alt={post.writer} width={32} height={32} className="rounded-full" />
@@ -326,7 +323,7 @@ export default function BlogPage() {
                         <div className="relative h-48 overflow-hidden">
                           {post.thumbnail ? (
                             <Image
-                              src={post.thumbnail}
+                              src={"https://blog.ritapi.io/storage/" + post.thumbnail}
                               alt={post.title}
                               fill
                               className="object-cover group-hover:scale-105 transition-transform duration-300"

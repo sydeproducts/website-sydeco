@@ -18,7 +18,13 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
-    ],
+      {
+        protocol: 'https',
+        hostname: 'blog.ritapi.io',
+        port: '',
+        pathname: '/**',
+      }
+    ]
   },
 };
 
