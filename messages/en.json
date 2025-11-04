@@ -96,6 +96,28 @@
       }
     }
   },
+  "specialPrice": {
+    "banner": {
+      "message": "GET UP TO 70% OFF AND SAVE UP TO IDR 200 MILLION ON YOUR CYBER PROTECTION!",
+      "cta": "Click Here"
+    },
+    "slides": {
+      "school": {
+        "title": "NOVEMBER FANTASTIC DISCOUNT!",
+        "subtitle": "School Package",
+        "badge": "",
+        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + RitAPI Protection plug-in specifically designed for the education sector - Get it for only Rp25,000,000 including hardware.",
+        "alt": "Special price offering for schools"
+      },
+      "company": {
+        "title": "NOVEMBER FANTASTIC DISCOUNT!",
+        "subtitle": "Company Package",
+        "badge": "",
+        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + RitAPI Guard protection specifically designed for the business and industrial sectors - Get an attractive price of only IDR 35,000,000 which can protect up to 500 devices & IDR 55,000,000 for protection up to 1,000 devices.",
+        "alt": "Special price offering for companies"
+      }
+    }
+  },
   "servicesSection": {
     "badge": "Our Services",
     "title": "Comprehensive\nCybersecurity\nServices",

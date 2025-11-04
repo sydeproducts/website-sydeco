@@ -26,24 +26,27 @@ export default function Hero() {
   const [currentSpecialSlide, setCurrentSpecialSlide] = useState(0);
   const [isSpecialAutoPlaying, setIsSpecialAutoPlaying] = useState(true);
 
+  const specialBannerMessage = t('specialPrice.banner.message');
+  const specialBannerCta = t('specialPrice.banner.cta');
+
   const specialSlides = [
     {
       id: "school",
-      title: "Special Price",
-      subtitle: "School Package",
-      badge: "Save 40%",
-      description: "",
+      title: t('specialPrice.slides.school.title'),
+      subtitle: t('specialPrice.slides.school.subtitle'),
+      badge: t('specialPrice.slides.school.badge'),
+      description: t('specialPrice.slides.school.description'),
       image: "/School.png",
-      alt: "Special price offering for schools"
+      alt: t('specialPrice.slides.school.alt')
     },
     {
       id: "company",
-      title: "Special Price",
-      subtitle: "Company Package",
-      badge: "Save 40%",
-      description: "",
+      title: t('specialPrice.slides.company.title'),
+      subtitle: t('specialPrice.slides.company.subtitle'),
+      badge: t('specialPrice.slides.company.badge'),
+      description: t('specialPrice.slides.company.description'),
       image: "/Company.png",
-      alt: "Special price offering for companies"
+      alt: t('specialPrice.slides.company.alt')
     }
   ];
 
@@ -169,22 +172,22 @@ export default function Hero() {
 
       {/* Special Price Section */}
       <motion.section
-        className="py-12 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
+        className="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
         onMouseEnter={() => setIsSpecialAutoPlaying(false)}
         onMouseLeave={() => setIsSpecialAutoPlaying(true)}
         initial="hidden"
         animate="visible"
         variants={containerVariants}
       >
-        <div className="container mx-auto px-8 lg:px-16 xl:px-24">
+        <div className="container mx-auto w-full px-8 lg:px-16 xl:px-24 py-12 lg:py-20">
           <div className="flex justify-center mb-10">
             <div className="flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg">
-              <span className={`${poppins.className} text-sm font-semibold tracking-wide uppercase`}>Nikmati Diskon 40% untuk Paket Cyber Protection Pilihan Anda!</span>
+              <span className={`${poppins.className} text-sm font-semibold tracking-wide uppercase`}>{specialBannerMessage}</span>
               <a
                 href="#"
                 className="inline-flex items-center px-4 py-2 text-sm font-semibold text-blue-900 bg-white rounded-full shadow transition-colors duration-200 hover:bg-blue-50"
               >
-                Click Here
+                {specialBannerCta}
               </a>
             </div>
           </div>

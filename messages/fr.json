@@ -96,6 +96,28 @@
       }
     }
   },
+  "specialPrice": {
+    "banner": {
+      "message": "Profitez jusqu a 70% de reduction et economisez jusqu a 200 millions IDR sur votre cyberprotection !",
+      "cta": "Cliquez ici"
+    },
+    "slides": {
+      "school": {
+        "title": "OFFRE FANTASTIQUE DE NOVEMBRE !",
+        "subtitle": "Offre Ecoles",
+        "badge": "",
+        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + module RitAPI Protection concu specialement pour le secteur de l education - Disponible a seulement 25 000 000 IDR materiel inclus.",
+        "alt": "Offre speciale pour les ecoles"
+      },
+      "company": {
+        "title": "OFFRE FANTASTIQUE DE NOVEMBRE !",
+        "subtitle": "Offre Entreprises",
+        "badge": "",
+        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + RitAPI Guard concu specialement pour les secteurs professionnel et industriel - Profitez d un tarif attractif de seulement 35 000 000 IDR pour proteger jusqu a 500 appareils et 55 000 000 IDR pour proteger jusqu a 1 000 appareils.",
+        "alt": "Offre speciale pour les entreprises"
+      }
+    }
+  },
   "servicesSection": {
     "badge": "Nos Services",
     "title": "Services de\nCybersécurité\nComplets",

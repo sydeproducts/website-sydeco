@@ -96,6 +96,28 @@
       }
     }
   },
+  "specialPrice": {
+    "banner": {
+      "message": "Dapatkan diskon hingga 70% dan hemat hingga Rp200 juta untuk perlindungan siber Anda!",
+      "cta": "Klik di sini"
+    },
+    "slides": {
+      "school": {
+        "title": "DISKON FANTASTIS NOVEMBER!",
+        "subtitle": "Paket Sekolah",
+        "badge": "",
+        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + plug-in RitAPI Protection yang dirancang khusus untuk sektor pendidikan - Dapatkan hanya Rp25.000.000 sudah termasuk perangkat keras.",
+        "alt": "Penawaran harga spesial untuk sekolah"
+      },
+      "company": {
+        "title": "DISKON FANTASTIS NOVEMBER!",
+        "subtitle": "Paket Perusahaan",
+        "badge": "",
+        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + RitAPI Guard yang dirancang khusus untuk sektor bisnis dan industri - Dapatkan harga menarik hanya Rp35.000.000 untuk perlindungan hingga 500 perangkat & Rp55.000.000 untuk perlindungan hingga 1.000 perangkat.",
+        "alt": "Penawaran harga spesial untuk perusahaan"
+      }
+    }
+  },
   "servicesSection": {
     "badge": "Layanan Kami",
     "title": "Layanan\nKeamanan Siber\nKomprehensif",
