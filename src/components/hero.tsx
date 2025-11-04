@@ -184,7 +184,7 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg">
               <span className={`${poppins.className} text-sm font-semibold tracking-wide uppercase`}>{specialBannerMessage}</span>
               <a
-                href="#"
+                href="/products"
                 className="inline-flex items-center px-4 py-2 text-sm font-semibold text-blue-900 bg-white rounded-full shadow transition-colors duration-200 hover:bg-blue-50"
               >
                 {specialBannerCta}
