@@ -95,15 +95,25 @@
 }
 
 .article-content pre code {
-  @apply bg-transparent p-0;
+  background-color: transparent;
+  padding: 0;
 }
 
 .article-content blockquote {
-  @apply border-l-4 border-blue-500 pl-4 italic text-gray-600 my-4;
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #4b5563;
+  margin: 1rem 0;
 }
 
 .article-content a {
-  @apply text-blue-600 hover:text-blue-800 underline;
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.article-content a:hover {
+  color: #1e40af;
 }
 
 .line-clamp-2 {
