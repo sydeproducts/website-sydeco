@@ -566,6 +566,18 @@ export default function Hero() {
         </div>
       )}
       </motion.section>
+
+      <section className="bg-white dark:bg-gray-950">
+        <div className="container mx-auto px-8 lg:px-16 xl:px-24 py-12 space-y-4">
+          <h2 className={`${poppins.className} text-lg sm:text-xl md:text-2xl font-semibold text-center text-gray-700 dark:text-gray-300`}>
+            We fully align our development and security practices with ISO 27001 principles, including risk assessment, access control, logging, and data protection.
+          </h2>
+          <br />
+          <h2 className={`${poppins.className} text-lg sm:text-xl md:text-2xl font-semibold text-center text-gray-700 dark:text-gray-300`}>
+            We are currently building our internal Information Security Management System (ISMS) toward future certification once scale and budget permit.
+          </h2>
+        </div>
+      </section>
     </>
   );
 }
