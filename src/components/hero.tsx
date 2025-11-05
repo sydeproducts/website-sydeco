@@ -8,7 +8,8 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { AnimatedCTAButton } from "@/components/dynamic-cta-button";
 import { getCTAConfig, ctaCombinations } from "@/data/cta-config";
 
@@ -183,12 +184,12 @@ export default function Hero() {
           <div className="flex justify-center mb-10">
             <div className="flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg">
               <span className={`${poppins.className} text-sm font-semibold tracking-wide uppercase`}>{specialBannerMessage}</span>
-              <a
+              <Link
                 href="/products"
                 className="inline-flex items-center px-4 py-2 text-sm font-semibold text-blue-900 bg-white rounded-full shadow transition-colors duration-200 hover:bg-blue-50"
               >
                 {specialBannerCta}
-              </a>
+              </Link>
             </div>
           </div>
 
