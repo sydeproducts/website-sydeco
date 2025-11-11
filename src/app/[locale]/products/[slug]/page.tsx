@@ -8,6 +8,7 @@ import Footer from "@/components/footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
+import type { Product } from "@/data/products";
 import {
     CheckCircle,
     Play,
@@ -18,7 +19,7 @@ import {
     Home
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Image from "next/image";
@@ -50,6 +51,10 @@ export default function ProductDetailPage() {
     const specsInView = useInView(specsRef, { once: true, margin: "-100px" });
     const benefitsInView = useInView(benefitsRef, { once: true, margin: "-100px" });
     const ctaInView = useInView(ctaRef, { once: true, margin: "-100px" });
+
+    if (product.slug === "legal-doc-verifier") {
+        return <LegalDocViewer product={product} />;
+    }
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -508,6 +513,108 @@ export default function ProductDetailPage() {
                     </div>
                 </div>
             </motion.section>
+
+            <Footer />
+        </div>
+    );
+}
+
+function LegalDocViewer({ product }: { product: Product }) {
+    const t = useTranslations();
+    const [viewerUrl, setViewerUrl] = useState<string | null>(null);
+    const filePath = product.downloadUrl ?? "/products/Legal_Doc_Verifier_Presentation_ID.pdf";
+    const isPdf = filePath.toLowerCase().endsWith(".pdf");
+
+    useEffect(() => {
+        if (!filePath) {
+            setViewerUrl(null);
+            return;
+        }
+
+        if (isPdf) {
+            setViewerUrl(filePath);
+            return;
+        }
+
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        const absoluteUrl = new URL(filePath, window.location.origin).toString();
+        const officeViewerUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(absoluteUrl)}&wdAr=1&wdDownloadButton=1&wdStartOn=1`;
+        setViewerUrl(officeViewerUrl);
+    }, [filePath, isPdf]);
+
+    const viewerSource = viewerUrl && isPdf
+        ? `${viewerUrl}#toolbar=0&navpanes=0&statusbar=0`
+        : viewerUrl;
+
+    return (
+        <div className="font-sans">
+            <Navbar />
+
+            <section className="pt-32 pb-20 min-h-screen bg-gray-50 dark:bg-gray-900">
+                <div className="container mx-auto px-8 lg:px-16 xl:px-24 space-y-8">
+                    <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+                        <Link href="/" className="flex items-center hover:text-blue-500 transition-colors">
+                            <Home className="h-4 w-4 mr-1" />
+                            {t('productDetail.breadcrumb.home')}
+                        </Link>
+                        <ChevronRight className="h-4 w-4 text-gray-400" />
+                        <Link href="/products" className="hover:text-blue-500 transition-colors">
+                            {t('productDetail.breadcrumb.products')}
+                        </Link>
+                        <ChevronRight className="h-4 w-4 text-gray-400" />
+                        <span className="text-gray-900 dark:text-white font-medium">{product.name}</span>
+                    </nav>
+
+                    <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                        <div>
+                            <p className="text-sm uppercase tracking-widest text-blue-500 font-semibold">{product.category}</p>
+                            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mt-2">
+                                {product.name}
+                            </h1>
+                            <p className="text-lg text-gray-600 dark:text-gray-300 mt-4 max-w-3xl">
+                                {product.description}
+                            </p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
+                            <Button asChild variant="outline" className="rounded-full px-6 py-3">
+                                <Link href="/products">{t('productDetail.breadcrumb.products')}</Link>
+                            </Button>
+                        </div>
+                    </div>
+
+                    <div className="rounded-3xl border border-gray-100 dark:border-gray-800 shadow-2xl overflow-hidden bg-white dark:bg-gray-800 aspect-[4/3]">
+                        {viewerSource ? (
+                            <iframe
+                                src={viewerSource}
+                                className="w-full h-full"
+                                title={`${product.name} viewer`}
+                                allowFullScreen={!isPdf}
+                                loading="lazy"
+                            />
+                        ) : (
+                            <div className="w-full h-full flex items-center justify-center text-gray-500 dark:text-gray-300 text-sm">
+                                {t('common.loading')}
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-gray-600 dark:text-gray-300 text-sm">
+                            {product.longDescription}
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                            <Button asChild className="rounded-full px-6 py-3">
+                                <a href="https://sydeco.taplink.id/" target="_blank" rel="noopener noreferrer">
+                                    {t('common.contactUs')}
+                                </a>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <Footer />
         </div>

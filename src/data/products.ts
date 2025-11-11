@@ -465,6 +465,54 @@ export const featuredProducts: Product[] = [
     downloadUrl: "#",
     demoUrl: "#"
   }
+  ,
+  {
+    id: 7,
+    slug: "legal-doc-verifier",
+    name: "Legal Doc Verifier",
+    category: "Document Intelligence",
+    description: "AI-assisted verification workbench that validates legal documents, clauses, and compliance requirements in minutes.",
+    longDescription: "Legal Doc Verifier combines Sydeco's NLP pipelines and expert-created rule sets to inspect agreements, procurement packages, and government forms in a single view. It highlights risky clauses, missing attachments, or jurisdiction mismatches, and produces an audit-friendly summary that can be exported or shared instantly.",
+    price: "Contact Sales",
+    rating: 4.7,
+    reviews: 145,
+    features: [
+      "Clause pattern recognition with multilingual support",
+      "Automatic risk scoring & compliance heatmaps",
+      "Offline-ready verification pipeline",
+      "Jurisdiction & regulation cross-check",
+      "Digital signature & stamp validation helper",
+      "PDF & Office document ingestion",
+      "Bulk review queue with annotations",
+      "Exportable verification report"
+    ],
+    specifications: {
+      "Input Formats": "PDF, DOCX, PPTX, Scanned Images (OCR optional)",
+      "Processing Modes": "Online & Offline",
+      "Workflow": "Single or Batch Review",
+      "Report Output": "PDF, DOCX, JSON",
+      "Security": "Air-gapped capable, encrypted storage",
+      "Deployment": "On-Prem / Private Cloud"
+    },
+    benefits: [
+      "Reduce manual review time by up to 80%",
+      "Surface risky clauses before signing",
+      "Maintain consistent compliance across teams",
+      "Enable digital evidence trails for audits",
+      "Operate securely inside regulated environments"
+    ],
+    icon: Package,
+    badge: "Document AI",
+    image: "/products/Archangel.png",
+    useIconInsteadOfImage: true,
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/Legal_Doc_Verifier_Presentation_ID.pdf",
+    demoUrl: "/products/legal-doc-verifier"
+  }
 ];
 
 export function getProductById(id: number): Product | undefined {

@@ -30,6 +30,7 @@ export default function Navbar() {
     { name: t('products.archangel'), href: "/products/archangel" },
     { name: t('products.sydecloud'), href: "/products/sydecloud" },
     { name: t('products.ritapi'), href: "/products/ritapi" },
+    { name: t('products.legaldocverifier'), href: "/products/legal-doc-verifier" },
   ];
 
   const aiProductLinks = [
