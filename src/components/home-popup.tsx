@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
 const STORAGE_KEY = "sydeco-home-popup-seen";
 
@@ -32,7 +33,11 @@ export default function HomePopup() {
           <X className="h-5 w-5" />
         </button>
 
-        <div className="relative aspect-[16/9] w-full">
+        <Link
+          href="/products"
+          className="relative block aspect-[16/9] w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+          onClick={() => setOpen(false)}
+        >
           <Image
             src="/Blue and Black Modern Cyber Security Presentation - Sydedotco.jpg"
             alt="Sydeco security presentation"
@@ -41,7 +46,8 @@ export default function HomePopup() {
             sizes="(min-width: 1280px) 900px, (min-width: 768px) 80vw, 90vw"
             className="object-contain"
           />
-        </div>
+          <span className="sr-only">Lihat produk Sydeco</span>
+        </Link>
       </div>
     </div>
   );
