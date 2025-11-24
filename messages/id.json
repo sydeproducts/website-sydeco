@@ -610,7 +610,253 @@
           "description": "Diskusi dengan pengguna lain dan berbagi pengalaman",
           "link": "#"
         }
+      },
+      "landing": {
+        "hero": {
+          "freeBadge": "Panduan gratis - versi bahasa Inggris",
+          "badge": "Keamanan siber untuk Indonesia",
+          "title": "Panduan Nasional Keamanan Digital untuk Individu, UMKM, Perusahaan, Sekolah, dan Pemerintah",
+          "subtitle": "Ditulis untuk Indonesia, dengan ancaman nyata, contoh konkret, dan checklist praktis, tersedia gratis dalam bahasa Inggris.",
+          "note": "Panduan ini bersifat non-komersial. Kontribusi ini dibuat untuk membantu keluarga, bisnis, sekolah, rumah sakit, dan pemerintah Indonesia menjadi lebih aman di era digital.",
+          "byline": "Oleh Patrick Houyoux - Presiden dan Pendiri PT SYDECO",
+          "meta": {
+            "badge1": "Dibuat di Indonesia",
+            "badge2": "Untuk warga, UMKM, dan institusi",
+            "badge3": "Diperbarui untuk ancaman 2025"
+          }
+        },
+        "cta": {
+          "downloadEnglish": "Unduh PDF Bahasa Inggris",
+          "seeInside": "Lihat isinya"
+        },
+        "audiences": {
+          "title": "Untuk siapa panduan ini?",
+          "footer": "Gunakan sebagai alat edukasi, referensi pelatihan, atau pemantik diskusi dengan tim TI, dewan, mitra, atau regulator Anda.",
+          "individuals": {
+            "title": "Individu dan keluarga",
+            "description": "Lindungi WhatsApp, media sosial, pembayaran, dan identitas pribadi setiap hari."
+          },
+          "smes": {
+            "title": "UMKM dan bisnis",
+            "description": "Kurangi risiko ransomware, penipuan, dan penyalahgunaan API dengan langkah-langkah praktis."
+          },
+          "schools": {
+            "title": "Sekolah dan rumah sakit",
+            "description": "Amankan siswa, pasien, staf, serta layanan digital yang kritis."
+          },
+          "government": {
+            "title": "Pemerintah dan pemimpin smart city",
+            "description": "Perkuat kedaulatan digital dan kepercayaan publik dengan kemampuan lokal."
+          }
+        },
+        "outline": {
+          "badge": "Isi panduan",
+          "title": "Apa saja isi panduan ini?",
+          "subtitle": "Peta jalan praktis untuk Indonesia, dari kebersihan digital pribadi hingga strategi nasional.",
+          "part1": {
+            "title": "Bagian 1 - Mengapa keamanan siber penting",
+            "body": "Ledakan digital di Indonesia, mitos umum, dan apa yang benar-benar dipertaruhkan bagi masyarakat."
+          },
+          "part2": {
+            "title": "Bagian 2 - Melindungi diri sendiri",
+            "body": "Ponsel, laptop, Wi-Fi, WhatsApp, media sosial, email, dan perlindungan identitas."
+          },
+          "part3": {
+            "title": "Bagian 3 - Melindungi UMKM dan bisnis",
+            "body": "Ransomware, risiko cloud, risiko vendor, dan permukaan serangan API yang terus tumbuh."
+          },
+          "part4": {
+            "title": "Bagian 4 - Melindungi perusahaan dan pemerintah",
+            "body": "Zero Trust, SOC, SIEM, IDS/IPS, ancaman orang dalam, respons insiden, dan keberlangsungan."
+          },
+          "part5": {
+            "title": "Bagian 5 - Lanskap ancaman siber di Indonesia",
+            "body": "Penyalahgunaan WhatsApp, penipuan kurir, deepfake, credential stuffing, dan kebocoran data."
+          },
+          "part6": {
+            "title": "Bagian 6 - Checklist untuk semua",
+            "body": "Checklist sederhana dan dapat dieksekusi untuk warga, UMKM, perusahaan, sekolah, rumah sakit, dan pemerintah."
+          },
+          "part7": {
+            "title": "Bagian 7 - Peran teknologi Indonesia",
+            "body": "Mengapa keamanan siber lokal penting, dan bagaimana teknologi SYDECO mendukung kedaulatan digital."
+          },
+          "part8": {
+            "title": "Bagian 8 - Kesimpulan dan langkah selanjutnya",
+            "body": "Apa yang dapat dilakukan Indonesia sekarang, sebagai individu, organisasi, dan bangsa."
+          },
+          "languages": {
+            "title": "Bahasa",
+            "body": "Versi bahasa Inggris lengkap untuk mitra internasional, dewan, dan investor. Versi Bahasa Indonesia segera hadir."
+          }
+        },
+        "reasons": {
+          "badge": "Mengapa sekarang",
+          "title": "Mengapa dirilis sekarang?",
+          "attacks": {
+            "title": "Meningkatnya serangan",
+            "description": "Indonesia melihat lebih banyak ransomware, penipuan, pencurian data, dan eksploitasi API. Banyak korban merasa terlalu kecil untuk menjadi target."
+          },
+          "gap": {
+            "title": "Kesenjangan kesadaran",
+            "description": "Adopsi teknologi cepat, tetapi pemahaman keamanan siber belum mengikuti. Panduan ini dibuat untuk menutup kesenjangan itu dengan bahasa sederhana."
+          },
+          "sovereignty": {
+            "title": "Kedaulatan digital",
+            "description": "Ketergantungan penuh pada vendor luar negeri berisiko dalam jangka panjang. Indonesia perlu pengetahuan, alat, dan kemampuan lokal."
+          }
+        },
+        "about": {
+          "badge": "Tentang penulis dan SYDECO",
+          "title": "Tentang penulis dan SYDECO",
+          "author": {
+            "label": "Penulis",
+            "name": "Patrick Houyoux",
+            "role": "Presiden dan Pendiri, PT SYDECO",
+            "bio": "Patrick memadukan pengalaman hukum, strategi, dan teknis untuk membangun alat keamanan siber yang praktis bagi Indonesia. Panduan ini adalah bagian dari upaya lebih luas untuk mendukung adopsi digital yang lebih aman."
+          },
+          "company": {
+            "label": "Tentang PT SYDECO",
+            "body1": "PT SYDECO adalah perusahaan keamanan siber Indonesia yang merancang dan membangun teknologinya sendiri, termasuk ARCHANGEL 2.0, MiniFW-AI, dan RitAPI untuk proteksi API.",
+            "body2": "Semua teknologi inti direkayasa di Indonesia untuk memperkuat ketahanan digital nasional dan mengurangi ketergantungan pada vendor luar."
+          }
+        },
+        "share": {
+          "badge": "Unduh dan bagikan",
+          "title": "Unduh dan bagikan",
+          "subtitle": "Silakan bagikan panduan ini secara gratis kepada:",
+          "targets": {
+            "schools": "Sekolah, universitas, dan lembaga pelatihan",
+            "smes": "UMKM, asosiasi profesi, dan kamar dagang",
+            "health": "Rumah sakit, klinik, dan jaringan kesehatan",
+            "government": "Pemerintah daerah, lembaga, dan operator infrastruktur kritis"
+          },
+          "note": "Tidak perlu registrasi. Tujuannya adalah edukasi, kesadaran, dan perlindungan untuk semua di Indonesia."
+        }
       }
+    }
+  },
+  "landing": {
+    "hero": {
+      "freeBadge": "Panduan gratis - versi bahasa Inggris",
+      "badge": "Keamanan siber untuk Indonesia",
+      "title": "Panduan Nasional Keamanan Digital untuk Individu, UMKM, Perusahaan, Sekolah, dan Pemerintah",
+      "subtitle": "Ditulis untuk Indonesia, dengan ancaman nyata, contoh konkret, dan checklist praktis, tersedia gratis dalam bahasa Inggris.",
+      "note": "Panduan ini bersifat non-komersial. Kontribusi ini dibuat untuk membantu keluarga, bisnis, sekolah, rumah sakit, dan pemerintah Indonesia menjadi lebih aman di era digital.",
+      "byline": "Oleh Patrick Houyoux - Presiden dan Pendiri PT SYDECO",
+      "meta": {
+        "badge1": "Dibuat di Indonesia",
+        "badge2": "Untuk warga, UMKM, dan institusi",
+        "badge3": "Diperbarui untuk ancaman 2025"
+      }
+    },
+    "cta": {
+      "downloadEnglish": "Unduh PDF Bahasa Inggris",
+      "seeInside": "Lihat isinya"
+    },
+    "audiences": {
+      "title": "Untuk siapa panduan ini?",
+      "footer": "Gunakan sebagai alat edukasi, referensi pelatihan, atau pemantik diskusi dengan tim TI, dewan, mitra, atau regulator Anda.",
+      "individuals": {
+        "title": "Individu dan keluarga",
+        "description": "Lindungi WhatsApp, media sosial, pembayaran, dan identitas pribadi setiap hari."
+      },
+      "smes": {
+        "title": "UMKM dan bisnis",
+        "description": "Kurangi risiko ransomware, penipuan, dan penyalahgunaan API dengan langkah-langkah praktis."
+      },
+      "schools": {
+        "title": "Sekolah dan rumah sakit",
+        "description": "Amankan siswa, pasien, staf, serta layanan digital yang kritis."
+      },
+      "government": {
+        "title": "Pemerintah dan pemimpin smart city",
+        "description": "Perkuat kedaulatan digital dan kepercayaan publik dengan kemampuan lokal."
+      }
+    },
+    "outline": {
+      "badge": "Isi panduan",
+      "title": "Apa saja isi panduan ini?",
+      "subtitle": "Peta jalan praktis untuk Indonesia, dari kebersihan digital pribadi hingga strategi nasional.",
+      "part1": {
+        "title": "Bagian 1 - Mengapa keamanan siber penting",
+        "body": "Ledakan digital di Indonesia, mitos umum, dan apa yang benar-benar dipertaruhkan bagi masyarakat."
+      },
+      "part2": {
+        "title": "Bagian 2 - Melindungi diri sendiri",
+        "body": "Ponsel, laptop, Wi-Fi, WhatsApp, media sosial, email, dan perlindungan identitas."
+      },
+      "part3": {
+        "title": "Bagian 3 - Melindungi UMKM dan bisnis",
+        "body": "Ransomware, risiko cloud, risiko vendor, dan permukaan serangan API yang terus tumbuh."
+      },
+      "part4": {
+        "title": "Bagian 4 - Melindungi perusahaan dan pemerintah",
+        "body": "Zero Trust, SOC, SIEM, IDS/IPS, ancaman orang dalam, respons insiden, dan keberlangsungan."
+      },
+      "part5": {
+        "title": "Bagian 5 - Lanskap ancaman siber di Indonesia",
+        "body": "Penyalahgunaan WhatsApp, penipuan kurir, deepfake, credential stuffing, dan kebocoran data."
+      },
+      "part6": {
+        "title": "Bagian 6 - Checklist untuk semua",
+        "body": "Checklist sederhana dan dapat dieksekusi untuk warga, UMKM, perusahaan, sekolah, rumah sakit, dan pemerintah."
+      },
+      "part7": {
+        "title": "Bagian 7 - Peran teknologi Indonesia",
+        "body": "Mengapa keamanan siber lokal penting, dan bagaimana teknologi SYDECO mendukung kedaulatan digital."
+      },
+      "part8": {
+        "title": "Bagian 8 - Kesimpulan dan langkah selanjutnya",
+        "body": "Apa yang dapat dilakukan Indonesia sekarang, sebagai individu, organisasi, dan bangsa."
+      },
+      "languages": {
+        "title": "Bahasa",
+        "body": "Versi bahasa Inggris lengkap untuk mitra internasional, dewan, dan investor. Versi Bahasa Indonesia segera hadir."
+      }
+    },
+    "reasons": {
+      "badge": "Mengapa sekarang",
+      "title": "Mengapa dirilis sekarang?",
+      "attacks": {
+        "title": "Meningkatnya serangan",
+        "description": "Indonesia melihat lebih banyak ransomware, penipuan, pencurian data, dan eksploitasi API. Banyak korban merasa terlalu kecil untuk menjadi target."
+      },
+      "gap": {
+        "title": "Kesenjangan kesadaran",
+        "description": "Adopsi teknologi cepat, tetapi pemahaman keamanan siber belum mengikuti. Panduan ini dibuat untuk menutup kesenjangan itu dengan bahasa sederhana."
+      },
+      "sovereignty": {
+        "title": "Kedaulatan digital",
+        "description": "Ketergantungan penuh pada vendor luar negeri berisiko dalam jangka panjang. Indonesia perlu pengetahuan, alat, dan kemampuan lokal."
+      }
+    },
+    "about": {
+      "badge": "Tentang penulis dan SYDECO",
+      "title": "Tentang penulis dan SYDECO",
+      "author": {
+        "label": "Penulis",
+        "name": "Patrick Houyoux",
+        "role": "Presiden dan Pendiri, PT SYDECO",
+        "bio": "Patrick memadukan pengalaman hukum, strategi, dan teknis untuk membangun alat keamanan siber yang praktis bagi Indonesia. Panduan ini adalah bagian dari upaya lebih luas untuk mendukung adopsi digital yang lebih aman."
+      },
+      "company": {
+        "label": "Tentang PT SYDECO",
+        "body1": "PT SYDECO adalah perusahaan keamanan siber Indonesia yang merancang dan membangun teknologinya sendiri, termasuk ARCHANGEL 2.0, MiniFW-AI, dan RitAPI untuk proteksi API.",
+        "body2": "Semua teknologi inti direkayasa di Indonesia untuk memperkuat ketahanan digital nasional dan mengurangi ketergantungan pada vendor luar."
+      }
+    },
+    "share": {
+      "badge": "Unduh dan bagikan",
+      "title": "Unduh dan bagikan",
+      "subtitle": "Silakan bagikan panduan ini secara gratis kepada:",
+      "targets": {
+        "schools": "Sekolah, universitas, dan lembaga pelatihan",
+        "smes": "UMKM, asosiasi profesi, dan kamar dagang",
+        "health": "Rumah sakit, klinik, dan jaringan kesehatan",
+        "government": "Pemerintah daerah, lembaga, dan operator infrastruktur kritis"
+      },
+      "note": "Tidak perlu registrasi. Tujuannya adalah edukasi, kesadaran, dan perlindungan untuk semua di Indonesia."
     }
   }
 }

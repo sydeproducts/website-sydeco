@@ -612,5 +612,128 @@
         }
       }
     }
+  },
+  "landing": {
+    "hero": {
+      "freeBadge": "Guide gratuit - version anglaise",
+      "badge": "Cybersecurite pour l'Indonesie",
+      "title": "Guide national de securite numerique pour les particuliers, PME, entreprises, ecoles et administrations",
+      "subtitle": "Redige pour l'Indonesie, avec de vraies menaces, des exemples concrets et des check-lists pratiques, disponible gratuitement en anglais.",
+      "note": "Ce guide est non commercial. Il contribue a aider les familles, entreprises, ecoles, hopitaux et administrations indonesiennes a etre plus sures a l'ere numerique.",
+      "byline": "Par Patrick Houyoux - President et Fondateur, PT SYDECO",
+      "meta": {
+        "badge1": "Fabrique en Indonesie",
+        "badge2": "Pour les citoyens, PME et institutions",
+        "badge3": "Mis a jour pour les menaces 2025"
+      }
+    },
+    "cta": {
+      "downloadEnglish": "Telecharger le PDF anglais",
+      "seeInside": "Voir le contenu"
+    },
+    "audiences": {
+      "title": "A qui s'adresse ce guide ?",
+      "footer": "A utiliser comme outil de sensibilisation, reference de formation ou point de depart avec votre equipe IT, conseil, partenaires ou regulateurs.",
+      "individuals": {
+        "title": "Particuliers et familles",
+        "description": "Proteger WhatsApp, les reseaux sociaux, les paiements et l'identite au quotidien."
+      },
+      "smes": {
+        "title": "PME et entreprises",
+        "description": "Reduire les risques de ransomware, fraude et abus d'API avec des actions simples."
+      },
+      "schools": {
+        "title": "Ecoles et hopitaux",
+        "description": "Proteger les eleves, patients, equipes et services numeriques critiques."
+      },
+      "government": {
+        "title": "Administrations et smart cities",
+        "description": "Renforcer la souverainete numerique et la confiance du public avec des capacites locales."
+      }
+    },
+    "outline": {
+      "badge": "Contenu du guide",
+      "title": "Ce que contient le guide",
+      "subtitle": "Une feuille de route pratique pour l'Indonesie, de l'hygiene personnelle aux enjeux nationaux.",
+      "part1": {
+        "title": "Partie 1 - Pourquoi la cybersecurite compte",
+        "body": "L'explosion numerique en Indonesie, les mythes courants et ce qui est vraiment en jeu pour la societe."
+      },
+      "part2": {
+        "title": "Partie 2 - Se proteger",
+        "body": "Smartphones, ordinateurs portables, Wi-Fi, WhatsApp, reseaux sociaux, email et protection d'identite."
+      },
+      "part3": {
+        "title": "Partie 3 - Proteger les PME et entreprises",
+        "body": "Ransomware, risques cloud, risques fournisseurs et surface d'attaque API croissante."
+      },
+      "part4": {
+        "title": "Partie 4 - Proteger grandes entreprises et administrations",
+        "body": "Zero Trust, SOC, SIEM, IDS/IPS, menaces internes, reponse aux incidents et continuite."
+      },
+      "part5": {
+        "title": "Partie 5 - Paysage des menaces en Indonesie",
+        "body": "Abus de WhatsApp, arnaques de livraison, deepfakes, credential stuffing et violations de donnees."
+      },
+      "part6": {
+        "title": "Partie 6 - Check-lists pour tous",
+        "body": "Check-lists simples et actionnables pour citoyens, PME, entreprises, ecoles, hopitaux et administration."
+      },
+      "part7": {
+        "title": "Partie 7 - Comment la technologie indonesienne aide",
+        "body": "Pourquoi la cybersecurite locale compte, et comment les technologies SYDECO soutiennent la souverainete numerique."
+      },
+      "part8": {
+        "title": "Partie 8 - Conclusion et prochaines etapes",
+        "body": "Ce que l'Indonesie peut faire maintenant en tant qu'individus, organisations et nation."
+      },
+      "languages": {
+        "title": "Langues",
+        "body": "Version anglaise complete pour partenaires internationaux, conseils et investisseurs. Version Bahasa a venir."
+      }
+    },
+    "reasons": {
+      "badge": "Pourquoi maintenant",
+      "title": "Pourquoi publier maintenant ?",
+      "attacks": {
+        "title": "Hausse des attaques",
+        "description": "L'Indonesie voit plus de ransomware, fraude, vol de donnees et exploitation d'API. Beaucoup de victimes pensaient etre trop petites pour etre ciblees."
+      },
+      "gap": {
+        "title": "Fosse de sensibilisation",
+        "description": "L'adoption technologique est rapide, mais la comprehension de la cybersecurite ne suit pas. Ce guide vise a combler cet ecart en langage simple."
+      },
+      "sovereignty": {
+        "title": "Souverainete numerique",
+        "description": "Dependre entierement de fournisseurs etrangers est risque a long terme. L'Indonesie a besoin de connaissances et de capacites locales."
+      }
+    },
+    "about": {
+      "badge": "A propos de l'auteur et de SYDECO",
+      "title": "A propos de l'auteur et de SYDECO",
+      "author": {
+        "label": "Auteur",
+        "name": "Patrick Houyoux",
+        "role": "President et Fondateur, PT SYDECO",
+        "bio": "Patrick combine experience juridique, strategique et technique pour creer des outils de cybersecurite pratiques pour l'Indonesie. Ce guide fait partie d'un effort plus large pour soutenir une adoption numerique plus sure."
+      },
+      "company": {
+        "label": "A propos de PT SYDECO",
+        "body1": "PT SYDECO est une entreprise indonesienne de cybersecurite qui conçoit et construit ses propres technologies, dont ARCHANGEL 2.0, MiniFW-AI et RitAPI pour la protection API.",
+        "body2": "Toutes les technologies coeur sont developpees en Indonesie pour renforcer la resilience numerique nationale et reduire la dependance aux fournisseurs etrangers."
+      }
+    },
+    "share": {
+      "badge": "Telecharger et partager",
+      "title": "Telecharger et partager",
+      "subtitle": "Nous vous encourageons a partager librement ce guide avec :",
+      "targets": {
+        "schools": "Ecoles, universites et organismes de formation",
+        "smes": "PME, associations professionnelles et chambres de commerce",
+        "health": "Hopitaux, cliniques et reseaux de sante",
+        "government": "Collectivites locales, agences et operateurs d'infrastructures critiques"
+      },
+      "note": "Aucune inscription requise. L'objectif est la sensibilisation, la formation et la protection pour tous en Indonesie."
+    }
   }
 }

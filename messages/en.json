@@ -612,5 +612,128 @@
         }
       }
     }
+  },
+  "landing": {
+    "hero": {
+      "freeBadge": "Free guide - English version",
+      "badge": "Cybersecurity for Indonesia",
+      "title": "A National Guide to Digital Safety for Individuals, SMEs, Companies, Schools and Government",
+      "subtitle": "Written for Indonesia, with real threats, real examples and practical checklists, available free of charge in English.",
+      "note": "This guide is non-commercial. It is a contribution to help Indonesian families, businesses, schools, hospitals and government become safer in the digital era.",
+      "byline": "By Patrick Houyoux - President and Founder, PT SYDECO",
+      "meta": {
+        "badge1": "Made in Indonesia",
+        "badge2": "For citizens, SMEs and institutions",
+        "badge3": "Updated for 2025 threats"
+      }
+    },
+    "cta": {
+      "downloadEnglish": "Download English PDF",
+      "seeInside": "See what is inside"
+    },
+    "audiences": {
+      "title": "Who is this guide for?",
+      "footer": "Use it as an awareness tool, a training reference, or a conversation starter with your IT team, board, partners or regulators.",
+      "individuals": {
+        "title": "Individuals and families",
+        "description": "Protect WhatsApp, social media, payments and personal identity every day."
+      },
+      "smes": {
+        "title": "SMEs and businesses",
+        "description": "Reduce ransomware, fraud and API abuse risks with simple, actionable steps."
+      },
+      "schools": {
+        "title": "Schools and hospitals",
+        "description": "Safeguard students, patients, staff and critical digital services."
+      },
+      "government": {
+        "title": "Government and smart city leaders",
+        "description": "Strengthen digital sovereignty and public trust with local capabilities."
+      }
+    },
+    "outline": {
+      "badge": "Inside the guide",
+      "title": "What is inside the guide?",
+      "subtitle": "A practical roadmap for Indonesia, from personal hygiene to national considerations.",
+      "part1": {
+        "title": "Part 1 - Why cybersecurity matters",
+        "body": "The digital explosion in Indonesia, common myths, and what is really at stake for society."
+      },
+      "part2": {
+        "title": "Part 2 - Protecting yourself",
+        "body": "Smartphones, laptops, Wi-Fi, WhatsApp, social media, email and identity protection."
+      },
+      "part3": {
+        "title": "Part 3 - Protecting SMEs and businesses",
+        "body": "Ransomware, cloud risks, vendor risks, and the growing API attack surface."
+      },
+      "part4": {
+        "title": "Part 4 - Protecting enterprises and government",
+        "body": "Zero Trust, SOC, SIEM, IDS and IPS, insider threats, incident response and continuity."
+      },
+      "part5": {
+        "title": "Part 5 - The cyber threat landscape in Indonesia",
+        "body": "WhatsApp abuse, courier scams, deepfakes, credential stuffing and data breaches."
+      },
+      "part6": {
+        "title": "Part 6 - Checklists for everyone",
+        "body": "Simple, actionable checklists for citizens, SMEs, enterprises, schools, hospitals and government."
+      },
+      "part7": {
+        "title": "Part 7 - How Indonesian technology can help",
+        "body": "Why local cybersecurity matters, and how SYDECO's technologies support digital sovereignty."
+      },
+      "part8": {
+        "title": "Part 8 - Conclusion and next steps",
+        "body": "What Indonesia can do now as individuals, as organisations and as a nation."
+      },
+      "languages": {
+        "title": "Languages",
+        "body": "Full English version for international partners, boards and investors. Bahasa Indonesia version coming soon."
+      }
+    },
+    "reasons": {
+      "badge": "Why now",
+      "title": "Why release this now?",
+      "attacks": {
+        "title": "Rising attacks",
+        "description": "Indonesia is seeing more ransomware, fraud, data theft and API exploitation. Many victims are small organisations that thought they were too small to be targeted."
+      },
+      "gap": {
+        "title": "Awareness gap",
+        "description": "Technology adoption is fast, but cybersecurity understanding is not keeping up. This guide is designed to close that gap in plain language."
+      },
+      "sovereignty": {
+        "title": "Digital sovereignty",
+        "description": "Relying fully on foreign vendors is risky long term. Indonesia needs its own knowledge, tools and capabilities, built locally."
+      }
+    },
+    "about": {
+      "badge": "About the author and SYDECO",
+      "title": "About the author and SYDECO",
+      "author": {
+        "label": "Author",
+        "name": "Patrick Houyoux",
+        "role": "President and Founder, PT SYDECO",
+        "bio": "Patrick combines legal, strategic and technical experience to build practical cybersecurity tools for Indonesia. This guide is part of a broader effort to support safer digital adoption across the country."
+      },
+      "company": {
+        "label": "About PT SYDECO",
+        "body1": "PT SYDECO is an Indonesian cybersecurity company that designs and builds its own technologies, including ARCHANGEL 2.0, MiniFW-AI sector editions and RitAPI for API protection.",
+        "body2": "All core technologies are engineered in Indonesia to strengthen national digital resilience and reduce dependency on foreign vendors."
+      }
+    },
+    "share": {
+      "badge": "Download and share",
+      "title": "Download and share",
+      "subtitle": "You are encouraged to share this guide freely with:",
+      "targets": {
+        "schools": "Schools, universities and training institutions",
+        "smes": "SMEs, professional associations and chambers of commerce",
+        "health": "Hospitals, clinics and health networks",
+        "government": "Local government, agencies and critical infrastructure operators"
+      },
+      "note": "No registration required. The goal is awareness, education and protection for everyone in Indonesia."
+    }
   }
 }
