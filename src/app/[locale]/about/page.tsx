@@ -51,6 +51,11 @@ const boardMembers = [
 
 const achievements = [
   {
+    image: "/achievements/icss-2025.jpg",
+    title: "PT SYDECO attended ICSS 2025",
+    description: "PT SYDECO was invited as a guest speaker on cybersecurity, sharing hands-on experience strengthening digital defenses and best practices for countering cyber threats."
+  },
+  {
     image: "/achievements/signed-mou.jpg",
     title: "PT SYDECO has signed an MOU with",
     description: "UGM (Gadjah Mada University) Faculty of Animal Science and AMIKOM Yogyakarta University established a center of excellence for research on artificial intelligence and its applications in IT security on November 10, 2016 and UGM (Gadjah Mada University) Faculty of Engineering, December 23, 2019"
