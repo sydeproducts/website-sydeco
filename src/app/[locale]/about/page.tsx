@@ -53,7 +53,7 @@ const achievements = [
   {
     image: "/achievements/icss-2025.jpg",
     title: "PT SYDECO attended ICSS 2025",
-    description: "PT SYDECO was invited as a guest speaker on cybersecurity, sharing hands-on experience strengthening digital defenses and best practices for countering cyber threats."
+    description: "PT SYDECO was invited as a guest speaker on cybersecurity, sharing hands-on experience strengthening digital defenses and best practices for countering cyber threats, with Mr. Patrick speaking with Mr. Pratikno, Coordinating Minister for Human Development and Cultural Affairs of the Republic of Indonesia, and the guests."
   },
   {
     image: "/achievements/signed-mou.jpg",
