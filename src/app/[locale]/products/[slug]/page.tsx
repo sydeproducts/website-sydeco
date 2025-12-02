@@ -33,9 +33,9 @@ const presentationMap: Record<string, string> = {
     "mini-fw-ai-establishments": "/products/MiniFW-AI_Establishments.pdf",
     "mini-fw-ai-financial": "/products/MiniFW-AI_Financial.pdf",
     "mini-fw-ai-government": "/products/MiniFW-AI_Government.pdf",
-    "mini-fw-ai-hospital": "/products/MiniFW-AI_Hospital.pdf",
+    "mini-fw-ai-hospital": "/products/MiniFW-AI_Hospitals.pdf",
     "mini-fw-ai-legal": "/products/MiniFW-AI_Legal.pdf",
-    "mini-fw-ai-school": "/products/MiniFW-AI_School.pdf",
+    "mini-fw-ai-school": "/products/MiniFW-AI_Schools.pdf",
     "ritapi-v-sentinel": "/products/RitAPI V-Sentinel.pdf"
 };
 
