@@ -181,9 +181,6 @@ export default function ProductDetailPage() {
                             <h2 className={`${poppins.className} pt-5 text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white`}>
                                 {product.name} Presentation
                             </h2>
-                            <p className="text-gray-600 dark:text-gray-300 mt-3">
-                                Lihat presentasi produk {product.name} langsung di halaman ini.
-                            </p>
                         </div>
                         <div className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden">
                             <iframe
