@@ -11,8 +11,6 @@ import { getProductBySlug } from "@/data/products";
 import type { Product } from "@/data/products";
 import {
     CheckCircle,
-    Play,
-    Award,
     Shield,
     Zap,
     ChevronRight,
@@ -29,6 +27,17 @@ const poppins = Poppins({
     subsets: ["latin"],
     weight: ["400", "500", "600", "700"],
 });
+
+const presentationMap: Record<string, string> = {
+    archangel: "/products/Archangel Presentation.pdf",
+    "mini-fw-ai-establishments": "/products/MiniFW-AI_Establishments.pdf",
+    "mini-fw-ai-financial": "/products/MiniFW-AI_Financial.pdf",
+    "mini-fw-ai-government": "/products/MiniFW-AI_Government.pdf",
+    "mini-fw-ai-hospital": "/products/MiniFW-AI_Hospital.pdf",
+    "mini-fw-ai-legal": "/products/MiniFW-AI_Legal.pdf",
+    "mini-fw-ai-school": "/products/MiniFW-AI_School.pdf",
+    "ritapi-v-sentinel": "/products/RitAPI V-Sentinel.pdf"
+};
 
 export default function ProductDetailPage() {
     const t = useTranslations();
@@ -86,6 +95,9 @@ export default function ProductDetailPage() {
     };
 
     const IconComponent = product.icon;
+    const isMiniFWAI = product.slug.startsWith("mini-fw-ai");
+    const hideSpecs = isMiniFWAI || product.slug === "ritapi-v-sentinel";
+    const presentationUrl = presentationMap[product.slug];
 
     return (
         <div className="font-sans">
@@ -134,33 +146,6 @@ export default function ProductDetailPage() {
                             >
                                 {product.description}
                             </motion.p>
-
-                            {/* Price and Actions */}
-                            <motion.div
-                                className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6"
-                                variants={itemVariants}
-                            >
-                                <div className="flex space-x-4">
-                                    <motion.div
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <Button size="lg" className="bg-blue-500 hover:bg-blue-600 text-white">
-                                            {t('productDetail.hero.getStarted')}
-                                            <Zap className="ml-2 h-5 w-5" />
-                                        </Button>
-                                    </motion.div>
-                                    <motion.div
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <Button variant="outline" size="lg">
-                                            <Play className="mr-2 h-4 w-4" />
-                                            {t('productDetail.hero.viewDemo')}
-                                        </Button>
-                                    </motion.div>
-                                </div>
-                            </motion.div>
                         </motion.div>
 
                         {/* Product Image/Icon */}
@@ -188,6 +173,29 @@ export default function ProductDetailPage() {
                     </div>
                 </div>
             </motion.section>
+
+            {presentationUrl && (
+                <section className="pb-16 bg-white dark:bg-gray-900">
+                    <div className="container mx-auto px-8 lg:px-16 xl:px-24 space-y-6">
+                        <div>
+                            <h2 className={`${poppins.className} pt-5 text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white`}>
+                                {product.name} Presentation
+                            </h2>
+                            <p className="text-gray-600 dark:text-gray-300 mt-3">
+                                Lihat presentasi produk {product.name} langsung di halaman ini.
+                            </p>
+                        </div>
+                        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xl overflow-hidden">
+                            <iframe
+                                src={`${presentationUrl}#toolbar=0&navpanes=0&statusbar=0&scrollbar=0`}
+                                className="w-full min-h-[720px]"
+                                title={`${product.name} presentation`}
+                                loading="lazy"
+                            />
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Features Section */}
             <motion.section
@@ -325,84 +333,68 @@ export default function ProductDetailPage() {
             {/* Product Description */}
             <motion.section className="py-20 bg-gray-50 dark:bg-gray-800">
                 <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.6 }}
-                        >
-                            <h2 className={`${poppins.className} text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
-                                {t('productDetail.about.title', { productName: product.name })}
-                            </h2>
-                            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                                {product.longDescription}
-                            </p>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                        >
-                            <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-xl">
-                                <div className="flex items-center space-x-4 mb-6">
-                                    <Award className="h-8 w-8 text-blue-500" />
-                                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                                        {t('productDetail.about.industryLeading')}
-                                    </h3>
-                                </div>
-                                <p className="text-gray-600 dark:text-gray-300">
-                                    {t('productDetail.about.trustedByOrgs')}
-                                </p>
-                            </div>
-                        </motion.div>
-                    </div>
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="max-w-4xl mx-auto text-center"
+                    >
+                        <h2 className={`${poppins.className} text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6`}>
+                            {t('productDetail.about.title', { productName: product.name })}
+                        </h2>
+                        <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                            {product.longDescription}
+                        </p>
+                    </motion.div>
                 </div>
             </motion.section>
 
             {/* Specifications */}
-            <motion.section
-                ref={specsRef}
-                className="py-20 bg-white dark:bg-gray-900"
-                initial="hidden"
-                animate={specsInView ? "visible" : "hidden"}
-                variants={containerVariants}
-            >
-                <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-                    <motion.div className="text-center mb-16" variants={itemVariants}>
-                        <motion.h2
-                            className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
-                            variants={itemVariants}
-                        >
-                            {t('productDetail.specifications.title')}
-                        </motion.h2>
-                        <motion.p
-                            className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
-                            variants={itemVariants}
-                        >
-                            {t('productDetail.specifications.description', { productName: product.name })}
-                        </motion.p>
-                    </motion.div>
+            {!hideSpecs && (
+                <motion.section
+                    ref={specsRef}
+                    className="py-20 bg-white dark:bg-gray-900"
+                    initial="hidden"
+                    animate={specsInView ? "visible" : "hidden"}
+                    variants={containerVariants}
+                >
+                    <div className="container mx-auto px-8 lg:px-16 xl:px-24">
+                        <motion.div className="text-center mb-16" variants={itemVariants}>
+                            <motion.h2
+                                className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
+                                variants={itemVariants}
+                            >
+                                {t('productDetail.specifications.title')}
+                            </motion.h2>
+                            <motion.p
+                                className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+                                variants={itemVariants}
+                            >
+                                {t('productDetail.specifications.description', { productName: product.name })}
+                            </motion.p>
+                        </motion.div>
 
-                    <motion.div variants={cardVariants}>
-                        <Card className="p-8">
-                            <div className="grid md:grid-cols-2 gap-6">
-                                {Object.entries(product.specifications).map(([key, value], index) => (
-                                    <motion.div
-                                        key={index}
-                                        className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0"
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={specsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                                        transition={{ delay: index * 0.1 }}
-                                    >
-                                        <span className="font-medium text-gray-900 dark:text-white">{key}</span>
-                                        <span className="text-gray-600 dark:text-gray-400">{value}</span>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </Card>
-                    </motion.div>
-                </div>
-            </motion.section>
+                        <motion.div variants={cardVariants}>
+                            <Card className="p-8">
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {Object.entries(product.specifications).map(([key, value], index) => (
+                                        <motion.div
+                                            key={index}
+                                            className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0"
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={specsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                                            transition={{ delay: index * 0.1 }}
+                                        >
+                                            <span className="font-medium text-gray-900 dark:text-white">{key}</span>
+                                            <span className="text-gray-600 dark:text-gray-400">{value}</span>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            </Card>
+                        </motion.div>
+                    </div>
+                </motion.section>
+            )}
 
             {/* Benefits */}
             <motion.section
@@ -522,7 +514,7 @@ export default function ProductDetailPage() {
 function LegalDocViewer({ product }: { product: Product }) {
     const t = useTranslations();
     const [viewerUrl, setViewerUrl] = useState<string | null>(null);
-    const filePath = product.downloadUrl ?? "/products/Legal_Doc_Verifier_Presentation_ID.pdf";
+    const filePath = product.downloadUrl ?? "/products/Legal-Doc-Verifier Presentation.pdf";
     const isPdf = filePath.toLowerCase().endsWith(".pdf");
 
     useEffect(() => {

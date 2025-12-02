@@ -510,8 +510,304 @@ export const featuredProducts: Product[] = [
       "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
-    downloadUrl: "/products/Legal_Doc_Verifier_Presentation_ID.pdf",
+    downloadUrl: "/products/Legal-Doc-Verifier Presentation.pdf",
     demoUrl: "/products/legal-doc-verifier"
+  }
+  ,
+  {
+    id: 8,
+    slug: "mini-fw-ai-establishments",
+    name: "MiniFW-AI Establishments",
+    category: "MiniFW-AI",
+    description: "Sector-tuned MiniFW-AI edition for stores, hotels, and campuses with prebuilt policies and AI threat detection.",
+    longDescription: "MiniFW-AI Establishments ships with presets for retail, hospitality, and campus environments, combining Archangel-grade firewalling with AI-driven traffic behavior analysis to keep guests and staff safe without complex setup.",
+    price: "Contact Sales",
+    rating: 4.8,
+    reviews: 280,
+    features: [
+      "AI-powered threat detection and policy enforcement",
+      "Real-time network monitoring with alerting",
+      "Deep Packet Inspection with sector presets",
+      "VPN and remote access security",
+      "24/7 Security Operations Center ready",
+      "Easy deployment with guided setup"
+    ],
+    specifications: {
+      "Throughput": "5 Gbps",
+      "Concurrent Sessions": "250,000",
+      "VPN Tunnels": "1,000",
+      "Form Factor": "Desktop / 1U",
+      "High Availability": "Active/Passive"
+    },
+    benefits: [
+      "Sector-tuned firewall policies out of the box",
+      "Reduces breach risk with AI behavioral analysis",
+      "Fast deployment without specialist teams"
+    ],
+    icon: Shield,
+    badge: "Sector Edition",
+    image: "/products/Archangel.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/MiniFW-AI_Establishments.pdf",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 9,
+    slug: "mini-fw-ai-financial",
+    name: "MiniFW-AI Financial",
+    category: "MiniFW-AI",
+    description: "Financial-sector MiniFW-AI with compliance-focused policies and AI anomaly detection for transactions and branches.",
+    longDescription: "MiniFW-AI Financial delivers banking-grade protection with templates for branch networks, ATMs, and back-office systems, pairing strict compliance controls with AI-based anomaly detection for faster incident response.",
+    price: "Contact Sales",
+    rating: 4.9,
+    reviews: 310,
+    features: [
+      "AI-powered threat detection and policy enforcement",
+      "Real-time network monitoring with alerting",
+      "Deep Packet Inspection with sector presets",
+      "VPN and remote access security",
+      "24/7 Security Operations Center ready",
+      "Easy deployment with guided setup"
+    ],
+    specifications: {
+      "Throughput": "5 Gbps",
+      "Concurrent Sessions": "250,000",
+      "VPN Tunnels": "1,000",
+      "Form Factor": "Desktop / 1U",
+      "High Availability": "Active/Passive"
+    },
+    benefits: [
+      "Sector-tuned firewall policies out of the box",
+      "Reduces breach risk with AI behavioral analysis",
+      "Fast deployment without specialist teams"
+    ],
+    icon: Shield,
+    badge: "Sector Edition",
+    image: "/products/Archangel.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/MiniFW-AI_Financial.pdf",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 10,
+    slug: "mini-fw-ai-government",
+    name: "MiniFW-AI Government",
+    category: "MiniFW-AI",
+    description: "Government-focused MiniFW-AI with zero-trust policies, segmentation, and AI-driven threat visibility.",
+    longDescription: "MiniFW-AI Government provides secure segmentation for government offices and services, enforcing strict access controls while AI monitors traffic patterns to detect insider and external threats in real time.",
+    price: "Contact Sales",
+    rating: 4.9,
+    reviews: 295,
+    features: [
+      "AI-powered threat detection and policy enforcement",
+      "Real-time network monitoring with alerting",
+      "Deep Packet Inspection with sector presets",
+      "VPN and remote access security",
+      "24/7 Security Operations Center ready",
+      "Easy deployment with guided setup"
+    ],
+    specifications: {
+      "Throughput": "5 Gbps",
+      "Concurrent Sessions": "250,000",
+      "VPN Tunnels": "1,000",
+      "Form Factor": "Desktop / 1U",
+      "High Availability": "Active/Passive"
+    },
+    benefits: [
+      "Sector-tuned firewall policies out of the box",
+      "Reduces breach risk with AI behavioral analysis",
+      "Fast deployment without specialist teams"
+    ],
+    icon: Shield,
+    badge: "Sector Edition",
+    image: "/products/Archangel.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/MiniFW-AI_Government.pdf",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 11,
+    slug: "mini-fw-ai-hospital",
+    name: "MiniFW-AI Hospital",
+    category: "MiniFW-AI",
+    description: "Healthcare-grade MiniFW-AI to secure patient data, medical devices, and hospital operations with AI oversight.",
+    longDescription: "MiniFW-AI Hospital protects clinical networks and connected devices, combining HIPAA-ready controls with AI-driven anomaly detection to keep patient data and hospital workflows safe.",
+    price: "Contact Sales",
+    rating: 4.8,
+    reviews: 260,
+    features: [
+      "AI-powered threat detection and policy enforcement",
+      "Real-time network monitoring with alerting",
+      "Deep Packet Inspection with sector presets",
+      "VPN and remote access security",
+      "24/7 Security Operations Center ready",
+      "Easy deployment with guided setup"
+    ],
+    specifications: {
+      "Throughput": "5 Gbps",
+      "Concurrent Sessions": "250,000",
+      "VPN Tunnels": "1,000",
+      "Form Factor": "Desktop / 1U",
+      "High Availability": "Active/Passive"
+    },
+    benefits: [
+      "Sector-tuned firewall policies out of the box",
+      "Reduces breach risk with AI behavioral analysis",
+      "Fast deployment without specialist teams"
+    ],
+    icon: Shield,
+    badge: "Sector Edition",
+    image: "/products/Archangel.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/MiniFW-AI_Hospital.pdf",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 12,
+    slug: "mini-fw-ai-legal",
+    name: "MiniFW-AI Legal",
+    category: "MiniFW-AI",
+    description: "MiniFW-AI for legal teams and firms with document-centric protections and AI monitoring for compliance.",
+    longDescription: "MiniFW-AI Legal helps firms protect confidential matters and e-discovery workflows with policy templates for legal operations and AI that spots suspicious data movements early.",
+    price: "Contact Sales",
+    rating: 4.7,
+    reviews: 240,
+    features: [
+      "AI-powered threat detection and policy enforcement",
+      "Real-time network monitoring with alerting",
+      "Deep Packet Inspection with sector presets",
+      "VPN and remote access security",
+      "24/7 Security Operations Center ready",
+      "Easy deployment with guided setup"
+    ],
+    specifications: {
+      "Throughput": "5 Gbps",
+      "Concurrent Sessions": "250,000",
+      "VPN Tunnels": "1,000",
+      "Form Factor": "Desktop / 1U",
+      "High Availability": "Active/Passive"
+    },
+    benefits: [
+      "Sector-tuned firewall policies out of the box",
+      "Reduces breach risk with AI behavioral analysis",
+      "Fast deployment without specialist teams"
+    ],
+    icon: Shield,
+    badge: "Sector Edition",
+    image: "/products/Archangel.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/MiniFW-AI_Legal.pdf",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 13,
+    slug: "mini-fw-ai-school",
+    name: "MiniFW-AI School",
+    category: "MiniFW-AI",
+    description: "Education-ready MiniFW-AI for schools and universities with classroom-safe policies and AI behavior analysis.",
+    longDescription: "MiniFW-AI School secures learning networks with profiles for labs, classrooms, and guest Wi-Fi, while AI monitors traffic behavior to block threats without slowing teachers or students.",
+    price: "Contact Sales",
+    rating: 4.8,
+    reviews: 275,
+    features: [
+      "AI-powered threat detection and policy enforcement",
+      "Real-time network monitoring with alerting",
+      "Deep Packet Inspection with sector presets",
+      "VPN and remote access security",
+      "24/7 Security Operations Center ready",
+      "Easy deployment with guided setup"
+    ],
+    specifications: {
+      "Throughput": "5 Gbps",
+      "Concurrent Sessions": "250,000",
+      "VPN Tunnels": "1,000",
+      "Form Factor": "Desktop / 1U",
+      "High Availability": "Active/Passive"
+    },
+    benefits: [
+      "Sector-tuned firewall policies out of the box",
+      "Reduces breach risk with AI behavioral analysis",
+      "Fast deployment without specialist teams"
+    ],
+    icon: Shield,
+    badge: "Sector Edition",
+    image: "/products/Archangel.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/MiniFW-AI_School.pdf",
+    demoUrl: "#"
+  }
+  ,
+  {
+    id: 14,
+    slug: "ritapi-v-sentinel",
+    name: "RitAPI V-Sentinel",
+    category: "API Security",
+    description: "Inline API sentinel that extends RitAPI with advanced anomaly detection, bot defense, and adaptive rate controls.",
+    longDescription: "RitAPI V-Sentinel is the next evolution of RitAPI, delivering inline protection for modern APIs and microservices. It blends signatureless anomaly detection with bot defense, adaptive rate limiting, and real-time threat intel to shield sensitive endpoints without impacting latency.",
+    price: "Contact Sales",
+    rating: 4.9,
+    reviews: 520,
+    features: [
+      "Adaptive anomaly detection for APIs and microservices",
+      "Bot mitigation with behavioral scoring",
+      "Inline rate limiting and abuse throttling",
+      "OWASP API Top 10 coverage with custom rules",
+      "mTLS, JWT, and key-based access enforcement",
+      "Real-time dashboards and alerting"
+    ],
+    specifications: {
+      "Request Processing": "1M requests/second",
+      "SSL Throughput": "5 Gbps",
+      "Detection Accuracy": "99.9%",
+      "Latency Overhead": "<1ms",
+      "Rule Updates": "Real-time",
+      "Supported Protocols": "HTTP/HTTPS/WebSocket",
+      "Integration": "REST/gRPC, Service Mesh Friendly"
+    },
+    benefits: [
+      "Stops API abuse and bot traffic before it escalates",
+      "Protects sensitive endpoints with minimal latency",
+      "Adapts quickly to new attack patterns without downtime"
+    ],
+    icon: Eye,
+    badge: "Premium",
+    image: "/products/RitAPI.png",
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "/products/RitAPI V-Sentinel.pdf",
+    demoUrl: "#"
   }
 ];
 

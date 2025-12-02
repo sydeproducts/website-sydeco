@@ -15,6 +15,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
   const [isAIDropdownOpen, setIsAIDropdownOpen] = useState(false);
+  const [isMiniDropdownOpen, setIsMiniDropdownOpen] = useState(false);
   const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
 
   const navLinks = [
@@ -30,12 +31,22 @@ export default function Navbar() {
     { name: t('products.archangel'), href: "/products/archangel" },
     { name: t('products.sydecloud'), href: "/products/sydecloud" },
     { name: t('products.ritapi'), href: "/products/ritapi" },
+    { name: "RitAPI V-Sentinel", href: "/products/ritapi-v-sentinel" },
     { name: t('products.legaldocverifier'), href: "/products/legal-doc-verifier" },
   ];
 
   const aiProductLinks = [
     { name: "Sydeco LightML Engine", href: "/products/sydeco-light-machine-learning-engine" },
     { name: "Sydeco Deep Learning Machine", href: "/products/sydeco-deep-learning-machine" },
+  ];
+
+  const miniProductLinks = [
+    { name: "MiniFW-AI Establishments", href: "/products/mini-fw-ai-establishments" },
+    { name: "MiniFW-AI Financial", href: "/products/mini-fw-ai-financial" },
+    { name: "MiniFW-AI Government", href: "/products/mini-fw-ai-government" },
+    { name: "MiniFW-AI Hospital", href: "/products/mini-fw-ai-hospital" },
+    { name: "MiniFW-AI Legal", href: "/products/mini-fw-ai-legal" },
+    { name: "MiniFW-AI School", href: "/products/mini-fw-ai-school" },
   ];
 
   const toggleMobileMenu = () => {
@@ -53,6 +64,8 @@ export default function Navbar() {
   const handleMouseLeave = () => {
     const timeout = setTimeout(() => {
       setIsProductsDropdownOpen(false);
+      setIsAIDropdownOpen(false);
+      setIsMiniDropdownOpen(false);
     }, 150); // 150ms delay
     setHoverTimeout(timeout);
   };
@@ -148,6 +161,7 @@ export default function Navbar() {
                     {/* Product links with AI group after 'All Products' */}
                     {productLinks.map((product, index) => {
                       const isActive = pathname === product.href;
+                      const isMiniActive = miniProductLinks.some((mini) => pathname === mini.href);
                       return (
                         <div key={product.name}>
                           <Link
@@ -161,6 +175,44 @@ export default function Navbar() {
                           >
                             {product.name}
                           </Link>
+                          {product.href === "/products/archangel" && (
+                            <>
+                              <button
+                                type="button"
+                                className={cn(
+                                  "w-full flex items-center justify-between px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 border-t border-gray-200/40 dark:border-gray-800/40",
+                                  isMiniActive
+                                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                                    : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
+                                )}
+                                onClick={() => setIsMiniDropdownOpen(!isMiniDropdownOpen)}
+                              >
+                                <span>MiniFW-AI</span>
+                                <ChevronDown className={cn("w-4 h-4 transition-transform", isMiniDropdownOpen ? "rotate-180" : "")} />
+                              </button>
+                              {isMiniDropdownOpen && (
+                                <div className="pb-2">
+                                  {miniProductLinks.map((mini) => {
+                                    const miniActive = pathname === mini.href;
+                                    return (
+                                      <Link
+                                        key={mini.name}
+                                        href={mini.href}
+                                        className={cn(
+                                          "block px-6 py-2 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
+                                          miniActive
+                                            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                                            : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
+                                        )}
+                                      >
+                                        {mini.name}
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </>
+                          )}
                           {index === 0 && (
                             <>
                               <button
@@ -297,6 +349,13 @@ export default function Navbar() {
                               >
                                 {product.name}
                               </Link>
+                              {product.href === "/products/archangel" && (
+                                <MobileMiniDropdown
+                                  pathname={pathname}
+                                  onNavigate={() => setIsMobileMenuOpen(false)}
+                                  miniProductLinks={miniProductLinks}
+                                />
+                              )}
                               {index === 0 && (
                                 <MobileAIDropdown
                                   pathname={pathname}
@@ -322,6 +381,58 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+  );
+}
+
+function MobileMiniDropdown({
+  pathname,
+  onNavigate,
+  miniProductLinks
+}: {
+  pathname: string;
+  onNavigate: () => void;
+  miniProductLinks: { name: string; href: string }[];
+}) {
+  const [open, setOpen] = useState(false);
+  const isMiniActive = miniProductLinks.some((product) => pathname === product.href);
+
+  return (
+    <div className="mt-2">
+      <button
+        className={cn(
+          "w-full flex items-center justify-between px-4 py-2 text-sm rounded-lg transition-all duration-200 text-left",
+          isMiniActive
+            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+            : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
+        )}
+        onClick={() => setOpen(!open)}
+      >
+        <span>MiniFW-AI</span>
+        <ChevronDown className={cn("w-4 h-4 transition-transform", open ? "rotate-180" : "")} />
+      </button>
+      {open && (
+        <div className="ml-4 mt-1 space-y-1">
+          {miniProductLinks.map((product) => {
+            const isActive = pathname === product.href;
+            return (
+              <Link
+                key={product.name}
+                href={product.href}
+                className={cn(
+                  "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
+                  isActive
+                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                    : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
+                )}
+                onClick={onNavigate}
+              >
+                {product.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
