@@ -735,5 +735,105 @@
       },
       "note": "No registration required. The goal is awareness, education and protection for everyone in Indonesia."
     }
+  },
+  "homeRedesign": {
+    "topBanner": {
+      "requestDemo": "Request Demo",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "trial": "7-Day Trial"
+    },
+    "hero": {
+      "title": "CYBERSECURITY FOR MODERN ORGANIZATIONS",
+      "subtitle": "Protect your network, users, APIs, and digital sovereignty.",
+      "sub_products": "Powered by ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® and Contract Risk Analyzer.",
+      "buttons": {
+        "viewProducts": "View Products",
+        "requestDemo": "Request Demo",
+        "contactUs": "Contact Us"
+      },
+      "products": {
+        "archangel": "ARCHANGEL 2.0",
+        "minifw": "MiniFW-AI",
+        "ritapi_adv": "RitAPI Advanced",
+        "ritapi_vsentinel": "RitAPI V-Sentinel",
+        "contract_analyzer": "Contract Risk Analyzer"
+      }
+    },
+    "sectorSolutions": {
+      "title": "CHOOSE SOLUTIONS BY SECTOR",
+      "subtitle": "Cybersecurity tailored to meet the unique challenges and needs of your industry.",
+      "cards": {
+        "card1": {
+          "title": "MiniFW-AI_Hospital",
+          "description": "Hospital security and patient data protection."
+        },
+        "card2": {
+          "title": "MiniFW-AI_Financial",
+          "description": "Financial institution security."
+        },
+        "card3": {
+          "title": "MiniFW-AI_Legal",
+          "description": "Law firm security."
+        },
+        "card4": {
+          "title": "MiniFW-AI_Government",
+          "description": "Government agency security."
+        },
+        "card5": {
+          "title": "MiniFW-AI_Schools",
+          "description": "School and campus security."
+        },
+        "card6": {
+          "title": "MiniFW-AI_Establishments",
+          "description": "Office and SME protection."
+        }
+      }
+    },
+    "productFamily": {
+      "title": "SYDECO PRODUCT FAMILY",
+      "subtitle": "Cutting-edge cybersecurity technologies built with AI for robust protection.",
+      "products": {
+        "archangel": {
+          "name": "ARCHANGEL 2.0",
+          "tagline": "Network Security Platform"
+        },
+        "minifw": {
+          "name": "MiniFW-AI",
+          "tagline": "Sector-Based AI Protection"
+        },
+        "ritapi_adv": {
+          "name": "RitAPI Advanced",
+          "tagline": "API Security Platform"
+        },
+        "ritapi_vsentinel": {
+          "name": "RitAPI V-Sentinel",
+          "tagline": "Illegal Gambling Detection"
+        },
+        "contract_analyzer": {
+          "name": "Contract Risk Analyzer",
+          "tagline": "AI Legal Intelligence"
+        }
+      }
+    },
+    "whySydeco": {
+      "title": "WHY SYDECO",
+      "subtitle": "High-standard cybersecurity that prioritizes your digital sovereignty and technological independence.",
+      "propositions": {
+        "prop1": "100% Indonesian Technology",
+        "prop2": "No Foreign Cloud",
+        "prop3": "On-Premise Installation",
+        "prop4": "Digital Sovereignty"
+      }
+    },
+    "cta": {
+      "title": "Request a Free Demonstration",
+      "subtitle": "Contact our expert team to see how our solutions can protect your digital infrastructure.",
+      "buttons": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "schedule": "Schedule Demo"
+      }
+    }
   }
 }

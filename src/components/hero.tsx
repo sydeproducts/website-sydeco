@@ -3,581 +3,226 @@
 import { Poppins } from "next/font/google";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { AnimatedCTAButton } from "@/components/dynamic-cta-button";
-import { getCTAConfig, ctaCombinations } from "@/data/cta-config";
+import { Link } from "@/i18n/navigation";
+import { Shield, Cpu, Key, Eye, FileText, ArrowRight } from "lucide-react";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-
 export default function Hero() {
-  const t = useTranslations();
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [showUnderConstruction, setShowUnderConstruction] = useState(false);
-  const [currentSpecialSlide, setCurrentSpecialSlide] = useState(0);
-  const [isSpecialAutoPlaying, setIsSpecialAutoPlaying] = useState(true);
+  const t = useTranslations("homeRedesign.hero");
+  const [activeTab, setActiveTab] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
 
-  const specialBannerMessage = t('specialPrice.banner.message');
-  const specialBannerCta = t('specialPrice.banner.cta');
-
-  const specialSlides = [
+  const products = [
     {
-      id: "school",
-      title: t('specialPrice.slides.school.title'),
-      subtitle: t('specialPrice.slides.school.subtitle'),
-      badge: t('specialPrice.slides.school.badge'),
-      description: t('specialPrice.slides.school.description'),
-      image: "/School.png",
-      alt: t('specialPrice.slides.school.alt')
+      id: 0,
+      name: t("products.archangel"),
+      icon: Shield,
+      color: "from-blue-600 to-indigo-600",
+      bgLight: "bg-blue-50 dark:bg-blue-950/20",
+      textCol: "text-blue-500",
+      description: "Network Security Platform - High-grade hardware and software protection for enterprise networks.",
     },
     {
-      id: "company",
-      title: t('specialPrice.slides.company.title'),
-      subtitle: t('specialPrice.slides.company.subtitle'),
-      badge: t('specialPrice.slides.company.badge'),
-      description: t('specialPrice.slides.company.description'),
-      image: "/Company.png",
-      alt: t('specialPrice.slides.company.alt')
-    }
-  ];
-
-  const heroSlides = [
-    {
       id: 1,
-      title: t('hero.slides.ai.title'),
-      subtitle: t('hero.slides.ai.subtitle'),
-      tagline: t('hero.slides.ai.tagline'),
-      description: t('hero.slides.ai.description'),
-      image: "/artificial-intelligence.jpeg",
-      features: t('hero.slides.ai.features'),
-      currentStep: "01",
-      stepTitle: t('hero.slides.ai.stepTitle'),
-      totalSteps: "04"
+      name: t("products.minifw"),
+      icon: Cpu,
+      color: "from-emerald-600 to-teal-600",
+      bgLight: "bg-emerald-50 dark:bg-emerald-950/20",
+      textCol: "text-emerald-500",
+      description: "Sector-Based AI Protection - Custom defense tailored for schools, hospitals, legal offices, and SMEs.",
     },
     {
       id: 2,
-      title: t('hero.slides.securing.title'),
-      subtitle: t('hero.slides.securing.subtitle'),
-      tagline: t('hero.slides.securing.tagline'),
-      description: t('hero.slides.securing.description'),
-      image: "/securing-tomorrow.png",
-      features: t('hero.slides.securing.features'),
-      currentStep: "02",
-      stepTitle: t('hero.slides.securing.stepTitle'),
-      totalSteps: "04"
+      name: t("products.ritapi_adv"),
+      icon: Key,
+      color: "from-amber-600 to-orange-600",
+      bgLight: "bg-amber-50 dark:bg-amber-950/20",
+      textCol: "text-amber-500",
+      description: "API Security Platform - Comprehensive shielding and auditing for your enterprise endpoints and user access.",
     },
     {
       id: 3,
-      title: t('hero.slides.protecting.title'),
-      subtitle: t('hero.slides.protecting.subtitle'),
-      tagline: t('hero.slides.protecting.tagline'),
-      description: t('hero.slides.protecting.description'),
-      image: "/protecting-assets.png",
-      features: t('hero.slides.protecting.features'),
-      currentStep: "03",
-      stepTitle: t('hero.slides.protecting.stepTitle'),
-      totalSteps: "04"
+      name: t("products.ritapi_vsentinel"),
+      icon: Eye,
+      color: "from-red-600 to-rose-600",
+      bgLight: "bg-red-50 dark:bg-red-950/20",
+      textCol: "text-red-500",
+      description: "Illegal Gambling Detection - Automated tracking, identification, and filtering of unauthorized cyber-activities.",
     },
     {
       id: 4,
-      title: t('hero.slides.defending.title'),
-      subtitle: t('hero.slides.defending.subtitle'),
-      tagline: t('hero.slides.defending.tagline'),
-      description: t('hero.slides.defending.description'),
-      image: "/defending-excellence.png",
-      features: t('hero.slides.defending.features'),
-      currentStep: "04",
-      stepTitle: t('hero.slides.defending.stepTitle'),
-      totalSteps: "04"
-    }
+      name: t("products.contract_analyzer"),
+      icon: FileText,
+      color: "from-violet-600 to-purple-600",
+      bgLight: "bg-violet-50 dark:bg-violet-950/20",
+      textCol: "text-violet-500",
+      description: "AI Legal Intelligence - Automated document risk assessment and contract vulnerability identification.",
+    },
   ];
 
-  // Auto-play carousel
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    
+    if (!autoplay) return;
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
-
+      setActiveTab((prev) => (prev + 1) % products.length);
+    }, 4500);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, heroSlides.length]);
-
-  useEffect(() => {
-    if (!isSpecialAutoPlaying) return;
-
-    const interval = setInterval(() => {
-      setCurrentSpecialSlide((prev) => (prev + 1) % specialSlides.length);
-    }, 6000);
-
-    return () => clearInterval(interval);
-  }, [isSpecialAutoPlaying, specialSlides.length]);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-  };
-
-  const nextSpecialSlide = () => {
-    setCurrentSpecialSlide((prev) => (prev + 1) % specialSlides.length);
-  };
-
-  const prevSpecialSlide = () => {
-    setCurrentSpecialSlide((prev) => (prev - 1 + specialSlides.length) % specialSlides.length);
-  };
-
-  const currentSlideData = heroSlides[currentSlide];
-  const specialSlideData = specialSlides[currentSpecialSlide];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 }
-    }
-  };
-
-  const slideVariants = {
-    enter: { opacity: 0, x: 100 },
-    center: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -100 }
-  };
+  }, [autoplay, products.length]);
 
   return (
-    <>
-
-      {/* Special Price Section */}
-      <motion.section
-        className="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
-        onMouseEnter={() => setIsSpecialAutoPlaying(false)}
-        onMouseLeave={() => setIsSpecialAutoPlaying(true)}
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-      >
-        <div className="container mx-auto w-full px-8 lg:px-16 xl:px-24 py-12 lg:py-20">
-          <div className="flex justify-center mb-10">
-            <div className="flex flex-col sm:flex-row items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg">
-              <span className={`${poppins.className} text-sm font-semibold tracking-wide uppercase`}>{specialBannerMessage}</span>
-              <Link
-                href="/products"
-                className="inline-flex items-center px-4 py-2 text-sm font-semibold text-blue-900 bg-white rounded-full shadow transition-colors duration-200 hover:bg-blue-50"
-              >
-                {specialBannerCta}
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div className="space-y-6 text-center lg:text-left" variants={itemVariants}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`special-heading-${specialSlideData.id}`}
-                  className="space-y-5"
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                >
-                  {specialSlideData.badge && (
-                    <Badge variant="secondary" className="w-fit mx-auto lg:mx-0 bg-white/70 text-blue-700 dark:bg-gray-800/70 dark:text-blue-300">
-                      <span className="font-semibold tracking-wide uppercase">{specialSlideData.badge}</span>
-                    </Badge>
-                  )}
-                  <h2 className={`${poppins.className} text-3xl lg:text-5xl font-bold leading-tight`}>
-                    <span className="text-gray-900 dark:text-white">{specialSlideData.title}</span>
-                    <br />
-                    <span className="text-blue-600 dark:text-blue-400">{specialSlideData.subtitle}</span>
-                  </h2>
-                  {specialSlideData.description && (
-                    <p className="text-gray-700 dark:text-gray-300 text-lg">{specialSlideData.description}</p>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="flex items-center justify-center lg:justify-start gap-4">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={prevSpecialSlide}
-                  className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={nextSpecialSlide}
-                  className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </Button>
-                <div className="flex items-center gap-3">
-                  {specialSlides.map((slide, index) => (
-                    <button
-                      key={slide.id}
-                      onClick={() => setCurrentSpecialSlide(index)}
-                      className={`h-2 rounded-full transition-all duration-300 ${index === currentSpecialSlide ? 'bg-blue-600 dark:bg-blue-400 w-8' : 'bg-blue-200 dark:bg-blue-900/50 w-4'}`}
-                    >
-                      <span className="sr-only">{slide.subtitle}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div className="relative" variants={itemVariants}>
-              <motion.div
-                whileHover={{ scale: 1.02, rotate: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                <Card className="relative overflow-hidden p-0 rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
-                  <div className="relative aspect-[4/3]">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={`special-image-${specialSlideData.id}`}
-                        className="w-full h-full relative"
-                        initial={{ opacity: 0, scale: 1.05 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.5, ease: "easeInOut" }}
-                      >
-                        <Image
-                          src={specialSlideData.image}
-                          alt={specialSlideData.alt}
-                          fill
-                          className="object-contain"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                </Card>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* Hero Section */}
-      <motion.section 
-        className="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 overflow-hidden"
-        onMouseEnter={() => setIsAutoPlaying(false)}
-        onMouseLeave={() => setIsAutoPlaying(true)}
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-      >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }} />   
+    <section className="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 via-slate-50 to-blue-50 dark:from-gray-950 dark:via-slate-900 dark:to-gray-950 pt-28 pb-16 overflow-hidden">
+      {/* Abstract Background Shapes */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-40 dark:opacity-20">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-400 rounded-full blur-[120px]"></div>
+        <div className="absolute top-1/2 -left-40 w-80 h-80 bg-indigo-400 rounded-full blur-[100px]"></div>
       </div>
 
-      <div className="container mx-auto px-8 lg:px-16 xl:px-24 py-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <motion.div className="space-y-8" variants={itemVariants}>
-            {/* Badge */}
-            <motion.div variants={itemVariants}>
-              <Badge variant="secondary" className="w-fit">
-                <span className="text-blue-500 font-semibold">{t('hero.security')}</span>
-              </Badge>
-            </motion.div>
+      <div className="container mx-auto px-8 lg:px-16 xl:px-24 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
 
-            {/* Main Heading */}
-            <AnimatePresence mode="wait">
+          {/* Left Text Column */}
+          <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
+            <div className="space-y-4">
               <motion.div
-                key={currentSlide}
-                className="space-y-2"
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.5, ease: "easeInOut" }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/75 dark:bg-blue-900/30 border border-blue-200/50 dark:border-blue-800/30 text-blue-700 dark:text-blue-300 text-xs font-semibold uppercase tracking-wider"
               >
-                <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                  <span className={`${poppins.className} text-gray-900 dark:text-white`}>{currentSlideData.title}</span>
-                  <br />
-                  <span className={`${poppins.className} text-gray-400 dark:text-gray-500`}>{currentSlideData.subtitle}</span>
-                </h1>
-                <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
-                  {currentSlideData.tagline}
-                </p>
+                <Shield className="w-3.5 h-3.5 animate-pulse" />
+                PT SYDECO INDONESIA
               </motion.div>
-            </AnimatePresence>
 
-            {/* Description */}
-            <AnimatePresence mode="wait">
+              <motion.h1
+                initial={{ opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className={`${poppins.className} text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-gray-950 dark:text-white tracking-tight`}
+              >
+                {t("title")}
+              </motion.h1>
+
               <motion.p
-                key={`desc-${currentSlide}`}
-                className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed max-w-md"
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.5, ease: "easeInOut", delay: 0.1 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-lg sm:text-xl text-gray-700 dark:text-gray-300 font-normal leading-relaxed max-w-2xl"
               >
-                {currentSlideData.description}
+                {t("subtitle")}
               </motion.p>
-            </AnimatePresence>
 
-            {/* Dynamic CTA Buttons */}
-            <motion.div variants={itemVariants} className="space-y-4">
-              {ctaCombinations[`heroSlide${currentSlide + 1}` as keyof typeof ctaCombinations]?.map((buttonType, index) => {
-                const config = getCTAConfig('hero', buttonType, t);
-                return (
-                  <AnimatedCTAButton
-                    key={`${currentSlide}-${buttonType}-${index}`}
-                    text={config.text}
-                    url={config.url}
-                    type={config.type}
-                    variant={config.variant}
-                    size={config.size}
-                  />
-                );
-              })}
-            </motion.div>
-          </motion.div>
-
-          {/* Right Content */}
-          <motion.div
-            className="relative"
-            variants={itemVariants}
-          >
-            {/* Main Image Card */}
-            <motion.div
-              whileHover={{ scale: 1.02, rotate: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Card className="relative overflow-hidden p-0 rounded-3xl shadow-2xl bg-white/10 backdrop-blur-sm border border-white/20">
-                <div className="aspect-[4/3] relative">
-                  {/* Main Image */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`image-${currentSlide}`}
-                      className="w-full h-full relative"
-                      initial={{ opacity: 0, scale: 1.1 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      <Image
-                        src={currentSlideData.image}
-                        alt={`${currentSlideData.title} ${currentSlideData.subtitle}`}
-                        fill
-                        className="object-cover"
-                        onError={(e) => {
-                          // Fallback to placeholder if image fails to load
-                          const target = e.currentTarget as HTMLImageElement;
-                          target.style.display = 'none';
-                          const fallback = target.nextElementSibling as HTMLElement;
-                          if (fallback) {
-                            fallback.style.display = 'flex';
-                          }
-                        }}
-                      />
-                      {/* Fallback placeholder */}
-                      <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-100 dark:from-blue-900/20 dark:to-blue-900/20 flex items-center justify-center absolute inset-0" style={{ display: 'none' }}>
-                        <div className="text-center space-y-4 p-8">
-                          {/* Cybersecurity Illustration */}
-                          <div className="flex justify-center space-x-4 mb-6">
-                            <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center">
-                              <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
-                            </div>
-                            <div className="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center">
-                              <div className="w-8 h-8 bg-white rounded-full opacity-80"></div>
-                            </div>
-                          </div>
-
-                          {/* Security Shield/Device Mockup */}
-                          <div className="w-24 h-16 bg-gray-800 rounded-lg mx-auto flex items-center justify-center">
-                            <div className="w-20 h-12 bg-blue-500 rounded opacity-80"></div>
-                          </div>
-
-                          <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                            {currentSlideData.tagline}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-              </div>
-              </Card>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Bottom Navigation */}
-        <motion.div
-          className="flex items-center justify-between mt-16"
-          variants={itemVariants}
-        >
-          {/* Process Steps */}
-          <div className="flex items-center space-x-8">
-            {heroSlides.map((_, index) => (
-              <motion.button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`flex items-center space-x-3 transition-all duration-300 ${
-                  index === currentSlide 
-                    ? 'text-gray-900 dark:text-white' 
-                    : 'text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400'
-                }`}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="text-sm text-gray-500 dark:text-gray-400 font-medium"
               >
-                <span className={`text-2xl font-bold ${
-                  index === currentSlide ? 'text-blue-600' : ''
-                }`}>
-                  0{index + 1}
-                </span>
-                <AnimatePresence>
-                  {index === currentSlide && (
-                    <motion.span
-                      className="text-sm font-medium"
-                      initial={{ opacity: 0, width: 0 }}
-                      animate={{ opacity: 1, width: "auto" }}
-                      exit={{ opacity: 0, width: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {currentSlideData.stepTitle}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-            ))}
+                {t("sub_products")}
+              </motion.p>
+            </div>
+
+            {/* Buttons Area */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+            >
+              <Link href="/products" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
+                  {t("buttons.viewProducts")}
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Button>
+              </Link>
+
+              <a href="https://sydeco.taplink.id/" className="w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto rounded-full border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-800 dark:text-gray-200 font-semibold shadow-sm">
+                  {t("buttons.requestDemo")}
+                </Button>
+              </a>
+
+              <a href="https://sydeco.taplink.id/" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button size="lg" variant="ghost" className="w-full sm:w-auto rounded-full text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 font-semibold">
+                  {t("buttons.contactUs")}
+                </Button>
+              </a>
+            </motion.div>
           </div>
 
-          {/* Learn More Button */}
-          <AnimatedCTAButton
-            text={t('hero.learnMore')}
-            url="/about"
-            type="internal"
-            variant="outline"
-            size="md"
-            className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border-gray-200 dark:border-gray-700 hover:bg-white/80 dark:hover:bg-gray-800/80"
-          />
-        </motion.div>
-
-        {/* Carousel Controls */}
-        <motion.div
-          className="absolute right-8 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1, duration: 0.5 }}
-        >
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={prevSlide}
-              className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
+          {/* Right Showcase Column */}
+          <div className="lg:col-span-5 relative" onMouseEnter={() => setAutoplay(false)} onMouseLeave={() => setAutoplay(true)}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="space-y-4"
             >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-          </motion.div>
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={nextSlide}
-              className="bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm hover:bg-white/40 dark:hover:bg-gray-800/40 text-gray-700 dark:text-gray-300"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </motion.div>
-        </motion.div>
+              {/* Product Buttons Selector List */}
+              <div className="grid grid-cols-1 gap-2.5">
+                {products.map((prod) => {
+                  const Icon = prod.icon;
+                  const isActive = activeTab === prod.id;
 
-        {/* Slide Indicators */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-        >
-          {heroSlides.map((_, index) => (
-            <motion.button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentSlide 
-                  ? 'bg-blue-600 scale-125' 
-                  : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
-              }`}
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.8 }}
-            />
-          ))}
-        </motion.div>
-      </div>
-      {/* Under Construction Modal */}
-      {showUnderConstruction && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setShowUnderConstruction(false)} />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className="relative z-10 w-full max-w-md mx-auto bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 p-6"
-          >
-            <div className="space-y-3 text-center">
-              <h3 className={`${poppins.className} text-2xl font-bold text-gray-900 dark:text-white`}>Under Construction</h3>
-              <p className="text-gray-600 dark:text-gray-300">This feature is currently under development. Please check back soon.</p>
-              <div className="pt-2">
-                <Button className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setShowUnderConstruction(false)}>
-                  OK
-                </Button>
+                  return (
+                    <button
+                      key={prod.id}
+                      onClick={() => setActiveTab(prod.id)}
+                      className={`w-full text-left p-4 rounded-2xl transition-all duration-300 border flex items-center gap-4 ${isActive
+                        ? `bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 shadow-lg translate-x-2`
+                        : "bg-white/40 dark:bg-gray-950/20 border-white/20 dark:border-gray-950/20 hover:bg-white/80 dark:hover:bg-gray-900/50"
+                        }`}
+                    >
+                      <div className={`p-2.5 rounded-xl bg-gradient-to-br ${prod.color} text-white shadow-sm`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold text-gray-900 dark:text-white text-base">
+                            {prod.name}
+                          </span>
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {isActive && (
+                            <motion.p
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.25 }}
+                              className="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed"
+                            >
+                              {prod.description}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-          </motion.div>
-        </div>
-      )}
-      </motion.section>
 
-      <section className="bg-white dark:bg-gray-950">
-        <div className="container mx-auto px-8 lg:px-16 xl:px-24 py-12 space-y-4">
-          <h2 className={`${poppins.className} text-lg sm:text-xl md:text-2xl font-semibold text-center text-gray-700 dark:text-gray-300`}>
-            We fully align our development and security practices with ISO 27001 principles, including risk assessment, access control, logging, and data protection.
-          </h2>
-          <br />
-          <h2 className={`${poppins.className} text-lg sm:text-xl md:text-2xl font-semibold text-center text-gray-700 dark:text-gray-300`}>
-            We are currently building our internal Information Security Management System (ISMS) toward future certification once scale and budget permit.
-          </h2>
+              {/* Autoplay progress bar */}
+              <div className="w-full bg-gray-200 dark:bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                <motion.div
+                  key={activeTab}
+                  initial={{ width: "0%" }}
+                  animate={{ width: autoplay ? "100%" : "0%" }}
+                  transition={{ duration: autoplay ? 4.5 : 0, ease: "linear" }}
+                  className="bg-blue-600 h-full rounded-full"
+                ></motion.div>
+              </div>
+
+            </motion.div>
+          </div>
+
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

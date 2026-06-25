@@ -735,5 +735,105 @@
       },
       "note": "Aucune inscription requise. L'objectif est la sensibilisation, la formation et la protection pour tous en Indonesie."
     }
+  },
+  "homeRedesign": {
+    "topBanner": {
+      "requestDemo": "Demander une démo",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "trial": "Essai de 7 jours"
+    },
+    "hero": {
+      "title": "CYBERSÉCURITÉ POUR LES ORGANISATIONS MODERNES",
+      "subtitle": "Protégez votre réseau, vos utilisateurs, vos API et votre souveraineté numérique.",
+      "sub_products": "Propulsé par ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® et Contract Risk Analyzer.",
+      "buttons": {
+        "viewProducts": "Voir les produits",
+        "requestDemo": "Demander une démo",
+        "contactUs": "Contactez-nous"
+      },
+      "products": {
+        "archangel": "ARCHANGEL 2.0",
+        "minifw": "MiniFW-AI",
+        "ritapi_adv": "RitAPI Advanced",
+        "ritapi_vsentinel": "RitAPI V-Sentinel",
+        "contract_analyzer": "Contract Risk Analyzer"
+      }
+    },
+    "sectorSolutions": {
+      "title": "CHOISISSEZ LES SOLUTIONS PAR SECTEUR",
+      "subtitle": "La cybersécurité conçue sur mesure pour relever les défis et répondre aux besoins uniques de votre secteur.",
+      "cards": {
+        "card1": {
+          "title": "MiniFW-AI_Hospital",
+          "description": "Sécurité des hôpitaux et protection des données des patients."
+        },
+        "card2": {
+          "title": "MiniFW-AI_Financial",
+          "description": "Sécurité des institutions financières."
+        },
+        "card3": {
+          "title": "MiniFW-AI_Legal",
+          "description": "Sécurité des cabinets d'avocats."
+        },
+        "card4": {
+          "title": "MiniFW-AI_Government",
+          "description": "Sécurité des agences gouvernementales."
+        },
+        "card5": {
+          "title": "MiniFW-AI_Schools",
+          "description": "Sécurité des écoles et des campus."
+        },
+        "card6": {
+          "title": "MiniFW-AI_Establishments",
+          "description": "Protection des bureaux et des PME."
+        }
+      }
+    },
+    "productFamily": {
+      "title": "FAMILLE DE PRODUITS SYDECO",
+      "subtitle": "Technologies de cybersécurité de pointe intégrant l'IA pour une protection robuste.",
+      "products": {
+        "archangel": {
+          "name": "ARCHANGEL 2.0",
+          "tagline": "Network Security Platform"
+        },
+        "minifw": {
+          "name": "MiniFW-AI",
+          "tagline": "Sector-Based AI Protection"
+        },
+        "ritapi_adv": {
+          "name": "RitAPI Advanced",
+          "tagline": "API Security Platform"
+        },
+        "ritapi_vsentinel": {
+          "name": "RitAPI V-Sentinel",
+          "tagline": "Illegal Gambling Detection"
+        },
+        "contract_analyzer": {
+          "name": "Contract Risk Analyzer",
+          "tagline": "AI Legal Intelligence"
+        }
+      }
+    },
+    "whySydeco": {
+      "title": "POURQUOI SYDECO",
+      "subtitle": "Une cybersécurité de haut niveau qui place votre souveraineté numérique et votre indépendance technologique en priorité absolue.",
+      "propositions": {
+        "prop1": "Technologie 100% Indonésienne",
+        "prop2": "Sans Cloud Étranger",
+        "prop3": "Installation sur Site (On-Premise)",
+        "prop4": "Souveraineté Numérique"
+      }
+    },
+    "cta": {
+      "title": "Demander une démonstration gratuite",
+      "subtitle": "Contactez notre équipe d'experts pour voir comment nos solutions peuvent protéger votre infrastructure numérique.",
+      "buttons": {
+        "whatsapp": "WhatsApp",
+        "email": "E-mail",
+        "schedule": "Planifier une démo"
+      }
+    }
   }
 }

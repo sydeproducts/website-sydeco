@@ -80,7 +80,7 @@ export default function Navbar() {
   }, [hoverTimeout]);
 
   return (
-    <nav className="fixed top-2 left-0 right-0 z-50 w-full">
+    <nav className="fixed top-11 left-0 right-0 z-50 w-full">
       <div className="container mx-auto px-8 lg:px-16 xl:px-24">
         <div className="relative">
           {/* Glassmorphism background */}
@@ -284,7 +284,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed top-20 left-0 right-0 z-40">
+        <div className="md:hidden fixed top-28 left-0 right-0 z-40">
           <div className="container mx-auto px-8">
             <div className="relative">
               {/* Glassmorphism background */}

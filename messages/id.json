@@ -858,5 +858,105 @@
       },
       "note": "Tidak perlu registrasi. Tujuannya adalah edukasi, kesadaran, dan perlindungan untuk semua di Indonesia."
     }
+  },
+  "homeRedesign": {
+    "topBanner": {
+      "requestDemo": "Minta Demo",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "trial": "Uji Coba 7 Hari"
+    },
+    "hero": {
+      "title": "CYBERSECURITY UNTUK ORGANISASI MODERN",
+      "subtitle": "Lindungi jaringan, pengguna, API, dan kedaulatan digital Anda.",
+      "sub_products": "Didukung oleh ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® dan Contract Risk Analyzer.",
+      "buttons": {
+        "viewProducts": "Lihat Produk",
+        "requestDemo": "Minta Demo",
+        "contactUs": "Hubungi Kami"
+      },
+      "products": {
+        "archangel": "ARCHANGEL 2.0",
+        "minifw": "MiniFW-AI",
+        "ritapi_adv": "RitAPI Advanced",
+        "ritapi_vsentinel": "RitAPI V-Sentinel",
+        "contract_analyzer": "Contract Risk Analyzer"
+      }
+    },
+    "sectorSolutions": {
+      "title": "PILIH SOLUSI SESUAI SEKTOR",
+      "subtitle": "Perlindungan siber yang dirancang khusus untuk memenuhi tantangan dan kebutuhan unik industri Anda.",
+      "cards": {
+        "card1": {
+          "title": "MiniFW-AI_Hospital",
+          "description": "Keamanan rumah sakit dan data pasien."
+        },
+        "card2": {
+          "title": "MiniFW-AI_Financial",
+          "description": "Keamanan lembaga keuangan."
+        },
+        "card3": {
+          "title": "MiniFW-AI_Legal",
+          "description": "Keamanan firma hukum."
+        },
+        "card4": {
+          "title": "MiniFW-AI_Government",
+          "description": "Keamanan instansi pemerintah."
+        },
+        "card5": {
+          "title": "MiniFW-AI_Schools",
+          "description": "Keamanan sekolah dan kampus."
+        },
+        "card6": {
+          "title": "MiniFW-AI_Establishments",
+          "description": "Perlindungan kantor dan UKM."
+        }
+      }
+    },
+    "productFamily": {
+      "title": "KELUARGA PRODUK SYDECO",
+      "subtitle": "Teknologi keamanan siber mutakhir yang dibangun dengan kecerdasan buatan untuk perlindungan tangguh.",
+      "products": {
+        "archangel": {
+          "name": "ARCHANGEL 2.0",
+          "tagline": "Network Security Platform"
+        },
+        "minifw": {
+          "name": "MiniFW-AI",
+          "tagline": "Sector-Based AI Protection"
+        },
+        "ritapi_adv": {
+          "name": "RitAPI Advanced",
+          "tagline": "API Security Platform"
+        },
+        "ritapi_vsentinel": {
+          "name": "RitAPI V-Sentinel",
+          "tagline": "Illegal Gambling Detection"
+        },
+        "contract_analyzer": {
+          "name": "Contract Risk Analyzer",
+          "tagline": "AI Legal Intelligence"
+        }
+      }
+    },
+    "whySydeco": {
+      "title": "MENGAPA SYDECO",
+      "subtitle": "Keamanan siber berstandar tinggi yang menempatkan kedaulatan digital dan kemandirian teknologi Anda sebagai prioritas utama.",
+      "propositions": {
+        "prop1": "100% Teknologi Indonesia",
+        "prop2": "Tanpa Cloud Asing",
+        "prop3": "Instalasi On-Premise",
+        "prop4": "Kedaulatan Digital"
+      }
+    },
+    "cta": {
+      "title": "Minta Demonstrasi Gratis",
+      "subtitle": "Hubungi tim ahli kami untuk melihat bagaimana solusi kami dapat melindungi infrastruktur digital Anda.",
+      "buttons": {
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "schedule": "Jadwalkan Demo"
+      }
+    }
   }
 }

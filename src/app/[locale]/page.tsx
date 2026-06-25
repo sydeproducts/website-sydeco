@@ -1,10 +1,10 @@
+import TopBanner from "@/components/top-banner";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
-// import Team from "@/components/team";
-import Services from "@/components/services";
-import CustomerStories from "@/components/customer-stories";
+import SectorSolutions from "@/components/sector-solutions";
+import ProductFamily from "@/components/product-family";
+import WhySydeco from "@/components/why-sydeco";
 import CTASection from "@/components/cta-section";
-import NewsletterSection from "@/components/newsletter-section";
 import Footer from "@/components/footer";
 import HomePopup from "@/components/home-popup";
 
@@ -12,12 +12,13 @@ export default function Home() {
   return (
     <div className="font-sans">
       <HomePopup />
+      <TopBanner />
       <Navbar />
       <Hero />
-      <Services />
-      <CustomerStories />
+      <SectorSolutions />
+      <ProductFamily />
+      <WhySydeco />
       <CTASection />
-      <NewsletterSection />
       <Footer />
     </div>
   );
