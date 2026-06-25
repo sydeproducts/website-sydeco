@@ -809,6 +809,53 @@ export const featuredProducts: Product[] = [
     downloadUrl: "/products/RitAPI V-Sentinel.pdf",
     demoUrl: "#"
   }
+  ,
+  {
+    id: 15,
+    slug: "contract-risk-analyzer",
+    name: "Contract Risk Analyzer",
+    category: "Legal AI",
+    description: "AI Legal Intelligence",
+    longDescription: "Contract Risk Analyzer dari Sydeco menggunakan kecerdasan buatan untuk menganalisis dokumen kontrak secara mendalam. Sistem ini mengenali pola klausul berbahaya, abusif, atau yang hilang; memberikan skor risiko keseluruhan; dan menghasilkan laporan PDF yang siap digunakan oleh tim hukum, pengadaan, dan manajemen risiko. Mendukung berbagai bahasa dan dapat beroperasi sepenuhnya secara offline untuk keamanan data tertinggi.",
+    price: "Rp 250.000 – Rp 500.000",
+    rating: 4.8,
+    reviews: 180,
+    features: [
+      "Upload Contract",
+      "Risk Score",
+      "Missing Clauses",
+      "Dangerous Clauses",
+      "Abusive Clauses",
+      "PDF Report",
+      "Multi-Language"
+    ],
+    specifications: {
+      "Input Formats": "PDF, DOCX",
+      "Output": "PDF Report",
+      "Languages": "Multi-Language",
+      "Processing": "Online & Offline",
+      "Risk Scoring": "Automated",
+      "Deployment": "On-Prem / Cloud"
+    },
+    benefits: [
+      "Hemat waktu review kontrak hingga 80%",
+      "Identifikasi risiko sebelum penandatanganan",
+      "Laporan profesional siap untuk audit",
+      "Mendukung tim hukum, pengadaan, dan manajemen",
+      "Aman untuk data sensitif — bisa beroperasi offline"
+    ],
+    icon: Package,
+    badge: "Legal AI",
+    image: "/products/Archangel.png",
+    useIconInsteadOfImage: true,
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "#",
+    demoUrl: "https://sydeco.taplink.id/"
+  }
 ];
 
 export function getProductById(id: number): Product | undefined {

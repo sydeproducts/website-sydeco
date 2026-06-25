@@ -195,7 +195,7 @@ export default function ProductsPage() {
                         <div className="space-y-2 flex-grow">
                           <h4 className="font-medium text-gray-900 dark:text-white text-sm">{t('productsPage.featured.keyFeatures')}</h4>
                         <ul className="space-y-1">
-                          {product.features.slice(0, 3).map((feature, featureIndex) => (
+                          {(product.slug === "contract-risk-analyzer" ? product.features : product.features.slice(0, 3)).map((feature, featureIndex) => (
                             <motion.li 
                               key={featureIndex}
                               className="flex items-center space-x-2 text-sm"

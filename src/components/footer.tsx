@@ -58,15 +58,18 @@ export default function Footer() {
           variants={containerVariants}
         >
           {[
-            { icon: Facebook, label: "Facebook" },
-            { icon: Twitter, label: "Twitter" },
-            { icon: Instagram, label: "Instagram" },
-            { icon: Linkedin, label: "LinkedIn" }
+            { icon: Facebook, label: "Facebook", href: "https://web.facebook.com/ssp.sydeco" },
+            { icon: Twitter, label: "Twitter", href: "https://x.com/sspsydecoid" },
+            { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/sydeco_/" },
+            { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/company/pt-sydeco/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3BGYc7eWKQRUaIuB6Anw%2FbZA%3D%3D" }
           ].map((social, index) => {
             const IconComponent = social.icon;
             return (
-              <motion.button
+              <motion.a
                 key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300 group"
                 variants={socialVariants}
                 custom={index}
@@ -78,7 +81,7 @@ export default function Footer() {
                 whileTap={{ scale: 0.9 }}
               >
                 <IconComponent className="h-5 w-5 text-gray-300 group-hover:text-white" />
-              </motion.button>
+              </motion.a>
             );
           })}
         </motion.div>

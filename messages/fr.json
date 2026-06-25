@@ -12,7 +12,8 @@
     "archangel": "Archangel",
     "sydecloud": "Sydecloud",
     "ritapi": "RitAPI",
-    "legaldocverifier": "Legal Doc Verifier"
+    "legaldocverifier": "Legal Doc Verifier",
+    "contractriskanalyzer": "Contract Risk Analyzer"
   },
   "footer": {
     "privacyPolicy": "Politique de Confidentialité",

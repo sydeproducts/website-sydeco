@@ -27,12 +27,14 @@ export default function Navbar() {
 
   const productLinks = [
     { name: t('navigation.allProducts'), href: "/products" },
+    { name: "All MiniFW-AI", href: "/products/mini-fw-ai" },
     { name: t('products.all-in-one'), href: "/products/all-in-one" },
     { name: t('products.archangel'), href: "/products/archangel" },
     { name: t('products.sydecloud'), href: "/products/sydecloud" },
     { name: t('products.ritapi'), href: "/products/ritapi" },
     { name: "RitAPI V-Sentinel", href: "/products/ritapi-v-sentinel" },
     { name: t('products.legaldocverifier'), href: "/products/legal-doc-verifier" },
+    { name: t('products.contractriskanalyzer'), href: "/products/contract-risk-analyzer" },
   ];
 
   const aiProductLinks = [
