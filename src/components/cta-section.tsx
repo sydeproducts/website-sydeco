@@ -30,7 +30,7 @@ export default function CTASection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
+      transition: { duration: 0.6, ease: [0.42, 0, 0.58, 1] },
     },
   };
 
@@ -100,7 +100,7 @@ export default function CTASection() {
 
             {/* Schedule Demo button */}
             <a
-              href="https://sydeco.taplink.id/"
+              href="#contact-form"
               className="w-full sm:w-auto"
             >
               <Button
