@@ -82,17 +82,7 @@ export default function ConstitutionNouvellesIntelligencesFRPage() {
                 </div>
               </div>
 
-              {/* Download Button */}
-              <div className="mt-6">
-                <a
-                  href="/pdf blog/franch.pdf"
-                  download="franch.pdf"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors shadow-md hover:shadow-lg"
-                >
-                  <Download size={18} />
-                  Télécharger le PDF
-                </a>
-              </div>
+
             </div>
           </div>
         </div>
@@ -514,7 +504,7 @@ export default function ConstitutionNouvellesIntelligencesFRPage() {
       </section>
 
       {/* Author Bio */}
-      <section className="mb-16">
+      <section className="mb-12">
         <div className="container mx-auto px-8 lg:px-16 xl:px-24">
           <div className="max-w-4xl mx-auto">
             <Card className="border-0 shadow-lg bg-gradient-to-r from-blue-50 to-purple-50">
@@ -538,6 +528,22 @@ export default function ConstitutionNouvellesIntelligencesFRPage() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Download PDF Button */}
+      <section className="mb-16">
+        <div className="container mx-auto px-8 lg:px-16 xl:px-24">
+          <div className="max-w-4xl mx-auto flex justify-end">
+            <a
+              href="/pdf blog/franch.pdf"
+              download="franch.pdf"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors shadow-md hover:shadow-lg"
+            >
+              <Download size={18} />
+              Télécharger le PDF
+            </a>
           </div>
         </div>
       </section>
