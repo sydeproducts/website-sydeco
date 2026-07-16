@@ -276,6 +276,8 @@ export default function BlogPage() {
         </div>
       </motion.section>
 
+
+
       {/* All Posts */}
       <motion.section
         ref={allPostsRef}

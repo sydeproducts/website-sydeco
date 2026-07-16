@@ -15,6 +15,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
   const [isAIDropdownOpen, setIsAIDropdownOpen] = useState(false);
+  const [isAIDoctrineDropdownOpen, setIsAIDoctrineDropdownOpen] = useState(false);
   const [isMiniDropdownOpen, setIsMiniDropdownOpen] = useState(false);
   const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
 
@@ -23,6 +24,11 @@ export default function Navbar() {
     { name: t('navigation.about'), href: "/about" },
     { name: t('navigation.blog'), href: "/blog" },
     { name: t('navigation.services'), href: "/services" },
+  ];
+
+  const aiDoctrineLinks = [
+    { name: "English Version", href: "/ai-doctrine/foundational-doctrine-constitution-new-intelligences-en" },
+    { name: "Version Française", href: "/ai-doctrine/constitution-nouvelles-intelligences-fr" },
   ];
 
   const productLinks = [
@@ -68,6 +74,7 @@ export default function Navbar() {
       setIsProductsDropdownOpen(false);
       setIsAIDropdownOpen(false);
       setIsMiniDropdownOpen(false);
+      setIsAIDoctrineDropdownOpen(false);
     }, 150); // 150ms delay
     setHoverTimeout(timeout);
   };
@@ -134,6 +141,7 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+
 
               {/* Products Dropdown */}
               <div className="relative"
@@ -259,6 +267,58 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
+
+              {/* AI Doctrine Dropdown */}
+              <div className="relative"
+                onMouseEnter={() => {
+                  if (hoverTimeout) {
+                    clearTimeout(hoverTimeout);
+                    setHoverTimeout(null);
+                  }
+                  setIsAIDoctrineDropdownOpen(true);
+                }}
+                onMouseLeave={handleMouseLeave}>
+                <button
+                  className={cn(
+                    "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm flex items-center space-x-1",
+                    pathname.startsWith("/ai-doctrine")
+                      ? "text-gray-900 dark:text-white font-semibold"
+                      : "text-gray-700 dark:text-gray-200"
+                  )}
+                >
+                  <span>AI Doctrine</span>
+                  <ChevronDown className={cn(
+                    "w-4 h-4 transition-transform duration-200",
+                    isAIDoctrineDropdownOpen ? "rotate-180" : ""
+                  )} />
+                  {pathname.startsWith("/ai-doctrine") && (
+                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gray-900 dark:bg-white rounded-full"></div>
+                  )}
+                </button>
+
+                {/* AI Doctrine Dropdown Menu */}
+                {isAIDoctrineDropdownOpen && (
+                  <div className="absolute top-full left-0 mt-1 w-64 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-lg shadow-lg overflow-hidden">
+                    {aiDoctrineLinks.map((doc) => {
+                      const isActive = pathname === doc.href;
+                      return (
+                        <Link
+                          key={doc.name}
+                          href={doc.href}
+                          className={cn(
+                            "block px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
+                            isActive
+                              ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                              : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
+                          )}
+                        >
+                          {doc.name}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
             {/* Language Switcher */}
             <div className="hidden md:block">
@@ -366,6 +426,49 @@ export default function Navbar() {
                                 />
                               )}
                             </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Mobile AI Doctrine Section */}
+                  <div className="space-y-2">
+                    <button
+                      className={cn(
+                        "w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm text-left",
+                        pathname.startsWith("/ai-doctrine")
+                          ? "text-white bg-blue-500 shadow-md font-semibold"
+                          : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
+                      )}
+                      onClick={() => setIsAIDoctrineDropdownOpen(!isAIDoctrineDropdownOpen)}
+                    >
+                      <span>AI Doctrine</span>
+                      <ChevronDown className={cn(
+                        "w-4 h-4 transition-transform duration-200",
+                        isAIDoctrineDropdownOpen ? "rotate-180" : ""
+                      )} />
+                    </button>
+
+                    {/* Mobile AI Doctrine Dropdown */}
+                    {isAIDoctrineDropdownOpen && (
+                      <div className="ml-4 space-y-1">
+                        {aiDoctrineLinks.map((doc) => {
+                          const isActive = pathname === doc.href;
+                          return (
+                            <Link
+                              key={doc.name}
+                              href={doc.href}
+                              className={cn(
+                                "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
+                                isActive
+                                  ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
+                                  : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
+                              )}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                            >
+                              {doc.name}
+                            </Link>
                           );
                         })}
                       </div>
