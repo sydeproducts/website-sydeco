@@ -246,7 +246,7 @@ export default function AboutPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      
+
       {/* Hero Section */}
       <motion.section
         ref={heroRef}
@@ -258,7 +258,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-          }} />   
+          }} />
         </div>
 
         <div className="container mx-auto px-8 lg:px-16 xl:px-24 relative z-10">
@@ -268,7 +268,7 @@ export default function AboutPage() {
                 <span className="text-blue-500 font-semibold">{t('aboutPage.hero.badge')}</span>
               </Badge>
             </motion.div>
-            
+
             <motion.h1
               className={`${poppins.className} text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight`}
               variants={itemVariants}
@@ -280,7 +280,7 @@ export default function AboutPage() {
                 </span>
               ))}
             </motion.h1>
-            
+
             <motion.p
               className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto"
               variants={itemVariants}
@@ -493,7 +493,7 @@ export default function AboutPage() {
                 <span className="text-blue-400 font-semibold">{t('aboutPage.timeline.badge')}</span>
               </Badge>
             </motion.div>
-            
+
             <motion.h2
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
               variants={itemVariants}
@@ -511,7 +511,7 @@ export default function AboutPage() {
               transition={{ duration: 1.5, delay: 0.5 }}
               style={{ originY: 0 }}
             ></motion.div>
-            
+
             <div className="space-y-12">
               {milestones.map((milestone, index) => (
                 <motion.div
@@ -541,7 +541,7 @@ export default function AboutPage() {
                       </Card>
                     </motion.div>
                   </div>
-                  
+
                   {/* Timeline dot */}
                   <motion.div
                     className="hidden lg:block w-4 h-4 bg-blue-500 rounded-full border-4 border-gray-900 z-10"
@@ -549,7 +549,7 @@ export default function AboutPage() {
                     animate={timelineInView ? { scale: 1 } : { scale: 0 }}
                     transition={{ duration: 0.4, delay: index * 0.2 + 0.3 }}
                   ></motion.div>
-                  
+
                   <div className="lg:w-1/2"></div>
                 </motion.div>
               ))}
@@ -573,14 +573,14 @@ export default function AboutPage() {
                 <span className="text-blue-500 font-semibold">{t('aboutPage.board.badge')}</span>
               </Badge>
             </motion.div>
-            
+
             <motion.h2
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
             >
               {t('aboutPage.board.title')}
             </motion.h2>
-            
+
             <motion.p
               className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
               variants={itemVariants}
@@ -629,6 +629,75 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
+      {/* Partners Section */}
+      <motion.section
+        className="py-20 bg-white dark:bg-gray-900"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={containerVariants}
+      >
+        <div className="container mx-auto px-8 lg:px-16 xl:px-24">
+          <motion.div className="text-center mb-16" variants={itemVariants}>
+            <motion.div variants={itemVariants}>
+              <Badge variant="secondary" className="w-fit mb-6">
+                <span className="text-blue-500 font-semibold">Our Network</span>
+              </Badge>
+            </motion.div>
+
+            <motion.h2
+              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
+              variants={itemVariants}
+            >
+              Partners
+            </motion.h2>
+
+            <motion.p
+              className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
+              variants={itemVariants}
+            >
+              We collaborate with trusted organizations to deliver the best cybersecurity solutions.
+            </motion.p>
+          </motion.div>
+
+          <div className="flex flex-wrap justify-center items-center gap-12 lg:gap-20">
+            {/* Partner 1: PLAI */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ scale: 1.08, y: -6, transition: { duration: 0.3 } }}
+              className="group"
+            >
+              <div className="bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 flex items-center justify-center w-56 h-40">
+                <Image
+                  src="/partner/PLAI-full-logo-vertikal_upscaled.png"
+                  alt="PLAI Partner Logo"
+                  width={160}
+                  height={100}
+                  className="object-contain max-h-24 w-auto filter dark:brightness-90 group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </motion.div>
+
+            {/* Partner 2: Madhava */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ scale: 1.08, y: -6, transition: { duration: 0.3 } }}
+              className="group"
+            >
+              <div className="bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 flex items-center justify-center w-56 h-40">
+                <Image
+                  src="/partner/Madhava detail logo_2.png"
+                  alt="Madhava Partner Logo"
+                  width={160}
+                  height={100}
+                  className="object-contain max-h-24 w-auto filter dark:brightness-90 group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </motion.section>
+
       {/* Values Section */}
       <motion.section
         ref={valuesRef}
@@ -644,7 +713,7 @@ export default function AboutPage() {
                 <span className="text-blue-500 font-semibold">{t('aboutPage.values.badge')}</span>
               </Badge>
             </motion.div>
-            
+
             <motion.h2
               className={`${poppins.className} text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6`}
               variants={itemVariants}
