@@ -41,6 +41,7 @@ export default function Navbar() {
     { name: "RitAPI V-Sentinel", href: "/products/ritapi-v-sentinel" },
     { name: t('products.legaldocverifier'), href: "/products/legal-doc-verifier" },
     { name: t('products.contractriskanalyzer'), href: "/products/contract-risk-analyzer" },
+    { name: t('products.riskipso'), href: "#" },
   ];
 
   const aiProductLinks = [

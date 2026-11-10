@@ -13,7 +13,8 @@
     "sydecloud": "Sydecloud",
     "ritapi": "RitAPI",
     "legaldocverifier": "Legal Doc Verifier",
-    "contractriskanalyzer": "Contract Risk Analyzer"
+    "contractriskanalyzer": "Contract Risk Analyzer",
+    "riskipso": "RISKIPSO (in preparation)"
   },
   "footer": {
     "privacyPolicy": "Privacy Policy",
@@ -747,7 +748,7 @@
     "hero": {
       "title": "CYBERSECURITY FOR MODERN ORGANIZATIONS",
       "subtitle": "Protect your network, users, APIs, and digital sovereignty.",
-      "sub_products": "Powered by ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® and Contract Risk Analyzer.",
+      "sub_products": "Powered by ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® and Contract Risk Analyzer, and RISKIPSO (in preparation).",
       "buttons": {
         "viewProducts": "View Products",
         "requestDemo": "Request Demo",
@@ -758,7 +759,9 @@
         "minifw": "MiniFW-AI",
         "ritapi_adv": "RitAPI Advanced",
         "ritapi_vsentinel": "RitAPI V-Sentinel",
-        "contract_analyzer": "Contract Risk Analyzer"
+        "contract_analyzer": "Contract Risk Analyzer",
+        "riskipso": "RISKIPSO",
+        "in_preparation": "(in preparation)"
       }
     },
     "sectorSolutions": {
@@ -814,6 +817,10 @@
         "contract_analyzer": {
           "name": "Contract Risk Analyzer",
           "tagline": "AI Legal Intelligence"
+        },
+        "riskipso": {
+          "name": "RISKIPSO",
+          "tagline": "AI Risk Governance & Compliance"
         }
       }
     },

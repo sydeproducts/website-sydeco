@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
-import { ShieldAlert, Server, Network, Eye, FileSpreadsheet, ArrowUpRight } from "lucide-react";
+import { ShieldAlert, Server, Network, Eye, FileSpreadsheet, ArrowUpRight, ShieldCheck } from "lucide-react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -53,6 +53,15 @@ export default function ProductFamily() {
       accent: "bg-violet-600",
       link: "/products/legal-doc-verifier",
     },
+    {
+      id: "riskipso",
+      icon: ShieldCheck,
+      color: "from-cyan-500/20 to-teal-500/20 text-cyan-600 dark:text-cyan-400 border-cyan-200/50",
+      accent: "bg-cyan-600",
+      link: "#",
+      badge: "(in preparation)",
+      inPreparation: true,
+    },
   ];
 
   return (
@@ -74,7 +83,7 @@ export default function ProductFamily() {
         </div>
 
         {/* Dynamic Product Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-6 gap-6">
           {productCards.map((prod, index) => {
             const Icon = prod.icon;
             const name = t(`products.${prod.id}.name`);
@@ -100,9 +109,16 @@ export default function ProductFamily() {
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className={`${poppins.className} text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors`}>
-                        {name}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className={`${poppins.className} text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors`}>
+                          {name}
+                        </h3>
+                        {"badge" in prod && prod.badge && (
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 whitespace-nowrap">
+                            {prod.badge}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                         {tagline}
                       </p>
@@ -110,12 +126,19 @@ export default function ProductFamily() {
                   </div>
 
                   <div className="pt-6 mt-auto">
-                    <Link href={prod.link}>
-                      <Button variant="ghost" size="sm" className="w-full flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg">
-                        <span>Details</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Button>
-                    </Link>
+                    {"inPreparation" in prod && prod.inPreparation ? (
+                      <div className="w-full flex items-center justify-between text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/40 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200/60 dark:border-gray-800/60">
+                        <span>(in preparation)</span>
+                        <span className="text-xs bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-semibold px-2 py-0.5 rounded">Soon</span>
+                      </div>
+                    ) : (
+                      <Link href={prod.link}>
+                        <Button variant="ghost" size="sm" className="w-full flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg">
+                          <span>Details</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </Button>
+                      </Link>
+                    )}
                   </div>
                 </Card>
               </motion.div>

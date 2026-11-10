@@ -13,7 +13,8 @@
     "sydecloud": "Sydecloud",
     "ritapi": "RitAPI",
     "legaldocverifier": "Legal Doc Verifier",
-    "contractriskanalyzer": "Contract Risk Analyzer"
+    "contractriskanalyzer": "Contract Risk Analyzer",
+    "riskipso": "RISKIPSO (dalam persiapan)"
   },
   "footer": {
     "privacyPolicy": "Kebijakan Privasi",
@@ -870,7 +871,7 @@
     "hero": {
       "title": "CYBERSECURITY UNTUK ORGANISASI MODERN",
       "subtitle": "Lindungi jaringan, pengguna, API, dan kedaulatan digital Anda.",
-      "sub_products": "Didukung oleh ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® dan Contract Risk Analyzer.",
+      "sub_products": "Didukung oleh ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® dan Contract Risk Analyzer, dan RISKIPSO (in preparation).",
       "buttons": {
         "viewProducts": "Lihat Produk",
         "requestDemo": "Minta Demo",
@@ -881,7 +882,9 @@
         "minifw": "MiniFW-AI",
         "ritapi_adv": "RitAPI Advanced",
         "ritapi_vsentinel": "RitAPI V-Sentinel",
-        "contract_analyzer": "Contract Risk Analyzer"
+        "contract_analyzer": "Contract Risk Analyzer",
+        "riskipso": "RISKIPSO",
+        "in_preparation": "(dalam persiapan)"
       }
     },
     "sectorSolutions": {
@@ -937,6 +940,10 @@
         "contract_analyzer": {
           "name": "Contract Risk Analyzer",
           "tagline": "AI Legal Intelligence"
+        },
+        "riskipso": {
+          "name": "RISKIPSO",
+          "tagline": "Tata Kelola Risiko & Kepatuhan AI"
         }
       }
     },

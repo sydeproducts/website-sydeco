@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Shield, Cpu, Key, Eye, FileText, ArrowRight } from "lucide-react";
+import { Shield, Cpu, Key, Eye, FileText, ArrowRight, ShieldAlert } from "lucide-react";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -64,6 +64,16 @@ export default function Hero() {
       bgLight: "bg-violet-50 dark:bg-violet-950/20",
       textCol: "text-violet-500",
       description: "AI Legal Intelligence - Automated document risk assessment and contract vulnerability identification.",
+    },
+    {
+      id: 5,
+      name: t("products.riskipso"),
+      badge: t("products.in_preparation"),
+      icon: ShieldAlert,
+      color: "from-cyan-600 to-teal-600",
+      bgLight: "bg-cyan-50 dark:bg-cyan-950/20",
+      textCol: "text-cyan-500",
+      description: "RISKIPSO is a sovereign SOC-AI-SOAR platform designed to accelerate incident response with precision and authoritative human oversight (in preparation).",
     },
   ];
 
@@ -182,11 +192,16 @@ export default function Hero() {
                         <Icon className="w-5 h-5" />
                       </div>
 
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-gray-900 dark:text-white text-base">
                             {prod.name}
                           </span>
+                          {"badge" in prod && prod.badge && (
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 whitespace-nowrap">
+                              {prod.badge}
+                            </span>
+                          )}
                         </div>
                         <AnimatePresence initial={false}>
                           {isActive && (
