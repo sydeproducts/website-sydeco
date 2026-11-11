@@ -9,14 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   Shield,
   ShieldCheck,
-  ShieldAlert,
-  Cpu,
-  FileCheck2,
-  ArrowRight,
-  CheckCircle2,
-  ChevronRight,
-  Home,
-  Lock,
   RotateCcw,
   Activity,
   Terminal,
@@ -29,8 +21,11 @@ import {
   Scale,
   AlertCircle,
   Clock,
-  ArrowUpRight,
   MessageSquare,
+  Home,
+  ChevronRight,
+  Lock,
+  FileCheck2,
 } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
@@ -60,6 +55,7 @@ export default function RiskipsoProductPage() {
   const locale = useLocale();
   const t = useTranslations();
   const isId = locale === "id";
+  const isFr = locale === "fr";
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   const heroRef = useRef(null);
@@ -127,6 +123,58 @@ export default function RiskipsoProductPage() {
           title: "Periksa Bukti & Rekaman",
           subtitle: "Inspect Traceable Evidence",
           desc: "Mencatat setiap tahapan keputusan, versi bukti, dan verifikasi integritas kriptografis yang transparan.",
+          icon: FileCheck2,
+          color: "border-purple-500/40 text-purple-500 bg-purple-50 dark:bg-purple-950/30",
+        },
+      ]
+    : isFr
+    ? [
+        {
+          step: "01",
+          title: "Réception des Événements Pris en Charge",
+          subtitle: "Receive Supported Event",
+          desc: "Intégrez les événements de sécurité et la télémétrie pris en charge dans un flux d'examen structuré.",
+          icon: Activity,
+          color: "border-blue-500/40 text-blue-500 bg-blue-50 dark:bg-blue-950/30",
+        },
+        {
+          step: "02",
+          title: "Évaluation des Politiques & Cibles",
+          subtitle: "Evaluate Policy & Target",
+          desc: "Liez chaque proposition de réponse à une cible explicite et à une politique de réponse versionnée.",
+          icon: Scale,
+          color: "border-indigo-500/40 text-indigo-500 bg-indigo-50 dark:bg-indigo-950/30",
+        },
+        {
+          step: "03",
+          title: "Examen Humain Indépendant",
+          subtitle: "Independent Human Review",
+          desc: "Maintenez les demandes de réponse et leur approbation sous des identités autorisées distinctes avant toute action sensible.",
+          callout: "L'avis de l'IA ne peut ni approuver ni exécuter une réponse.",
+          icon: UserCheck,
+          color: "border-blue-500/40 text-blue-500 bg-blue-50 dark:bg-blue-950/30",
+        },
+        {
+          step: "04",
+          title: "Action Approuvée & Délimitée",
+          subtitle: "Bounded Approved Action",
+          desc: "Exécutez des mesures de confinement strictement approuvées et cadrées dans des paramètres isolés.",
+          icon: ShieldCheck,
+          color: "border-emerald-500/40 text-emerald-500 bg-emerald-50 dark:bg-emerald-950/30",
+        },
+        {
+          step: "05",
+          title: "Observation de la Restauration",
+          subtitle: "Observe Recovery",
+          desc: "Démontrez l'action et le rétablissement comme des résultats vérifiables distincts dans un environnement isolé.",
+          icon: RotateCcw,
+          color: "border-teal-500/40 text-teal-500 bg-teal-50 dark:bg-teal-950/30",
+        },
+        {
+          step: "06",
+          title: "Inspection des Preuves Traçables",
+          subtitle: "Inspect Traceable Evidence",
+          desc: "Inspectez les étapes du flux de travail, les versions des preuves et les vérifications d'intégrité cryptographique.",
           icon: FileCheck2,
           color: "border-purple-500/40 text-purple-500 bg-purple-50 dark:bg-purple-950/30",
         },
@@ -258,6 +306,80 @@ export default function RiskipsoProductPage() {
           ],
         },
       ]
+    : isFr
+    ? [
+        {
+          groupTitle: "Examen & Gouvernance (Review & Governance)",
+          cards: [
+            {
+              title: "Événements de Sécurité Validés",
+              subtitle: "Validated Security Events",
+              desc: "Intégrez les événements de sécurité pris en charge dans un flux d'examen structuré pour une évaluation cohérente des incidents.",
+              value: "Aide les équipes de sécurité à examiner des informations d'événements cohérentes et normalisées sans bruit d'alerte.",
+              icon: Activity,
+              badge: "Télémétrie",
+            },
+            {
+              title: "Réponse Guidée par les Politiques",
+              subtitle: "Policy-Guided Response",
+              desc: "Liez chaque proposition à une cible explicite et à une politique de réponse versionnée, rendant la justification et le périmètre autorisés inspectables.",
+              value: "Rend la raison et le périmètre autorisé de toute action de réponse clairs et auditables.",
+              icon: Scale,
+              badge: "Moteur de Politiques",
+            },
+            {
+              title: "Examen Humain Indépendant",
+              subtitle: "Independent Human Review",
+              desc: "Maintenez les demandes de réponse et leur approbation sous des identités autorisées distinctes avant toute action de confinement sensible.",
+              value: "Renforce la responsabilité et prévient les remédiations non autorisées, accidentelles ou incontrôlées.",
+              icon: UserCheck,
+              badge: "Gouvernance",
+            },
+          ],
+        },
+        {
+          groupTitle: "Action Délimitée & IA Consultative (Response & Advisory AI)",
+          cards: [
+            {
+              title: "Action & Restauration Délimitées",
+              subtitle: "Bounded Action & Recovery",
+              desc: "Explorez une réponse contrôlée et réversible dans une démonstration Linux isolée, illustrant le confinement et la restauration comme deux résultats distincts.",
+              value: "Démontre un contrôle opérationnel sûr et réversible sans risquer la disponibilité du parc.",
+              icon: RotateCcw,
+              badge: "Isolation",
+            },
+            {
+              title: "IA Consultative via LightML",
+              subtitle: "Advisory AI through LightML",
+              desc: "Ajoutez des observations du modèle au processus d'examen tandis que la politique et l'approbation humaine conservent l'autorité d'exécution absolue.",
+              value: "Enrichit la prise de décision humaine avec des signaux de détection rapides sans céder le contrôle opérationnel.",
+              icon: Sparkles,
+              badge: "LightML Consultatif",
+            },
+          ],
+        },
+        {
+          groupTitle: "Preuves & Visibilité (Evidence & Visibility)",
+          cards: [
+            {
+              title: "Preuves Traçables",
+              subtitle: "Traceable Evidence",
+              desc: "Inspectez les étapes enregistrées du flux de travail, les versions de preuves et les vérifications d'intégrité cryptographique tout au long du cycle de vie.",
+              value: "Aide les examinateurs internes et les auditeurs légaux à retracer les décisions et les résultats avec certitude.",
+              icon: FileCheck2,
+              badge: "Preuve d'Audit",
+            },
+            {
+              title: "Console de Visibilité pour Opérateur",
+              subtitle: "Operator Visibility Console",
+              desc: "Explorez les incidents, les étapes de réponse, les preuves et l'état des modèles dans un aperçu d'ingénierie organisé en lecture seule.",
+              value: "Offre aux opérateurs une visibilité claire sur le triage actif sans exposer de points d'exécution arbitraires.",
+              icon: Terminal,
+              badge: "Aperçu Lecture Seule",
+            },
+          ],
+        },
+      ]
     : [
         {
           groupTitle: "Review & Governance",
@@ -357,6 +479,30 @@ export default function RiskipsoProductPage() {
           icon: FileSearch,
         },
       ]
+    : isFr
+    ? [
+        {
+          tag: "Scénario d'Évaluation 1",
+          title: "Flux d'Examen SOC (SOC Review)",
+          desc: "Suivez une alerte prise en charge depuis l'évaluation initiale de la politique jusqu'à l'examen par un opérateur indépendant secondaire.",
+          highlight: "Démontre une stricte séparation des tâches entre la détection d'alerte et la validation d'action.",
+          icon: Eye,
+        },
+        {
+          tag: "Scénario d'Évaluation 2",
+          title: "Évaluation de Réponse Contrôlée (Controlled Response)",
+          desc: "Observez une action de pause délimitée et une restauration vérifiée sur un processus de test Linux jetable et dédié.",
+          highlight: "Valide le confinement réversible et la restauration comme des étapes distinctes et observables.",
+          icon: RotateCcw,
+        },
+        {
+          tag: "Scénario d'Évaluation 3",
+          title: "Examen des Preuves & Audit (Evidence Review)",
+          desc: "Inspectez les jalons du flux de travail et les enregistrements versionnés pour auditer la justification et les résultats des décisions.",
+          highlight: "Associe les décisions humaines et les résultats système à des preuves cryptographiquement vérifiées.",
+          icon: FileSearch,
+        },
+      ]
     : [
         {
           tag: "Evaluation Scenario 1",
@@ -399,6 +545,25 @@ export default function RiskipsoProductPage() {
         {
           q: "Apakah RISKIPSO memberikan jaminan kepatuhan regulasi tertentu?",
           a: "Tidak ada sertifikasi kepatuhan ataupun jaminan regulasi otomatis yang diklaim pada tahap ini. RISKIPSO dirancang untuk mendukung tata kelola internal organisasi Anda dengan menyediakan catatan alur kerja yang terstruktur dan bukti yang dapat diverifikasi secara transparan.",
+        },
+      ]
+    : isFr
+    ? [
+        {
+          q: "RISKIPSO est-il disponible dès maintenant ?",
+          a: "RISKIPSO est actuellement 'en préparation'. La phase actuelle de développement comprend des démonstrations contrôlées et des évaluations architecturales. Nous vous invitons à contacter l'équipe de PT SYDECO pour discuter de vos exigences opérationnelles et du périmètre d'évaluation actuel.",
+        },
+        {
+          q: "L'IA peut-elle prendre des mesures de réponse de manière autonome ?",
+          a: "Non. Dans l'architecture RISKIPSO, le moteur Sydeco LightML fonctionne strictement comme un modèle consultatif fournissant des observations. Le modèle d'IA ne dispose d'aucune autorité pour approuver ou exécuter des réponses. L'autorité d'exécution absolue reste détenue par des politiques versionnées explicites et des examinateurs humains autorisés.",
+        },
+        {
+          q: "S'intègre-t-il avec Wazuh ?",
+          a: "Des travaux de préparation d'adaptateurs et d'intégration liés à Wazuh existent au stade de développement ; l'ingestion et la transmission d'événements de bout en bout en direct sont qualifiées spécifiquement selon l'environnement cible du client.",
+        },
+        {
+          q: "RISKIPSO garantit-il une certification de conformité réglementaire ?",
+          a: "Aucune garantie de conformité réglementaire ni certification externe clé en main n'est revendiquée. RISKIPSO fournit des enregistrements structurés et des preuves vérifiables pour soutenir les processus d'audit interne et de gouvernance souveraine de votre organisation.",
         },
       ]
     : [
@@ -446,7 +611,7 @@ export default function RiskipsoProductPage() {
             <span className="text-gray-900 dark:text-white font-semibold flex items-center gap-2">
               RISKIPSO
               <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
-                {isId ? "dalam persiapan" : "in preparation"}
+                {isId ? "dalam persiapan" : isFr ? "en préparation" : "in preparation"}
               </span>
             </span>
           </nav>
@@ -475,14 +640,14 @@ export default function RiskipsoProductPage() {
                   className="px-3.5 py-1 bg-blue-100/80 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border border-blue-200/60 font-semibold uppercase tracking-wider text-xs"
                 >
                   <Shield className="w-3.5 h-3.5 mr-1.5 text-blue-600 dark:text-blue-400" />
-                  {isId ? "RISKIPSO · SOC-AI-SOAR BERDAULAT" : "RISKIPSO · SOVEREIGN SOC-AI-SOAR"}
+                  {isId ? "RISKIPSO · SOC-AI-SOAR BERDAULAT" : isFr ? "RISKIPSO · SOC-AI-SOAR SOUVERAIN" : "RISKIPSO · SOVEREIGN SOC-AI-SOAR"}
                 </Badge>
                 <Badge
                   variant="outline"
                   className="px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700/60 text-xs font-medium"
                 >
                   <Clock className="w-3 h-3 mr-1 text-amber-600 dark:text-amber-400" />
-                  {isId ? "Dalam Persiapan (In Preparation)" : "In Preparation"}
+                  {isId ? "Dalam Persiapan (In Preparation)" : isFr ? "En Préparation (In Preparation)" : "In Preparation"}
                 </Badge>
               </div>
 
@@ -492,6 +657,8 @@ export default function RiskipsoProductPage() {
               >
                 {isId
                   ? "Tempatkan kendali manusia di pusat respons keamanan."
+                  : isFr
+                  ? "Placez le contrôle humain au cœur de la réponse de sécurité."
                   : "Put human control at the center of security response."}
               </h1>
 
@@ -499,6 +666,8 @@ export default function RiskipsoProductPage() {
               <p className="text-lg sm:text-xl text-gray-700 dark:text-gray-300 leading-relaxed max-w-2xl">
                 {isId
                   ? "RISKIPSO dikembangkan untuk membantu tim keamanan meninjau peristiwa, menerapkan kebijakan yang jelas, mengoordinasikan respons terbatas, dan memeriksa bukti yang dapat ditelusuri—dengan AI sebagai masukan pendukung."
+                  : isFr
+                  ? "RISKIPSO est développé pour aider les équipes de sécurité à examiner les événements, appliquer des politiques explicites, coordonner des réponses délimitées et inspecter des preuves traçables—avec l'IA comme apport consultatif."
                   : "RISKIPSO is being developed to help security teams review events, apply explicit policies, coordinate bounded responses, and inspect traceable evidence—with AI as an advisory input."}
               </p>
 
@@ -507,10 +676,12 @@ export default function RiskipsoProductPage() {
                 <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold">
-                    {isId ? "Catatan Status Pengembangan: " : "Development Status Notice: "}
+                    {isId ? "Catatan Status Pengembangan: " : isFr ? "Avis sur l'état de développement : " : "Development Status Notice: "}
                   </span>
                   {isId
                     ? "Cakupan demonstrasi terkontrol; penerimaan produk secara menyeluruh masih terbuka. Informasi di halaman ini memaparkan arah perancangan produk."
+                    : isFr
+                    ? "Périmètre de démonstration contrôlé ; l'acceptation globale du produit reste ouverte. Cette page décrit l'architecture visée et le périmètre de développement."
                     : "Controlled demonstration scope; full product acceptance remains open. This page describes intended product architecture and development scope."}
                 </div>
               </div>
@@ -528,7 +699,7 @@ export default function RiskipsoProductPage() {
                     className="w-full sm:w-auto rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg hover:shadow-blue-500/25 px-8 transition-all"
                   >
                     <MessageSquare className="w-4 h-4 mr-2" />
-                    {isId ? "Diskusikan Kebutuhan Anda" : "Discuss your requirements"}
+                    {isId ? "Diskusikan Kebutuhan Anda" : isFr ? "Discutez de vos besoins" : "Discuss your requirements"}
                   </Button>
                 </a>
                 <a href="#workflow" className="inline-flex">
@@ -537,7 +708,7 @@ export default function RiskipsoProductPage() {
                     variant="outline"
                     className="w-full sm:w-auto rounded-full border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-800 dark:text-gray-200 font-semibold px-6"
                   >
-                    {isId ? "Lihat Alur Kerja" : "Explore the workflow"}
+                    {isId ? "Lihat Alur Kerja" : isFr ? "Explorer le flux de travail" : "Explore the workflow"}
                     <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </a>
@@ -578,11 +749,15 @@ export default function RiskipsoProductPage() {
                     <p className="text-xs uppercase tracking-wider font-semibold text-blue-600 dark:text-blue-400">
                       {isId
                         ? "Respons Keamanan Terkendali dengan AI Penasihat"
+                        : isFr
+                        ? "Réponse de sécurité contrôlée avec IA consultative"
                         : "Controlled Security Response with Advisory AI"}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 pt-1 leading-relaxed">
                       {isId
                         ? "Didukung oleh mesin inferensi Sydeco LightML untuk observasi model berintegritas tinggi."
+                        : isFr
+                        ? "Propulsé par le moteur d'inférence Sydeco LightML pour des signaux de modèle à haute intégrité."
                         : "Powered by Sydeco LightML inference engine for high-integrity advisory signals."}
                     </p>
                   </div>
@@ -591,19 +766,27 @@ export default function RiskipsoProductPage() {
                   <div className="grid grid-cols-2 gap-2 mt-6 w-full pt-4 border-t border-gray-100 dark:border-gray-800 text-left">
                     <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 text-xs">
                       <span className="text-gray-400 block text-[10px] uppercase font-bold">Authority</span>
-                      <span className="font-semibold text-gray-800 dark:text-gray-200">Human Approval</span>
+                      <span className="font-semibold text-gray-800 dark:text-gray-200">
+                        {isId ? "Persetujuan Manusia" : isFr ? "Approbation Humaine" : "Human Approval"}
+                      </span>
                     </div>
                     <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 text-xs">
                       <span className="text-gray-400 block text-[10px] uppercase font-bold">AI Role</span>
-                      <span className="font-semibold text-gray-800 dark:text-gray-200">Advisory LightML</span>
+                      <span className="font-semibold text-gray-800 dark:text-gray-200">
+                        {isId ? "LightML Penasihat" : isFr ? "LightML Consultatif" : "Advisory LightML"}
+                      </span>
                     </div>
                     <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 text-xs">
                       <span className="text-gray-400 block text-[10px] uppercase font-bold">Scope</span>
-                      <span className="font-semibold text-gray-800 dark:text-gray-200">Bounded & Reversible</span>
+                      <span className="font-semibold text-gray-800 dark:text-gray-200">
+                        {isId ? "Terbatas & Reversibel" : isFr ? "Délimité & Réversible" : "Bounded & Reversible"}
+                      </span>
                     </div>
                     <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 text-xs">
                       <span className="text-gray-400 block text-[10px] uppercase font-bold">Evidence</span>
-                      <span className="font-semibold text-gray-800 dark:text-gray-200">Cryptographic Hash</span>
+                      <span className="font-semibold text-gray-800 dark:text-gray-200">
+                        {isId ? "Hash Kriptografis" : isFr ? "Hachage Cryptographique" : "Cryptographic Hash"}
+                      </span>
                     </div>
                   </div>
                 </Card>
@@ -627,16 +810,20 @@ export default function RiskipsoProductPage() {
               variant="secondary"
               className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 font-semibold uppercase text-xs"
             >
-              {isId ? "Tantangan Utama & Prinsip Solusi" : "The Core Problem & Approach"}
+              {isId ? "Tantangan Utama & Prinsip Solusi" : isFr ? "Défis Clés & Approche" : "The Core Problem & Approach"}
             </Badge>
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white`}>
               {isId
                 ? "Menjembatani Kesenjangan Antara Peringatan dan Tindakan Tanggap Terotorisasi"
+                : isFr
+                ? "Combler le fossé entre l'alerte et la réponse autorisée"
                 : "Bridging the Gap Between Alert Arrival and Authorized Response"}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
               {isId
                 ? "Banyak sistem otomasi keamanan bertindak seperti 'kotak hitam' yang dapat mengeksekusi remediasi berbahaya tanpa kontrol yang dapat dipertanggungjawabkan. RISKIPSO dibangun di atas prinsip kendali ketat manusia dan akuntabilitas kebijakan."
+                : isFr
+                ? "Les automatisations SOAR traditionnelles risquent souvent d'exécuter des actions imprévues ou des scripts opaques. RISKIPSO impose des politiques explicites, une séparation stricte des rôles et une vérification humaine au cœur du processus."
                 : "Traditional SOAR automation often introduces risks of runaway actions or opaque black-box scripts. RISKIPSO enforces explicit policy, strict separation of roles, and human-in-the-loop verification."}
             </p>
           </div>
@@ -647,11 +834,13 @@ export default function RiskipsoProductPage() {
                 <AlertCircle className="w-6 h-6" />
               </div>
               <h3 className={`${poppins.className} text-lg font-bold text-gray-900 dark:text-white`}>
-                {isId ? "Risiko Otomasi 'Kotak Hitam'" : "The Risk of Black-Box Automation"}
+                {isId ? "Risiko Otomasi 'Kotak Hitam'" : isFr ? "Le Risque de l'Automatisation Opaque" : "The Risk of Black-Box Automation"}
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 {isId
                   ? "Tindakan otomatis tanpa verifikasi manusia sering kali memutus layanan kritis atau memblokir pengguna sah akibat kesalahan klasifikasi."
+                  : isFr
+                  ? "Des scripts automatisés sans vérification humaine peuvent interrompre des opérations critiques ou bloquer des utilisateurs légitimes sur la base de modèles imprécis."
                   : "Automated scripts firing without verified authorization can sever critical operations or lock out legitimate users based on flawed models."}
               </p>
             </Card>
@@ -661,11 +850,13 @@ export default function RiskipsoProductPage() {
                 <Scale className="w-6 h-6" />
               </div>
               <h3 className={`${poppins.className} text-lg font-bold text-gray-900 dark:text-white`}>
-                {isId ? "Kebijakan Eksplisit & Terikat" : "Explicit & Versioned Policies"}
+                {isId ? "Kebijakan Eksplisit & Terikat" : isFr ? "Politiques Explicites & Versionnées" : "Explicit & Versioned Policies"}
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 {isId
                   ? "Setiap proposal tindakan respons harus terikat pada target spesifik dan kebijakan yang memiliki versi resmi, sehingga dapat diuji sebelum dieksekusi."
+                  : isFr
+                  ? "Chaque action de confinement proposée doit être liée à une politique explicite et versionnée garantissant des limites prévisibles et auditables."
                   : "Every proposed containment action must bind to an explicit, versioned policy contract ensuring predictable and auditable boundaries."}
               </p>
             </Card>
@@ -675,11 +866,13 @@ export default function RiskipsoProductPage() {
                 <UserCheck className="w-6 h-6" />
               </div>
               <h3 className={`${poppins.className} text-lg font-bold text-gray-900 dark:text-white`}>
-                {isId ? "Kekuasaan Mutlak Pengawas Manusia" : "Human Authority as Core Truth"}
+                {isId ? "Kekuasaan Mutlak Pengawas Manusia" : isFr ? "L'Autorité Humaine au Centre" : "Human Authority as Core Truth"}
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 {isId
                   ? "Model AI LightML hanya memberi masukan observasi analitis. Persetujuan manusia terpisah mutlak diperlukan sebelum tindakan apa pun dilakukan."
+                  : isFr
+                  ? "Les observations de l'IA agissent strictement comme des apports consultatifs. Un opérateur humain autorisé doit valider et approuver indépendamment chaque action sensible."
                   : "AI observations act strictly as advisory inputs. An authorized human operator must validate and authorize sensitive actions independently."}
               </p>
             </Card>
@@ -702,22 +895,28 @@ export default function RiskipsoProductPage() {
               variant="secondary"
               className="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold uppercase text-xs"
             >
-              {isId ? "Alur Kerja 6 Tahap" : "The Six-Stage Workflow"}
+              {isId ? "Alur Kerja 6 Tahap" : isFr ? "Flux de Travail en 6 Étapes" : "The Six-Stage Workflow"}
             </Badge>
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white`}>
               {isId
                 ? "Alur Kerja Respons Terkendali (Controlled Response Workflow)"
+                : isFr
+                ? "Flux de Travail de Réponse Contrôlée"
                 : "Controlled Security Response Workflow"}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
               {isId
                 ? "Ilustrasi alur kerja dari penerimaan peristiwa hingga pencatatan bukti forensik, di mana kendali manusia tetap berada di pusat proses."
+                : isFr
+                ? "Cycle conceptuel étape par étape, de l'ingestion de télémétrie à la capture de preuves inviolables—avec des points de contrôle humains continus."
                 : "Step-by-step conceptual lifecycle from telemetry ingest to tamper-evident evidence capture—with human checkpoints throughout."}
             </p>
             <div className="inline-block pt-1">
               <span className="text-xs px-3 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-gray-600 dark:text-gray-400 font-medium">
                 {isId
                   ? "Label: Konsep alur kerja produk — bukan tampilan status operasional langsung"
+                  : isFr
+                  ? "Concept de flux de travail produit — pas un affichage de statut opérationnel en direct"
                   : "Product workflow concept — not a live operational status display"}
               </span>
             </div>
@@ -783,16 +982,20 @@ export default function RiskipsoProductPage() {
               variant="secondary"
               className="bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-300 font-semibold uppercase text-xs"
             >
-              {isId ? "Kemampuan Utama Produk" : "Core Capabilities"}
+              {isId ? "Kemampuan Utama Produk" : isFr ? "Capacités Principales" : "Core Capabilities"}
             </Badge>
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white`}>
               {isId
                 ? "Tujuh Pilar Respons Keamanan Terkendali"
+                : isFr
+                ? "Sept Piliers d'une Réponse de Sécurité Contrôlée"
                 : "Seven Pillars of Controlled Security Response"}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
               {isId
                 ? "RISKIPSO sedang dikembangkan berdasarkan kapabilitas respons keamanan terkendali berikut ini:"
+                : isFr
+                ? "RISKIPSO est développé autour des capacités de réponse de sécurité contrôlée suivantes :"
                 : "RISKIPSO is being developed around the following controlled security-response capabilities:"}
             </p>
           </div>
@@ -841,7 +1044,7 @@ export default function RiskipsoProductPage() {
 
                         <div className="mt-6 pt-4 border-t border-gray-200/60 dark:border-gray-700/60 text-xs text-gray-500 dark:text-gray-400">
                           <span className="font-semibold text-gray-700 dark:text-gray-300">
-                            {isId ? "Manfaat bagi Pengguna: " : "Customer Value: "}
+                            {isId ? "Manfaat bagi Pengguna: " : isFr ? "Valeur Client : " : "Customer Value: "}
                           </span>
                           {card.value}
                         </div>
@@ -869,16 +1072,20 @@ export default function RiskipsoProductPage() {
               variant="secondary"
               className="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 font-semibold uppercase text-xs"
             >
-              {isId ? "Skenario Evaluasi & Batasan Klaim" : "Evaluation Scenarios & Boundaries"}
+              {isId ? "Skenario Evaluasi & Batasan Klaim" : isFr ? "Scénarios d'Évaluation & Limites" : "Evaluation Scenarios & Boundaries"}
             </Badge>
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white`}>
               {isId
                 ? "Skenario Demonstrasi Terkontrol"
+                : isFr
+                ? "Scénarios d'Évaluation Contrôlés"
                 : "Controlled Evaluation Scenarios"}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
               {isId
                 ? "RISKIPSO diuji pada skenario evaluasi terisolasi untuk membuktikan arsitektur sebelum peluncuran operasional."
+                : isFr
+                ? "RISKIPSO est évalué dans des scénarios strictement isolés pour étayer les concepts d'architecture sans surestimer les capacités."
                 : "RISKIPSO is evaluated within strictly isolated scenarios to substantiate design concepts without overstating capabilities."}
             </p>
           </div>
@@ -921,12 +1128,14 @@ export default function RiskipsoProductPage() {
             <div className="flex items-center gap-3">
               <ShieldCheck className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               <h3 className={`${poppins.className} text-xl font-bold text-gray-900 dark:text-white`}>
-                {isId ? "Komitmen Keterbukaan & Batasan Klaim Publik" : "Integrity Notice & Boundaries of Claims"}
+                {isId ? "Komitmen Keterbukaan & Batasan Klaim Publik" : isFr ? "Engagement de Transparence & Limites des Revendications" : "Integrity Notice & Boundaries of Claims"}
               </h3>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
               {isId
                 ? "Sesuai dengan prinsip etika dan tata kelola teknologi PT SYDECO, kami secara transparan menyatakan bahwa RISKIPSO saat ini berada pada tahap persiapan. Kami tidak mengiklankan tindakan remediasi otonom tanpa izin, kendali endpoint sewenang-wenang (arbitrary endpoint control), kompatibilitas SIEM universal tanpa kualifikasi, ataupun jaminan sertifikasi kepatuhan instan. Setiap klaim kapabilitas operasional didasarkan pada bukti teknis yang dapat dipertanggungjawabkan."
+                : isFr
+                ? "Conformément aux principes de gouvernance technologique de PT SYDECO, nous déclarons de manière transparente que RISKIPSO est en cours de développement. Nous excluons expressément toute allégation de remédiation autonome non approuvée, de contrôle d'endpoint arbitraire, de compatibilité SIEM universelle non qualifiée ou de garantie de conformité clé en main. Les déploiements et intégrations sont qualifiés spécifiquement pour chaque infrastructure cliente."
                 : "In alignment with PT SYDECO's technological governance principles, we clearly disclose that RISKIPSO is in active development. We explicitly withhold claims of autonomous unapproved remediation, arbitrary endpoint control, universal unverified SIEM compatibility, or turnkey certified compliance guarantees. Deployment parameters and operational integration are qualified per specific customer infrastructure."}
             </p>
           </div>
@@ -939,27 +1148,39 @@ export default function RiskipsoProductPage() {
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <Badge className="bg-blue-500/20 text-blue-300 border-blue-400/30 uppercase text-xs">
-                {isId ? "Kedaulatan Digital & Kontrol Lokal" : "Digital Sovereignty & Local Control"}
+                {isId ? "Kedaulatan Digital & Kontrol Lokal" : isFr ? "Souveraineté Numérique & Contrôle Local" : "Digital Sovereignty & Local Control"}
               </Badge>
               <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold leading-tight`}>
                 {isId
                   ? "Dirancang Khusus untuk Alur Kerja Keamanan Terkendali Lokal"
+                  : isFr
+                  ? "Conçu pour des Flux de Sécurité Contrôlés Localement"
                   : "Designed for Locally Controlled Security Workflows"}
               </h2>
               <p className="text-blue-100/80 text-base leading-relaxed max-w-2xl">
                 {isId
                   ? "Mendukung kedaulatan digital Indonesia dengan kapabilitas instalasi on-premise dan infrastruktur berdaulat, meminimalkan ketergantungan pada pemrosesan cloud pihak ketiga yang tidak terverifikasi."
+                  : isFr
+                  ? "Conçu pour soutenir les exigences de cybersécurité souveraines avec des contrôles vérifiables localement, renforçant la résilience numérique et réduisant les dépendances aux clouds étrangers non vérifiés."
                   : "Engineered to support sovereign cybersecurity requirements with locally verifiable controls, reinforcing digital resilience and reducing unverified third-party cloud exposures."}
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-3">
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm text-sm">
-                <span className="font-bold text-cyan-300 block">✓ Sovereign SOC-AI-SOAR</span>
-                <span className="text-xs text-gray-300">Engineered with domestic technology ownership</span>
+                <span className="font-bold text-cyan-300 block">
+                  {isId ? "✓ SOC-AI-SOAR Berdaulat" : isFr ? "✓ SOC-AI-SOAR Souverain" : "✓ Sovereign SOC-AI-SOAR"}
+                </span>
+                <span className="text-xs text-gray-300">
+                  {isId ? "Dibangun dengan kepemilikan teknologi domestik" : isFr ? "Conçu avec une maîtrise technologique souveraine" : "Engineered with domestic technology ownership"}
+                </span>
               </div>
               <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm text-sm">
-                <span className="font-bold text-teal-300 block">✓ Advisory LightML</span>
-                <span className="text-xs text-gray-300">Fast, local ML inference without data leakage</span>
+                <span className="font-bold text-teal-300 block">
+                  {isId ? "✓ LightML Penasihat" : isFr ? "✓ LightML Consultatif" : "✓ Advisory LightML"}
+                </span>
+                <span className="text-xs text-gray-300">
+                  {isId ? "Inferensi ML lokal berkecepatan tinggi tanpa kebocoran data" : isFr ? "Inférence ML locale rapide sans fuite de données" : "Fast, local ML inference without data leakage"}
+                </span>
               </div>
             </div>
           </div>
@@ -980,14 +1201,16 @@ export default function RiskipsoProductPage() {
               variant="secondary"
               className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 font-semibold uppercase text-xs"
             >
-              {isId ? "Pertanyaan Umum" : "Frequently Asked Questions"}
+              {isId ? "Pertanyaan Umum" : isFr ? "Foire Aux Questions" : "Frequently Asked Questions"}
             </Badge>
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white`}>
-              {isId ? "Pertanyaan Seputar RISKIPSO" : "Everything You Need to Know"}
+              {isId ? "Pertanyaan Seputar RISKIPSO" : isFr ? "Questions Fréquentes sur RISKIPSO" : "Everything You Need to Know"}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-base">
               {isId
                 ? "Jawaban langsung mengenai status ketersediaan, wewenang AI, dan integrasi sistem."
+                : isFr
+                ? "Réponses claires concernant la disponibilité du produit, les limites de l'IA et l'évaluation."
                 : "Straightforward answers regarding product availability, AI boundaries, and evaluation."}
             </p>
           </div>
@@ -1030,4 +1253,3 @@ export default function RiskipsoProductPage() {
     </div>
   );
 }
-

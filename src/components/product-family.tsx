@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Poppins } from "next/font/google";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +16,7 @@ const poppins = Poppins({
 
 export default function ProductFamily() {
   const t = useTranslations("homeRedesign.productFamily");
+  const locale = useLocale();
 
   const productCards = [
     {
@@ -59,8 +60,7 @@ export default function ProductFamily() {
       color: "from-cyan-500/20 to-teal-500/20 text-cyan-600 dark:text-cyan-400 border-cyan-200/50",
       accent: "bg-cyan-600",
       link: "/products/riskipso",
-      badge: "(in preparation)",
-      inPreparation: true,
+      badge: locale === "id" ? "dalam persiapan" : locale === "fr" ? "en préparation" : "in preparation",
     },
   ];
 
@@ -126,21 +126,12 @@ export default function ProductFamily() {
                   </div>
 
                   <div className="pt-6 mt-auto">
-                    {"inPreparation" in prod && prod.inPreparation ? (
-                      <Link href={prod.link} className="block w-full">
-                        <Button variant="outline" size="sm" className="w-full flex items-center justify-between text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/50 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg font-medium">
-                          <span>Explore RISKIPSO</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </Button>
-                      </Link>
-                    ) : (
-                      <Link href={prod.link}>
-                        <Button variant="ghost" size="sm" className="w-full flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg">
-                          <span>Details</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </Button>
-                      </Link>
-                    )}
+                    <Link href={prod.link}>
+                      <Button variant="ghost" size="sm" className="w-full flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg">
+                        <span>Details</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Button>
+                    </Link>
                   </div>
                 </Card>
               </motion.div>

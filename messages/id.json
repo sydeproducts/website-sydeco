@@ -14,7 +14,7 @@
     "ritapi": "RitAPI",
     "legaldocverifier": "Legal Doc Verifier",
     "contractriskanalyzer": "Contract Risk Analyzer",
-    "riskipso": "RISKIPSO (dalam persiapan)"
+    "riskipso": "RISKIPSO dalam persiapan"
   },
   "footer": {
     "privacyPolicy": "Kebijakan Privasi",
@@ -871,7 +871,7 @@
     "hero": {
       "title": "CYBERSECURITY UNTUK ORGANISASI MODERN",
       "subtitle": "Lindungi jaringan, pengguna, API, dan kedaulatan digital Anda.",
-      "sub_products": "Didukung oleh ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® dan Contract Risk Analyzer, dan RISKIPSO (in preparation).",
+      "sub_products": "Didukung oleh ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® dan Contract Risk Analyzer, dan RISKIPSO dalam persiapan.",
       "buttons": {
         "viewProducts": "Lihat Produk",
         "requestDemo": "Minta Demo",
@@ -884,7 +884,7 @@
         "ritapi_vsentinel": "RitAPI V-Sentinel",
         "contract_analyzer": "Contract Risk Analyzer",
         "riskipso": "RISKIPSO",
-        "in_preparation": "(dalam persiapan)"
+        "in_preparation": "dalam persiapan"
       }
     },
     "sectorSolutions": {

@@ -905,7 +905,7 @@ export const featuredProducts: Product[] = [
     slug: "riskipso",
     name: "RISKIPSO",
     category: "Risk Governance",
-    description: "AI Risk Governance & Compliance Platform (in preparation)",
+    description: "AI Risk Governance & Compliance Platform - in preparation",
     longDescription: "RISKIPSO dari Sydeco merupakan platform tata kelola risiko dan kepatuhan mutakhir berbasis kecerdasan buatan. Dirancang untuk membantu organisasi melakukan evaluasi risiko komprehensif, pemantauan kepatuhan regulasi otomatis, serta perlindungan postur digital perusahaan (dalam tahap persiapan).",
     price: "In Preparation",
     rating: 5.0,

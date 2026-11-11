@@ -73,7 +73,7 @@ export default function Hero() {
       color: "from-cyan-600 to-teal-600",
       bgLight: "bg-cyan-50 dark:bg-cyan-950/20",
       textCol: "text-cyan-500",
-      description: "RISKIPSO is a sovereign SOC-AI-SOAR platform designed to accelerate incident response with precision and authoritative human oversight (in preparation).",
+      description: "RISKIPSO is a sovereign SOC-AI-SOAR platform designed to accelerate incident response with precision and authoritative human oversight in preparation.",
     },
   ];
 
