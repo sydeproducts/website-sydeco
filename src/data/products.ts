@@ -1,4 +1,4 @@
-import { Shield, Lock, Eye, LucideIcon, Package } from "lucide-react";
+import { Shield, Lock, Eye, LucideIcon, Package, ShieldCheck } from "lucide-react";
 
 export interface BundledProduct {
   name: string;
@@ -44,7 +44,7 @@ export const featuredProducts: Product[] = [
     reviews: 1250,
     features: [
       "AI-Powered Threat Detection & Protection",
-      "Real-time Network Monitoring & Protection", 
+      "Real-time Network Monitoring & Protection",
       "Advanced Firewall Protection",
       "Intrusion Prevention System",
       "24/7 Security Operations Center",
@@ -77,7 +77,7 @@ export const featuredProducts: Product[] = [
     image: "/products/Archangel.png",
     gallery: [
       "/api/placeholder/800/400",
-      "/api/placeholder/600/400", 
+      "/api/placeholder/600/400",
       "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
@@ -97,7 +97,7 @@ export const featuredProducts: Product[] = [
     features: [
       "End-to-End Encryption",
       "Automated Backup Systems",
-      "Compliance Management", 
+      "Compliance Management",
       "Data Loss Prevention",
       "Secure Cloud Storage",
       "Multi-Region Replication",
@@ -129,7 +129,7 @@ export const featuredProducts: Product[] = [
     gallery: [
       "/api/placeholder/800/400",
       "/api/placeholder/600/400",
-      "/api/placeholder/600/400", 
+      "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
     downloadUrl: "#",
@@ -846,6 +846,93 @@ export const featuredProducts: Product[] = [
     ],
     icon: Package,
     badge: "Legal AI",
+    image: "/products/Archangel.png",
+    useIconInsteadOfImage: true,
+    gallery: [
+      "/api/placeholder/800/400",
+      "/api/placeholder/600/400",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "#",
+    demoUrl: "https://sydeco.taplink.id/"
+  },
+  {
+    id: 16,
+    slug: "riskipso",
+    name: "RISKIPSO",
+    category: "Sovereign SOC-AI-SOAR",
+    description: "Policy-guided security response with independent human review and traceable evidence.",
+    longDescription: "RISKIPSO adalah inisiatif SOC-AI-SOAR berdaulat dari PT SYDECO untuk meninjau peristiwa keamanan, mengoordinasikan respons terkendali, dan memeriksa rekaman bukti. Menempatkan kendali manusia di pusat otoritas respons dengan dukungan AI penasihat Sydeco LightML dan verifikasi kebijakan eksplisit (saat ini dalam tahap persiapan).",
+    price: "In Preparation",
+    rating: 5.0,
+    reviews: 0,
+    features: [
+      "Validated Security Events",
+      "Policy-Guided Response",
+      "Independent Human Review",
+      "Bounded Action & Recovery",
+      "Advisory AI through LightML",
+      "Traceable Evidence & Cryptographic Hash",
+      "Operator Visibility Console"
+    ],
+    specifications: {
+      "Category": "Sovereign SOC-AI-SOAR",
+      "Status": "In Preparation (Controlled Evaluation)",
+      "AI Role": "Advisory Only (Sydeco LightML)",
+      "Authority Model": "Independent Human Dual-Role Approval",
+      "Action Scope": "Bounded & Reversible (Isolated Linux Scenarios)",
+      "Deployment": "On-Premise / Locally Controlled Sovereign Workflows"
+    },
+    benefits: [
+      "Mencegah tindakan remediasi otonom yang berisiko merusak sistem",
+      "Pemisahan wewenang yang tegas antara pemohon dan penyetuju tindakan",
+      "Observasi model AI LightML tanpa kebocoran data keluar",
+      "Arsip bukti dan jejak keputusan yang dapat diaudit secara forensik"
+    ],
+    icon: ShieldCheck,
+    badge: "In Preparation",
+    image: "/products/riskipso-logo.png",
+    useIconInsteadOfImage: false,
+    gallery: [
+      "/products/riskipso-logo.png",
+      "/api/placeholder/600/400"
+    ],
+    downloadUrl: "#",
+    demoUrl: "https://sydeco.taplink.id/"
+  },
+  {
+    id: 16,
+    slug: "riskipso",
+    name: "RISKIPSO",
+    category: "Risk Governance",
+    description: "AI Risk Governance & Compliance Platform (in preparation)",
+    longDescription: "RISKIPSO dari Sydeco merupakan platform tata kelola risiko dan kepatuhan mutakhir berbasis kecerdasan buatan. Dirancang untuk membantu organisasi melakukan evaluasi risiko komprehensif, pemantauan kepatuhan regulasi otomatis, serta perlindungan postur digital perusahaan (dalam tahap persiapan).",
+    price: "In Preparation",
+    rating: 5.0,
+    reviews: 0,
+    features: [
+      "Automated Risk Assessment",
+      "Regulatory Compliance Mapping",
+      "Real-time Vulnerability Posture",
+      "AI Threat & Risk Analytics",
+      "Comprehensive Audit Trails",
+      "Sovereignty & Privacy Assurance"
+    ],
+    specifications: {
+      "Platform": "RISKIPSO Core",
+      "Status": "In Preparation",
+      "Deployment": "On-Premise / Local Infrastructure",
+      "Compliance Standards": "ISO 27001, GDPR, UU PDP",
+      "Ecosystem": "Sydeco Security Suite"
+    },
+    benefits: [
+      "Visibilitas risiko digital menyeluruh secara real-time",
+      "Otomatisasi pemetaan kepatuhan standar internasional dan nasional",
+      "Deteksi dini potensi risiko dan kerentanan tata kelola",
+      "Kedaulatan digital dan keamanan data 100% tanpa ketergantungan cloud asing"
+    ],
+    icon: ShieldCheck,
+    badge: "In Preparation",
     image: "/products/Archangel.png",
     useIconInsteadOfImage: true,
     gallery: [

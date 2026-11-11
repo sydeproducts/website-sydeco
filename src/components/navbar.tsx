@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Link } from '@/i18n/navigation';
 import { usePathname } from '@/i18n/navigation';
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
@@ -41,7 +42,7 @@ export default function Navbar() {
     { name: "RitAPI V-Sentinel", href: "/products/ritapi-v-sentinel" },
     { name: t('products.legaldocverifier'), href: "/products/legal-doc-verifier" },
     { name: t('products.contractriskanalyzer'), href: "/products/contract-risk-analyzer" },
-    { name: t('products.riskipso'), href: "#" },
+    { name: t('products.riskipso'), href: "/products/riskipso" },
   ];
 
   const aiProductLinks = [
@@ -99,25 +100,15 @@ export default function Navbar() {
           {/* Content */}
           <div className="relative flex items-center justify-between h-16 px-6">
             {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2 group">
-              {/* <div className="flex items-center justify-center w-8 h-8 bg-blue-400 rounded-lg">
-                <svg
-                  className="w-5 h-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                  />
-                </svg>
-              </div> */}
-              <span className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors duration-300 drop-shadow-sm">
-                Sydeco
-              </span>
+            <Link href="/" className="flex items-center group">
+              <Image
+                src="/logo-sydeco.png"
+                alt="Sydeco"
+                width={120}
+                height={40}
+                className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                priority
+              />
             </Link>
 
             {/* Navigation Links */}

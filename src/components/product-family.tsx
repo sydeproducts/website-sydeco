@@ -58,7 +58,7 @@ export default function ProductFamily() {
       icon: ShieldCheck,
       color: "from-cyan-500/20 to-teal-500/20 text-cyan-600 dark:text-cyan-400 border-cyan-200/50",
       accent: "bg-cyan-600",
-      link: "#",
+      link: "/products/riskipso",
       badge: "(in preparation)",
       inPreparation: true,
     },
@@ -127,10 +127,12 @@ export default function ProductFamily() {
 
                   <div className="pt-6 mt-auto">
                     {"inPreparation" in prod && prod.inPreparation ? (
-                      <div className="w-full flex items-center justify-between text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/40 px-3 py-2 rounded-lg text-sm font-medium border border-gray-200/60 dark:border-gray-800/60">
-                        <span>(in preparation)</span>
-                        <span className="text-xs bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-semibold px-2 py-0.5 rounded">Soon</span>
-                      </div>
+                      <Link href={prod.link} className="block w-full">
+                        <Button variant="outline" size="sm" className="w-full flex items-center justify-between text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/50 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg font-medium">
+                          <span>Explore RISKIPSO</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </Button>
+                      </Link>
                     ) : (
                       <Link href={prod.link}>
                         <Button variant="ghost" size="sm" className="w-full flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 px-3 rounded-lg">
