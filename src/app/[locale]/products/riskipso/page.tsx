@@ -649,7 +649,7 @@ export default function RiskipsoProductPage() {
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm cursor-pointer"
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${isFullySigned ? "bg-emerald-500" : "bg-amber-500"}`}></span>
-                <span>{isFullySigned ? "Reset to 1/2 Signed" : "Preview 2/2 Signed"}</span>
+                <span>{isFullySigned ? "Reset to 1/2 Signed" : "Simulate 2/2 Sign-off"}</span>
               </button>
             </div>
 
@@ -685,7 +685,7 @@ export default function RiskipsoProductPage() {
               <section className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200/80 dark:divide-zinc-800 border-b border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/30">
                 <div className="px-5 py-3.5">
                   <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Target Host</div>
-                  <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100`}>prod-srv-02</div>
+                  <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100`}>lab-host-01</div>
                 </div>
 
                 <div className="px-5 py-3.5">
@@ -705,7 +705,7 @@ export default function RiskipsoProductPage() {
                         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                       </svg>
                     )}
-                    <span>{isFullySigned ? "Authorized" : "Awaiting Sign-off"}</span>
+                    <span>{isFullySigned ? "APPROVED (Lease Armed)" : "PENDING_APPROVAL"}</span>
                   </div>
                 </div>
 
@@ -741,38 +741,46 @@ export default function RiskipsoProductPage() {
                       </span>
                     </div>
 
-                    {/* Observed Telemetry */}
-                    <div className="rounded-md bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800/80 p-3.5 mb-5">
-                      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">Observed Telemetry</div>
+                    {/* Observed Telemetry & Model Inference */}
+                    <div className="rounded-md bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800/80 p-3.5 mb-4">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">
+                        Observed Telemetry &middot; LightML V2
+                      </div>
                       <dl className="space-y-2 text-[13px]">
-                        <div className="grid grid-cols-[72px_1fr] gap-2 items-baseline">
+                        <div className="grid grid-cols-[80px_1fr] gap-2 items-baseline">
                           <dt className="text-zinc-500 dark:text-zinc-400">Process</dt>
                           <dd className={`${jetbrainsMono.className} text-[12.5px] text-zinc-900 dark:text-zinc-100 break-all`}>
                             /usr/bin/python3 <span className="text-zinc-500 dark:text-zinc-400">(PID 4182)</span>
                           </dd>
                         </div>
-                        <div className="grid grid-cols-[72px_1fr] gap-2 items-baseline">
-                          <dt className="text-zinc-500 dark:text-zinc-400">Anomaly</dt>
-                          <dd className={`${jetbrainsMono.className} text-[12.5px] text-zinc-900 dark:text-zinc-100`}>
-                            Egress socket outside allowlist
+                        <div className="grid grid-cols-[80px_1fr] gap-2 items-baseline">
+                          <dt className="text-zinc-500 dark:text-zinc-400">Kernel Feat</dt>
+                          <dd className={`${jetbrainsMono.className} text-[12px] text-zinc-900 dark:text-zinc-100`}>
+                            12 /proc metrics &middot; anomaly_score: 0.912
                           </dd>
                         </div>
                       </dl>
                     </div>
 
-                    {/* Model Guidance */}
-                    <div className="mb-5">
-                      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Model Guidance</div>
-                      <p className="text-[13.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                        Recommend process containment on <span className={`${jetbrainsMono.className} text-[12.5px] font-medium text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded`}>PID 4182</span> &amp; drop host egress port <span className={`${jetbrainsMono.className} text-[12.5px] font-medium text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded`}>4444</span>.
+                    {/* Deterministic Policy Engine Disposition */}
+                    <div className="mb-4">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                        Deterministic Policy Directive (POL-V1.4)
+                      </div>
+                      <p className="text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                        Reversible process pause via <span className={`${jetbrainsMono.className} text-[12px] font-medium text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded`}>pidfd_send_signal(SIGSTOP)</span> on PID 4182.
                       </p>
+                      <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 px-2.5 py-1 rounded">
+                        <Clock className="w-3 h-3 shrink-0" />
+                        <span className="text-[11px] font-medium">Restorative Guard: Mandatory Max 30s Lease Armed</span>
+                      </div>
                     </div>
                   </div>
 
                   {/* Footer Meta */}
-                  <div className="pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs">
+                  <div className="pt-3 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
-                      <span>Confidence</span>
+                      <span>Anomaly Score</span>
                       <span className={`${jetbrainsMono.className} font-medium tabular-nums text-zinc-900 dark:text-zinc-100`}>0.912</span>
                     </div>
                     <span className={`inline-flex items-center gap-1.5 ${jetbrainsMono.className} text-[11.5px] font-medium text-rose-600 dark:text-rose-400 whitespace-nowrap`}>
@@ -803,7 +811,9 @@ export default function RiskipsoProductPage() {
                       <div className="rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 px-3.5 py-3 flex items-center justify-between gap-3">
                         <div className="min-w-0">
                           <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-0.5">1. Proposal Submitted</div>
-                          <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100 truncate`}>secops-analyst-04</div>
+                          <div className={`${jetbrainsMono.className} text-[12.5px] font-medium text-zinc-900 dark:text-zinc-100 truncate`}>
+                            secops-analyst-04 <span className="text-zinc-500 dark:text-zinc-400 font-normal">(UID 1000)</span>
+                          </div>
                         </div>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11.5px] font-medium whitespace-nowrap bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50">
                           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
@@ -819,7 +829,9 @@ export default function RiskipsoProductPage() {
                           <div className={`text-[11px] font-medium uppercase tracking-wider mb-0.5 ${isFullySigned ? "text-zinc-500 dark:text-zinc-400" : "text-amber-700 dark:text-amber-400"}`}>
                             {isFullySigned ? "2. Secondary Review Approved" : "2. Awaiting Secondary Review"}
                           </div>
-                          <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100 truncate`}>SecOps Duty Lead</div>
+                          <div className={`${jetbrainsMono.className} text-[12.5px] font-medium text-zinc-900 dark:text-zinc-100 truncate`}>
+                            SecOps Duty Lead <span className="text-zinc-500 dark:text-zinc-400 font-normal">(UID 1001)</span>
+                          </div>
                         </div>
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11.5px] font-medium whitespace-nowrap ${isFullySigned ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50" : "bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"}`}>
                           {isFullySigned ? (
@@ -842,8 +854,8 @@ export default function RiskipsoProductPage() {
                     <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                       <span className="font-medium text-zinc-800 dark:text-zinc-200">Policy Enforced: </span>
                       {isFullySigned
-                        ? "Dual-authorization satisfied. Containment directive ready for operator execution."
-                        : "Requester identity cannot self-authorize. Action blocked until secondary approval."}
+                        ? "Dual-authorization satisfied. SIGSTOP pause executed under 30s restoration guard lease."
+                        : "Kernel UID separation required (UID 1000 ≠ UID 1001 via SO_PEERCRED). Action blocked until secondary approval."}
                     </p>
                   </div>
                 </section>
