@@ -7,7 +7,6 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  Shield,
   ShieldCheck,
   Activity,
   Sparkles,
@@ -22,8 +21,8 @@ import {
   CheckCircle2,
   MessageSquare,
   Home,
+  HelpCircle,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -38,9 +37,15 @@ export default function RiskipsoProductPage() {
   const locale = useLocale();
   const isId = locale === "id";
   const isFr = locale === "fr";
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaqs, setOpenFaqs] = useState<number[]>([0, 1, 2]);
 
-  // Workflow visual steps (5 steps)
+  const toggleFaq = (index: number) => {
+    setOpenFaqs((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
+  };
+
+  // 5-Step Workflow: "From Security Alert to Controlled Response"
   const workflowSteps = isId
     ? [
         {
@@ -49,34 +54,39 @@ export default function RiskipsoProductPage() {
           desc: "Telemetri dan alert dari SIEM atau sistem Anda diterima.",
           icon: Activity,
           color: "text-blue-500 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/50",
+          tag: "Deteksi",
         },
         {
           num: "02",
           title: "Analisis Berbantuan AI",
-          desc: "AI lokal menyaring noise dan menyusun rekomendasi tindakan.",
+          desc: "AI lokal menyaring data dan menyusun usulan opsi tindakan penanganan.",
           icon: Sparkles,
           color: "text-purple-500 bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-900/50",
+          tag: "Analisis",
         },
         {
           num: "03",
           title: "Otorisasi Manusia",
-          desc: "Operator berwenang memvalidasi dan menyetujui respons.",
+          desc: "Operator berwenang meninjau dan menyetujui respons secara eksplisit.",
           icon: UserCheck,
           color: "text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-900/50",
+          tag: "Otorisasi",
         },
         {
           num: "04",
           title: "Respons Terkendali",
-          desc: "Tindakan mitigasi dijalankan tepat sasaran dan aman.",
+          desc: "Tindakan terotorisasi dijalankan secara ketat dalam batasan operasional yang ditentukan.",
           icon: ShieldCheck,
           color: "text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/50",
+          tag: "Eksekusi",
         },
         {
           num: "05",
-          title: "Hasil Terekam",
-          desc: "Setiap langkah dan bukti dicatat untuk audit kepatuhan.",
+          title: "Verifikasi & Bukti",
+          desc: "Tim memverifikasi hasil tindakan dan menyimpan rekaman log integritas yang dapat dibuktikan.",
           icon: FileCheck2,
           color: "text-teal-500 bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-900/50",
+          tag: "Verifikasi",
         },
       ]
     : isFr
@@ -87,34 +97,39 @@ export default function RiskipsoProductPage() {
           desc: "Réception de la télémétrie et des alertes de votre SIEM.",
           icon: Activity,
           color: "text-blue-500 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/50",
+          tag: "Détection",
         },
         {
           num: "02",
           title: "Analyse Assistée par l'IA",
-          desc: "Une IA locale filtre le bruit et propose des mesures adaptées.",
+          desc: "Une IA locale analyse la menace et suggère des options adaptées.",
           icon: Sparkles,
           color: "text-purple-500 bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-900/50",
+          tag: "Analyse",
         },
         {
           num: "03",
           title: "Autorisation Humaine",
-          desc: "Un opérateur habilité valide et approuve l'intervention.",
+          desc: "Un opérateur habilité valide et approuve formellement la réponse.",
           icon: UserCheck,
           color: "text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-900/50",
+          tag: "Validation",
         },
         {
           num: "04",
           title: "Réponse Contrôlée",
-          desc: "Exécution ciblée et sécurisée du confinement de la menace.",
+          desc: "Actions autorisées exécutées strictement dans des limites opérationnelles définies.",
           icon: ShieldCheck,
           color: "text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/50",
+          tag: "Action",
         },
         {
           num: "05",
-          title: "Résultat Enregistré",
-          desc: "Traçabilité cryptographique et journal d'audit complet.",
+          title: "Vérification & Preuves",
+          desc: "L'équipe vérifie le résultat opérationnel et conserve un journal cryptographique vérifiable.",
           icon: FileCheck2,
           color: "text-teal-500 bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-900/50",
+          tag: "Vérification",
         },
       ]
     : [
@@ -124,13 +139,15 @@ export default function RiskipsoProductPage() {
           desc: "Telemetry and alerts received from your existing SIEM or logs.",
           icon: Activity,
           color: "text-blue-500 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/50",
+          tag: "Ingestion",
         },
         {
           num: "02",
           title: "AI-Assisted Analysis",
-          desc: "Local machine learning contextualizes the threat and suggests options.",
+          desc: "Local machine learning contextualizes the threat and suggests options—never acts alone.",
           icon: Sparkles,
           color: "text-purple-500 bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-900/50",
+          tag: "Reasoning",
         },
         {
           num: "03",
@@ -138,20 +155,23 @@ export default function RiskipsoProductPage() {
           desc: "An authorized operator explicitly reviews and signs off on the response.",
           icon: UserCheck,
           color: "text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-900/50",
+          tag: "Sign-off",
         },
         {
           num: "04",
           title: "Controlled Response",
-          desc: "Safe, targeted containment executed strictly within defined boundaries.",
+          desc: "Authorized responses executed strictly within defined operational limits.",
           icon: ShieldCheck,
           color: "text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/50",
+          tag: "Action",
         },
         {
           num: "05",
-          title: "Recorded Outcome",
-          desc: "Cryptographically verifiable records preserved for compliance and audit.",
+          title: "Verification & Evidence",
+          desc: "The team verifies the operational outcome and preserves a cryptographically verifiable log of the action.",
           icon: FileCheck2,
           color: "text-teal-500 bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-900/50",
+          tag: "Verification",
         },
       ];
 
@@ -159,127 +179,109 @@ export default function RiskipsoProductPage() {
   const benefits = isId
     ? [
         {
-          title: "Pemahaman Peringatan yang Lebih Jelas",
-          subtitle: "Pangkas kebisingan data",
-          desc: "Saring ribuan peringatan keamanan dan ubah telemetri kompleks menjadi konteks insiden yang siap ditindaklanjuti dengan bantuan AI lokal—tanpa mengirim data sensitif Anda ke cloud eksternal.",
+          title: "Peninjauan Peristiwa Keamanan Lebih Jelas",
+          subtitle: "Konteks peristiwa terstruktur",
+          desc: "Membantu operator meninjau informasi peristiwa dan telemetri keamanan terstruktur dengan bantuan AI lokal—tanpa mengirim data log sensitif ke luar infrastruktur Anda.",
           icon: Activity,
-          color: "from-blue-600 to-indigo-600",
-          lightBg: "bg-blue-50/70 dark:bg-blue-950/30",
         },
         {
-          title: "Kendali Mutlak Atas Setiap Tindakan",
-          subtitle: "Otorisasi manusia terjamin",
-          desc: "AI bertindak sebagai penasihat, namun kendali tetap di tangan Anda. Tidak ada tindakan isolasi jaringan atau penghentian sistem yang dapat berjalan tanpa persetujuan eksplisit dari tim berwenang.",
+          title: "Kendali Penuh Atas Setiap Tindakan",
+          subtitle: "Otorisasi manusia",
+          desc: "AI bertindak sebagai penasihat, namun operator yang mengambil keputusan. Tidak ada tindakan isolasi atau perubahan sistem yang dapat berjalan tanpa persetujuan personel berwenang.",
           icon: UserCheck,
-          color: "from-indigo-600 to-purple-600",
-          lightBg: "bg-indigo-50/70 dark:bg-indigo-950/30",
         },
         {
           title: "Keputusan & Hasil yang Dapat Dilacak",
-          subtitle: "Jejak bukti siap audit",
-          desc: "Setiap evaluasi ancaman, tanda tangan persetujuan operator, dan hasil respons tersimpan dalam catatan integritas kriptografis yang tak dapat diubah, memudahkan audit kepatuhan regulasi.",
+          subtitle: "Pencatatan siap audit",
+          desc: "Menyimpan catatan keputusan, tindakan, dan hasil yang dapat dilacak dengan log integritas untuk mendukung tata kelola keamanan dan tinjauan audit.",
           icon: FileCheck2,
-          color: "from-emerald-600 to-teal-600",
-          lightBg: "bg-emerald-50/70 dark:bg-emerald-950/30",
         },
       ]
     : isFr
     ? [
         {
-          title: "Compréhension Claire des Alertes",
-          subtitle: "Réduisez la fatigue d'alerte",
-          desc: "Filtrez le bruit et transformez la télémétrie complexe en contexte immédiatement exploitable grâce à une IA locale—sans jamais transférer vos données sensibles vers un cloud tiers.",
+          title: "Examen Plus Clair des Événements",
+          subtitle: "Contexte d'événement structuré",
+          desc: "Aide les opérateurs à examiner les informations d'événements et la télémétrie de sécurité avec l'assistance d'une IA locale—sans transférer de données sensibles hors de votre infrastructure.",
           icon: Activity,
-          color: "from-blue-600 to-indigo-600",
-          lightBg: "bg-blue-50/70 dark:bg-blue-950/30",
         },
         {
           title: "Contrôle Total sur les Réponses",
-          subtitle: "Autorisation humaine garantie",
-          desc: "L'IA conseille, mais vous décidez. Aucune action de confinement ou d'atténuation ne peut être exécutée sans l'approbation explicite et vérifiée de vos équipes autorisées.",
+          subtitle: "Autorisation humaine",
+          desc: "L'IA conseille, mais les opérateurs décident. Aucune action de confinement ou de modification système ne peut s'exécuter sans l'approbation du personnel habilité.",
           icon: UserCheck,
-          color: "from-indigo-600 to-purple-600",
-          lightBg: "bg-indigo-50/70 dark:bg-indigo-950/30",
         },
         {
           title: "Décisions & Résultats Traçables",
-          subtitle: "Preuves infalsifiables pour l'audit",
-          desc: "Chaque analyse d'incident, validation d'opérateur et résultat de réponse est consigné dans un journal d'intégrité cryptographique, facilitant grandement la conformité réglementaire.",
+          subtitle: "Registres auditables",
+          desc: "Conserve des registres traçables des décisions, actions et résultats avec des journaux d'intégrité pour faciliter la gouvernance de sécurité et les audits.",
           icon: FileCheck2,
-          color: "from-emerald-600 to-teal-600",
-          lightBg: "bg-emerald-50/70 dark:bg-emerald-950/30",
         },
       ]
     : [
         {
-          title: "Better Understanding of Alerts",
-          subtitle: "Cut through alert noise",
-          desc: "Filter through high-volume alerts and turn complex telemetry into clear, actionable context with local AI assistance—without sending sensitive log data outside your infrastructure.",
+          title: "Clearer Review of Security Events",
+          subtitle: "Structured event context",
+          desc: "Helps operators review structured event information and contextual security telemetry with local AI assistance—without sending sensitive log data outside your infrastructure.",
           icon: Activity,
-          color: "from-blue-600 to-indigo-600",
-          lightBg: "bg-blue-50/70 dark:bg-blue-950/30",
         },
         {
           title: "Control Over Every Response",
-          subtitle: "Guaranteed human authorization",
-          desc: "AI acts as an advisor, but people make the call. No containment, isolation, or mitigation action can execute without explicit, role-based approval from your authorized team.",
+          subtitle: "Human authorization",
+          desc: "AI acts as an advisor, but operators make the call. No containment, isolation, or system change can execute without explicit approval from authorized personnel.",
           icon: UserCheck,
-          color: "from-indigo-600 to-purple-600",
-          lightBg: "bg-indigo-50/70 dark:bg-indigo-950/30",
         },
         {
           title: "Traceable Decisions & Outcomes",
-          subtitle: "Audit-ready evidence records",
-          desc: "Every threat evaluation, operator sign-off, and response outcome is sealed with tamper-evident integrity logs, giving security leaders and auditors clear, indisputable records.",
+          subtitle: "Auditable record keeping",
+          desc: "Maintains traceable records of decisions, actions, and outcomes with tamper-evident integrity logs to support security governance and audit reviews.",
           icon: FileCheck2,
-          color: "from-emerald-600 to-teal-600",
-          lightBg: "bg-emerald-50/70 dark:bg-emerald-950/30",
         },
       ];
 
-  // 3 FAQ Items
+  // 3 FAQ Items with clear, expanded answers
   const faqs = isId
     ? [
         {
           q: "Bagaimana status ketersediaan RISKIPSO saat ini?",
-          a: "RISKIPSO saat ini berstatus dalam persiapan aktif (in preparation). Kami sedang menjalankan demonstrasi alur kerja respons terkendali dan pengujian mesin AI lokal bersama organisasi mitra terpilih sebelum ketersediaan komersial penuh.",
+          a: "RISKIPSO saat ini berstatus dalam persiapan aktif dan evaluasi arsitektur (in preparation). Kami sedang menjalankan demonstrasi alur kerja respons terkendali dan pengujian mesin AI lokal bersama organisasi mitra terpilih sebelum rilis komersial penuh. Anda dapat menghubungi tim PT SYDECO untuk mendiskusikan kebutuhan teknis organisasi Anda dan jadwal evaluasi arsitektur.",
         },
         {
           q: "Di mana RISKIPSO diinstal dan ke mana data dikirim?",
-          a: "RISKIPSO dirancang untuk instalasi on-premise dan infrastruktur berdaulat lokal Anda. Seluruh data log, analisis peristiwa, dan inferensi AI berjalan sepenuhnya di lingkungan internal organisasi Anda tanpa ketergantungan pada cloud pihak ketiga.",
+          a: "RISKIPSO dirancang untuk instalasi on-premise dan infrastruktur berdaulat privat Anda. Seluruh pengolahan log, korelasi peristiwa, dan inferensi machine learning tetap berada di dalam batas organisasi Anda sendiri, menghindari transmisi data ke layanan cloud eksternal yang tidak terverifikasi.",
         },
         {
           q: "Peralatan keamanan dan SIEM apa saja yang didukung?",
-          a: "Arsitektur RISKIPSO dibangun untuk menerima format syslog standar dan telemetri keamanan, dengan adapter tahap awal disiapkan untuk Wazuh dan agen pemantauan endpoint standar. Integrasi tambahan disesuaikan dengan kebutuhan enterprise Anda.",
+          a: "Arsitektur RISKIPSO dibangun untuk menerima format syslog standar dan telemetri keamanan, dengan adapter tahap awal disiapkan untuk Wazuh dan agen pemantauan endpoint standar. Konektor tambahan dapat dikualifikasikan secara khusus sesuai dengan lingkungan target yang akan diimplementasikan.",
         },
       ]
     : isFr
     ? [
         {
           q: "Quelle est la disponibilité actuelle de RISKIPSO ?",
-          a: "RISKIPSO est actuellement en phase de préparation active (in preparation). Nous menons des démonstrations contrôlées de ses flux de réponse et de son moteur d'IA local avec des organisations partenaires avant sa mise sur le marché général.",
+          a: "RISKIPSO est actuellement en phase de préparation active et d'évaluation d'architecture (in preparation). Nous menons des démonstrations contrôlées de ses flux de réponse et de son moteur d'IA local avec des organisations partenaires avant sa commercialisation générale. Vous pouvez contacter l'équipe de PT SYDECO pour échanger sur vos exigences opérationnelles.",
         },
         {
           q: "Où RISKIPSO est-il déployé et où vont les données ?",
-          a: "RISKIPSO est conçu pour un déploiement sur site (on-premise) ou sur votre infrastructure souveraine privée. Tous les journaux d'événements et calculs d'IA restent strictement sous votre contrôle exclusif, sans fuite de données vers des tiers.",
+          a: "RISKIPSO est conçu pour un déploiement sur site (on-premise) ou sur infrastructure privée souveraine. La télémétrie, le traitement des journaux et les calculs d'apprentissage automatique restent strictement au sein de votre périmètre organisationnel, sans transfert vers des clouds tiers.",
         },
         {
           q: "Quels outils de sécurité et SIEM sont pris en charge ?",
-          a: "L'architecture est compatible avec les flux syslog standardisés et la télémétrie de sécurité, avec des connecteurs initiaux préparés pour Wazuh et les agents d'infrastructure standard. D'autres intégrations sont configurables selon vos besoins.",
+          a: "L'architecture est compatible avec les flux syslog standardisés et la télémétrie de sécurité, avec des adaptateurs préparés pour Wazuh et les agents d'infrastructure standard. Des connecteurs spécifiques peuvent être qualifiés sur mesure pour votre environnement d'entreprise.",
         },
       ]
     : [
         {
           q: "What is RISKIPSO's current availability?",
-          a: "RISKIPSO is currently in active preparation (in preparation). We are conducting controlled demonstrations of its core response workflows and local AI engine with selected partner organizations ahead of general commercial availability.",
+          a: "RISKIPSO is currently in active preparation and architectural evaluation (in preparation). We are conducting controlled demonstrations of its core response workflows and local AI engine with selected partner organizations ahead of commercial release. Contact the PT SYDECO team to discuss your operational requirements and schedule an architectural review.",
         },
         {
           q: "Where is RISKIPSO deployed and where does data go?",
-          a: "RISKIPSO is engineered for on-premise deployment and sovereign private infrastructure. All telemetry, event analysis, and AI inferences remain strictly within your organizational boundary, eliminating external cloud dependency.",
+          a: "RISKIPSO is engineered for on-premise deployment and private sovereign infrastructure. Event telemetry, log parsing, and machine learning inferences remain strictly within your organizational boundary, avoiding unverified third-party cloud data transmission.",
         },
         {
           q: "Which security tools and SIEMs are supported?",
-          a: "The architecture is designed to ingest standard syslog and security telemetry, with initial adapters prepared for Wazuh and standard endpoint monitors. Additional enterprise connectors are tailored to your operational environment.",
+          a: "The architecture is designed to ingest standard syslog and security telemetry, with initial adapters prepared for Wazuh and standard endpoint monitoring agents. Custom connectors can be qualified and configured for specific enterprise environments upon consultation.",
         },
       ];
 
@@ -327,7 +329,7 @@ export default function RiskipsoProductPage() {
         </div>
       </nav>
 
-      {/* 1. TOP HERO: What is RISKIPSO, Benefit, Status & Contact */}
+      {/* 1. TOP HERO: What RISKIPSO Does, Who Controls It, How to Contact */}
       <section className="relative pt-12 pb-16 lg:py-20 bg-gradient-to-b from-white via-blue-50/20 to-white dark:from-gray-900 dark:via-gray-900/60 dark:to-gray-950 overflow-hidden">
         <div className="container mx-auto px-6 sm:px-12 lg:px-20 max-w-6xl relative z-10">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
@@ -341,22 +343,24 @@ export default function RiskipsoProductPage() {
                 </span>
               </div>
 
+              {/* Recommendation 1: AI-Assisted Incident Response. Human Decisions. */}
               <h1
                 className={`${poppins.className} text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-950 dark:text-white tracking-tight leading-[1.15]`}
               >
                 {isId
-                  ? "Respons Insiden Cepat dengan Kendali Manusia yang Terjamin"
+                  ? "Respons Insiden Berbantuan AI. Keputusan di Tangan Manusia."
                   : isFr
-                  ? "Réponse aux Incidents avec Contrôle Humain Garanti"
-                  : "Incident Response with Guaranteed Human Control"}
+                  ? "Réponse aux Incidents Assistée par l'IA. Décisions Humaines."
+                  : "AI-Assisted Incident Response. Human Decisions."}
               </h1>
 
+              {/* Concise introductory paragraph */}
               <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 {isId
-                  ? "RISKIPSO memadukan analisis keamanan berbantuan AI dengan otorisasi manusia yang ketat, membantu tim SecOps Anda bertindak cepat dan tepat tanpa pernah kehilangan kendali. Seluruh pemrosesan berjalan di infrastruktur lokal Anda dengan setiap tindakan yang tercatat secara transparan."
+                  ? "RISKIPSO membantu tim keamanan mengevaluasi insiden dengan panduan AI lokal sementara seluruh keputusan respons tetap berada di tangan personel berwenang. Berjalan on-premise, data keamanan dan alur kerja Anda tetap di bawah kendali langsung."
                   : isFr
-                  ? "RISKIPSO associe l'analyse de sécurité assistée par l'IA à une autorisation humaine rigoureuse, permettant à votre équipe de réagir vite et bien sans jamais perdre le contrôle. Traitez vos alertes au sein de votre infrastructure avec une traçabilité totale."
-                  : "RISKIPSO combines AI-assisted security analysis with strict human authorization, helping your security team act with speed and confidence without losing control. Process security events within your own infrastructure while keeping every action transparent and auditable."}
+                  ? "RISKIPSO aide les équipes de sécurité à évaluer les incidents grâce à une IA locale tout en réservant chaque décision de réponse aux opérateurs habilités. Déployé sur site, vos données de sécurité et vos flux restent sous votre contrôle direct."
+                  : "RISKIPSO helps security teams evaluate incidents with local AI guidance while reserving all response decisions for authorized operators. Kept on-premise, your security data and response workflows remain under your direct control."}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
@@ -428,7 +432,7 @@ export default function RiskipsoProductPage() {
         </div>
       </section>
 
-      {/* 2. THE PROBLEM: Why alert fatigue & uncontrolled AI break down */}
+      {/* 2. THE PROBLEM */}
       <section className="py-14 bg-slate-50 dark:bg-gray-900/60 border-y border-gray-100 dark:border-gray-800">
         <div className="container mx-auto px-6 sm:px-12 max-w-5xl text-center space-y-4">
           <Badge
@@ -458,7 +462,7 @@ export default function RiskipsoProductPage() {
         </div>
       </section>
 
-      {/* 3. HOW IT WORKS: Clear 5-Step Visual Flow */}
+      {/* 3. HOW IT WORKS: "From Security Alert to Controlled Response" */}
       <section id="how-it-works" className="py-20 bg-white dark:bg-gray-950">
         <div className="container mx-auto px-6 sm:px-12 lg:px-20 max-w-6xl">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
@@ -468,12 +472,13 @@ export default function RiskipsoProductPage() {
             >
               {isId ? "Alur Operasional" : isFr ? "Fonctionnement" : "How It Works"}
             </Badge>
+            {/* Heading updated per recommendation: From Security Alert to Controlled Response */}
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-950 dark:text-white tracking-tight`}>
               {isId
-                ? "Dari Peringatan Hingga Hasil Terverifikasi"
+                ? "Dari Peringatan Keamanan ke Respons Terkendali"
                 : isFr
-                ? "De l'Alerte au Résultat Vérifié"
-                : "From Detection to Verified Resolution"}
+                ? "De l'Alerte de Sécurité à la Réponse Contrôlée"
+                : "From Security Alert to Controlled Response"}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
               {isId
@@ -510,17 +515,7 @@ export default function RiskipsoProductPage() {
 
                     <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800/80 flex items-center gap-1.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>
-                        {idx === 0
-                          ? isId ? "Deteksi" : isFr ? "Détection" : "Ingestion"
-                          : idx === 1
-                          ? isId ? "Analisis" : isFr ? "Analyse" : "Reasoning"
-                          : idx === 2
-                          ? isId ? "Otorisasi" : isFr ? "Validation" : "Sign-off"
-                          : idx === 3
-                          ? isId ? "Eksekusi" : isFr ? "Action" : "Action"
-                          : isId ? "Audit" : isFr ? "Preuve" : "Audit"}
-                      </span>
+                      <span>{step.tag}</span>
                     </div>
                   </Card>
                 </div>
@@ -542,17 +537,18 @@ export default function RiskipsoProductPage() {
             </Badge>
             <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-950 dark:text-white tracking-tight`}>
               {isId
-                ? "Dirancang untuk Membantu Tim Keamanan Bekerja Lebih Tenang"
+                ? "Dirancang untuk Membantu Tim Keamanan Bekerja Lebih Terkendali"
                 : isFr
-                ? "Conçu pour Donner aux Équipes de Sécurité une Confiance Absolue"
+                ? "Conçu pour Donner aux Équipes de Sécurité une Confiance Éclairée"
                 : "Built to Give Security Teams Confidence and Control"}
             </h2>
+            {/* Subtitle updated per recommendation: maintain control over responses and protect sensitive data */}
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
               {isId
-                ? "Tiga keunggulan utama yang menjawab kelemahan sistem SOAR tradisional dan ketergantungan cloud."
+                ? "Dirancang untuk membantu menjaga kendali atas respons keamanan dan melindungi data sensitif di lingkungan Anda."
                 : isFr
-                ? "Trois avantages concrets qui répondent aux limites des outils SOAR classiques et des clouds externes."
-                : "Three distinct advantages that eliminate the risks of blind automation and third-party data leakage."}
+                ? "Conçu pour vous aider à garder le contrôle des réponses de sécurité et protéger vos données sensibles."
+                : "Designed to help maintain control over security responses and protect sensitive data within your environment."}
             </p>
           </div>
 
@@ -587,11 +583,11 @@ export default function RiskipsoProductPage() {
         </div>
       </section>
 
-      {/* 5. PRODUCT PREVIEW: One readable UI card with clear explanation */}
+      {/* 5. PRODUCT PREVIEW: Clearly labelled demonstration with synthetic data */}
       <section className="py-20 bg-white dark:bg-gray-950">
         <div className="container mx-auto px-6 sm:px-12 lg:px-20 max-w-6xl">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left Explanation */}
+            {/* Left Explanation - Accurate description of preview & verified local scope */}
             <div className="lg:col-span-5 space-y-6">
               <Badge
                 variant="secondary"
@@ -601,29 +597,65 @@ export default function RiskipsoProductPage() {
               </Badge>
               <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-950 dark:text-white tracking-tight`}>
                 {isId
-                  ? "Satu Tampilan Jelas untuk Triage, Evaluasi AI, dan Otorisasi"
+                  ? "Visibilitas Triage Insiden & Alur Kerja Terstruktur"
                   : isFr
-                  ? "Une Interface Claire pour le Triage, l'Analyse IA et la Validation"
-                  : "A Single Screen for Triage, AI Advisory, and Authorization"}
+                  ? "Visibilité du Triage et des Flux d'Incidents"
+                  : "Incident Triage and Workflow Visibility"}
               </h2>
               <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
                 {isId
-                  ? "Konsol operator RISKIPSO menyatukan telemetri insiden, rekomendasi AI penasihat, dan otorisasi manusia ke dalam alur yang intuitif. Operator dapat meninjau target insiden secara detail sebelum menandatangani persetujuan mitigasi. Seluruh inferensi AI berjalan secara lokal di server organisasi Anda."
+                  ? "Antarmuka demonstrasi ini mengilustrasikan bagaimana tim keamanan melihat peringatan yang masuk, memeriksa saran AI penasihat lokal, dan melacak otorisasi manusia yang diperlukan sebelum tindakan respons dijalankan. Analisis peristiwa dan inferensi machine learning dijalankan secara on-premise di infrastruktur Anda sendiri untuk menghindari transmisi data ke cloud eksternal yang tidak terverifikasi."
                   : isFr
-                  ? "La console opérateur RISKIPSO réunit la télémétrie, les conseils de l'IA et l'autorisation humaine dans un flux de travail transparent. Les analystes évaluent la cible avec précision avant de valider toute mesure. Tous les calculs d'IA s'exécutent localement sur vos serveurs."
-                  : "The RISKIPSO operator console provides a clear, unified interface where security teams review AI-analyzed incidents, verify proposed remediation policies, and grant dual-role authorization before any action takes place. All event correlation and machine learning inference run locally on your servers, ensuring complete operational privacy."}
+                  ? "Cette interface de démonstration illustre la manière dont les équipes de sécurité visualisent les alertes, examinent les suggestions de l'IA locale et suivent les autorisations humaines requises avant toute intervention. Les calculs d'IA et analyses d'événements s'exécutent sur site au sein de votre infrastructure, évitant toute transmission vers des tiers non vérifiés."
+                  : "This demonstration interface illustrates how security teams view incoming alerts, inspect local AI advisory suggestions, and track required human authorizations before response actions proceed. Event analysis and machine learning inferences are executed on-premise within your own infrastructure, avoiding unverified third-party cloud data transmission."}
               </p>
+
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400 space-y-2">
+                <div className="flex items-center gap-2 font-semibold text-gray-800 dark:text-gray-200">
+                  <ShieldCheck className="w-4 h-4 text-blue-500" />
+                  <span>
+                    {isId
+                      ? "Catatan Pratinjau Demonstrasi"
+                      : isFr
+                      ? "Note sur la Démonstration"
+                      : "Demonstration Preview Note"}
+                  </span>
+                </div>
+                <p className="leading-relaxed">
+                  {isId
+                    ? "Tampilan konsol di samping merupakan simulasi alur kerja menggunakan data sintetis untuk mendemonstrasikan koordinasi respons dan verifikasi bukti. Fitur otorisasi interaktif langsung akan disediakan seiring tahap kualifikasi sistem."
+                    : isFr
+                    ? "L'affichage ci-contre est une simulation de flux utilisant des données synthétiques pour illustrer la coordination de réponse et la traçabilité. Les approbations interactives directes seront déployées selon le calendrier de qualification du produit."
+                    : "The console display shown is a workflow demonstration utilizing synthetic data to illustrate incident coordination and evidence tracking. Direct interactive approval capabilities will be introduced as system qualification advances."}
+                </p>
+              </div>
             </div>
 
-            {/* Right UI Preview Image */}
+            {/* Right UI Preview - Clearly labelled synthetic demonstration interface */}
             <div className="lg:col-span-7 flex justify-center">
               <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 bg-[#0c1017]">
+                {/* Demonstration Ribbon Header */}
+                <div className="px-4 py-2 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/80 border-b border-gray-800 flex items-center justify-between text-[11px] font-mono">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
+                    <span className="text-gray-300 font-sans ml-1.5 font-medium">
+                      riskipso-operator-console [triage-flow]
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wide font-sans font-semibold">
+                    {isId ? "Data Demonstrasi Sintetis" : isFr ? "Données Synthétiques" : "Synthetic Demonstration Data"}
+                  </span>
+                </div>
+
+                {/* Screenshot Image */}
                 <Image
                   src="/products/RISKIPSO HOME.png"
-                  alt="RISKIPSO Operator Console"
+                  alt="RISKIPSO Operator Console Demonstration"
                   width={1896}
                   height={1033}
-                  className="w-full h-auto object-contain rounded-2xl"
+                  className="w-full h-auto object-contain"
                   priority
                 />
               </div>
@@ -632,7 +664,7 @@ export default function RiskipsoProductPage() {
         </div>
       </section>
 
-      {/* 6. QUESTIONS & CONTACT: 3 FAQ Answers + Contact Button */}
+      {/* 6. QUESTIONS & CONTACT: Clear FAQ with Accessible Answers */}
       <section className="py-20 bg-slate-50 dark:bg-gray-900/60 border-t border-gray-100 dark:border-gray-800">
         <div className="container mx-auto px-6 sm:px-12 lg:px-20 max-w-4xl space-y-12">
           {/* Section Header */}
@@ -652,44 +684,70 @@ export default function RiskipsoProductPage() {
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
               {isId
-                ? "Informasi penting mengenai ketersediaan, model instalasi, dan integrasi RISKIPSO."
+                ? "Penjelasan transparan mengenai ketersediaan, model instalasi, dan integrasi teknis RISKIPSO."
                 : isFr
-                ? "Informations clés sur la disponibilité, le déploiement et l'intégration de RISKIPSO."
-                : "Essential information regarding availability, deployment, and integrations."}
+                ? "Explications transparentes sur la disponibilité, le déploiement et les intégrations de RISKIPSO."
+                : "Clear details regarding RISKIPSO availability, deployment scope, and supported integrations."}
             </p>
           </div>
 
-          {/* 3 FAQ Accordion */}
+          {/* 3 FAQ Structured Cards with Answers Always Clearly Visible */}
           <div className="space-y-4">
             {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
+              const isOpen = openFaqs.includes(index);
               return (
                 <div
                   key={index}
-                  className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden transition-all duration-200 shadow-sm"
+                  className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden shadow-sm transition-all duration-200"
                 >
                   <button
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 dark:hover:bg-gray-850 transition-colors"
+                    onClick={() => toggleFaq(index)}
+                    aria-expanded={isOpen}
+                    className="w-full p-6 text-left flex items-start justify-between gap-4 hover:bg-gray-50/80 dark:hover:bg-gray-850 transition-colors"
                   >
-                    <span className={`${poppins.className} text-base sm:text-lg font-bold text-gray-900 dark:text-white`}>
-                      {faq.q}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                      <span className={`${poppins.className} text-base sm:text-lg font-bold text-gray-900 dark:text-white`}>
+                        {faq.q}
+                      </span>
+                    </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-gray-500 transition-transform duration-200 shrink-0 ${
+                      className={`w-5 h-5 text-gray-400 transition-transform duration-200 shrink-0 mt-1 ${
                         isOpen ? "rotate-180 text-blue-600" : ""
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800">
+                    <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800/80 pl-14">
                       {faq.a}
                     </div>
                   )}
                 </div>
               );
             })}
+          </div>
+
+          {/* Direct Contact Action Button */}
+          <div className="pt-4 text-center">
+            <a
+              href="https://sydeco.taplink.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block"
+            >
+              <Button
+                size="lg"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg shadow-blue-500/20"
+              >
+                <MessageSquare className="w-4 h-4 mr-2" />
+                {isId
+                  ? "Hubungi Tim SYDECO untuk Informasi Lebih Lanjut"
+                  : isFr
+                  ? "Contacter l'Équipe SYDECO pour Plus d'Informations"
+                  : "Contact the SYDECO Team for More Information"}
+              </Button>
+            </a>
           </div>
         </div>
       </section>
