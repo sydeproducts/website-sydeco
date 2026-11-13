@@ -1,6 +1,6 @@
 "use client";
 
-import { Poppins } from "next/font/google";
+import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Card } from "@/components/ui/card";
@@ -23,7 +23,7 @@ import {
   Home,
   HelpCircle,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
@@ -33,11 +33,40 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
 export default function RiskipsoProductPage() {
   const locale = useLocale();
   const isId = locale === "id";
   const isFr = locale === "fr";
   const [openFaqs, setOpenFaqs] = useState<number[]>([0, 1, 2]);
+  const [isFullySigned, setIsFullySigned] = useState(false);
+  const [copiedHash, setCopiedHash] = useState(false);
+
+  const handleCopy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedHash(true);
+      setTimeout(() => setCopiedHash(false), 2000);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopiedHash(true);
+      setTimeout(() => setCopiedHash(false), 2000);
+    }
+  };
 
   const toggleFaq = (index: number) => {
     setOpenFaqs((prev) =>
@@ -584,85 +613,299 @@ export default function RiskipsoProductPage() {
       </section>
 
       {/* 5. PRODUCT PREVIEW: Clearly labelled demonstration with synthetic data */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="container mx-auto px-6 sm:px-12 lg:px-20 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left Explanation - Accurate description of preview & verified local scope */}
-            <div className="lg:col-span-5 space-y-6">
-              <Badge
-                variant="secondary"
-                className="bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-300 text-xs font-semibold uppercase tracking-wider"
-              >
-                {isId ? "Pratinjau Antarmuka" : isFr ? "Aperçu de la Console" : "Product Preview"}
-              </Badge>
-              <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-950 dark:text-white tracking-tight`}>
-                {isId
-                  ? "Visibilitas Triage Insiden & Alur Kerja Terstruktur"
-                  : isFr
-                  ? "Visibilité du Triage et des Flux d'Incidents"
-                  : "Incident Triage and Workflow Visibility"}
-              </h2>
-              <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
-                {isId
-                  ? "Antarmuka demonstrasi ini mengilustrasikan bagaimana tim keamanan melihat peringatan yang masuk, memeriksa saran AI penasihat lokal, dan melacak otorisasi manusia yang diperlukan sebelum tindakan respons dijalankan. Analisis peristiwa dan inferensi machine learning dijalankan secara on-premise di infrastruktur Anda sendiri untuk menghindari transmisi data ke cloud eksternal yang tidak terverifikasi."
-                  : isFr
-                  ? "Cette interface de démonstration illustre la manière dont les équipes de sécurité visualisent les alertes, examinent les suggestions de l'IA locale et suivent les autorisations humaines requises avant toute intervention. Les calculs d'IA et analyses d'événements s'exécutent sur site au sein de votre infrastructure, évitant toute transmission vers des tiers non vérifiés."
-                  : "This demonstration interface illustrates how security teams view incoming alerts, inspect local AI advisory suggestions, and track required human authorizations before response actions proceed. Event analysis and machine learning inferences are executed on-premise within your own infrastructure, avoiding unverified third-party cloud data transmission."}
-              </p>
+      <section className="py-20 bg-slate-50/70 dark:bg-gray-950 border-y border-gray-200/80 dark:border-gray-800/80">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <Badge
+              variant="secondary"
+              className="bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-300 text-xs font-semibold uppercase tracking-wider"
+            >
+              {isId ? "Pratinjau Antarmuka" : isFr ? "Aperçu de la Console" : "Product Preview"}
+            </Badge>
+            <h2 className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-gray-950 dark:text-white tracking-tight`}>
+              {isId
+                ? "Visibilitas Triage Insiden & Alur Kerja Terstruktur"
+                : isFr
+                ? "Visibilité du Triage et des Flux d'Incidents"
+                : "Incident Triage and Workflow Visibility"}
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
+              {isId
+                ? "Ruang kerja demonstrasi read-only ini mengilustrasikan bagaimana tim keamanan memeriksa peringatan yang masuk, mengevaluasi saran AI penasihat lokal, dan melacak otorisasi peran ganda (dual-role) yang diperlukan sebelum tindakan respons dijalankan. Seluruh korelasi peristiwa dan inferensi machine learning dijalankan secara on-premise di infrastruktur Anda sendiri untuk menghindari transmisi data ke cloud eksternal yang tidak terverifikasi."
+                : isFr
+                ? "Cet espace de démonstration en lecture seule illustre la façon dont les équipes de sécurité examinent les alertes, évaluent les conseils de l'IA locale et surveillent les autorisations à double rôle requises avant toute intervention. Les calculs d'IA et analyses s'exécutent sur site au sein de votre infrastructure, évitant toute fuite vers des tiers non vérifiés."
+                : "This read-only demonstration workspace illustrates how security teams inspect incoming alerts, evaluate local AI advisory suggestions, and monitor required dual-role authorizations before response actions proceed. All event correlation and machine learning inferences are executed on-premise within your own infrastructure, avoiding unverified third-party cloud data transmission."}
+            </p>
+          </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400 space-y-2">
-                <div className="flex items-center gap-2 font-semibold text-gray-800 dark:text-gray-200">
-                  <ShieldCheck className="w-4 h-4 text-blue-500" />
-                  <span>
-                    {isId
-                      ? "Catatan Pratinjau Demonstrasi"
-                      : isFr
-                      ? "Note sur la Démonstration"
-                      : "Demonstration Preview Note"}
-                  </span>
-                </div>
-                <p className="leading-relaxed">
-                  {isId
-                    ? "Tampilan konsol di samping merupakan simulasi alur kerja menggunakan data sintetis untuk mendemonstrasikan koordinasi respons dan verifikasi bukti. Fitur otorisasi interaktif langsung akan disediakan seiring tahap kualifikasi sistem."
-                    : isFr
-                    ? "L'affichage ci-contre est une simulation de flux utilisant des données synthétiques pour illustrer la coordination de réponse et la traçabilité. Les approbations interactives directes seront déployées selon le calendrier de qualification du produit."
-                    : "The console display shown is a workflow demonstration utilizing synthetic data to illustrate incident coordination and evidence tracking. Direct interactive approval capabilities will be introduced as system qualification advances."}
-                </p>
-              </div>
+          {/* Triage Demonstration Container */}
+          <div className={`max-w-4xl mx-auto ${inter.className}`}>
+            {/* Preview Controls (Outside main card) */}
+            <div className="flex items-center justify-end mb-4">
+              <button
+                type="button"
+                onClick={() => setIsFullySigned(!isFullySigned)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm cursor-pointer"
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${isFullySigned ? "bg-emerald-500" : "bg-amber-500"}`}></span>
+                <span>{isFullySigned ? "Reset to 1/2 Signed" : "Preview 2/2 Signed"}</span>
+              </button>
             </div>
 
-            {/* Right UI Preview - Clearly labelled synthetic demonstration interface */}
-            <div className="lg:col-span-7 flex justify-center">
-              <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 bg-[#0c1017]">
-                {/* Demonstration Ribbon Header */}
-                <div className="px-4 py-2 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/80 border-b border-gray-800 flex items-center justify-between text-[11px] font-mono">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
-                    <span className="text-gray-300 font-sans ml-1.5 font-medium">
-                      riskipso-operator-console [triage-flow]
-                    </span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wide font-sans font-semibold">
-                    {isId ? "Data Demonstrasi Sintetis" : isFr ? "Données Synthétiques" : "Synthetic Demonstration Data"}
+            {/* Main Container */}
+            <main className="bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
+              {/* Top Header Bar */}
+              <header className="px-5 py-3.5 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
+                  <span className="text-zinc-500 dark:text-zinc-400 font-medium">riskipso</span>
+                  <span className="text-zinc-300 dark:text-zinc-700">/</span>
+                  <span className="text-zinc-500 dark:text-zinc-400 font-medium">triage</span>
+                  <span className="text-zinc-300 dark:text-zinc-700">/</span>
+                  <span className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-950 dark:text-zinc-100 whitespace-nowrap`}>
+                    INC-2026-0428
+                  </span>
+                </nav>
+
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide uppercase whitespace-nowrap bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    Demo &middot; Synthetic Data
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide uppercase whitespace-nowrap bg-zinc-100 text-zinc-600 border border-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800">
+                    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Read-Only
                   </span>
                 </div>
+              </header>
 
-                {/* Screenshot Image */}
-                <Image
-                  src="/products/RISKIPSO HOME.png"
-                  alt="RISKIPSO Operator Console Demonstration"
-                  width={1896}
-                  height={1033}
-                  className="w-full h-auto object-contain"
-                  priority
-                />
+              {/* Metadata Strip */}
+              <section className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200/80 dark:divide-zinc-800 border-b border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/30">
+                <div className="px-5 py-3.5">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Target Host</div>
+                  <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100`}>prod-srv-02</div>
+                </div>
+
+                <div className="px-5 py-3.5">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Source EDR</div>
+                  <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100`}>Wazuh-Agent #01</div>
+                </div>
+
+                <div className="px-5 py-3.5">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Workflow State</div>
+                  <div className={`inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap ${isFullySigned ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>
+                    {isFullySigned ? (
+                      <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    ) : (
+                      <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                    )}
+                    <span>{isFullySigned ? "Authorized" : "Awaiting Sign-off"}</span>
+                  </div>
+                </div>
+
+                <div className="px-5 py-3.5">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Integrity Seal</div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("sha256:8f2a9c41e0b3d712c9f4a182d3e07b6c4a91f20e8d5c3b1a7f90e2d4c8a1b5c3")}
+                    className={`group inline-flex items-center gap-1.5 ${jetbrainsMono.className} text-[13px] font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer`}
+                  >
+                    <span>sha256:8f2a...b5c3</span>
+                    <svg className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                    </svg>
+                  </button>
+                </div>
+              </section>
+
+              {/* Main Two-Column Content */}
+              <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+                {/* Left Column: LightML Advisory Context */}
+                <section className="flex flex-col justify-between border border-zinc-200/90 dark:border-zinc-800 rounded-lg p-5 bg-white dark:bg-[#141417]">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2">
+                        <svg className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+                        </svg>
+                        <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-zinc-950 dark:text-zinc-100">LightML Advisory Context</h3>
+                      </div>
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wider whitespace-nowrap bg-zinc-100 text-zinc-600 border border-zinc-200/80 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800">
+                        Advisory Only
+                      </span>
+                    </div>
+
+                    {/* Observed Telemetry */}
+                    <div className="rounded-md bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800/80 p-3.5 mb-5">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">Observed Telemetry</div>
+                      <dl className="space-y-2 text-[13px]">
+                        <div className="grid grid-cols-[72px_1fr] gap-2 items-baseline">
+                          <dt className="text-zinc-500 dark:text-zinc-400">Process</dt>
+                          <dd className={`${jetbrainsMono.className} text-[12.5px] text-zinc-900 dark:text-zinc-100 break-all`}>
+                            /usr/bin/python3 <span className="text-zinc-500 dark:text-zinc-400">(PID 4182)</span>
+                          </dd>
+                        </div>
+                        <div className="grid grid-cols-[72px_1fr] gap-2 items-baseline">
+                          <dt className="text-zinc-500 dark:text-zinc-400">Anomaly</dt>
+                          <dd className={`${jetbrainsMono.className} text-[12.5px] text-zinc-900 dark:text-zinc-100`}>
+                            Egress socket outside allowlist
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    {/* Model Guidance */}
+                    <div className="mb-5">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Model Guidance</div>
+                      <p className="text-[13.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                        Recommend process containment on <span className={`${jetbrainsMono.className} text-[12.5px] font-medium text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded`}>PID 4182</span> &amp; drop host egress port <span className={`${jetbrainsMono.className} text-[12.5px] font-medium text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded`}>4444</span>.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Footer Meta */}
+                  <div className="pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs">
+                    <div className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                      <span>Confidence</span>
+                      <span className={`${jetbrainsMono.className} font-medium tabular-nums text-zinc-900 dark:text-zinc-100`}>0.912</span>
+                    </div>
+                    <span className={`inline-flex items-center gap-1.5 ${jetbrainsMono.className} text-[11.5px] font-medium text-rose-600 dark:text-rose-400 whitespace-nowrap`}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                      Auto-Exec: Disabled
+                    </span>
+                  </div>
+                </section>
+
+                {/* Right Column: Two-Person Authorization */}
+                <section className="flex flex-col justify-between border border-zinc-200/90 dark:border-zinc-800 rounded-lg p-5 bg-white dark:bg-[#141417]">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2">
+                        <svg className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-zinc-950 dark:text-zinc-100">Two-Person Authorization</h3>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded ${jetbrainsMono.className} text-[11px] font-medium tabular-nums whitespace-nowrap ${isFullySigned ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50" : "bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"}`}>
+                        {isFullySigned ? "2 / 2 Signed" : "1 / 2 Signed"}
+                      </span>
+                    </div>
+
+                    {/* Steps */}
+                    <div className="space-y-2.5 mb-5">
+                      {/* Step 1 */}
+                      <div className="rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 px-3.5 py-3 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-0.5">1. Proposal Submitted</div>
+                          <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100 truncate`}>secops-analyst-04</div>
+                        </div>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11.5px] font-medium whitespace-nowrap bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50">
+                          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          Signed
+                        </span>
+                      </div>
+
+                      {/* Step 2 */}
+                      <div className={`rounded-md px-3.5 py-3 flex items-center justify-between gap-3 transition-colors ${isFullySigned ? "border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50" : "border border-amber-300/90 dark:border-amber-800/70 bg-amber-50/30 dark:bg-amber-950/15"}`}>
+                        <div className="min-w-0">
+                          <div className={`text-[11px] font-medium uppercase tracking-wider mb-0.5 ${isFullySigned ? "text-zinc-500 dark:text-zinc-400" : "text-amber-700 dark:text-amber-400"}`}>
+                            {isFullySigned ? "2. Secondary Review Approved" : "2. Awaiting Secondary Review"}
+                          </div>
+                          <div className={`${jetbrainsMono.className} text-[13px] font-medium text-zinc-900 dark:text-zinc-100 truncate`}>SecOps Duty Lead</div>
+                        </div>
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11.5px] font-medium whitespace-nowrap ${isFullySigned ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50" : "bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50"}`}>
+                          {isFullySigned ? (
+                            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                              <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                          ) : (
+                            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                          )}
+                          <span>{isFullySigned ? "Signed" : "Pending"}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Policy Enforced Footer */}
+                  <div className="pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800">
+                    <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                      <span className="font-medium text-zinc-800 dark:text-zinc-200">Policy Enforced: </span>
+                      {isFullySigned
+                        ? "Dual-authorization satisfied. Containment directive ready for operator execution."
+                        : "Requester identity cannot self-authorize. Action blocked until secondary approval."}
+                    </p>
+                  </div>
+                </section>
               </div>
+
+              {/* Bottom Audit Bar */}
+              <footer className="px-5 py-3 border-t border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Audit Record
+                  </span>
+                  <span className="text-zinc-300 dark:text-zinc-700">&middot;</span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("sha256:49c0e1b7a2f8d490c1e3b5a7f902d4c6e8a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4")}
+                    className={`group inline-flex items-center gap-1 ${jetbrainsMono.className} text-[12px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors truncate cursor-pointer`}
+                  >
+                    <span>sha256:49c0...b3c4</span>
+                    <svg className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                    </svg>
+                  </button>
+                </div>
+                <div className="text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                  Local Sovereign Host &middot; Zero External Transmission
+                </div>
+              </footer>
+            </main>
+
+            {/* Read-Only Demonstration Workspace Notice */}
+            <div className="mt-5 p-4 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200/90 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 shadow-sm">
+              <div className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-200">
+                <ShieldCheck className="w-4 h-4 text-blue-500" />
+                <span>
+                  {isId
+                    ? "Ruang Kerja Demonstrasi Read-Only"
+                    : isFr
+                    ? "Espace de Démonstration en Lecture Seule"
+                    : "Read-Only Demonstration Workspace"}
+                </span>
+              </div>
+              <p className="leading-relaxed">
+                {isId
+                  ? "Tampilan konsol ini merupakan simulasi alur kerja menggunakan data insiden sintetis untuk mendemonstrasikan koordinasi respons dan pencatatan bukti. Tindakan persetujuan interaktif langsung diperuntukkan bagi lingkungan produksi terautentikasi."
+                  : isFr
+                  ? "Cet affichage est une simulation de flux utilisant des données d'incidents synthétiques pour illustrer la coordination de réponse et la traçabilité des preuves. Les actions interactives directes sont réservées aux environnements de production authentifiés."
+                  : "This console display is a workflow demonstration utilizing synthetic incident data to illustrate response coordination and evidence preservation. Live interactive approval actions are reserved for authenticated production environments."}
+              </p>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Floating Toast Notification */}
+      <div
+        className={`fixed bottom-5 right-5 z-50 pointer-events-none transition-all duration-200 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg ${
+          copiedHash ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+        }`}
+      >
+        SHA-256 hash copied to clipboard
+      </div>
 
       {/* 6. QUESTIONS & CONTACT: Clear FAQ with Accessible Answers */}
       <section className="py-20 bg-slate-50 dark:bg-gray-900/60 border-t border-gray-100 dark:border-gray-800">
