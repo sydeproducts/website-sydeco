@@ -2,7 +2,6 @@
 
 import { Poppins } from "next/font/google";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
