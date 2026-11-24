@@ -102,6 +102,12 @@ if command -v gh >/dev/null 2>&1; then
   esac
 fi
 
+# --- review: recorded by the agent, surfaced before anything is committed -----------------
+if [ ! -f .verify/review.md ]; then
+  echo "ship: no .verify/review.md — run the thermo-nuclear code quality review on 'git diff main...HEAD'"
+  echo "      and write what you acted on there. The PR body will say the review did not happen." >&2
+fi
+
 # --- stage, so an empty change never opens a branch ---------------------------------
 git add -A
 git diff --cached --quiet && die "nothing to commit — the working tree matches HEAD"
@@ -157,6 +163,14 @@ trap 'rm -f "$BODY"' EXIT
   echo '```'
   tail -6 .verify/last-run.txt
   echo '```'
+  echo
+  echo "## Review"
+  echo
+  if [ -f .verify/review.md ]; then
+    cat .verify/review.md
+  else
+    echo "_Thermo-nuclear code quality review not run on this branch._"
+  fi
   echo
   echo "## Risk and rollback"
   echo

@@ -83,8 +83,12 @@ Work never lands on `main`. Every change goes gate → branch → commit → pus
   `bash .claude/skills/verify-sydeco/verify.sh`). "The page loads" is not proof for a
   client-rendered section such as `/blog`.
 - CI (`.github/workflows/verify.yml`) runs the same gate on every PR; a red `verify` check
-  means the PR is not ready, and pushing a fix is the expected response. There is no other
-  automated review — a human reads the diff.
+  means the PR is not ready, and pushing a fix is the expected response. There is no automated
+  reviewer in CI — your review pass plus a human reading the diff is the review.
+- Before opening a PR, run the `thermo-nuclear-code-quality-review` skill on the branch diff
+  (`git diff main...HEAD`), act on what it finds or say why not, and write the outcome to
+  `.verify/review.md` so `ship.sh` puts it in the PR body. If that file is missing, the PR body
+  says the review did not happen — do not imply otherwise.
 - `npm run build` fetches Google Fonts through `next/font/google`. Offline, it fails with
   `module-not-found` on `poppins` / `jetbrains_mono`: that is the network, not a code error —
   retry once before believing it.
