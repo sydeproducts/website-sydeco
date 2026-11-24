@@ -30,6 +30,7 @@ export interface XenditAction {
 
 export interface XenditPaymentRequest {
   payment_request_id: string;
+  payment_id?: string;
   reference_id: string;
   type: string;
   country: string;

@@ -9,7 +9,16 @@
     "browseProducts": "Voir les Produits",
     "backHome": "Retour à l'accueil",
     "errorGeneric": "Échec de la connexion. Veuillez réessayer.",
+    "accessCheckFailedTitle": "Nous n'avons pas pu vérifier le rôle de votre compte",
+    "accessCheckFailed": "Votre compte est connecté, mais son rôle n'a pas pu être confirmé. Aucun espace protégé n'a été ouvert. Contactez un administrateur.",
     "termsNotice": "En vous connectant, vous acceptez nos Conditions d'Utilisation et notre Politique de Confidentialité."
+  },
+  "adminAccess": {
+    "title": "Espace administrateur",
+    "roleLabel": "Rôle vérifié",
+    "description": "Votre accès administrateur a été vérifié côté serveur.",
+    "dashboardStatus": "Le tableau de bord de gestion des paiements n'est pas encore disponible.",
+    "viewOrders": "Voir les commandes"
   },
   "checkout": {
     "title": "Scannez pour Payer",
@@ -27,13 +36,22 @@
     "retry": "Réessayer",
     "liveConnected": "En direct — statut mis à jour automatiquement",
     "liveReconnecting": "Reconnexion…",
+    "statusCheckFailed": "Nous ne pouvons pas vérifier le paiement pour le moment. Cette page réessaiera ; ne payez pas à nouveau avant d'avoir vérifié le statut de la commande.",
+    "manualRenewalNote": "Cet abonnement est réglé manuellement par QRIS à chaque période de facturation. Le prélèvement automatique QRIS n'est pas activé.",
     "backToProduct": "Retour au produit",
+    "paymentUnavailableTitle": "Paiement QRIS indisponible",
+    "paymentUnavailable": "Nous n'avons pas pu charger un QR de paiement valide. Aucun paiement réussi n'est enregistré. Consultez vos commandes ou contactez l'assistance avant de réessayer.",
+    "paymentStatusNeedsReview": "Nos dossiers indiquent que cette commande est payée, mais les détails de confirmation sont incomplets. Ne payez pas à nouveau ; contactez l'assistance avec cet identifiant de commande.",
+    "viewOrders": "Voir mes commandes",
     "successTitle": "Paiement Réussi",
     "successSubtitle": "Merci. Votre commande a été confirmée.",
     "orderIdLabel": "N° de commande",
     "productLabel": "Produit",
     "paidAtLabel": "Payé le",
     "emailSentTo": "Un reçu a été envoyé à {email}.",
+    "emailPending": "Paiement confirmé. L'envoi du reçu à {email} est en attente.",
+    "emailFailed": "Paiement confirmé, mais le reçu n'a pas pu être envoyé à {email}. Contactez l'assistance.",
+    "emailUnknown": "Paiement confirmé. Le statut d'envoi du reçu est indisponible ; contactez l'assistance s'il n'arrive pas.",
     "backToProducts": "Retour aux produits"
   },
   "orders": {

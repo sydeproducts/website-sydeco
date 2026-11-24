@@ -70,7 +70,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
               >
                 <div className="min-w-0">
                   <p className="font-semibold text-gray-900 dark:text-white truncate">
-                    {order.product.name}
+                    {order.product.name}{order.planNameSnapshot ? ` — ${order.planNameSnapshot}` : ''}
                   </p>
                   <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
                     {order.orderId}

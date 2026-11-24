@@ -73,8 +73,8 @@ export const serverSchema = z.object({
   CRON_SECRET: z.string().min(32, 'CRON_SECRET minimal 32 karakter'),
 
   // ---- Admin access ----
-  // Comma-separated list of email addresses allowed to call /api/admin/*.
-  // Empty means no one has admin access (endpoints stay locked).
+  // Server-only bootstrap allowlist. Database roles are the primary access
+  // control; allowlisted addresses retain admin access during migration.
   ADMIN_EMAILS: z
     .string()
     .optional()

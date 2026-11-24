@@ -1,40 +1,33 @@
-import { auth, signIn } from '@/auth';
+import { signIn } from '@/auth';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Shield, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { getCurrentUserAccess } from '@/lib/user-access';
+import { getRoleLandingPath, safeNextPath } from '@/lib/auth-routing';
 
 interface LoginPageProps {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ next?: string; error?: string }>;
 }
 
-/**
- * Only allow same-origin relative paths as post-login redirect targets.
- * Prevents open-redirect attacks via ?next=https://evil.com
- */
-function safeNextPath(next: string | undefined): string {
-  if (!next) return '/';
-  if (!next.startsWith('/') || next.startsWith('//')) return '/';
-  return next;
-}
-
 export default async function LoginPage({ params, searchParams }: LoginPageProps) {
   const { locale } = await params;
   const { next, error } = await searchParams;
 
-  const session = await auth();
-  const target = safeNextPath(next);
+  const access = await getCurrentUserAccess();
+  const target = safeNextPath(next) ?? undefined;
 
-  if (session?.user) {
-    redirect(`/${locale}${target}`);
+  if (access) {
+    redirect(getRoleLandingPath(locale, access.role, target));
   }
 
   const t = await getTranslations('auth');
 
   async function signInWithGoogle() {
     'use server';
-    await signIn('google', { redirectTo: `/${locale}${target}` });
+    const continuation = `/${locale}/auth/continue${target ? `?next=${encodeURIComponent(target)}` : ''}`;
+    await signIn('google', { redirectTo: continuation });
   }
 
   return (

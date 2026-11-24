@@ -20,13 +20,24 @@ model User {
   email         String    @unique
   emailVerified DateTime?
   image         String?
+  role          UserRole  @default(CUSTOMER)
   accounts      Account[]
   sessions      Session[]
   orders        Order[]
+  subscriptions Subscription[]
+  entitlements  Entitlement[]
+  auditLogs     AuditLog[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
   @@index([email])
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  FINANCE
+  SUPPORT
 }
 
 model Account {
@@ -76,12 +87,58 @@ model Product {
   id        String   @id @default(cuid())
   slug      String   @unique
   name      String
-  priceIdr  Int      @default(0) // full rupiah, no decimals
+  priceIdr  Int      @default(0) // Legacy catalog field; purchasable prices belong to ProductPlan.
   currency  String   @default("IDR")
   active    Boolean  @default(false)
+  plans     ProductPlan[]
   orders    Order[]
+  subscriptions Subscription[]
+  entitlements Entitlement[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+// A product can have one-time purchase offers and/or recurring plans.
+// SUBSCRIPTION plans describe the billing period; QRIS renewals are manual
+// unless a future provider integration explicitly supports recurring charges.
+model ProductPlan {
+  id                String       @id @default(cuid())
+  productId         String
+  code              String
+  name              String
+  description       String?      @db.Text
+  purchaseType      PurchaseType
+  priceIdr          Int
+  currency          String       @default("IDR")
+  intervalUnit      PlanInterval?
+  intervalCount     Int?
+  accessDurationDays Int?
+  featureKeys       String[]     @default([])
+  quotas            Json?
+  active            Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  product       Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  orders        Order[]
+  subscriptions Subscription[]
+  entitlements  Entitlement[]
+
+  @@unique([productId, code])
+  @@index([productId, active])
+  @@index([purchaseType, active])
+}
+
+enum PurchaseType {
+  ONE_TIME
+  SUBSCRIPTION
+}
+
+enum PlanInterval {
+  DAY
+  WEEK
+  MONTH
+  YEAR
 }
 
 // ============================================
@@ -96,26 +153,137 @@ enum OrderStatus {
   REFUNDED
 }
 
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+  CANCELED
+  REFUNDED
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  EXPIRED
+}
+
+enum EntitlementStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+}
+
 model Order {
   id         String      @id @default(cuid())
   orderId    String      @unique // public order id sent to gateway
   userId     String
   productId  String
+  planId     String?
+  subscriptionId String?
+  planNameSnapshot String?
+  purchaseTypeSnapshot PurchaseType?
   amount     Int // snapshot of price at checkout time
   status     OrderStatus @default(PENDING)
-  qrString   String?     @db.Text // EMVCo payload from Xendit, rendered to PNG server-side
-  gatewayRef String?
-  expiresAt  DateTime?
+  qrString   String?     @db.Text // Legacy checkout field; new payment attempts belong to Payment.
+  gatewayRef String?     // Legacy checkout field; new provider refs belong to Payment.
+  expiresAt  DateTime?   // Legacy checkout field; new expiry belongs to Payment.
   paidAt     DateTime?
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 
   user    User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   product Product    @relation(fields: [productId], references: [id])
+  plan    ProductPlan? @relation(fields: [planId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  payments Payment[]
+  entitlement Entitlement?
   emails  EmailLog[]
 
   @@index([userId, status])
   @@index([status])
+  @@index([planId])
+  @@index([subscriptionId, createdAt])
+}
+
+// One order can have multiple payment attempts (for example, an expired QRIS
+// attempt followed by a new one). Provider-specific IDs belong here.
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  provider          String        @default("XENDIT")
+  channel           String        @default("QRIS")
+  status            PaymentStatus @default(PENDING)
+  amount            Int
+  currency          String        @default("IDR")
+  providerPaymentId String?       @unique
+  providerRequestId String?       @unique
+  qrString          String?       @db.Text
+  expiresAt         DateTime?
+  paidAt            DateTime?
+  failureCode       String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  order  Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  events WebhookEvent[]
+
+  @@index([orderId, createdAt])
+  @@index([status, expiresAt])
+}
+
+// Billing lifecycle for recurring products. Each renewal is a separate order
+// and payment; the provider QRIS flow does not imply automatic debit.
+model Subscription {
+  id                String             @id @default(cuid())
+  userId            String
+  productId         String
+  planId            String
+  status            SubscriptionStatus @default(INCOMPLETE)
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  cancelAtPeriodEnd  Boolean            @default(false)
+  canceledAt         DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product     Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan        ProductPlan   @relation(fields: [planId], references: [id], onDelete: Restrict)
+  orders      Order[]
+  entitlements Entitlement[]
+
+  @@index([userId, status])
+  @@index([status, currentPeriodEnd])
+}
+
+// Records the access granted by a successfully fulfilled order. One-time
+// purchases and subscription periods both produce entitlement history rows.
+model Entitlement {
+  id             String            @id @default(cuid())
+  userId         String
+  productId      String
+  planId         String?
+  orderId        String            @unique
+  subscriptionId String?
+  status         EntitlementStatus @default(ACTIVE)
+  startsAt       DateTime           @default(now())
+  endsAt         DateTime?
+  revokedAt      DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product      Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan         ProductPlan?  @relation(fields: [planId], references: [id], onDelete: SetNull)
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status, endsAt])
+  @@index([productId, status])
+  @@index([subscriptionId, startsAt])
 }
 
 model EmailLog {
@@ -144,6 +312,31 @@ model EmailLog {
 model WebhookEvent {
   id        String   @id @default(cuid())
   eventId   String   @unique // "<payment_id>:<event>:<payment_status>"
+  paymentId String?
   payload   Json
+  processedAt DateTime?
+  processingError String? @db.Text
   createdAt DateTime @default(now())
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([paymentId, createdAt])
+}
+
+// Admin authorization is attached to User.role; this records sensitive
+// back-office actions for accountability and later review.
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([action, createdAt])
 }

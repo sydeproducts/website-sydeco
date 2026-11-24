@@ -1,27 +1,12 @@
 import 'server-only';
-import { auth } from '@/auth';
-import { env } from '@/lib/env';
+import { getCurrentUserAccess, isAdminRole, type AdminRole } from '@/lib/user-access';
 
-/**
- * Admin authorization for `/api/admin/*` routes.
- *
- * There is no `User.isAdmin` column yet, so admin access is granted by
- * listing email addresses in the `ADMIN_EMAILS` environment variable
- * (comma-separated, case-insensitive). When the variable is empty nobody is
- * an admin and every admin endpoint stays locked.
- *
- * This is deliberately simple and reversible: when a proper role column is
- * introduced, only this file needs to change.
- */
+/** Server-side authorization shared by `/admin` and `/api/admin/*` routes. */
 
 export interface AdminSession {
   userId: string;
   email: string;
-}
-
-export function isAdminEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  return env.ADMIN_EMAILS.includes(email.trim().toLowerCase());
+  role: AdminRole;
 }
 
 /**
@@ -29,12 +14,7 @@ export function isAdminEmail(email: string | null | undefined): boolean {
  * Callers should respond 401 (not signed in) or 403 (signed in, not admin).
  */
 export async function getAdminSession(): Promise<AdminSession | null> {
-  const session = await auth();
-  const email = session?.user?.email;
-  const userId = session?.user?.id;
-
-  if (!email || !userId) return null;
-  if (!isAdminEmail(email)) return null;
-
-  return { userId, email };
+  const access = await getCurrentUserAccess();
+  if (!access || !isAdminRole(access.role)) return null;
+  return { userId: access.userId, email: access.email, role: access.role };
 }

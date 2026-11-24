@@ -15,19 +15,13 @@ interface CheckoutPageProps {
  * Renders the EMVCo QR payload returned by Xendit into a PNG data URL.
  * Done on the server so the raw payload never needs a client-side library.
  */
-async function renderQrDataUrl(qrString: string | null): Promise<string | null> {
-  if (!qrString) return null;
-  try {
-    return await QRCode.toDataURL(qrString, {
-      errorCorrectionLevel: 'M',
-      margin: 1,
-      width: 560,
-      color: { dark: '#000000', light: '#FFFFFF' },
-    });
-  } catch (error) {
-    console.error('[checkout] QR render failed:', error);
-    return null;
-  }
+async function renderQrDataUrl(qrString: string): Promise<string> {
+  return QRCode.toDataURL(qrString, {
+    errorCorrectionLevel: 'M',
+    margin: 1,
+    width: 560,
+    color: { dark: '#000000', light: '#FFFFFF' },
+  });
 }
 
 export default async function CheckoutPage({ params }: CheckoutPageProps) {
@@ -41,7 +35,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
 
   const order = await prisma.order.findUnique({
     where: { orderId },
-    include: { product: true },
+    include: { product: true, payments: { orderBy: { createdAt: 'desc' }, take: 1 } },
   });
 
   // Guard: order must exist and belong to this user
@@ -50,12 +44,39 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   }
 
   // Already paid → go straight to the success page
-  if (order.status === 'PAID') {
+  if (order.status === 'PAID' && order.paidAt) {
     redirect(`/${locale}/checkout/${orderId}/success`);
   }
 
   const t = await getTranslations('checkout');
-  const qrDataUrl = await renderQrDataUrl(order.qrString);
+  const payment = order.payments[0];
+  let qrDataUrl: string | null = null;
+  if (order.status === 'PENDING' && payment?.status === 'PENDING' && payment.qrString && payment.expiresAt) {
+    try {
+      qrDataUrl = await renderQrDataUrl(payment.qrString);
+    } catch (error) {
+      console.error('[checkout] QR rendering failed', { orderId, paymentId: payment.id, error });
+    }
+  }
+
+  if (!qrDataUrl) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 px-6">
+        <div className="max-w-lg mx-auto rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-xl dark:border-amber-800 dark:bg-gray-800">
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">{t('paymentUnavailableTitle')}</h1>
+          <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
+            {order.status === 'PAID'
+              ? t('paymentStatusNeedsReview')
+              : t('paymentUnavailable')}
+          </p>
+          <p className="mt-3 text-xs text-gray-500">{t('orderIdLabel')}: {order.orderId}</p>
+          <Link href={`/${locale}/orders`} className="mt-6 inline-flex rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">
+            {t('viewOrders')}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 px-6">
@@ -70,10 +91,11 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
 
         <CheckoutClient
           orderId={order.orderId}
-          productName={order.product.name}
+          productName={order.planNameSnapshot ? `${order.product.name} — ${order.planNameSnapshot}` : order.product.name}
           amount={order.amount}
+          isSubscription={order.purchaseTypeSnapshot === 'SUBSCRIPTION'}
           qrDataUrl={qrDataUrl}
-          expiresAt={order.expiresAt ? order.expiresAt.toISOString() : null}
+          expiresAt={payment.expiresAt!.toISOString()}
           initialStatus={order.status}
           labels={{
             title: t('title'),
@@ -91,6 +113,8 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
             retry: t('retry'),
             liveConnected: t('liveConnected'),
             liveReconnecting: t('liveReconnecting'),
+            statusCheckFailed: t('statusCheckFailed'),
+            manualRenewalNote: t('manualRenewalNote'),
           }}
         />
       </div>
