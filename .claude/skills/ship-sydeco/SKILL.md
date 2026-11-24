@@ -67,24 +67,6 @@ gh repo view --json viewerPermission             # ADMIN | MAINTAIN | WRITE mean
 git's gh credential helper honours. That makes the flapping active account irrelevant. Do not
 retarget `origin` to a different repository to get a push through.
 
-## The reviewer
-
-`.github/workflows/review.yml` runs [alibaba/open-code-review](https://github.com/alibaba/open-code-review)
-(`@v1.14.2`) on every non-draft PR: inline comments plus a sticky summary, `effort: medium`,
-low severity routed to the summary instead of line nits, incremental posting on each push.
-
-It needs three repository secrets once, or it logs a notice and skips:
-
-```bash
-gh secret set OCR_LLM_URL    --body https://<openai-compatible-endpoint>/v1
-gh secret set OCR_LLM_MODEL  --body <model-name>
-gh secret set OCR_LLM_TOKEN  --body <api-key>
-```
-
-It is a **commenter, not a gate**: `verify` decides readiness, `review` adds opinions. Never
-treat a red `review` job as evidence the code is wrong — read the posted comments. Flip
-`llm_use_anthropic: 'true'` if the endpoint speaks the Anthropic protocol.
-
 ## After the PR exists
 
 CI (`.github/workflows/verify.yml`) runs lint, build, serves the production build on 3123 and

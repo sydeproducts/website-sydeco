@@ -83,8 +83,8 @@ Work never lands on `main`. Every change goes gate → branch → commit → pus
   `bash .claude/skills/verify-sydeco/verify.sh`). "The page loads" is not proof for a
   client-rendered section such as `/blog`.
 - CI (`.github/workflows/verify.yml`) runs the same gate on every PR; a red `verify` check
-  means the PR is not ready, and pushing a fix is the expected response. A red `review` check
-  is only the AI reviewer failing to post comments — it does not mean the code is wrong.
+  means the PR is not ready, and pushing a fix is the expected response. There is no other
+  automated review — a human reads the diff.
 - `npm run build` fetches Google Fonts through `next/font/google`. Offline, it fails with
   `module-not-found` on `poppins` / `jetbrains_mono`: that is the network, not a code error —
   retry once before believing it.
