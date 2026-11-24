@@ -77,7 +77,7 @@ export async function GET(
       // 1) Instant push from the webhook (same process)
       const unsubscribe = subscribeOrder(orderId, (status) => {
         send('status', { status });
-        if (status === 'PAID' || status === 'EXPIRED' || status === 'FAILED') {
+        if (status === 'PAID' || status === 'EXPIRED' || status === 'FAILED' || status === 'REFUNDED') {
           close();
         }
       });
@@ -97,7 +97,8 @@ export async function GET(
             if (
               fresh.status === 'PAID' ||
               fresh.status === 'EXPIRED' ||
-              fresh.status === 'FAILED'
+              fresh.status === 'FAILED' ||
+              fresh.status === 'REFUNDED'
             ) {
               close();
             }

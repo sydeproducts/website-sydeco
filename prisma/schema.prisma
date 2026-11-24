@@ -191,6 +191,13 @@ model Order {
   gatewayRef String?     // Legacy checkout field; new provider refs belong to Payment.
   expiresAt  DateTime?   // Legacy checkout field; new expiry belongs to Payment.
   paidAt     DateTime?
+  refundedAt DateTime?
+  refundAmount Int?
+  refundReason String? @db.Text
+  refundRef String? @unique // Xendit refund_id
+  refundReference String? @unique // merchant reference_id; also prevents duplicate requests
+  refundStatus String? // PENDING | SUCCEEDED | FAILED
+  refundFailureCode String?
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 
@@ -289,6 +296,8 @@ model Entitlement {
 model EmailLog {
   id          String    @id @default(cuid())
   orderId     String
+  kind        String    @default("PAYMENT_RECEIPT")
+  dedupeKey   String?   @unique
   to          String
   subject     String
   status      String // PENDING | SENT | FAILED | SKIPPED

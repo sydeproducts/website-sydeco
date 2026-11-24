@@ -1,48 +1,109 @@
+import 'server-only';
+import { Client, Pool } from 'pg';
+
 /**
- * In-process order event bus.
+ * Order event delivery combines a process-local bus with PostgreSQL
+ * LISTEN/NOTIFY for cross-instance fan-out. SSE keeps its database recheck as
+ * a last-resort consistency path when direct PostgreSQL access is unavailable.
  *
- * The payment webhook publishes an update; the SSE endpoint subscribes and
- * pushes it to the browser instantly — no polling delay.
- *
- * NOTE: This is per-process. On multi-instance / serverless deployments the
- * SSE endpoint also polls the database as a fallback, so correctness is never
- * dependent on the event bus. For true cross-instance fan-out, swap this for
- * Redis Pub/Sub or Postgres LISTEN/NOTIFY.
+ * Configure DIRECT_URL with a direct/session PostgreSQL connection. Do not use
+ * a transaction-mode pooler for LISTEN/NOTIFY because it needs session state.
  */
-
 type OrderListener = (status: string) => void;
+interface OrderEventBus { listeners: Map<string, Set<OrderListener>> }
+interface OrderUpdateMessage { orderId: string; status: string }
 
-interface OrderEventBus {
-  listeners: Map<string, Set<OrderListener>>;
-}
-
+const CHANNEL = 'sydeco_order_updates';
 const globalForEvents = globalThis as unknown as {
   __orderEventBus?: OrderEventBus;
+  __orderNotificationPool?: Pool;
+  __orderNotificationClient?: Client;
+  __orderSubscriberPromise?: Promise<void>;
+  __orderNoDirectUrlWarning?: boolean;
 };
 
-const bus: OrderEventBus =
-  globalForEvents.__orderEventBus ?? { listeners: new Map() };
+const bus = globalForEvents.__orderEventBus ?? { listeners: new Map<string, Set<OrderListener>>() };
+globalForEvents.__orderEventBus = bus;
 
-if (!globalForEvents.__orderEventBus) {
-  globalForEvents.__orderEventBus = bus;
-}
-
-export function publishOrderUpdate(orderId: string, status: string): void {
-  const set = bus.listeners.get(orderId);
-  if (!set) return;
-  for (const listener of set) {
-    try {
-      listener(status);
-    } catch (error) {
-      console.error('[order-events] listener failed:', error);
-    }
+function publishLocally(orderId: string, status: string) {
+  for (const listener of bus.listeners.get(orderId) ?? []) {
+    try { listener(status); }
+    catch (error) { console.error('[order-events] listener failed:', error); }
   }
 }
 
-export function subscribeOrder(
-  orderId: string,
-  listener: OrderListener
-): () => void {
+function notificationPool(): Pool | null {
+  const connectionString = process.env.DIRECT_URL;
+  if (!connectionString) {
+    if (!globalForEvents.__orderNoDirectUrlWarning) {
+      console.warn('[order-events] DIRECT_URL is not configured; cross-instance push is disabled and SSE will recheck the database.');
+      globalForEvents.__orderNoDirectUrlWarning = true;
+    }
+    return null;
+  }
+  if (!globalForEvents.__orderNotificationPool) {
+    globalForEvents.__orderNotificationPool = new Pool({
+      connectionString,
+      max: 2,
+      connectionTimeoutMillis: 5_000,
+      application_name: 'sydeco-order-events',
+    });
+    globalForEvents.__orderNotificationPool.on('error', (error) => {
+      console.error('[order-events] PostgreSQL notification pool error:', error);
+    });
+  }
+  return globalForEvents.__orderNotificationPool;
+}
+
+/** Publishes locally immediately and broadcasts through PostgreSQL if enabled. */
+export async function publishOrderUpdate(orderId: string, status: string): Promise<void> {
+  publishLocally(orderId, status);
+  const pool = notificationPool();
+  if (!pool) return;
+  try {
+    await pool.query('SELECT pg_notify($1, $2)', [CHANNEL, JSON.stringify({ orderId, status } satisfies OrderUpdateMessage)]);
+  } catch (error) {
+    console.error('[order-events] cross-instance publish failed; SSE database recheck remains active:', error);
+  }
+}
+
+/** Start one PostgreSQL listener connection per server process, not per SSE client. */
+export async function startOrderSubscriber(): Promise<void> {
+  if (globalForEvents.__orderSubscriberPromise) return globalForEvents.__orderSubscriberPromise;
+  const connectionString = process.env.DIRECT_URL;
+  if (!connectionString) {
+    notificationPool();
+    return;
+  }
+
+  globalForEvents.__orderSubscriberPromise = (async () => {
+    const client = new Client({ connectionString, connectionTimeoutMillis: 5_000, application_name: 'sydeco-order-subscriber' });
+    globalForEvents.__orderNotificationClient = client;
+    client.on('notification', (message) => {
+      if (message.channel !== CHANNEL || !message.payload) return;
+      try {
+        const update = JSON.parse(message.payload) as OrderUpdateMessage;
+        publishLocally(update.orderId, update.status);
+      } catch (error) {
+        console.error('[order-events] invalid PostgreSQL notification payload:', error);
+      }
+    });
+    client.on('error', (error) => console.error('[order-events] PostgreSQL subscriber error:', error));
+    try {
+      await client.connect();
+      await client.query(`LISTEN ${CHANNEL}`);
+      console.info('[order-events] PostgreSQL cross-instance subscriber is listening.');
+    } catch (error) {
+      console.error('[order-events] PostgreSQL subscriber failed; SSE database recheck remains active:', error);
+      globalForEvents.__orderNotificationClient = undefined;
+      await client.end().catch(() => undefined);
+    }
+  })();
+  return globalForEvents.__orderSubscriberPromise;
+}
+
+/** Subscribe to updates in this process; PostgreSQL listener fans out to every subscriber. */
+export function subscribeOrder(orderId: string, listener: OrderListener): () => void {
   let set = bus.listeners.get(orderId);
   if (!set) {
     set = new Set();
@@ -52,8 +113,18 @@ export function subscribeOrder(
 
   return () => {
     const current = bus.listeners.get(orderId);
-    if (!current) return;
-    current.delete(listener);
-    if (current.size === 0) bus.listeners.delete(orderId);
+    current?.delete(listener);
+    if (current?.size === 0) bus.listeners.delete(orderId);
   };
+}
+
+/** Close active LISTEN sessions and the publisher pool during process shutdown. */
+export async function closeOrderEventConnections(): Promise<void> {
+  const subscriber = globalForEvents.__orderNotificationClient;
+  globalForEvents.__orderNotificationClient = undefined;
+  globalForEvents.__orderSubscriberPromise = undefined;
+  if (subscriber) await subscriber.end();
+  const pool = globalForEvents.__orderNotificationPool;
+  globalForEvents.__orderNotificationPool = undefined;
+  if (pool) await pool.end();
 }

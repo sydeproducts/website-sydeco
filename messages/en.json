@@ -17,8 +17,16 @@
     "title": "Admin area",
     "roleLabel": "Verified role",
     "description": "Your admin access was verified on the server.",
-    "dashboardStatus": "The payment management dashboard is not available yet.",
-    "viewOrders": "View orders"
+    "dashboardStatus": "Review paid orders and request a full refund through Xendit.",
+    "viewOrders": "View orders",
+    "orders": "Paid and refunded orders",
+    "refund": "Request full refund",
+    "reason": "Reason",
+    "requested": "Refund requested",
+    "pending": "Processing",
+    "failed": "Refund failed",
+    "refundStatus": "Refund status",
+    "noOrders": "No paid or refunded orders yet."
   },
   "checkout": {
     "title": "Scan to Pay",

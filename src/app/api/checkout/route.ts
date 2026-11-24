@@ -7,7 +7,7 @@ import {
   extractQrString,
   extractExpiresAt,
 } from '@/lib/xendit';
-import { checkRateLimit, getClientIP, securityHeaders } from '@/lib/security';
+import { checkRateLimitDistributed, getClientIP, securityHeaders } from '@/lib/security';
 
 const CHECKOUT_RATE_LIMIT = { windowMs: 60 * 1000, maxRequests: 5 };
 const MAX_QRIS_AMOUNT_IDR = 10_000_000;
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
   }
 
   const clientIP = getClientIP(request);
-  const rateLimit = await checkRateLimit(`checkout:${clientIP}`, CHECKOUT_RATE_LIMIT);
+  const rateLimit = await checkRateLimitDistributed(`checkout:${clientIP}`, CHECKOUT_RATE_LIMIT);
   if (!rateLimit.success) {
     return NextResponse.json(
       { error: 'Terlalu banyak permintaan checkout. Coba lagi nanti.' },

@@ -8,9 +8,11 @@ export function safeNextPath(next: string | undefined): string | null {
 export function getRoleLandingPath(locale: string, role: UserRole, next?: string): string {
   const safeNext = safeNextPath(next);
   const localePrefix = `/${locale}`;
-  const localPath = safeNext?.startsWith(`${localePrefix}/`)
-    ? safeNext.slice(localePrefix.length)
-    : safeNext;
+  const localPath = safeNext === localePrefix
+    ? '/'
+    : safeNext?.startsWith(`${localePrefix}/`)
+      ? safeNext.slice(localePrefix.length)
+      : safeNext;
 
   if (role === 'CUSTOMER') {
     if (localPath === '/admin' || localPath?.startsWith('/admin/')) {

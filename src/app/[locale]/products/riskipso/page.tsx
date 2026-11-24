@@ -705,7 +705,7 @@ export default function RiskipsoProductPage() {
                         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                       </svg>
                     )}
-                    <span>{isFullySigned ? "APPROVED (Lease Armed)" : "PENDING_APPROVAL"}</span>
+                    <span>{isFullySigned ? "APPROVED (Awaiting Execution)" : "PENDING_APPROVAL"}</span>
                   </div>
                 </div>
 
@@ -772,7 +772,7 @@ export default function RiskipsoProductPage() {
                       </p>
                       <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 px-2.5 py-1 rounded">
                         <Clock className="w-3 h-3 shrink-0" />
-                        <span className="text-[11px] font-medium">Restorative Guard: Mandatory Max 30s Lease Armed</span>
+                        <span className="text-[11px] font-medium">Restorative Guard: 30s lease arms on execution</span>
                       </div>
                     </div>
                   </div>
@@ -854,7 +854,7 @@ export default function RiskipsoProductPage() {
                     <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                       <span className="font-medium text-zinc-800 dark:text-zinc-200">Policy Enforced: </span>
                       {isFullySigned
-                        ? "Dual-authorization satisfied. SIGSTOP pause executed under 30s restoration guard lease."
+                        ? "Dual-authorization satisfied. SIGSTOP pause authorized; 30s restoration guard arms on execution."
                         : "Kernel UID separation required (UID 1000 ≠ UID 1001 via SO_PEERCRED). Action blocked until secondary approval."}
                     </p>
                   </div>

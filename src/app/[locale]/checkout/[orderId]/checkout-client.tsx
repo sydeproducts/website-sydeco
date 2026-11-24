@@ -54,7 +54,7 @@ function formatCountdown(ms: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED']);
+const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
 
 export default function CheckoutClient({
   orderId,

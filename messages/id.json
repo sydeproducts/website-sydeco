@@ -17,8 +17,16 @@
     "title": "Area admin",
     "roleLabel": "Peran terverifikasi",
     "description": "Akses admin Anda telah diverifikasi di server.",
-    "dashboardStatus": "Dashboard pengelolaan pembayaran belum tersedia.",
-    "viewOrders": "Lihat pesanan"
+    "dashboardStatus": "Tinjau pesanan lunas dan ajukan refund penuh melalui Xendit.",
+    "viewOrders": "Lihat pesanan",
+    "orders": "Pesanan lunas dan refund",
+    "refund": "Ajukan refund penuh",
+    "reason": "Alasan",
+    "requested": "Refund diajukan",
+    "pending": "Sedang diproses",
+    "failed": "Refund gagal",
+    "refundStatus": "Status refund",
+    "noOrders": "Belum ada pesanan lunas atau refund."
   },
   "checkout": {
     "title": "Scan untuk Membayar",

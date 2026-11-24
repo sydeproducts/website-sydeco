@@ -31,6 +31,8 @@ export interface XenditAction {
 export interface XenditPaymentRequest {
   payment_request_id: string;
   payment_id?: string;
+  latest_payment_id?: string;
+  captures?: Array<{ capture_amount?: number }>;
   reference_id: string;
   type: string;
   country: string;
@@ -50,6 +52,27 @@ export interface XenditPaymentRequest {
   updated: string;
 }
 
+export async function getPaymentRequestStatus(paymentRequestId: string): Promise<XenditPaymentRequest> {
+  const res = await fetch(`${BASE_URL}/v3/payment_requests/${encodeURIComponent(paymentRequestId)}`, {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+      Authorization: authHeader(),
+      'api-version': API_VERSION,
+    },
+    cache: 'no-store',
+  });
+  const responseText = await res.text();
+  if (!res.ok) {
+    throw new Error(`Xendit get payment request failed (${res.status}): ${responseText}`);
+  }
+  try {
+    return JSON.parse(responseText) as XenditPaymentRequest;
+  } catch {
+    throw new Error(`Xendit returned non-JSON payment request status: ${responseText.slice(0, 200)}`);
+  }
+}
+
 export interface CreateQrisInput {
   orderId: string;
   amount: number;
@@ -57,6 +80,67 @@ export interface CreateQrisInput {
   name: string;
   /** Expiry in minutes. Default 15. */
   expiryMinutes?: number;
+}
+
+export type XenditRefundReason = 'FRAUDULENT' | 'DUPLICATE' | 'REQUESTED_BY_CUSTOMER' | 'CANCELLATION' | 'OTHERS';
+
+export interface XenditRefund {
+  refund_id: string;
+  reference_id: string;
+  payment_id: string;
+  status: 'PENDING' | 'SUCCEEDED' | 'FAILED';
+  amount: number;
+  currency: string;
+  failure_code?: string | null;
+}
+
+export async function createRefund(input: {
+  paymentId: string;
+  amount: number;
+  reason: XenditRefundReason;
+  referenceId: string;
+  orderId: string;
+}): Promise<XenditRefund> {
+  const res = await fetch(`${BASE_URL}/v3/refunds`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Authorization: authHeader(),
+      'api-version': API_VERSION,
+    },
+    body: JSON.stringify({
+      payment_id: input.paymentId,
+      amount: input.amount,
+      reason: input.reason,
+      reference_id: input.referenceId,
+      metadata: { order_id: input.orderId },
+    }),
+    cache: 'no-store',
+  });
+  const responseText = await res.text();
+  if (!res.ok) {
+    throw new Error(`Xendit create refund failed (${res.status}): ${responseText}`);
+  }
+  try {
+    const refund = JSON.parse(responseText) as XenditRefund;
+    if (
+      !refund.refund_id ||
+      refund.reference_id !== input.referenceId ||
+      refund.payment_id !== input.paymentId ||
+      refund.amount !== input.amount ||
+      refund.currency !== 'IDR' ||
+      !['PENDING', 'SUCCEEDED', 'FAILED'].includes(refund.status)
+    ) {
+      throw new Error('Xendit returned a mismatched refund response');
+    }
+    return refund;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error(`Xendit returned non-JSON refund response: ${responseText.slice(0, 200)}`);
+    }
+    throw error;
+  }
 }
 
 /**

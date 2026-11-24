@@ -48,8 +48,22 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
     redirect(`/${locale}/checkout/${orderId}/success`);
   }
 
+  const latestPayment = order.payments[0];
+  if (
+    order.status === 'PENDING' &&
+    latestPayment?.status === 'PENDING' &&
+    latestPayment.expiresAt &&
+    latestPayment.expiresAt <= new Date()
+  ) {
+    await prisma.$transaction(async (tx) => {
+      await tx.payment.updateMany({ where: { id: latestPayment.id, status: 'PENDING' }, data: { status: 'EXPIRED' } });
+      await tx.order.updateMany({ where: { id: order.id, status: 'PENDING' }, data: { status: 'EXPIRED' } });
+    });
+    redirect(`/${locale}/orders`);
+  }
+
   const t = await getTranslations('checkout');
-  const payment = order.payments[0];
+  const payment = latestPayment;
   let qrDataUrl: string | null = null;
   if (order.status === 'PENDING' && payment?.status === 'PENDING' && payment.qrString && payment.expiresAt) {
     try {

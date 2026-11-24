@@ -2,9 +2,10 @@ import { timingSafeEqual } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { sendPaymentReceipt } from '@/lib/mailer';
+import { sendPaymentReceipt, sendRefundNotice } from '@/lib/mailer';
 import { publishOrderUpdate } from '@/lib/order-events';
 import { env } from '@/lib/env';
+import { securityAlertTracker } from '@/lib/security';
 
 type XenditWebhook = {
   event?: unknown;
@@ -18,6 +19,8 @@ type XenditWebhook = {
     status?: unknown;
     failure_code?: unknown;
     captures?: Array<{ capture_amount?: unknown }>;
+    refund_id?: unknown;
+    amount?: unknown;
   };
 };
 
@@ -54,6 +57,112 @@ function errorResponse(error: string, status: number) {
   return NextResponse.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
+async function processRefundWebhook(body: XenditWebhook, event: string) {
+  const data = body.data;
+  const refundId = typeof data?.refund_id === 'string' ? data.refund_id : '';
+  const referenceId = typeof data?.reference_id === 'string' ? data.reference_id : '';
+  const paymentId = typeof data?.payment_id === 'string' ? data.payment_id : '';
+  const status = typeof data?.status === 'string' ? data.status : '';
+  const amount = typeof data?.amount === 'number' ? data.amount : Number.NaN;
+  const currency = typeof data?.currency === 'string' ? data.currency : '';
+  const expectedStatus = event === 'refund.succeeded' ? 'SUCCEEDED' : event === 'refund.failed' ? 'FAILED' : '';
+  if (!refundId || !referenceId || !paymentId || !expectedStatus || status !== expectedStatus || !Number.isSafeInteger(amount) || amount <= 0 || currency !== 'IDR') {
+    return errorResponse('Refund notification fields are invalid.', 422);
+  }
+
+  const order = await prisma.order.findUnique({
+    where: { refundReference: referenceId },
+    include: { user: true, product: true, payments: { where: { providerPaymentId: paymentId }, take: 1 } },
+  });
+  if (!order || !order.payments[0]) return errorResponse('Refund reference was not found.', 404);
+  if (
+    order.refundStatus === status &&
+    order.refundRef === refundId &&
+    ((status === 'SUCCEEDED' && order.status === 'REFUNDED') || status === 'FAILED')
+  ) {
+    return NextResponse.json({ received: true, duplicate: true }, { headers: { 'Cache-Control': 'no-store' } });
+  }
+  if (order.refundStatus !== 'PENDING' || order.refundAmount !== amount) {
+    return errorResponse('Refund status or amount does not match the stored request.', 409);
+  }
+
+  const eventId = `${refundId}:${event}`;
+  let newlyRefunded = false;
+  try {
+    await prisma.$transaction(async (tx) => {
+      const prior = await tx.webhookEvent.findUnique({ where: { eventId } });
+      if (prior?.processedAt) return;
+      if (!prior) {
+        await tx.webhookEvent.create({
+          data: {
+            eventId,
+            paymentId: order.payments[0].id,
+            payload: { event, refund_id: refundId, reference_id: referenceId, payment_id: paymentId, status, amount, currency },
+          },
+        });
+      }
+
+      const current = await tx.order.findUnique({ where: { id: order.id } });
+      if (!current || current.refundStatus !== 'PENDING' || current.refundReference !== referenceId) {
+        throw new Error('Refund request changed during webhook processing');
+      }
+
+      if (status === 'SUCCEEDED') {
+        await tx.order.update({
+          where: { id: current.id },
+          data: { status: 'REFUNDED', refundStatus: 'SUCCEEDED', refundRef: refundId, refundedAt: new Date() },
+        });
+        await tx.payment.update({ where: { id: order.payments[0].id }, data: { status: 'REFUNDED' } });
+        await tx.entitlement.updateMany({
+          where: { orderId: current.id, status: 'ACTIVE' },
+          data: { status: 'REVOKED', revokedAt: new Date() },
+        });
+        if (current.subscriptionId) {
+          await tx.subscription.updateMany({
+            where: { id: current.subscriptionId, status: { in: ['ACTIVE', 'PAST_DUE'] } },
+            data: { status: 'CANCELED', canceledAt: new Date(), cancelAtPeriodEnd: false },
+          });
+        }
+        newlyRefunded = true;
+      } else {
+        await tx.order.update({
+          where: { id: current.id },
+          data: {
+            refundStatus: 'FAILED',
+            refundRef: refundId,
+            refundFailureCode: typeof data?.failure_code === 'string' ? data.failure_code : 'REFUND_FAILED',
+          },
+        });
+      }
+      await tx.webhookEvent.update({ where: { eventId }, data: { processedAt: new Date() } });
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      const prior = await prisma.webhookEvent.findUnique({ where: { eventId } });
+      if (prior?.processedAt) return NextResponse.json({ received: true, duplicate: true });
+    }
+    console.error('[webhook] refund notification processing failed', { eventId, error });
+    return errorResponse('Refund notification could not be processed. Please retry.', 500);
+  }
+
+  if (newlyRefunded) {
+    await publishOrderUpdate(order.orderId, 'REFUNDED');
+    try {
+      await sendRefundNotice({
+        orderId: order.orderId,
+        to: order.user.email,
+        name: order.user.name ?? 'Customer',
+        productName: order.planNameSnapshot ?? order.product.name,
+        amount,
+        reason: order.refundReason ?? 'OTHERS',
+      });
+    } catch (error) {
+      console.error('[webhook] refund confirmed but notice could not be processed', { orderId: order.orderId, error });
+    }
+  }
+  return NextResponse.json({ received: true, refundStatus: status }, { headers: { 'Cache-Control': 'no-store' } });
+}
+
 export async function POST(request: NextRequest) {
   let expectedToken: string;
   try {
@@ -79,6 +188,7 @@ export async function POST(request: NextRequest) {
 
   const data = body.data;
   const event = typeof body.event === 'string' ? body.event : '';
+  if (event.startsWith('refund.')) return processRefundWebhook(body, event);
   const orderId = typeof data?.reference_id === 'string' ? data.reference_id : '';
   const requestId = typeof data?.payment_request_id === 'string' ? data.payment_request_id : '';
   const providerPaymentId = typeof data?.payment_id === 'string' ? data.payment_id : '';
@@ -141,6 +251,20 @@ export async function POST(request: NextRequest) {
         receivedAmount: amount,
         expectedAmount: payment.amount,
       });
+      if (payment.amount !== amount) {
+        console.error('[SECURITY_ALERT][critical] PAYMENT_AMOUNT_MISMATCH', {
+          orderId,
+          receivedAmount: amount,
+          expectedAmount: payment.amount,
+          paymentId: payment.id,
+        });
+        await securityAlertTracker.trackEvent('PAYMENT_AMOUNT_MISMATCH', {
+          orderId,
+          receivedAmount: amount,
+          expectedAmount: payment.amount,
+          paymentId: payment.id,
+        });
+      }
       return errorResponse('Payment details do not match the stored order.', 422);
     }
 
@@ -177,6 +301,12 @@ export async function POST(request: NextRequest) {
       });
       const currentPayment = await tx.payment.findUnique({ where: { id: payment.id } });
       if (!currentOrder || !currentPayment) throw new Error('Order or payment disappeared during webhook processing');
+
+      // A later or replayed capture event must never undo a completed refund.
+      if (currentPayment.status === 'REFUNDED' || currentOrder.status === 'REFUNDED') {
+        await tx.webhookEvent.update({ where: { eventId }, data: { processedAt: new Date() } });
+        return;
+      }
 
       // A verified success is final. Older failure/expiry notifications cannot downgrade it.
       if (currentPayment.status === 'SUCCEEDED' && outcome !== 'SUCCEEDED') {
@@ -275,7 +405,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (outcome === 'SUCCEEDED' && newlyPaid) {
-      publishOrderUpdate(order.orderId, 'PAID');
+      await publishOrderUpdate(order.orderId, 'PAID');
       try {
         const receiptStatus = await sendPaymentReceipt({
           to: order.user.email,
@@ -296,7 +426,7 @@ export async function POST(request: NextRequest) {
         console.error('[webhook] payment recorded, but receipt processing failed', { orderId, error });
       }
     } else if (outcome === 'FAILED' || outcome === 'EXPIRED' || outcome === 'CANCELED') {
-      publishOrderUpdate(order.orderId, outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED');
+      await publishOrderUpdate(order.orderId, outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED');
     }
 
     return NextResponse.json({ received: true, orderStatus: outcome }, { headers: { 'Cache-Control': 'no-store' } });

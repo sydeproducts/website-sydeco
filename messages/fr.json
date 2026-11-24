@@ -17,8 +17,16 @@
     "title": "Espace administrateur",
     "roleLabel": "Rôle vérifié",
     "description": "Votre accès administrateur a été vérifié côté serveur.",
-    "dashboardStatus": "Le tableau de bord de gestion des paiements n'est pas encore disponible.",
-    "viewOrders": "Voir les commandes"
+    "dashboardStatus": "Consultez les commandes payées et demandez un remboursement intégral via Xendit.",
+    "viewOrders": "Voir les commandes",
+    "orders": "Commandes payées et remboursées",
+    "refund": "Demander un remboursement intégral",
+    "reason": "Motif",
+    "requested": "Remboursement demandé",
+    "pending": "En cours",
+    "failed": "Échec du remboursement",
+    "refundStatus": "Statut du remboursement",
+    "noOrders": "Aucune commande payée ou remboursée pour le moment."
   },
   "checkout": {
     "title": "Scannez pour Payer",
