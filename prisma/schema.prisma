@@ -6,8 +6,14 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Direct (non-pooled) connection used by the Prisma CLI for migrations and
+  // by PostgreSQL LISTEN/NOTIFY for cross-instance order events.
+  // Prisma requires this variable to be present and non-empty: a missing or
+  // blank DIRECT_URL fails `prisma validate` / `migrate` with P1012.
+  // In local development set it to the same value as DATABASE_URL.
+  directUrl = env("DIRECT_URL")
 }
 
 // ============================================

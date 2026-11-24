@@ -1,6 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadEnvConfig } from '@next/env';
+import nextEnv from '@next/env';
+
+// `@next/env` is CommonJS, so a named import fails at runtime with
+// "Named export 'loadEnvConfig' not found". Use the default export instead.
+const { loadEnvConfig } = nextEnv;
 
 loadEnvConfig(process.cwd());
 

@@ -58,11 +58,25 @@ npm run db:migrate:status   # verify the database is up to date
 generates new migrations and never resets data.
 
 Set `DIRECT_URL` to a direct or session PostgreSQL connection for migrations and
-cross-instance SSE notifications. Production migration scripts prefer this URL
-over `DATABASE_URL`; transaction poolers do not preserve the session required by
-Prisma migration locks or `LISTEN/NOTIFY`. If it is not configured, migration
-scripts use `DATABASE_URL`, and SSE falls back to periodic order reads with a
-warning in server logs.
+cross-instance SSE notifications. It is wired into `prisma/schema.prisma` as
+`directUrl`, so the Prisma CLI uses it automatically for migrations, and
+`src/lib/order-events.ts` uses it for `LISTEN/NOTIFY`.
+
+**`DIRECT_URL` must be set and non-empty.** Prisma fails `validate` and `migrate`
+with `P1012: Environment variable not found: DIRECT_URL` when it is missing or
+blank. In local development, copy the `DATABASE_URL` value into it — there is no
+pooler involved, so both point at the same database.
+
+In production the two URLs differ because transaction poolers do not preserve the
+session that Prisma migration locks and `LISTEN/NOTIFY` require:
+
+```env
+DATABASE_URL="...pooler..."   # runtime queries (Supabase :6543, Neon -pooler)
+DIRECT_URL="...direct..."     # migrations + LISTEN/NOTIFY (Supabase :5432, Neon plain host)
+```
+
+If `DIRECT_URL` points at a pooler, SSE falls back to periodic order reads with a
+warning in the server logs.
 
 Distributed API rate limiting uses the optional `UPSTASH_REDIS_REST_URL` and
 `UPSTASH_REDIS_REST_TOKEN` values. If Redis is absent or unavailable, requests
