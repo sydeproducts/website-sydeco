@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Enforces the shipping rule for every agent on this clone, whatever harness it runs in:
+# nothing is committed on main, so nothing can land without a PR.
+# Human escape hatch (not for agents): SHIP_ALLOW_MAIN=1 git commit ...
+if [ "${SHIP_ALLOW_MAIN:-0}" = 1 ]; then exit 0; fi
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$branch" = "main" ]; then
+  cat >&2 <<'EOF'
+pre-commit: refused — commits on main are blocked so every change reaches PR review.
+
+  use: bash .claude/skills/ship-sydeco/ship.sh "type(scope): subject"
+       (it gates on lint + build + verify-sydeco first, then branches, commits, pushes, opens the PR)
+
+  humans only, deliberate bypass: SHIP_ALLOW_MAIN=1 git commit ...
+EOF
+  exit 1
+fi
