@@ -106,7 +106,6 @@ export async function POST(request: NextRequest) {
       where: { id: order.id },
       data: {
         qrString,
-        qrUrl: null, // Xendit returns a raw QR payload, rendered client-side
         gatewayRef: paymentRequest.payment_request_id,
         expiresAt,
       },

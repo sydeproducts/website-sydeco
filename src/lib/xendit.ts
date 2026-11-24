@@ -12,13 +12,14 @@
  * The client renders it with the `qrcode` library.
  */
 
+import 'server-only';
+import { env } from '@/lib/env';
+
 const BASE_URL = 'https://api.xendit.co';
 const API_VERSION = '2024-11-11';
 
 function authHeader(): string {
-  const key = process.env.XENDIT_SECRET_KEY;
-  if (!key) throw new Error('XENDIT_SECRET_KEY is not configured');
-  return 'Basic ' + Buffer.from(`${key}:`).toString('base64');
+  return 'Basic ' + Buffer.from(`${env.XENDIT_SECRET_KEY}:`).toString('base64');
 }
 
 export interface XenditAction {

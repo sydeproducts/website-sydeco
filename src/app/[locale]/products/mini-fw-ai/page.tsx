@@ -257,15 +257,10 @@ export default function MiniFWAIPage() {
 
   const heroRef = useRef(null);
   const sectorsRef = useRef(null);
-  const presentationRef = useRef(null);
   const ctaRef = useRef(null);
 
   const heroInView = useInView(heroRef, { once: true, margin: "-100px" });
   const sectorsInView = useInView(sectorsRef, { once: true, margin: "-100px" });
-  const presentationInView = useInView(presentationRef, {
-    once: true,
-    margin: "-100px",
-  });
   const ctaInView = useInView(ctaRef, { once: true, margin: "-100px" });
 
   const currentSector = sectors.find((s) => s.id === activeSector)!;
@@ -624,7 +619,7 @@ export default function MiniFWAIPage() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sectors.map((sector, index) => {
+            {sectors.map((sector) => {
               const Icon = sector.icon;
               return (
                 <motion.div

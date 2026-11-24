@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { sendPaymentReceipt } from '@/lib/mailer';
 import { publishOrderUpdate } from '@/lib/order-events';
+import { env } from '@/lib/env';
 
 /**
  * Xendit payment webhook.
@@ -34,7 +35,7 @@ import { publishOrderUpdate } from '@/lib/order-events';
  */
 export async function POST(request: NextRequest) {
   // 1) Authenticate the sender
-  const expectedToken = process.env.XENDIT_CALLBACK_TOKEN;
+  const expectedToken = env.XENDIT_CALLBACK_TOKEN;
   if (!expectedToken) {
     console.error('[webhook] XENDIT_CALLBACK_TOKEN is not configured');
     return NextResponse.json({ error: 'Server misconfigured' }, { status: 500 });

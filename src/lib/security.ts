@@ -569,49 +569,6 @@ export async function checkRateLimit(
   };
 }
 
-/**
- * Synchronous rate limit check for simpler use cases
- */
-export function checkRateLimitSync(
-  identifier: string,
-  config: RateLimitConfig
-): RateLimitResult {
-  const now = Date.now();
-  const key = `rate_limit:${identifier}`;
-  
-  let entry = rateLimitStore.get(key);
-  
-  if (!entry || now > entry.resetTime) {
-    entry = {
-      count: 1,
-      resetTime: now + config.windowMs
-    };
-    rateLimitStore.set(key, entry);
-    
-    return {
-      success: true,
-      remaining: config.maxRequests - 1,
-      resetTime: entry.resetTime
-    };
-  }
-  
-  if (entry.count >= config.maxRequests) {
-    return {
-      success: false,
-      remaining: 0,
-      resetTime: entry.resetTime
-    };
-  }
-  
-  entry.count++;
-  
-  return {
-    success: true,
-    remaining: config.maxRequests - entry.count,
-    resetTime: entry.resetTime
-  };
-}
-
 // ============================================
 // SECURITY HEADERS
 // ============================================
