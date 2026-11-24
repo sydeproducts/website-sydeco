@@ -1,4 +1,55 @@
 {
+  "auth": {
+    "title": "Connectez-vous pour continuer",
+    "subtitle": "Utilisez votre compte Google pour acheter des produits et recevoir votre reçu par email.",
+    "continueWithGoogle": "Continuer avec Google",
+    "signIn": "Se Connecter",
+    "signOut": "Se Déconnecter",
+    "myOrders": "Mes Commandes",
+    "browseProducts": "Voir les Produits",
+    "backHome": "Retour à l'accueil",
+    "errorGeneric": "Échec de la connexion. Veuillez réessayer.",
+    "termsNotice": "En vous connectant, vous acceptez nos Conditions d'Utilisation et notre Politique de Confidentialité."
+  },
+  "checkout": {
+    "title": "Scannez pour Payer",
+    "subtitle": "Finalisez votre paiement avec n'importe quelle application compatible QRIS.",
+    "amountLabel": "Montant",
+    "expiresIn": "Expire dans",
+    "expired": "Expiré",
+    "statusLabel": "Statut",
+    "statusPending": "En attente de paiement",
+    "statusPaid": "Payé",
+    "statusExpired": "Expiré",
+    "statusFailed": "Échoué",
+    "waiting": "Préparation de votre code QR...",
+    "scanHint": "Ouvrez GoPay, OVO, DANA, ShopeePay ou votre application bancaire et scannez le code QR ci-dessus.",
+    "retry": "Réessayer",
+    "liveConnected": "En direct — statut mis à jour automatiquement",
+    "liveReconnecting": "Reconnexion…",
+    "backToProduct": "Retour au produit",
+    "successTitle": "Paiement Réussi",
+    "successSubtitle": "Merci. Votre commande a été confirmée.",
+    "orderIdLabel": "N° de commande",
+    "productLabel": "Produit",
+    "paidAtLabel": "Payé le",
+    "emailSentTo": "Un reçu a été envoyé à {email}.",
+    "backToProducts": "Retour aux produits"
+  },
+  "orders": {
+    "title": "Mes Commandes",
+    "subtitle": "Votre historique d'achats et le statut des paiements.",
+    "empty": "Vous n'avez aucune commande.",
+    "browseProducts": "Voir les produits",
+    "continuePayment": "Continuer le paiement",
+    "status": {
+      "PENDING": "En attente",
+      "PAID": "Payé",
+      "EXPIRED": "Expiré",
+      "FAILED": "Échoué",
+      "REFUNDED": "Remboursé"
+    }
+  },
   "navigation": {
     "home": "Accueil",
     "about": "À Propos",
@@ -418,6 +469,7 @@
       "title": "Prêt à Commencer?",
       "description": "Rejoignez des milliers d'organisations qui font confiance à {productName} pour protéger leurs actifs critiques.",
       "startTrial": "Commencer l'Essai Gratuit",
+      "buyNow": "Acheter Maintenant",
       "downloadDatasheet": "Télécharger la Fiche Technique",
       "needHelp": "Besoin d'aide pour choisir le bon plan?",
       "contactExperts": "Contactez nos experts",

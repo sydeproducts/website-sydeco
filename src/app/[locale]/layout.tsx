@@ -4,6 +4,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Geist, Geist_Mono } from "next/font/google";
+import AuthProvider from '@/components/auth-provider';
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -61,7 +62,7 @@ export default async function RootLayout({
         className={`${font.variable} ${fontMono.variable} antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AuthProvider>{children}</AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

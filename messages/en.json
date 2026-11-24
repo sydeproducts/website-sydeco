@@ -1,4 +1,55 @@
 {
+  "auth": {
+    "title": "Sign in to continue",
+    "subtitle": "Use your Google account to purchase products and receive your receipt by email.",
+    "continueWithGoogle": "Continue with Google",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "myOrders": "My Orders",
+    "browseProducts": "Browse Products",
+    "backHome": "Back to home",
+    "errorGeneric": "Sign-in failed. Please try again.",
+    "termsNotice": "By signing in you agree to our Terms of Use and Privacy Policy."
+  },
+  "checkout": {
+    "title": "Scan to Pay",
+    "subtitle": "Complete your payment using any QRIS-enabled app.",
+    "amountLabel": "Amount",
+    "expiresIn": "Expires in",
+    "expired": "Expired",
+    "statusLabel": "Status",
+    "statusPending": "Waiting for payment",
+    "statusPaid": "Paid",
+    "statusExpired": "Expired",
+    "statusFailed": "Failed",
+    "waiting": "Preparing your QR code...",
+    "scanHint": "Open GoPay, OVO, DANA, ShopeePay, or your mobile banking app and scan the QR code above.",
+    "retry": "Try again",
+    "liveConnected": "Live — status updates automatically",
+    "liveReconnecting": "Reconnecting…",
+    "backToProduct": "Back to product",
+    "successTitle": "Payment Successful",
+    "successSubtitle": "Thank you. Your order has been confirmed.",
+    "orderIdLabel": "Order ID",
+    "productLabel": "Product",
+    "paidAtLabel": "Paid at",
+    "emailSentTo": "A receipt has been sent to {email}.",
+    "backToProducts": "Back to products"
+  },
+  "orders": {
+    "title": "My Orders",
+    "subtitle": "Your purchase history and payment status.",
+    "empty": "You have no orders yet.",
+    "browseProducts": "Browse products",
+    "continuePayment": "Continue payment",
+    "status": {
+      "PENDING": "Pending",
+      "PAID": "Paid",
+      "EXPIRED": "Expired",
+      "FAILED": "Failed",
+      "REFUNDED": "Refunded"
+    }
+  },
   "navigation": {
     "home": "Home",
     "about": "About Us",
@@ -418,6 +469,7 @@
       "title": "Ready to Get Started?",
       "description": "Join thousands of organizations who trust {productName} to protect their critical assets.",
       "startTrial": "Start Free Trial",
+      "buyNow": "Buy Now",
       "downloadDatasheet": "Download Datasheet",
       "needHelp": "Need help choosing the right plan?",
       "contactExperts": "Contact our experts",

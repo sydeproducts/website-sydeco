@@ -45,9 +45,10 @@ const nextConfig: NextConfig = {
           "img-src 'self' data: https: blob:",
           "font-src 'self' data:",
           "connect-src 'self' https://blog.ritapi.io",
+          "frame-src 'self' https://accounts.google.com",
           "frame-ancestors 'self'",
           "base-uri 'self'",
-          "form-action 'self'",
+          "form-action 'self' https://accounts.google.com",
         ].join('; ')
       }
     ];
@@ -79,6 +80,25 @@ const nextConfig: NextConfig = {
             value: 'nosniff'
           }
         ]
+      },
+      {
+        // SSE stream must not be buffered or cached by proxies.
+        // Declared AFTER the generic /api rule so it wins (last match wins).
+        source: '/api/orders/:orderId/stream',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-transform'
+          },
+          {
+            key: 'X-Accel-Buffering',
+            value: 'no'
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          }
+        ]
       }
     ];
   },
@@ -101,7 +121,14 @@ const nextConfig: NextConfig = {
         hostname: 'blog.ritapi.io',
         port: '',
         pathname: '/**',
-      }
+      },
+      {
+        // Google profile pictures
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+        port: '',
+        pathname: '/**',
+      },
     ]
   },
   // Additional security configurations

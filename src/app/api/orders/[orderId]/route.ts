@@ -1,0 +1,55 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { auth } from '@/auth';
+import { prisma } from '@/lib/prisma';
+import { securityHeaders } from '@/lib/security';
+
+/**
+ * Returns the status of a single order.
+ * Only the owner of the order may read it.
+ */
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: Promise<{ orderId: string }> }
+) {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json(
+      { error: 'Unauthorized' },
+      { status: 401, headers: securityHeaders }
+    );
+  }
+
+  const { orderId } = await params;
+
+  const order = await prisma.order.findUnique({
+    where: { orderId },
+    select: {
+      orderId: true,
+      userId: true,
+      amount: true,
+      status: true,
+      paidAt: true,
+      expiresAt: true,
+      product: { select: { name: true, slug: true } },
+    },
+  });
+
+  if (!order || order.userId !== session.user.id) {
+    return NextResponse.json(
+      { error: 'Order not found' },
+      { status: 404, headers: securityHeaders }
+    );
+  }
+
+  return NextResponse.json(
+    {
+      orderId: order.orderId,
+      amount: order.amount,
+      status: order.status,
+      paidAt: order.paidAt,
+      expiresAt: order.expiresAt,
+      product: order.product,
+    },
+    { headers: securityHeaders }
+  );
+}

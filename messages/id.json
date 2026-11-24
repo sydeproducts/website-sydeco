@@ -1,4 +1,55 @@
 {
+  "auth": {
+    "title": "Masuk untuk melanjutkan",
+    "subtitle": "Gunakan akun Google Anda untuk membeli produk dan menerima struk melalui email.",
+    "continueWithGoogle": "Lanjutkan dengan Google",
+    "signIn": "Masuk",
+    "signOut": "Keluar",
+    "myOrders": "Pesanan Saya",
+    "browseProducts": "Lihat Produk",
+    "backHome": "Kembali ke beranda",
+    "errorGeneric": "Gagal masuk. Silakan coba lagi.",
+    "termsNotice": "Dengan masuk, Anda menyetujui Syarat Penggunaan dan Kebijakan Privasi kami."
+  },
+  "checkout": {
+    "title": "Scan untuk Membayar",
+    "subtitle": "Selesaikan pembayaran menggunakan aplikasi apa pun yang mendukung QRIS.",
+    "amountLabel": "Jumlah",
+    "expiresIn": "Berlaku",
+    "expired": "Kedaluwarsa",
+    "statusLabel": "Status",
+    "statusPending": "Menunggu pembayaran",
+    "statusPaid": "Lunas",
+    "statusExpired": "Kedaluwarsa",
+    "statusFailed": "Gagal",
+    "waiting": "Menyiapkan kode QR Anda...",
+    "scanHint": "Buka GoPay, OVO, DANA, ShopeePay, atau aplikasi mobile banking Anda dan pindai kode QR di atas.",
+    "retry": "Coba lagi",
+    "liveConnected": "Langsung — status diperbarui otomatis",
+    "liveReconnecting": "Menghubungkan ulang…",
+    "backToProduct": "Kembali ke produk",
+    "successTitle": "Pembayaran Berhasil",
+    "successSubtitle": "Terima kasih. Pesanan Anda telah dikonfirmasi.",
+    "orderIdLabel": "Order ID",
+    "productLabel": "Produk",
+    "paidAtLabel": "Dibayar pada",
+    "emailSentTo": "Struk telah dikirim ke {email}.",
+    "backToProducts": "Kembali ke produk"
+  },
+  "orders": {
+    "title": "Pesanan Saya",
+    "subtitle": "Riwayat pembelian dan status pembayaran Anda.",
+    "empty": "Anda belum memiliki pesanan.",
+    "browseProducts": "Lihat produk",
+    "continuePayment": "Lanjutkan pembayaran",
+    "status": {
+      "PENDING": "Menunggu",
+      "PAID": "Lunas",
+      "EXPIRED": "Kedaluwarsa",
+      "FAILED": "Gagal",
+      "REFUNDED": "Dikembalikan"
+    }
+  },
   "navigation": {
     "home": "Beranda",
     "about": "Tentang Kami",
@@ -418,6 +469,7 @@
       "title": "Siap Untuk Memulai?",
       "description": "Bergabunglah dengan ribuan organisasi yang mempercayai {productName} untuk melindungi aset penting mereka.",
       "startTrial": "Mulai Uji Coba Gratis",
+      "buyNow": "Beli Sekarang",
       "downloadDatasheet": "Unduh Lembar Data",
       "needHelp": "Butuh bantuan memilih paket yang tepat?",
       "contactExperts": "Hubungi ahli kami",

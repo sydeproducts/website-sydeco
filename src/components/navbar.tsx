@@ -10,6 +10,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
 import ThemeToggle from './theme-toggle';
+import UserMenu from './user-menu';
 
 export default function Navbar() {
   const t = useTranslations();
@@ -317,6 +318,7 @@ export default function Navbar() {
             <div className="hidden md:flex items-center space-x-2">
               <ThemeToggle />
               <LanguageSwitcher />
+              <UserMenu />
             </div>
 
             {/* Mobile menu button */}
@@ -478,6 +480,11 @@ export default function Navbar() {
                       <ThemeToggle />
                       <LanguageSwitcher />
                     </div>
+                  </div>
+
+                  {/* Mobile Auth */}
+                  <div className="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-700/50">
+                    <UserMenu />
                   </div>
                 </nav>
               </div>
