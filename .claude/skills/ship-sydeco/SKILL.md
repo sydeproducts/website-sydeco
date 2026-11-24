@@ -101,8 +101,9 @@ and a visual change has a screenshot. Merge is the human's call — do not merge
 
 ## Gotchas
 
-- **`npm ci` still fails** (lockfile is missing `@swc/helpers@0.5.24`), so both the gate and CI
-  use `npm install`. Fixing the lockfile is its own PR; until then do not switch either back.
+- **`npm ci` is the install path** (CI, the gate's bootstrap). If it fails with `Missing: <pkg>
+  from lock file`, `package.json` and `package-lock.json` drifted — run `npm install` and commit
+  the lockfile; do not switch the workflow back to `npm install`.
 - **The gate reuses a dev server already on port 3123.** If one is running with old code, the
   gate proves nothing — `verify.sh` prints `INFO reusing the server`; restart it for a real check.
 - **`gh` has two accounts** (`afridh0` active, `vadhh` inactive). A push can succeed through the

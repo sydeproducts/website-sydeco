@@ -36,7 +36,7 @@ LAUNCHED_PID=""
 if ! lsof -ti:"$PORT" >/dev/null 2>&1; then
   if [ ! -d "$ROOT/node_modules" ]; then
     say "INFO  node_modules missing, installing without touching the lockfile"
-    (cd "$ROOT" && npm install --no-audit --no-fund --package-lock=false >"$OUT/install.log" 2>&1)
+    (cd "$ROOT" && npm ci >"$OUT/install.log" 2>&1)
   fi
   (cd "$ROOT" && PORT="$PORT" npm run dev >"$OUT/dev.log" 2>&1) &
   LAUNCHED_PID=$!
