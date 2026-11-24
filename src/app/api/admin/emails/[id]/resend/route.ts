@@ -9,8 +9,8 @@ import { resetEmailLogForRetry, retryEmailLog } from '@/lib/mailer';
  * `POST /api/admin/emails/[id]/resend`
  *
  * Resets the retry counter and immediately attempts delivery, so an operator
- * does not have to wait for the next cron tick. Only emails listed in
- * `ADMIN_EMAILS` may call this.
+ * does not have to wait for the next cron tick. Only users with an admin role
+ * or an address in the bootstrap `ADMIN_EMAILS` allowlist may call this.
  *
  * Query params:
  *   ?resetOnly=true  reset the row without sending (the cron will pick it up)

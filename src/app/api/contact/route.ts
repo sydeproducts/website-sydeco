@@ -6,7 +6,7 @@ import {
   sanitizeHtml,
   sanitizeInput,
   sanitizeEmailSubject,
-  checkRateLimit,
+  checkRateLimitDistributed,
   getClientIP,
   isHoneypotTriggered,
   securityHeaders,
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     }
     
     // Check rate limit
-    const rateLimitResult = await checkRateLimit(clientIP, RATE_LIMIT_CONFIG);
+    const rateLimitResult = await checkRateLimitDistributed(`contact:${clientIP}`, RATE_LIMIT_CONFIG);
     if (!rateLimitResult.success) {
       logRateLimitEvent(request, clientIP, true);
       

@@ -41,6 +41,8 @@ export const serverSchema = z.object({
       (value) => value.startsWith('postgres://') || value.startsWith('postgresql://'),
       'DATABASE_URL harus berupa connection string PostgreSQL'
     ),
+  // Direct/session URL for production migrations and PostgreSQL notifications.
+  DIRECT_URL: optionalUrl(),
 
   // ---- Auth.js ----
   AUTH_SECRET: z.string().min(32, 'AUTH_SECRET minimal 32 karakter'),
@@ -72,9 +74,13 @@ export const serverSchema = z.object({
   // `Authorization: Bearer $CRON_SECRET` when the variable is set.
   CRON_SECRET: z.string().min(32, 'CRON_SECRET minimal 32 karakter'),
 
+  // Optional distributed rate limiting for serverless deployments.
+  UPSTASH_REDIS_REST_URL: optionalUrl(),
+  UPSTASH_REDIS_REST_TOKEN: optionalString(),
+
   // ---- Admin access ----
-  // Comma-separated list of email addresses allowed to call /api/admin/*.
-  // Empty means no one has admin access (endpoints stay locked).
+  // Server-only bootstrap allowlist. Database roles are the primary access
+  // control; allowlisted addresses retain admin access during migration.
   ADMIN_EMAILS: z
     .string()
     .optional()

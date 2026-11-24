@@ -8,6 +8,7 @@ import { Loader2, ShoppingCart } from 'lucide-react';
 
 interface BuyButtonProps {
   slug: string;
+  planCode: string;
   label: string;
   className?: string;
 }
@@ -16,7 +17,7 @@ interface BuyButtonProps {
  * Starts a checkout. If the user is not logged in, the API returns 401
  * and we redirect to /login with a `next` param so they come back here.
  */
-export default function BuyButton({ slug, label, className }: BuyButtonProps) {
+export default function BuyButton({ slug, planCode, label, className }: BuyButtonProps) {
   const router = useRouter();
   const locale = useLocale();
   const [loading, setLoading] = useState(false);
@@ -30,7 +31,7 @@ export default function BuyButton({ slug, label, className }: BuyButtonProps) {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productSlug: slug }),
+        body: JSON.stringify({ productSlug: slug, planCode }),
       });
 
       if (res.status === 401) {

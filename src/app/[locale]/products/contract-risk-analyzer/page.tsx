@@ -25,6 +25,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import BuyButton from "@/components/buy-button";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -103,6 +104,7 @@ const capabilities = [
 const pricingPlans = [
   {
     name: "Starter",
+    code: "starter-monthly",
     price: "Rp 250.000",
     period: "/ bulan",
     description: "Ideal untuk individu dan tim kecil yang mulai menggunakan analisis kontrak berbasis AI.",
@@ -120,6 +122,7 @@ const pricingPlans = [
   },
   {
     name: "Professional",
+    code: "professional-monthly",
     price: "Rp 500.000",
     period: "/ bulan",
     description: "Untuk firma hukum, tim pengadaan, dan organisasi yang membutuhkan analisis kontrak intensif.",
@@ -604,24 +607,18 @@ export default function ContractRiskAnalyzerPage() {
                     ))}
                   </div>
 
-                  <Button
-                    asChild
-                    size="lg"
-                    className={`w-full rounded-full font-semibold ${
+                  <div className="w-full">
+                    <BuyButton
+                      slug="contract-risk-analyzer"
+                      planCode={plan.code}
+                      label={plan.cta}
+                      className={`w-full rounded-full font-semibold ${
                       plan.highlight
                         ? "bg-blue-500 hover:bg-blue-600 text-white shadow-lg shadow-blue-200"
                         : "border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700"
-                    }`}
-                  >
-                    <a
-                      href="https://sydeco.taplink.id/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {plan.cta}
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
+                      }`}
+                    />
+                  </div>
                 </Card>
               </motion.div>
             ))}

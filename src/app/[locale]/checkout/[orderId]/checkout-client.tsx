@@ -10,7 +10,8 @@ interface CheckoutClientProps {
   orderId: string;
   productName: string;
   amount: number;
-  qrDataUrl: string | null;
+  isSubscription: boolean;
+  qrDataUrl: string;
   expiresAt: string | null;
   initialStatus: string;
   labels: {
@@ -29,6 +30,8 @@ interface CheckoutClientProps {
     retry: string;
     liveConnected: string;
     liveReconnecting: string;
+    statusCheckFailed: string;
+    manualRenewalNote: string;
   };
 }
 
@@ -51,12 +54,13 @@ function formatCountdown(ms: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED']);
+const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
 
 export default function CheckoutClient({
   orderId,
   productName,
   amount,
+  isSubscription,
   qrDataUrl,
   expiresAt,
   initialStatus,
@@ -67,6 +71,7 @@ export default function CheckoutClient({
 
   const [status, setStatus] = useState(initialStatus);
   const [live, setLive] = useState(false);
+  const [syncError, setSyncError] = useState(false);
   const [remainingMs, setRemainingMs] = useState<number>(() =>
     expiresAt ? new Date(expiresAt).getTime() - Date.now() : 0
   );
@@ -100,11 +105,15 @@ export default function CheckoutClient({
       pollRef.current = setInterval(async () => {
         try {
           const res = await fetch(`/api/orders/${orderId}`, { cache: 'no-store' });
-          if (!res.ok) return;
+          if (!res.ok) {
+            setSyncError(true);
+            return;
+          }
           const data = (await res.json()) as { status: string };
+          setSyncError(false);
           finish(data.status);
         } catch {
-          // keep trying
+          setSyncError(true);
         }
       }, FALLBACK_POLL_MS);
     };
@@ -115,6 +124,7 @@ export default function CheckoutClient({
     es.addEventListener('open', () => {
       if (cancelled) return;
       setLive(true);
+      setSyncError(false);
       if (pollRef.current) {
         clearInterval(pollRef.current);
         pollRef.current = null;
@@ -187,26 +197,25 @@ export default function CheckoutClient({
         </p>
       </div>
 
+      {isSubscription && (
+        <p className="mb-5 rounded-lg bg-blue-50 px-4 py-3 text-center text-xs text-blue-800 dark:bg-blue-900/20 dark:text-blue-200">
+          {labels.manualRenewalNote}
+        </p>
+      )}
+
       {/* QR */}
       <div className="flex justify-center mb-6">
-        {qrDataUrl ? (
-          <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3 bg-white">
-            <Image
-              src={qrDataUrl}
-              alt="QRIS"
-              width={280}
-              height={280}
-              className="block"
-              unoptimized
-              priority
-            />
-          </div>
-        ) : (
-          <div className="h-64 w-64 flex items-center justify-center rounded-xl border border-dashed border-gray-300 dark:border-gray-600 text-sm text-gray-400">
-            <Loader2 className="h-5 w-5 animate-spin mr-2" />
-            {labels.waiting}
-          </div>
-        )}
+        <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3 bg-white">
+          <Image
+            src={qrDataUrl}
+            alt="QRIS"
+            width={280}
+            height={280}
+            className="block"
+            unoptimized
+            priority
+          />
+        </div>
       </div>
 
       <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-6">
@@ -257,6 +266,12 @@ export default function CheckoutClient({
             </>
           )}
         </div>
+      )}
+
+      {syncError && status === 'PENDING' && (
+        <p role="alert" className="mt-3 text-center text-sm text-red-600 dark:text-red-400">
+          {labels.statusCheckFailed}
+        </p>
       )}
 
       {(status === 'EXPIRED' || status === 'FAILED' || isExpired) && (

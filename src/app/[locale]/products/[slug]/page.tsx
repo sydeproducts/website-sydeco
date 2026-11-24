@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
 import type { Product } from "@/data/products";
 import BuyButton from "@/components/buy-button";
+import { getCheckoutPlan } from "@/data/commerce-plans";
 import {
     CheckCircle,
     Shield,
@@ -472,9 +473,10 @@ export default function ProductDetailPage() {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                {product.priceIdr ? (
+                                {getCheckoutPlan(product.slug, 'monthly') ? (
                                     <BuyButton
                                         slug={product.slug}
+                                        planCode="monthly"
                                         label={t('productDetail.cta.buyNow')}
                                     />
                                 ) : (

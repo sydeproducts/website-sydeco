@@ -31,7 +31,10 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
     where: { userId: session.user.id },
     orderBy: { createdAt: 'desc' },
     take: 50,
-    include: { product: { select: { name: true, slug: true } } },
+    include: {
+      product: { select: { name: true, slug: true } },
+      payments: { orderBy: { createdAt: 'desc' }, take: 1, select: { expiresAt: true } },
+    },
   });
 
   const rupiah = (n: number) =>
@@ -64,13 +67,17 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
         ) : (
           <div className="space-y-3">
             {orders.map((order) => (
+              (() => {
+                const paymentExpired = order.status === 'PENDING' && !!order.payments[0]?.expiresAt && order.payments[0].expiresAt <= new Date();
+                const displayStatus = paymentExpired ? 'EXPIRED' : order.status;
+                return (
               <div
                 key={order.id}
                 className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
               >
                 <div className="min-w-0">
                   <p className="font-semibold text-gray-900 dark:text-white truncate">
-                    {order.product.name}
+                    {order.product.name}{order.planNameSnapshot ? ` — ${order.planNameSnapshot}` : ''}
                   </p>
                   <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
                     {order.orderId}
@@ -91,14 +98,14 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
                   </p>
                   <span
                     className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-                      STATUS_STYLES[order.status] ?? STATUS_STYLES.EXPIRED
+                      STATUS_STYLES[displayStatus] ?? STATUS_STYLES.EXPIRED
                     }`}
                   >
-                    {t(`status.${order.status}`)}
+                    {t(`status.${displayStatus}`)}
                   </span>
                 </div>
 
-                {order.status === 'PENDING' && (
+                {order.status === 'PENDING' && !paymentExpired && (
                   <Link
                     href={`/${locale}/checkout/${order.orderId}`}
                     className="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 whitespace-nowrap"
@@ -107,6 +114,8 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
                   </Link>
                 )}
               </div>
+                );
+              })()
             ))}
           </div>
         )}

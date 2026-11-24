@@ -19,11 +19,14 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
 
   const order = await prisma.order.findUnique({
     where: { orderId },
-    include: { product: true, user: true },
+    include: { product: true, user: true, emails: { orderBy: { createdAt: 'desc' }, take: 1 } },
   });
 
   if (!order || order.userId !== session.user.id) {
     redirect(`/${locale}/products`);
+  }
+  if (order.status !== 'PAID' || !order.paidAt) {
+    redirect(`/${locale}/checkout/${orderId}`);
   }
 
   const t = await getTranslations('checkout');
@@ -60,7 +63,7 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
           <div className="flex justify-between text-sm">
             <span className="text-gray-500 dark:text-gray-400">{t('productLabel')}</span>
             <span className="font-medium text-gray-900 dark:text-white">
-              {order.product.name}
+              {order.planNameSnapshot ? `${order.product.name} — ${order.planNameSnapshot}` : order.product.name}
             </span>
           </div>
           <div className="flex justify-between text-sm">
@@ -85,7 +88,13 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
         <div className="flex items-start gap-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 px-4 py-3 text-left mb-8">
           <Mail className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
           <p className="text-sm text-blue-800 dark:text-blue-200">
-            {t('emailSentTo', { email: order.user.email })}
+            {order.emails[0]?.status === 'SENT'
+              ? t('emailSentTo', { email: order.user.email })
+              : order.emails[0]?.status === 'PENDING'
+                ? t('emailPending', { email: order.user.email })
+                : order.emails[0]?.status === 'FAILED' || order.emails[0]?.status === 'SKIPPED'
+                  ? t('emailFailed', { email: order.user.email })
+                  : t('emailUnknown', { email: order.user.email })}
           </p>
         </div>
 

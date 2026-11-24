@@ -298,6 +298,94 @@ export async function sendPaymentReceipt(input: PaymentReceiptInput): Promise<Em
   );
 }
 
+interface RefundNoticeInput {
+  orderId: string;
+  to: string;
+  name: string;
+  productName: string;
+  amount: number;
+  reason: string;
+}
+
+export function buildRefundContent(input: RefundNoticeInput) {
+  const subject = `Refund Berhasil — ${input.orderId}`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#111827"><h2>Refund Berhasil</h2><p>Halo <strong>${escapeHtml(input.name)}</strong>, refund untuk pesanan ${escapeHtml(input.orderId)} telah selesai.</p><p>Produk: ${escapeHtml(input.productName)}<br>Jumlah: ${formatRupiah(input.amount)}<br>Alasan: ${escapeHtml(input.reason)}</p><p>Waktu dana masuk ke rekening atau aplikasi pembayaran mengikuti proses bank atau penyedia pembayaran Anda.</p><p>Jika ada pertanyaan, hubungi info@syde.co.</p></div>`;
+  const text = [
+    'Refund Berhasil',
+    `Halo ${input.name}, refund untuk pesanan ${input.orderId} telah selesai.`,
+    `Produk: ${input.productName}`,
+    `Jumlah: ${formatRupiah(input.amount)}`,
+    `Alasan: ${input.reason}`,
+    'Waktu dana masuk mengikuti proses bank atau penyedia pembayaran Anda.',
+  ].join('\n');
+  return { subject, html, text };
+}
+
+async function deliverRefundNotice(log: DeliverableLog, input: RefundNoticeInput): Promise<EmailStatus> {
+  const content = buildRefundContent(input);
+  const attempts = log.attempts + 1;
+  try {
+    await transporter.sendMail({
+      from: `"Sydeco Billing" <${env.SMTP_USER}>`,
+      to: input.to,
+      subject: content.subject,
+      html: content.html,
+      text: content.text,
+    });
+    await prisma.emailLog.update({
+      where: { id: log.id },
+      data: { status: 'SENT', attempts, error: null, nextRetryAt: null, sentAt: new Date() },
+    });
+    return 'SENT';
+  } catch (error) {
+    const message = toMessage(error);
+    const terminal = attempts >= MAX_EMAIL_ATTEMPTS;
+    console.error('[mailer] refund notice delivery attempt failed', { orderId: input.orderId, attempts, error: message });
+    await prisma.emailLog.update({
+      where: { id: log.id },
+      data: {
+        status: terminal ? 'FAILED' : 'PENDING',
+        attempts,
+        error: message,
+        nextRetryAt: terminal ? null : new Date(Date.now() + backoffMs(attempts)),
+      },
+    });
+    if (terminal) await notifyPermanentFailure(log.id, input.orderId, input.to, message);
+    return terminal ? 'FAILED' : 'PENDING';
+  }
+}
+
+export async function sendRefundNotice(input: RefundNoticeInput): Promise<EmailStatus> {
+  const order = await prisma.order.findUnique({
+    where: { orderId: input.orderId },
+    select: { id: true },
+  });
+  if (!order) throw new Error(`Order ${input.orderId} tidak ditemukan; email refund tidak dikirim`);
+
+  const content = buildRefundContent(input);
+  let log;
+  try {
+    log = await prisma.emailLog.create({
+      data: {
+        orderId: order.id,
+        kind: 'REFUND_NOTICE',
+        dedupeKey: `refund:${order.id}`,
+        to: input.to,
+        subject: content.subject,
+        status: 'PENDING',
+      },
+    });
+  } catch (error) {
+    const existing = await prisma.emailLog.findUnique({ where: { dedupeKey: `refund:${order.id}` } });
+    if (existing) return existing.status as EmailStatus;
+    throw error;
+  }
+  return deliverRefundNotice(
+    { id: log.id, attempts: log.attempts, to: log.to, orderId: input.orderId },
+    input
+  );
+}
+
 /**
  * Retries a single log row. Used by the cron endpoint and the admin resend
  * endpoint. Rebuilds the email from the order so no data is duplicated.
@@ -316,6 +404,20 @@ export async function retryEmailLog(logId: string): Promise<EmailStatus> {
 
   if (log.status === 'SENT') {
     return 'SENT';
+  }
+
+  if (log.kind === 'REFUND_NOTICE') {
+    return deliverRefundNotice(
+      { id: log.id, attempts: log.attempts, to: log.to, orderId: log.order.orderId },
+      {
+        to: log.to,
+        name: log.order.user.name ?? 'Customer',
+        orderId: log.order.orderId,
+        productName: log.order.planNameSnapshot ?? log.order.product.name,
+        amount: log.order.refundAmount ?? log.order.amount,
+        reason: log.order.refundReason ?? 'OTHERS',
+      }
+    );
   }
 
   const input: PaymentReceiptInput = {

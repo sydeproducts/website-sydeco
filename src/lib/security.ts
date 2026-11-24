@@ -91,6 +91,7 @@ class SecurityAlertTracker {
       'CSRF_TOKEN_INVALID': this.config.alertThresholds.csrfFailures,
       'XSS_ATTEMPT_DETECTED': this.config.alertThresholds.xssAttempts,
       'VALIDATION_FAILED': this.config.alertThresholds.validationFailures,
+      'PAYMENT_AMOUNT_MISMATCH': 1,
     };
     return thresholdMap[eventType];
   }
@@ -159,6 +160,7 @@ class SecurityAlertTracker {
       'CSRF_INVALID': 'high',
       'CSRF_TOKEN_INVALID': 'high',
       'XSS_ATTEMPT_DETECTED': 'critical',
+      'PAYMENT_AMOUNT_MISMATCH': 'critical',
     };
     return severityMap[eventType] || 'medium';
   }
@@ -1015,6 +1017,7 @@ export async function checkRateLimitDistributed(
       };
     } catch (error) {
       // Fallback to in-memory on Redis error
+      console.error('[security] distributed rate limit unavailable; using per-instance fallback', error);
       securityLogger.log({
         level: 'error',
         event: 'REDIS_ERROR',

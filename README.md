@@ -57,6 +57,17 @@ npm run db:migrate:status   # verify the database is up to date
 `db:migrate:deploy` is the only command that should run against production. It never
 generates new migrations and never resets data.
 
+Set `DIRECT_URL` to a direct or session PostgreSQL connection for migrations and
+cross-instance SSE notifications. Production migration scripts prefer this URL
+over `DATABASE_URL`; transaction poolers do not preserve the session required by
+Prisma migration locks or `LISTEN/NOTIFY`. If it is not configured, migration
+scripts use `DATABASE_URL`, and SSE falls back to periodic order reads with a
+warning in server logs.
+
+Distributed API rate limiting uses the optional `UPSTASH_REDIS_REST_URL` and
+`UPSTASH_REDIS_REST_TOKEN` values. If Redis is absent or unavailable, requests
+use the existing per-instance limiter and server logs report the degraded mode.
+
 ### Checking for drift
 
 If you edit `prisma/schema.prisma` without creating a migration, CI should fail:
@@ -82,6 +93,22 @@ npm run db:reset   # drops, re-creates, applies all migrations, then runs the se
 
 Never run this against a database that holds real data.
 
+## Tests and CI
+
+Run the isolated unit and route tests locally:
+
+```bash
+npm test
+npm run test:watch
+npm run test:coverage
+```
+
+The GitHub Actions workflow runs migrations against a disposable PostgreSQL
+service, checks migration drift, then runs TypeScript, ESLint, Vitest with 60%
+line/function and 50% branch thresholds on selected critical auth, payment,
+email, and order-event modules, and the production build for pushes and pull
+requests targeting `main`, `ui`, or `masAdmin`.
+
 ## Cron jobs
 
 Scheduled endpoints live under `/api/cron/*` and are protected by
@@ -91,11 +118,14 @@ Scheduled endpoints live under `/api/cron/*` and are protected by
 | Endpoint | Schedule | Purpose |
 | --- | --- | --- |
 | `/api/cron/retry-emails` | every 5 minutes | Retries receipt emails that failed to send |
+| `/api/cron/expire-orders` | every 5 minutes | Marks unpaid QRIS orders expired after their payment QR expires |
+| `/api/cron/prune-webhooks` | daily at 03:30 UTC | Removes processed webhook payloads older than 90 days for finalized orders |
+| `/api/cron/reconcile-orders` | every 5 minutes | Verifies stale pending/expired payments against Xendit and reuses webhook settlement logic |
 
-Run one manually:
+Run an endpoint manually:
 
 ```bash
-curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/retry-emails
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/expire-orders
 ```
 
 ### Receipt email retry

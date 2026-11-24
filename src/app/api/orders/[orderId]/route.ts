@@ -29,7 +29,11 @@ export async function GET(
       amount: true,
       status: true,
       paidAt: true,
-      expiresAt: true,
+      payments: {
+        orderBy: { createdAt: 'desc' },
+        take: 1,
+        select: { expiresAt: true, status: true },
+      },
       product: { select: { name: true, slug: true } },
     },
   });
@@ -47,7 +51,8 @@ export async function GET(
       amount: order.amount,
       status: order.status,
       paidAt: order.paidAt,
-      expiresAt: order.expiresAt,
+      expiresAt: order.payments[0]?.expiresAt ?? null,
+      paymentStatus: order.payments[0]?.status ?? null,
       product: order.product,
     },
     { headers: securityHeaders }
