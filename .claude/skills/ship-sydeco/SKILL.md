@@ -18,8 +18,8 @@ a change is shippable.
 
 | step | command | stops when |
 |---|---|---|
-| 1. lint | `npm run lint` | any ESLint **error** (warnings pass) |
-| 2. build | `npm run build` | the production build fails |
+| 1. lint | `npm run lint` | any ESLint **error** or warning (`--max-warnings 0`) |
+| 2. build | `npm run build` | the production build fails (retried once for font fetches) |
 | 3. verify | `bash .claude/skills/verify-sydeco/verify.sh` | any of the 25 assertions fails |
 | 4. remote | `git ls-remote origin` | the remote is unreachable |
 | 5. account | `gh repo view --json viewerPermission` | the active account cannot push |
@@ -30,6 +30,25 @@ a change is shippable.
 | 10. PR | `gh pr create --base main` with the template body | PR already exists (reports it) |
 
 Steps 1–5 run before anything is staged, so a failed gate leaves the tree exactly as it was.
+
+## Review before shipping
+
+The review is the agent's own pass, not a CI job: run the
+[thermo-nuclear code quality review](../thermo-nuclear-code-quality-review/SKILL.md) skill over
+the branch diff, then record it.
+
+```bash
+git diff main...HEAD                          # what the review reads
+# ...apply the findings or justify skipping one...
+# write the outcome to .verify/review.md, e.g.
+#   - collapsed the three duplicated locale branches into one map
+#   - kept the 1.1k-line security.ts split out of scope; no new lines added to it
+bash .claude/skills/ship-sydeco/ship.sh "type(scope): subject"
+```
+
+`ship.sh` embeds `.verify/review.md` under `## Review` in the PR body. With no such file, the
+body says the review did not run and the script warns — that is the honest state, not a
+failure to hide.
 
 `.githooks/pre-commit` and `.githooks/pre-push` enforce the same rule outside this script —
 they block commits and pushes on `main`, and `pre-push` re-runs the gate for any push that
