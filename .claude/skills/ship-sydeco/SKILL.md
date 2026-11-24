@@ -33,8 +33,8 @@ Steps 1–5 run before anything is staged, so a failed gate leaves the tree exac
 
 `.githooks/pre-commit` and `.githooks/pre-push` enforce the same rule outside this script —
 they block commits and pushes on `main`, and `pre-push` re-runs the gate for any push that
-did not come from `ship.sh`. They are active through `git config core.hooksPath .githooks`;
-a fresh clone needs that one command (`AGENTS.md` says so).
+did not come from `ship.sh`. `npm install` sets `core.hooksPath` through the `prepare` script,
+so a fresh clone gets them without extra steps.
 
 ## Commit convention
 

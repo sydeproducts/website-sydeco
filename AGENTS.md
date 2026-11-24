@@ -69,9 +69,10 @@ Work never lands on `main`. Every change goes gate → branch → commit → pus
   branches, commits, pushes and opens the PR.
 - `.githooks/pre-commit` and `.githooks/pre-push` are the hard block: they refuse commits on
   `main` and pushes to `main`, and `pre-push` re-runs the verify gate on any push that did not
-  come from `ship.sh`. `git config core.hooksPath .githooks` must be set in a fresh clone
-  (it is set in this one). If a refusal fires, do not work around it — no `--no-verify`, no
-  editing hooks or `core.hooksPath`, no pushing to another remote. Report the block and stop.
+  come from `ship.sh`. `npm install` sets `core.hooksPath` through the `prepare` script, so a
+  fresh clone gets them automatically. If a refusal fires, do not work around it — no
+  `--no-verify`, no editing hooks or `core.hooksPath`, no pushing to another remote. Report the
+  block and stop.
 - Merging is the human's decision. `gh pr merge` is denied in `opencode.json`; leave the PR
   open and say what you verified.
 - The repo is **private**, owned by the GitHub account `vadhh`. Two accounts are logged in on
