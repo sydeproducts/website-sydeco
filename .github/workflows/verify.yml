@@ -21,10 +21,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      # not `npm ci`: the lockfile is missing @swc/helpers@0.5.24 and ci refuses to run.
-      # switch this back once the lockfile is regenerated.
       - name: install
-        run: npm install --no-audit --no-fund
+        run: npm ci
 
       - name: lint
         run: npm run lint

@@ -20,12 +20,12 @@ Exit 0 means every assertion passed. Read `.verify/last-run.txt` for the PASS/FA
 ## Launch
 
 ```bash
-npm install --no-audit --no-fund --package-lock=false   # only if node_modules is missing
+npm ci                    # only if node_modules is missing; fails loudly on lockfile drift
 PORT=3123 npm run dev > .verify/dev.log 2>&1 &
 ```
 
-`npm ci` fails on this repo — the lockfile is missing `@swc/helpers@0.5.24`. Install
-without the lockfile rather than rewriting it; the drift is a separate fix.
+A `Missing: <pkg> from lock file` error means `package.json` drifted from the lockfile — run
+`npm install` and commit the result. Do not install around it.
 
 Ready means the log says `✓ Ready in` **and** `curl -s localhost:3123/en` returns 200.
 Port 3123 is fixed so a run never collides with the dev server a human already has on 3000.
