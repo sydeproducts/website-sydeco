@@ -82,6 +82,46 @@ npm run db:reset   # drops, re-creates, applies all migrations, then runs the se
 
 Never run this against a database that holds real data.
 
+## Cron jobs
+
+Scheduled endpoints live under `/api/cron/*` and are protected by
+`Authorization: Bearer $CRON_SECRET`. Vercel Cron sends that header automatically when
+`CRON_SECRET` is set in the project environment; `vercel.json` holds the schedule.
+
+| Endpoint | Schedule | Purpose |
+| --- | --- | --- |
+| `/api/cron/retry-emails` | every 5 minutes | Retries receipt emails that failed to send |
+
+Run one manually:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/retry-emails
+```
+
+### Receipt email retry
+
+`EmailLog` doubles as a work queue:
+
+| Column | Meaning |
+| --- | --- |
+| `status` | `PENDING` (queued/retrying), `SENT`, `FAILED` (gave up) |
+| `attempts` | Delivery attempts already made |
+| `nextRetryAt` | When the cron should try again; `NULL` means terminal |
+| `sentAt` | Set only when the email was actually delivered |
+
+Backoff is exponential — 2, 4, 8, 16, 32 minutes — and the row becomes `FAILED` after
+5 attempts. A permanent failure posts an alert to `SECURITY_ALERT_WEBHOOK` (when set).
+
+Admins listed in `ADMIN_EMAILS` can resend manually:
+
+```bash
+# reset the counter and send immediately
+curl -X POST -b "<session cookie>" http://localhost:3000/api/admin/emails/<emailLogId>/resend
+
+# only reset; the cron will pick it up on the next tick
+curl -X POST -b "<session cookie>" "http://localhost:3000/api/admin/emails/<emailLogId>/resend?resetOnly=true"
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

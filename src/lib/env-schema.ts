@@ -67,6 +67,24 @@ export const serverSchema = z.object({
   SMTP_USER: z.email('SMTP_USER harus berupa alamat email'),
   SMTP_PASS: z.string().min(1, 'SMTP_PASS wajib diisi'),
 
+  // ---- Cron jobs ----
+  // Shared secret for /api/cron/*. Vercel Cron sends it automatically as
+  // `Authorization: Bearer $CRON_SECRET` when the variable is set.
+  CRON_SECRET: z.string().min(32, 'CRON_SECRET minimal 32 karakter'),
+
+  // ---- Admin access ----
+  // Comma-separated list of email addresses allowed to call /api/admin/*.
+  // Empty means no one has admin access (endpoints stay locked).
+  ADMIN_EMAILS: z
+    .string()
+    .optional()
+    .transform((value) =>
+      (value ?? '')
+        .split(',')
+        .map((entry) => entry.trim().toLowerCase())
+        .filter(Boolean)
+    ),
+
   // ---- Optional security alerting ----
   SECURITY_ALERTS_ENABLED: z.enum(['true', 'false']).optional(),
   SECURITY_ALERT_WEBHOOK: optionalUrl(),

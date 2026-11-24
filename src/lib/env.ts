@@ -60,6 +60,11 @@ function buildPhaseEnv(): ServerEnv {
     SMTP_PORT: Number(process.env.SMTP_PORT ?? 465),
     SMTP_USER: process.env.SMTP_USER ?? '',
     SMTP_PASS: process.env.SMTP_PASS ?? '',
+    CRON_SECRET: process.env.CRON_SECRET ?? '',
+    ADMIN_EMAILS: (process.env.ADMIN_EMAILS ?? '')
+      .split(',')
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean),
     SECURITY_ALERTS_ENABLED: process.env.SECURITY_ALERTS_ENABLED as
       | 'true'
       | 'false'

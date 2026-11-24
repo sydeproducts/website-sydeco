@@ -119,17 +119,22 @@ model Order {
 }
 
 model EmailLog {
-  id      String   @id @default(cuid())
-  orderId String
-  to      String
-  subject String
-  status  String // SENT | FAILED
-  error   String?  @db.Text
-  sentAt  DateTime @default(now())
+  id          String    @id @default(cuid())
+  orderId     String
+  to          String
+  subject     String
+  status      String // PENDING | SENT | FAILED | SKIPPED
+  error       String?   @db.Text
+  attempts    Int       @default(0) // number of delivery attempts already made
+  nextRetryAt DateTime? // null when SENT, FAILED, or SKIPPED
+  sentAt      DateTime? // set only when the email was actually delivered
+  createdAt   DateTime  @default(now())
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([orderId])
+  // Drives the retry cron: "PENDING rows whose nextRetryAt has passed".
+  @@index([status, nextRetryAt])
 }
 
 // ============================================

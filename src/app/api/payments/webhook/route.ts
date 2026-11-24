@@ -153,9 +153,12 @@ export async function POST(request: NextRequest) {
   // 9) Push the update to any open checkout page instantly (SSE)
   publishOrderUpdate(order.orderId, 'PAID');
 
-  // 10) Send the receipt to the email used to log in
+  // 10) Send the receipt to the email used to log in.
+  // Delivery failures are recorded in EmailLog as PENDING with a nextRetryAt,
+  // and /api/cron/retry-emails retries them. The webhook must still return 2xx
+  // so Xendit does not retry the whole payment event.
   try {
-    await sendPaymentReceipt({
+    const emailStatus = await sendPaymentReceipt({
       to: order.user.email,
       name: order.user.name ?? 'Customer',
       orderId: order.orderId,
@@ -163,6 +166,13 @@ export async function POST(request: NextRequest) {
       amount: order.amount,
       paidAt,
     });
+
+    if (emailStatus !== 'SENT') {
+      console.warn('[webhook] receipt queued for retry', {
+        orderId: order.orderId,
+        emailStatus,
+      });
+    }
   } catch (error) {
     // Payment is already recorded. Email failure must not fail the webhook,
     // otherwise Xendit retries and we would re-send.

@@ -2,6 +2,25 @@ import nodemailer from 'nodemailer';
 import { prisma } from '@/lib/prisma';
 import { env } from '@/lib/env';
 
+/**
+ * Receipt email delivery with retry support (issue #07).
+ *
+ * Design:
+ * - `EmailLog` is a small work queue. A row is created with status PENDING
+ *   *before* the first delivery attempt, so a crash mid-send still leaves a
+ *   retryable record behind.
+ * - `attempts` counts delivery attempts already made.
+ * - `nextRetryAt` is set on failure with exponential backoff; NULL means the
+ *   row is terminal (SENT, FAILED, or SKIPPED).
+ * - `/api/cron/retry-emails` picks up PENDING rows whose `nextRetryAt` passed.
+ *
+ * The webhook must never fail because of email problems, so nothing in this
+ * module throws on a delivery error — callers get the resulting status back.
+ */
+
+/** After this many failed attempts the row becomes FAILED and stops retrying. */
+export const MAX_EMAIL_ATTEMPTS = 5;
+
 const transporter = nodemailer.createTransport({
   host: env.SMTP_HOST,
   port: env.SMTP_PORT,
@@ -11,6 +30,8 @@ const transporter = nodemailer.createTransport({
     pass: env.SMTP_PASS,
   },
 });
+
+export type EmailStatus = 'PENDING' | 'SENT' | 'FAILED' | 'SKIPPED';
 
 export function formatRupiah(amount: number): string {
   return new Intl.NumberFormat('id-ID', {
@@ -29,6 +50,20 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function toMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * Exponential backoff in milliseconds: 2, 4, 8, 16, 32 minutes (capped at 60).
+ * `attempts` is the number of attempts already made, so the first retry after
+ * a single failure waits 2 minutes.
+ */
+export function backoffMs(attempts: number): number {
+  const minutes = Math.min(2 ** Math.max(attempts, 1), 60);
+  return minutes * 60_000;
+}
+
 export interface PaymentReceiptInput {
   to: string;
   name: string;
@@ -38,11 +73,17 @@ export interface PaymentReceiptInput {
   paidAt: Date;
 }
 
+interface ReceiptContent {
+  subject: string;
+  html: string;
+  text: string;
+}
+
 /**
- * Sends the payment receipt to the email address the user logged in with.
- * Every attempt is recorded in EmailLog so failures can be retried.
+ * Pure rendering step — no I/O. Kept separate so a retry can rebuild the exact
+ * same email from the order without creating a second log row.
  */
-export async function sendPaymentReceipt(input: PaymentReceiptInput): Promise<void> {
+export function buildReceiptContent(input: PaymentReceiptInput): ReceiptContent {
   const subject = `Pembayaran Berhasil — ${input.productName} (${input.orderId})`;
 
   const html = `
@@ -100,36 +141,210 @@ export async function sendPaymentReceipt(input: PaymentReceiptInput): Promise<vo
     `Email ini dikirim otomatis oleh sistem PT. Sydeco.`,
   ].join('\n');
 
+  return { subject, html, text };
+}
+
+/**
+ * Sends an alert when an email gives up permanently, so a human can resend it
+ * manually. Reuses the existing `SECURITY_ALERT_WEBHOOK` channel.
+ * Never throws — alerting must not break the caller.
+ */
+async function notifyPermanentFailure(logId: string, orderId: string, to: string, error: string) {
+  const webhook = env.SECURITY_ALERT_WEBHOOK;
+  if (!webhook) {
+    console.error('[mailer] permanent email failure (no alert webhook configured)', {
+      logId,
+      orderId,
+      to,
+      error,
+    });
+    return;
+  }
+
+  try {
+    await fetch(webhook, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Security-Alert': 'true',
+      },
+      body: JSON.stringify({
+        type: 'EMAIL_DELIVERY_FAILED',
+        severity: 'high',
+        application: 'syde.co',
+        timestamp: new Date().toISOString(),
+        emailLogId: logId,
+        orderId,
+        to,
+        attempts: MAX_EMAIL_ATTEMPTS,
+        error,
+        hint: `Resend manually: POST /api/admin/emails/${logId}/resend`,
+      }),
+    });
+  } catch (alertError) {
+    console.error('[mailer] failed to send permanent-failure alert:', toMessage(alertError));
+  }
+}
+
+interface DeliverableLog {
+  id: string;
+  attempts: number;
+  to: string;
+  orderId: string;
+}
+
+/**
+ * Performs one delivery attempt for an existing log row and records the
+ * outcome. Returns the resulting status; never throws.
+ */
+async function deliver(log: DeliverableLog, input: PaymentReceiptInput): Promise<EmailStatus> {
+  const content = buildReceiptContent(input);
+  const attempts = log.attempts + 1;
+
+  try {
+    await transporter.sendMail({
+      from: `"Sydeco Billing" <${env.SMTP_USER}>`,
+      to: input.to,
+      subject: content.subject,
+      html: content.html,
+      text: content.text,
+    });
+
+    await prisma.emailLog.update({
+      where: { id: log.id },
+      data: {
+        status: 'SENT',
+        attempts,
+        error: null,
+        nextRetryAt: null,
+        sentAt: new Date(),
+      },
+    });
+
+    return 'SENT';
+  } catch (error) {
+    const message = toMessage(error);
+    const terminal = attempts >= MAX_EMAIL_ATTEMPTS;
+
+    console.error('[mailer] delivery attempt failed', {
+      logId: log.id,
+      attempts,
+      terminal,
+      error: message,
+    });
+
+    await prisma.emailLog.update({
+      where: { id: log.id },
+      data: {
+        status: terminal ? 'FAILED' : 'PENDING',
+        attempts,
+        error: message,
+        nextRetryAt: terminal ? null : new Date(Date.now() + backoffMs(attempts)),
+      },
+    });
+
+    if (terminal) {
+      await notifyPermanentFailure(log.id, log.orderId, log.to, message);
+    }
+
+    return terminal ? 'FAILED' : 'PENDING';
+  }
+}
+
+/**
+ * Sends the payment receipt to the email address the user logged in with.
+ *
+ * Creates a PENDING log row first, then attempts delivery. If a receipt for
+ * this order was already delivered, nothing is sent again.
+ */
+export async function sendPaymentReceipt(input: PaymentReceiptInput): Promise<EmailStatus> {
   const order = await prisma.order.findUnique({
     where: { orderId: input.orderId },
     select: { id: true },
   });
 
-  try {
-    await transporter.sendMail({
-      from: `"Sydeco Billing" <${process.env.SMTP_USER}>`,
-      to: input.to,
-      subject,
-      html,
-      text,
-    });
-
-    if (order) {
-      await prisma.emailLog.create({
-        data: { orderId: order.id, to: input.to, subject, status: 'SENT' },
-      });
-    }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error('[mailer] sendPaymentReceipt failed:', message);
-
-    if (order) {
-      await prisma.emailLog.create({
-        data: { orderId: order.id, to: input.to, subject, status: 'FAILED', error: message },
-      });
-    }
-
-    // Re-throw so the caller can decide whether to retry.
-    throw error;
+  if (!order) {
+    // Without an order row we cannot track or retry the email.
+    throw new Error(`Order ${input.orderId} tidak ditemukan; email struk tidak dikirim`);
   }
+
+  // Never send the same receipt twice for one order.
+  const alreadySent = await prisma.emailLog.findFirst({
+    where: { orderId: order.id, status: 'SENT' },
+    select: { id: true },
+  });
+
+  if (alreadySent) {
+    console.warn('[mailer] receipt already sent, skipping', {
+      orderId: input.orderId,
+      emailLogId: alreadySent.id,
+    });
+    return 'SENT';
+  }
+
+  const log = await prisma.emailLog.create({
+    data: {
+      orderId: order.id,
+      to: input.to,
+      subject: buildReceiptContent(input).subject,
+      status: 'PENDING',
+      attempts: 0,
+    },
+  });
+
+  return deliver(
+    { id: log.id, attempts: log.attempts, to: log.to, orderId: input.orderId },
+    input
+  );
+}
+
+/**
+ * Retries a single log row. Used by the cron endpoint and the admin resend
+ * endpoint. Rebuilds the email from the order so no data is duplicated.
+ */
+export async function retryEmailLog(logId: string): Promise<EmailStatus> {
+  const log = await prisma.emailLog.findUnique({
+    where: { id: logId },
+    include: {
+      order: { include: { user: true, product: true } },
+    },
+  });
+
+  if (!log) {
+    throw new Error(`EmailLog ${logId} tidak ditemukan`);
+  }
+
+  if (log.status === 'SENT') {
+    return 'SENT';
+  }
+
+  const input: PaymentReceiptInput = {
+    to: log.to,
+    name: log.order.user.name ?? 'Customer',
+    orderId: log.order.orderId,
+    productName: log.order.product.name,
+    amount: log.order.amount,
+    paidAt: log.order.paidAt ?? log.order.updatedAt,
+  };
+
+  return deliver(
+    { id: log.id, attempts: log.attempts, to: log.to, orderId: log.order.orderId },
+    input
+  );
+}
+
+/**
+ * Resets a log row so the next cron run (or an immediate retry) picks it up.
+ * Used by the admin resend endpoint.
+ */
+export async function resetEmailLogForRetry(logId: string): Promise<void> {
+  await prisma.emailLog.update({
+    where: { id: logId },
+    data: {
+      status: 'PENDING',
+      attempts: 0,
+      error: null,
+      nextRetryAt: new Date(),
+    },
+  });
 }
