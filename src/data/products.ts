@@ -531,7 +531,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Sector-tuned MiniFW-AI edition for stores, hotels, and campuses with prebuilt policies and AI threat detection.",
     longDescription: "MiniFW-AI Establishments ships with presets for retail, hospitality, and campus environments, combining Archangel-grade firewalling with AI-driven traffic behavior analysis to keep guests and staff safe without complex setup.",
-    price: "Contact Sales",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 4.8,
     reviews: 280,
     features: [
@@ -573,7 +574,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Financial-sector MiniFW-AI with compliance-focused policies and AI anomaly detection for transactions and branches.",
     longDescription: "MiniFW-AI Financial delivers banking-grade protection with templates for branch networks, ATMs, and back-office systems, pairing strict compliance controls with AI-based anomaly detection for faster incident response.",
-    price: "Contact Sales",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 4.9,
     reviews: 310,
     features: [
@@ -615,7 +617,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Government-focused MiniFW-AI with zero-trust policies, segmentation, and AI-driven threat visibility.",
     longDescription: "MiniFW-AI Government provides secure segmentation for government offices and services, enforcing strict access controls while AI monitors traffic patterns to detect insider and external threats in real time.",
-    price: "Contact Sales",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 4.9,
     reviews: 295,
     features: [
@@ -657,7 +660,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Healthcare-grade MiniFW-AI to secure patient data, medical devices, and hospital operations with AI oversight.",
     longDescription: "MiniFW-AI Hospital protects clinical networks and connected devices, combining HIPAA-ready controls with AI-driven anomaly detection to keep patient data and hospital workflows safe.",
-    price: "Contact Sales",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 4.8,
     reviews: 260,
     features: [
@@ -699,7 +703,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "MiniFW-AI for legal teams and firms with document-centric protections and AI monitoring for compliance.",
     longDescription: "MiniFW-AI Legal helps firms protect confidential matters and e-discovery workflows with policy templates for legal operations and AI that spots suspicious data movements early.",
-    price: "Contact Sales",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 4.7,
     reviews: 240,
     features: [
@@ -741,7 +746,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Education-ready MiniFW-AI for schools and universities with classroom-safe policies and AI behavior analysis.",
     longDescription: "MiniFW-AI School secures learning networks with profiles for labs, classrooms, and guest Wi-Fi, while AI monitors traffic behavior to block threats without slowing teachers or students.",
-    price: "Contact Sales",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 4.8,
     reviews: 275,
     features: [
@@ -874,7 +880,8 @@ export const featuredProducts: Product[] = [
     category: "Sovereign SOC-AI-SOAR",
     description: "Policy-guided security response with independent human review and traceable evidence.",
     longDescription: "RISKIPSO adalah inisiatif SOC-AI-SOAR berdaulat dari PT SYDECO untuk meninjau peristiwa keamanan, mengoordinasikan respons terkendali, dan memeriksa rekaman bukti. Menempatkan kendali manusia di pusat otoritas respons dengan dukungan AI penasihat Sydeco LightML dan verifikasi kebijakan eksplisit (saat ini dalam tahap persiapan).",
-    price: "In Preparation",
+    price: "Rp 1.000",
+    priceIdr: 1000,
     rating: 5.0,
     reviews: 0,
     features: [
@@ -906,49 +913,6 @@ export const featuredProducts: Product[] = [
     useIconInsteadOfImage: false,
     gallery: [
       "/products/riskipso-logo.png",
-      "/api/placeholder/600/400"
-    ],
-    downloadUrl: "#",
-    demoUrl: "https://sydeco.taplink.id/"
-  },
-  {
-    id: 16,
-    slug: "riskipso",
-    name: "RISKIPSO",
-    category: "Risk Governance",
-    description: "AI Risk Governance & Compliance Platform - in preparation",
-    longDescription: "RISKIPSO dari Sydeco merupakan platform tata kelola risiko dan kepatuhan mutakhir berbasis kecerdasan buatan. Dirancang untuk membantu organisasi melakukan evaluasi risiko komprehensif, pemantauan kepatuhan regulasi otomatis, serta perlindungan postur digital perusahaan (dalam tahap persiapan).",
-    price: "In Preparation",
-    rating: 5.0,
-    reviews: 0,
-    features: [
-      "Automated Risk Assessment",
-      "Regulatory Compliance Mapping",
-      "Real-time Vulnerability Posture",
-      "AI Threat & Risk Analytics",
-      "Comprehensive Audit Trails",
-      "Sovereignty & Privacy Assurance"
-    ],
-    specifications: {
-      "Platform": "RISKIPSO Core",
-      "Status": "In Preparation",
-      "Deployment": "On-Premise / Local Infrastructure",
-      "Compliance Standards": "ISO 27001, GDPR, UU PDP",
-      "Ecosystem": "Sydeco Security Suite"
-    },
-    benefits: [
-      "Visibilitas risiko digital menyeluruh secara real-time",
-      "Otomatisasi pemetaan kepatuhan standar internasional dan nasional",
-      "Deteksi dini potensi risiko dan kerentanan tata kelola",
-      "Kedaulatan digital dan keamanan data 100% tanpa ketergantungan cloud asing"
-    ],
-    icon: ShieldCheck,
-    badge: "In Preparation",
-    image: "/products/Archangel.png",
-    useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
     downloadUrl: "#",

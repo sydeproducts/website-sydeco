@@ -1,6 +1,7 @@
 "use client";
 
-import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Card } from "@/components/ui/card";
@@ -27,20 +28,27 @@ import { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
+import ProductCtaSection from "@/components/product-cta-section";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../../../../fonts/Inter-latin.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "../../../../fonts/JetBrainsMono-latin.woff2",
+  weight: "400 500",
+  style: "normal",
+  display: "swap",
+  variable: "--font-jetbrains-mono",
 });
 
 export default function RiskipsoProductPage() {
@@ -1006,6 +1014,38 @@ export default function RiskipsoProductPage() {
           </div>
         </div>
       </section>
+
+      {/* 7. CALL TO ACTION: Buy RISKIPSO */}
+      <ProductCtaSection
+        slug="riskipso"
+        productName="RISKIPSO"
+        planCode="monthly"
+        title="Ready to Get Started?"
+        description="Join thousands of organizations who trust RISKIPSO to protect their critical assets."
+        buyLabel="Buy Now"
+        gradient="from-blue-500 to-red-600"
+        helpText={
+          <>
+            {isId
+              ? "Butuh bantuan memilih paket yang tepat?"
+              : isFr
+              ? "Besoin d'aide pour choisir la formule adaptée ?"
+              : "Need help choosing the right plan?"}{" "}
+            <span className="text-white font-semibold">
+              {isId
+                ? "Tim ahli kami siap membantu"
+                : isFr
+                ? "Nos experts sont là pour vous aider"
+                : "Contact our experts"}
+            </span>{" "}
+            {isId
+              ? "dengan konsultasi gratis."
+              : isFr
+              ? "pour une consultation personnalisée."
+              : "for a personalized consultation."}
+          </>
+        }
+      />
 
       <Footer />
     </div>
