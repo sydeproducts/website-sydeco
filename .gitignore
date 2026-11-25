@@ -41,6 +41,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# editor-local MCP server config (machine-specific, may hold tokens)
+.vscode/mcp.json
+
 # Local planning documents
 /plan/
 
