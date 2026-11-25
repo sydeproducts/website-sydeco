@@ -60,6 +60,17 @@ teammates' agent starts from it. Run `trail check` before you commit or open
 a PR: it flags a change that goes against a learning.
 <!-- trail:end -->
 
+## Design system
+
+Any UI work (pages, components, styles, mockups) follows `DESIGN.md` at the repo root: "The
+Sovereign Ledger". Its YAML frontmatter tokens are normative; the prose says where each one is used,
+and its Do's and Don'ts are hard rules. `.impeccable/design.json` carries drop-in HTML/CSS for each
+component. The Figma source is file `website-sydeco` (key `udllRQs3OotAJlx6ylKxOp`), page "Design
+System". Product facts and the claims you must never make are in `PRODUCT.md`. The foundation
+(globals tokens, fonts, `ui/*` primitives) is migrated to this system; the page components still
+run legacy stock-shadcn overrides, so don't copy styling from existing components — the old
+gray/blue rounded look is what this system replaces.
+
 ## Shipping rules (enforced, not advisory)
 
 Work never lands on `main`. Every change goes gate → branch → commit → push → PR.

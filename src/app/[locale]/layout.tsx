@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,15 +11,17 @@ export const metadata: Metadata = {
   description: "PT. Sydeco as a trusted security solutions provider, we offer a wide range of security solutions to protect your digital assets from evolving cyber threats.",
 };
 
-const font = Geist({
+const font = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: ["400", "500", "600"],
+  variable: "--font-instrument-sans",
 });
 
-const fontMono = Geist_Mono({
+const fontMono = DM_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
-}); 
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+});
 
 export default async function RootLayout({
   children,
@@ -40,26 +42,8 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const t = localStorage.getItem('theme');
-                if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (_) {}
-            `,
-          }}
-        />
-      </head>
-      <body
-        className={`${font.variable} ${fontMono.variable} antialiased`}
-      >
+    <html lang={locale} className={`${font.variable} ${fontMono.variable}`}>
+      <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

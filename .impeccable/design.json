@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T10:54:09.648Z",
+  "title": "Design System: Sydeco",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "oklch(97.2% 0.001 197.1)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#232424",
+          "#3F4040",
+          "#5D5E5E",
+          "#7C7D7D",
+          "#9E9E9E",
+          "#C3C4C4",
+          "#EEEFEF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White Sheet",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Ledger Grey",
+        "canonical": "oklch(93.6% 0.001 197.1)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#232424",
+          "#3F4040",
+          "#5D5E5E",
+          "#7C7D7D",
+          "#9E9E9E",
+          "#C3C4C4",
+          "#EEEFEF"
+        ]
+      },
+      "wash": {
+        "role": "primary",
+        "displayName": "Teal Wash",
+        "canonical": "oklch(94.3% 0.018 205.3)",
+        "tonalRamp": [
+          "#030D0F",
+          "#1A2728",
+          "#354344",
+          "#526163",
+          "#718182",
+          "#92A2A4",
+          "#B7C8CA",
+          "#E1F2F4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "oklch(23.3% 0.004 229.0)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222425",
+          "#3E4041",
+          "#5C5E5F",
+          "#7B7E7F",
+          "#9C9FA0",
+          "#C2C4C6",
+          "#ECEFF0"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Logo Charcoal",
+        "canonical": "oklch(40.2% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Sydeco Teal",
+        "canonical": "oklch(57.5% 0.098 209.4)",
+        "tonalRamp": [
+          "#000E11",
+          "#012A2F",
+          "#004952",
+          "#046A77",
+          "#158D9D",
+          "#46AFBF",
+          "#70D6E7",
+          "#CEF7FF"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Deep Teal Text",
+        "canonical": "oklch(48.0% 0.081 207.5)",
+        "tonalRamp": [
+          "#000E11",
+          "#022A2F",
+          "#014951",
+          "#056A75",
+          "#378B96",
+          "#5BADB8",
+          "#82D3DF",
+          "#CBF8FF"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Black Label",
+        "canonical": "oklch(0.0% 0.000 0.0)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "oklch(89.7% 0.005 197.1)",
+        "tonalRamp": [
+          "#090C0C",
+          "#212525",
+          "#3D4141",
+          "#5A5F5F",
+          "#7A7E7E",
+          "#9B9F9F",
+          "#C0C5C5",
+          "#EAF0F0"
+        ]
+      },
+      "control-line": {
+        "role": "neutral",
+        "displayName": "Control Grey",
+        "canonical": "oklch(59.5% 0.007 197.0)",
+        "tonalRamp": [
+          "#080C0C",
+          "#202525",
+          "#3C4141",
+          "#595F5F",
+          "#797F7F",
+          "#9AA0A0",
+          "#BFC6C6",
+          "#E9F0F0"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Validation Red",
+        "canonical": "oklch(50.0% 0.182 29.5)",
+        "tonalRamp": [
+          "#1F0000",
+          "#4B0000",
+          "#7C0300",
+          "#AD1A10",
+          "#D44536",
+          "#FB6957",
+          "#FEAC9E",
+          "#FEE9E5"
+        ]
+      },
+      "inv-bg": {
+        "role": "neutral",
+        "displayName": "Band Charcoal",
+        "canonical": "oklch(23.3% 0.004 229.0)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222425",
+          "#3E4041",
+          "#5C5E5F",
+          "#7B7E7F",
+          "#9C9FA0",
+          "#C2C4C6",
+          "#ECEFF0"
+        ]
+      },
+      "inv-surface": {
+        "role": "neutral",
+        "displayName": "Band Rule",
+        "canonical": "oklch(28.3% 0.003 228.9)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222425",
+          "#3E4041",
+          "#5C5E5F",
+          "#7B7E7F",
+          "#9C9FA0",
+          "#C2C4C6",
+          "#ECEFF0"
+        ]
+      },
+      "inv-ink": {
+        "role": "neutral",
+        "displayName": "Band Paper",
+        "canonical": "oklch(97.2% 0.001 197.1)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#232424",
+          "#3F4040",
+          "#5D5E5E",
+          "#7C7D7D",
+          "#9E9E9E",
+          "#C3C4C4",
+          "#EEEFEF"
+        ]
+      },
+      "inv-muted": {
+        "role": "neutral",
+        "displayName": "Band Grey",
+        "canonical": "oklch(69.1% 0.002 197.1)",
+        "tonalRamp": [
+          "#0A0B0B",
+          "#232424",
+          "#3E4040",
+          "#5C5E5E",
+          "#7C7E7E",
+          "#9D9F9F",
+          "#C2C4C4",
+          "#EDEFEF"
+        ]
+      },
+      "inv-accent": {
+        "role": "primary",
+        "displayName": "Mid Teal",
+        "canonical": "oklch(66.5% 0.102 181.7)",
+        "tonalRamp": [
+          "#000F0C",
+          "#002B26",
+          "#004B42",
+          "#076D61",
+          "#139181",
+          "#46B3A3",
+          "#70DAC9",
+          "#BAFFF2"
+        ]
+      },
+      "accent-hover": {
+        "role": "neutral",
+        "displayName": "Hover Step",
+        "canonical": "oklch(23.3% 0.004 229.0)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222425",
+          "#3E4041",
+          "#5C5E5F",
+          "#7B7E7F",
+          "#9C9FA0",
+          "#C2C4C6",
+          "#ECEFF0"
+        ]
+      },
+      "accent-hover-ink": {
+        "role": "neutral",
+        "displayName": "Hover Step label",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "riskipso-accent": {
+        "role": "product",
+        "displayName": "RISKIPSO accent",
+        "canonical": "oklch(48.0% 0.209 261.1)",
+        "tonalRamp": [
+          "#000827",
+          "#001E59",
+          "#003692",
+          "#0050D0",
+          "#2B74F6",
+          "#659CFF",
+          "#A4C5FE",
+          "#E6EFFE"
+        ]
+      },
+      "riskipso-accent-text": {
+        "role": "product",
+        "displayName": "RISKIPSO accent-text",
+        "canonical": "oklch(48.0% 0.209 261.1)",
+        "tonalRamp": [
+          "#000827",
+          "#001E59",
+          "#003692",
+          "#0050D0",
+          "#2B74F6",
+          "#659CFF",
+          "#A4C5FE",
+          "#E6EFFE"
+        ]
+      },
+      "riskipso-accent-ink": {
+        "role": "product",
+        "displayName": "RISKIPSO accent-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "riskipso-accent-hover": {
+        "role": "product",
+        "displayName": "RISKIPSO accent-hover",
+        "canonical": "oklch(32.6% 0.124 258.5)",
+        "tonalRamp": [
+          "#000923",
+          "#002152",
+          "#0D3C7F",
+          "#2E5CA2",
+          "#4D7DC6",
+          "#6E9FEB",
+          "#A1C6FF",
+          "#E5EFFF"
+        ]
+      },
+      "riskipso-accent-hover-ink": {
+        "role": "product",
+        "displayName": "RISKIPSO accent-hover-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "riskipso-wash": {
+        "role": "product",
+        "displayName": "RISKIPSO wash",
+        "canonical": "oklch(95.6% 0.019 260.2)",
+        "tonalRamp": [
+          "#070B13",
+          "#1F242E",
+          "#3A404A",
+          "#575E69",
+          "#777E89",
+          "#979FAB",
+          "#BDC5D1",
+          "#E7EFFC"
+        ]
+      },
+      "riskipso-inv-accent": {
+        "role": "product",
+        "displayName": "RISKIPSO inv-accent",
+        "canonical": "oklch(78.4% 0.146 222.8)",
+        "tonalRamp": [
+          "#000E14",
+          "#012935",
+          "#02475A",
+          "#056881",
+          "#0A8BAC",
+          "#03AFD9",
+          "#57D5FE",
+          "#D9F4FE"
+        ]
+      },
+      "ritapi-accent": {
+        "role": "product",
+        "displayName": "RitAPI accent",
+        "canonical": "oklch(40.1% 0.046 243.4)",
+        "tonalRamp": [
+          "#000C1A",
+          "#0E2638",
+          "#2A4356",
+          "#476176",
+          "#668197",
+          "#87A2B9",
+          "#ACC8E0",
+          "#E0F1FF"
+        ]
+      },
+      "ritapi-accent-text": {
+        "role": "product",
+        "displayName": "RitAPI accent-text",
+        "canonical": "oklch(40.1% 0.046 243.4)",
+        "tonalRamp": [
+          "#000C1A",
+          "#0E2638",
+          "#2A4356",
+          "#476176",
+          "#668197",
+          "#87A2B9",
+          "#ACC8E0",
+          "#E0F1FF"
+        ]
+      },
+      "ritapi-accent-ink": {
+        "role": "product",
+        "displayName": "RitAPI accent-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "ritapi-accent-hover": {
+        "role": "product",
+        "displayName": "RitAPI accent-hover",
+        "canonical": "oklch(25.1% 0.045 243.8)",
+        "tonalRamp": [
+          "#000C1A",
+          "#0E2638",
+          "#2A4356",
+          "#476176",
+          "#668197",
+          "#87A2B9",
+          "#ACC8E0",
+          "#E1F1FF"
+        ]
+      },
+      "ritapi-accent-hover-ink": {
+        "role": "product",
+        "displayName": "RitAPI accent-hover-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "ritapi-wash": {
+        "role": "product",
+        "displayName": "RitAPI wash",
+        "canonical": "oklch(95.5% 0.019 243.0)",
+        "tonalRamp": [
+          "#050C12",
+          "#1C252C",
+          "#374149",
+          "#555F67",
+          "#747F88",
+          "#95A0A9",
+          "#BAC6CF",
+          "#E4F0FA"
+        ]
+      },
+      "ritapi-inv-accent": {
+        "role": "product",
+        "displayName": "RitAPI inv-accent",
+        "canonical": "oklch(66.6% 0.045 242.0)",
+        "tonalRamp": [
+          "#000C19",
+          "#0D2638",
+          "#294356",
+          "#476175",
+          "#668196",
+          "#86A2B9",
+          "#ABC8E0",
+          "#E0F1FF"
+        ]
+      },
+      "sydecloud-accent": {
+        "role": "product",
+        "displayName": "Sydecloud accent",
+        "canonical": "oklch(60.5% 0.117 239.6)",
+        "tonalRamp": [
+          "#000D18",
+          "#00273D",
+          "#024467",
+          "#016494",
+          "#2A85BB",
+          "#51A8DF",
+          "#85CDFF",
+          "#E0F1FE"
+        ]
+      },
+      "sydecloud-accent-text": {
+        "role": "product",
+        "displayName": "Sydecloud accent-text",
+        "canonical": "oklch(53.3% 0.117 239.9)",
+        "tonalRamp": [
+          "#000D18",
+          "#00273D",
+          "#034467",
+          "#026494",
+          "#2B85BB",
+          "#51A7E0",
+          "#87CDFE",
+          "#E0F1FE"
+        ]
+      },
+      "sydecloud-accent-ink": {
+        "role": "product",
+        "displayName": "Sydecloud accent-ink",
+        "canonical": "oklch(0.0% 0.000 0.0)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "sydecloud-accent-hover": {
+        "role": "product",
+        "displayName": "Sydecloud accent-hover",
+        "canonical": "oklch(23.3% 0.004 229.0)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222425",
+          "#3E4041",
+          "#5C5E5F",
+          "#7B7E7F",
+          "#9C9FA0",
+          "#C2C4C6",
+          "#ECEFF0"
+        ]
+      },
+      "sydecloud-accent-hover-ink": {
+        "role": "product",
+        "displayName": "Sydecloud accent-hover-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "sydecloud-wash": {
+        "role": "product",
+        "displayName": "Sydecloud wash",
+        "canonical": "oklch(95.5% 0.024 238.4)",
+        "tonalRamp": [
+          "#030C14",
+          "#19262F",
+          "#34424B",
+          "#51606A",
+          "#70808A",
+          "#91A1AC",
+          "#B6C7D2",
+          "#E0F1FD"
+        ]
+      },
+      "sydecloud-inv-accent": {
+        "role": "product",
+        "displayName": "Sydecloud inv-accent",
+        "canonical": "oklch(66.6% 0.117 239.4)",
+        "tonalRamp": [
+          "#000D18",
+          "#00273D",
+          "#024467",
+          "#056493",
+          "#2A85BB",
+          "#50A8DF",
+          "#85CDFF",
+          "#E0F1FE"
+        ]
+      },
+      "minifw-accent": {
+        "role": "product",
+        "displayName": "MiniFW-AI accent",
+        "canonical": "oklch(37.9% 0.138 265.5)",
+        "tonalRamp": [
+          "#010035",
+          "#051665",
+          "#1C3787",
+          "#3858AA",
+          "#5579CF",
+          "#759BF4",
+          "#A9C4FE",
+          "#E7EFFE"
+        ]
+      },
+      "minifw-accent-text": {
+        "role": "product",
+        "displayName": "MiniFW-AI accent-text",
+        "canonical": "oklch(37.9% 0.138 265.5)",
+        "tonalRamp": [
+          "#010035",
+          "#051665",
+          "#1C3787",
+          "#3858AA",
+          "#5579CF",
+          "#759BF4",
+          "#A9C4FE",
+          "#E7EFFE"
+        ]
+      },
+      "minifw-accent-ink": {
+        "role": "product",
+        "displayName": "MiniFW-AI accent-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "minifw-accent-hover": {
+        "role": "product",
+        "displayName": "MiniFW-AI accent-hover",
+        "canonical": "oklch(23.3% 0.004 229.0)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#222425",
+          "#3E4041",
+          "#5C5E5F",
+          "#7B7E7F",
+          "#9C9FA0",
+          "#C2C4C6",
+          "#ECEFF0"
+        ]
+      },
+      "minifw-accent-hover-ink": {
+        "role": "product",
+        "displayName": "MiniFW-AI accent-hover-ink",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#404040",
+          "#5D5D5D",
+          "#7D7D7D",
+          "#9E9E9E",
+          "#C4C4C4",
+          "#EEEEEE"
+        ]
+      },
+      "minifw-wash": {
+        "role": "product",
+        "displayName": "MiniFW-AI wash",
+        "canonical": "oklch(95.5% 0.020 267.3)",
+        "tonalRamp": [
+          "#080B14",
+          "#20242E",
+          "#3B404B",
+          "#595E69",
+          "#787D8A",
+          "#999EAB",
+          "#BEC4D1",
+          "#E8EEFC"
+        ]
+      },
+      "minifw-inv-accent": {
+        "role": "product",
+        "displayName": "MiniFW-AI inv-accent",
+        "canonical": "oklch(67.4% 0.138 265.2)",
+        "tonalRamp": [
+          "#010036",
+          "#041665",
+          "#1B3887",
+          "#3758AA",
+          "#5579CF",
+          "#759BF4",
+          "#A9C4FE",
+          "#E7EFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-close": {
+        "displayName": "Display Close",
+        "purpose": "Close-word: the brand name huge above the final CTA. Once per page."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1, ≤3 lines, ≤48 characters."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Datasheet figures on the dark band, Mid Teal."
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "Section heading, top-left of its screen."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "Tile titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ledger row names."
+      },
+      "title-s": {
+        "displayName": "Title S",
+        "purpose": "Card titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lead and close line, muted."
+      },
+      "lead-s": {
+        "displayName": "Lead S",
+        "purpose": "One-sentence section lead under an H2."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form prose, max 68ch."
+      },
+      "body-s": {
+        "displayName": "Body S",
+        "purpose": "Descriptions, role lines, footer links."
+      },
+      "body-xs": {
+        "displayName": "Body XS",
+        "purpose": "Card body."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header destinations."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels, sentence case."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels."
+      },
+      "mono-label": {
+        "displayName": "Mono Label",
+        "purpose": "Uppercase mono labels, prices, captions. text-transform: uppercase."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Numbers, IPs, specs, legal lines in datasheet casing."
+      },
+      "mono-chip": {
+        "displayName": "Mono Chip",
+        "purpose": "Verdict chips, console column heads. text-transform: uppercase."
+      },
+      "mono-caps": {
+        "displayName": "Mono Caps",
+        "purpose": "Footer heads, edition labels, figure sources. text-transform: uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window",
+        "value": "0 14px 32px rgba(18, 23, 26, 0.20)",
+        "purpose": "Depicted console window on the hero stage."
+      },
+      {
+        "name": "card",
+        "value": "0 8px 20px rgba(18, 23, 26, 0.14)",
+        "purpose": "Event card laid over the console."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #088898; outline-offset: 2px",
+        "purpose": "Every button and link; inputs use a 2px teal border instead. inv-accent on the dark band."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur/step",
+        "value": "120ms",
+        "purpose": "Button ink step, row wash, 2px arrow nudge."
+      },
+      {
+        "name": "dur/state",
+        "value": "300ms",
+        "purpose": "State changes longer than a step."
+      },
+      {
+        "name": "dur/arrival",
+        "value": "700ms",
+        "purpose": "Section entrance: 30px rise and fade, siblings 80ms apart (max 400ms)."
+      },
+      {
+        "name": "dur/loop",
+        "value": "2.5s",
+        "purpose": "Hero console cycle; pauses under the pointer."
+      },
+      {
+        "name": "ease/house",
+        "value": "cubic-bezier(.4,0,.2,1)",
+        "purpose": "Default easing."
+      },
+      {
+        "name": "ease/out",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Arrivals: hero entrance, section reveals."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Primary button pressed."
+      },
+      {
+        "name": "counter-roll",
+        "value": "once on enter",
+        "purpose": "Dark-band figures roll like an odometer; final values under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "768px"
+      },
+      {
+        "name": "md",
+        "value": "1024px"
+      },
+      {
+        "name": "lg",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one call to action per screen. Hover steps to ink; press nudges 1px.",
+      "html": "<button class=\"ds-btn-primary\">Request a demo</button>",
+      "css": ".ds-btn-primary{background:#088898;color:#000;font:500 15px/20px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;letter-spacing:-0.2px;height:44px;padding:12px 24px;border:0;border-radius:0;cursor:pointer;transition:background-color 120ms cubic-bezier(.4,0,.2,1),color 120ms cubic-bezier(.4,0,.2,1),transform 120ms cubic-bezier(.4,0,.2,1)}.ds-btn-primary:hover{background:#1C1E1F;color:#fff}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #088898;outline-offset:2px}"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Secondary action and every “View …” link: ink label, teal arrow.",
+      "html": "<a class=\"ds-btn-link\" href=\"#\">Explore the stack <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#1C1E1F;font:500 15px/20px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;letter-spacing:-0.2px;text-decoration:none}.ds-btn-link span{color:#056A75;transition:transform 120ms cubic-bezier(.4,0,.2,1)}.ds-btn-link:hover{text-decoration:underline;text-underline-offset:4px}.ds-btn-link:hover span{transform:translateX(2px)}.ds-btn-link:focus-visible{outline:2px solid #088898;outline-offset:2px}"
+    },
+    {
+      "name": "Verdict Chips",
+      "kind": "chip",
+      "refersTo": "chip-blocked",
+      "description": "Console verdicts. Severity is ink, never red.",
+      "html": "<span class=\"ds-chip ds-chip-pass\">Pass</span> <span class=\"ds-chip ds-chip-tls\">TLS</span> <span class=\"ds-chip ds-chip-blocked\">Blocked</span>",
+      "css": ".ds-chip{display:inline-block;padding:4px 8px;border-radius:2px;font:500 11px/15px 'DM Mono', ui-monospace, monospace;letter-spacing:0.2px;text-transform:uppercase}.ds-chip-pass{background:#E9EAEA;color:#484848}.ds-chip-tls{background:#DFF0F2;color:#056A75}.ds-chip-blocked{background:#1C1E1F;color:#fff}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Label above, 44px square field, 16px text. Focus and error borders go to 2px.",
+      "html": "<label class=\"ds-field\"><span>Work email</span><input type=\"email\" placeholder=\"name@agency.example\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;max-width:360px;font:500 14px/20px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:#1C1E1F}.ds-field input{height:44px;padding:0 12px;background:#fff;border:1px solid #7A8080;border-radius:0;font:400 16px/26px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:#1C1E1F}.ds-field input::placeholder{color:#484848}.ds-field input:focus{outline:none;border:2px solid #088898;padding:0 11px}.ds-field input[aria-invalid=true]{border:2px solid #B42318;padding:0 11px}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "80px header: logo, four destinations, locale switch, one primary button. Hairline below.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-logo\">Sydeco</strong><nav><a aria-current=\"page\" href=\"#\">Products</a><a href=\"#\">Sectors</a><a href=\"#\">AI Doctrine</a><a href=\"#\">About</a></nav><span class=\"ds-nav-locale\"><b>EN</b> · FR · ID</span></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 24px;background:#F5F6F6;border-bottom:1px solid #D9DEDE;font:400 15px/22px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif}.ds-nav-logo{font:600 17px/24px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;letter-spacing:-0.3px;color:#1C1E1F}.ds-nav nav{display:flex;gap:40px}.ds-nav nav a{color:#484848;text-decoration:none}.ds-nav nav a[aria-current=page],.ds-nav nav a:hover{color:#1C1E1F}.ds-nav-locale{font:500 12px/16px 'DM Mono', ui-monospace, monospace;letter-spacing:0.3px;color:#484848}.ds-nav-locale b{color:#1C1E1F;font-weight:500}"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "A product as a ledger entry; rows stack with hairlines between.",
+      "html": "<a class=\"ds-ledger\" href=\"#\"><span><b>Archangel</b><i>Next-generation firewall</i></span><span class=\"ds-ledger-spec\"><code>10 Gbps · 1M sessions</code><em>$299/mo</em></span><span class=\"ds-ledger-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-ledger{display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:20px;height:88px;border-bottom:1px solid #D9DEDE;color:#1C1E1F;text-decoration:none;transition:background-color 120ms cubic-bezier(.4,0,.2,1)}.ds-ledger b{display:block;font:600 20px/26px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;letter-spacing:-0.5px}.ds-ledger i{display:block;margin-top:6px;font:400 14px/20px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;font-style:normal;color:#484848}.ds-ledger-spec{display:grid;gap:6px;justify-items:end}.ds-ledger-spec code{font:400 12px/16px 'DM Mono', ui-monospace, monospace;letter-spacing:0.3px;color:#484848}.ds-ledger-spec em{font:500 12px/16px 'DM Mono', ui-monospace, monospace;letter-spacing:0.3px;font-style:normal;text-transform:uppercase}.ds-ledger-arrow{color:#088898;font:500 18px/24px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;transition:transform 120ms cubic-bezier(.4,0,.2,1)}.ds-ledger:hover{background:#DFF0F2}.ds-ledger:hover .ds-ledger-arrow{transform:translateX(2px)}.ds-ledger:focus-visible{outline:2px solid #088898;outline-offset:2px}"
+    },
+    {
+      "name": "Sector Tile",
+      "kind": "card",
+      "refersTo": "tile-sector",
+      "description": "Ruled peer block: hairline on top, no box.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-head\"><b>Government</b><span aria-hidden=\"true\">→</span></span><span class=\"ds-tile-desc\">Zero-trust segmentation for offices and public services.</span><span class=\"ds-tile-label\">Government edition</span></a>",
+      "css": ".ds-tile{display:grid;gap:12px;max-width:588px;padding:24px 0 40px;border-top:1px solid #D9DEDE;color:#1C1E1F;text-decoration:none}.ds-tile-head{display:flex;justify-content:space-between;font:600 24px/30px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;letter-spacing:-0.7px}.ds-tile-head span{color:#088898;font:500 18px/24px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif}.ds-tile-desc{font:400 14px/20px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:#484848}.ds-tile-label{margin-top:20px;font:500 11px/15px 'DM Mono', ui-monospace, monospace;letter-spacing:0.6px;text-transform:uppercase;color:#056A75}.ds-tile:focus-visible{outline:2px solid #088898;outline-offset:2px}"
+    },
+    {
+      "name": "Event Card",
+      "kind": "card",
+      "refersTo": "card-event",
+      "description": "The only floating surface: a product event laid over the console.",
+      "html": "<div class=\"ds-event\"><b>Threat contained</b><code>DPI · C2 beacon · finance-pc-04</code><p>Deep inspection stopped an outbound call to a known command-and-control host.</p><a href=\"#\">View event →</a></div>",
+      "css": ".ds-event{display:grid;gap:8px;width:300px;padding:20px;background:#fff;box-shadow:0 8px 20px rgba(18,23,26,0.14);font-family:'Instrument Sans', ui-sans-serif, system-ui, sans-serif}.ds-event b{font:500 15px/20px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:#1C1E1F}.ds-event code{font:500 12px/16px 'DM Mono', ui-monospace, monospace;letter-spacing:0.3px;text-transform:uppercase;color:#484848}.ds-event p{margin:0;font:400 13px/19px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:#484848}.ds-event a{font:400 13px/19px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;color:#056A75}"
+    },
+    {
+      "name": "Stat Figure",
+      "kind": "custom",
+      "refersTo": "stat-figure",
+      "description": "Datasheet figure on the dark band; the source line is mandatory.",
+      "html": "<div class=\"ds-stat\"><b>99.9%</b><span>Web attacks blocked</span><small>RitAPI</small></div>",
+      "css": ".ds-stat{display:grid;width:282px;padding:0 0 0 32px;background:#1C1E1F;border-left:1px solid #282A2B}.ds-stat b{font:500 56px/58px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;letter-spacing:-1.6px;color:#38A898}.ds-stat span{margin-top:20px;font:500 12px/16px 'DM Mono', ui-monospace, monospace;letter-spacing:0.3px;text-transform:uppercase;color:#F5F6F6}.ds-stat small{margin-top:6px;font:500 11px/15px 'DM Mono', ui-monospace, monospace;letter-spacing:0.6px;text-transform:uppercase;color:#9A9C9C}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sovereign Ledger",
+    "overview": "Sydeco sells defense and AI to institutions that keep their own records: ministries, banks, hospitals, schools, law firms. The site should read like one of those records, kept in-house and accountable line by line. Products are entries in a ledger, figures carry the name of the datasheet they come from, and threats get verdicts. The page is a ruled sheet of cool paper written in one charcoal ink. One teal marks what you can act on or what was measured.\n\nDensity is calm. Desktop shows one section per screen with wide margins, and hairlines do the separating that boxes and shadows do on other sites. Character comes from precision rather than decoration: tight display tracking, mono for every fact, square controls. The only depth on a page is depicted product software (the console and its event card) resting on the lit teal stage in the hero.\n\nRejected: stat-card SaaS templates, icon-card feature grids, gradient text, glass, violet, and the current site's gray-and-blue shadcn look.",
+    "keyCharacteristics": [
+      "One light ground (`bg`), one ink, one teal; a single dark band per page. A product's own page swaps in that product's accent.",
+      "Instrument Sans for words, DM Mono for every number, spec, price, address and verdict.",
+      "Lists are hairline-ruled rows, peers are ruled tiles; nothing is boxed for the sake of it.",
+      "Square controls; radius only where the page depicts software.",
+      "Flat page; shadows only on depicted product objects."
+    ],
+    "rules": [
+      {
+        "name": "The One Teal Rule",
+        "body": "On house pages, teal is the only hue. It marks what you can act on or what was measured. If a teal element is neither clickable nor a measured value, make it ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Product Zone Rule",
+        "body": "A product accent lives only on that product's own page, below the header and above the footer. The header, footer, homepage and every house page stay teal, and one page never carries two product accents. The blues above are the only blues allowed anywhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Verdict Rule",
+        "body": "Severity is shown in ink, never red. A blocked threat is an ink chip with paper text. `danger` exists only for form validation.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Band Rule",
+        "body": "One dark band per page, built only from `inv-*` tokens. There is no dark theme and no `.dark` variant.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Fact Rule",
+        "body": "Every number, spec, price, address, verdict and legal line is set in DM Mono. Prose never is.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, buttons and nav are in sentence case. Only the mono label styles are uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow labels above headings and no section numbers. Mono Caps is metadata that sits below or beside content, never a kicker above an H2.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Screen Rule",
+        "body": "On desktop each section owns one 900px screen. Its H2 sits 96px from the top, and the next section never peeks in.",
+        "section": "layout"
+      },
+      {
+        "name": "The Two Compositions Rule",
+        "body": "No two consecutive sections share a composition. A ledger is followed by tiles, a band or a collage, never by another ledger.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "Controls, rows, tiles and sections never cast shadows. If something needs separating, give it a hairline or space.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Sharp Control Rule",
+        "body": "Anything you click, type into or read as a record has square corners. A rounded control means the work is drifting back to the old site.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Plate Rule",
+        "body": "Product logos always sit on a paper plate with a hairline edge. They never go straight on cool paper, wash, a photo or the dark band, and they are never recoloured.",
+        "section": "components"
+      },
+      {
+        "name": "The Endorsement Rule",
+        "body": "Every product lockup carries \"by Sydeco\" in Mono Caps.",
+        "section": "components"
+      },
+      {
+        "name": "The Neutral Logo Rule",
+        "body": "A product whose logo has no hue keeps its own plate and uses the house teal; that is Archangel. A product with no logo at all uses the Sydeco plate and the house teal; that covers Legal Doc Verifier, Deep Learning Machine and All In One.",
+        "section": "components"
+      },
+      {
+        "name": "The Typographic House Rule",
+        "body": "House lists (the homepage ledger, footer, menus) name products in type only. Plates appear on product pages, in lockups and in decks, never as row icons.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do bind every color to a token. In code, expose the frontmatter colors as Tailwind v4 `@theme` colors under a `sy-` prefix (`--color-sy-ink` gives `text-sy-ink`). shadcn already uses `accent` and `muted` for light greys in `src/components/ui`. Point shadcn's slots at the system instead: background→bg, foreground→ink, card/popover→paper, primary→accent, primary-foreground→accent-ink, secondary/muted→surface, muted-foreground→muted, accent→wash, accent-foreground→accent-text, destructive→danger, border→hairline, input→control-line, ring→accent, radius→0.",
+      "Do load Instrument Sans (400/500/600) and DM Mono (400/500) through `next/font/google`, replacing Geist.",
+      "Do use `accent-text` for teal text under 18px and `accent` for fills, arrows and large text.",
+      "Do cite a source on every figure, in the Mono Caps line under it, from the product datasheet.",
+      "Do give every button and link the 2px accent focus ring with a 2px offset: teal on house pages, the product accent inside a product zone. Inputs show focus with their 2px accent border instead. Keep hit areas at 44px.",
+      "Do keep datasheet casing in Mono Data (`10 Gbps`, `<1 ms`), and let the Mono Label style uppercase prices and labels.",
+      "Do use `.example` addresses in mockups and placeholders (`name@agency.example`)."
+    ],
+    "donts": [
+      "Don't use blue, violet, gradient text, glass or backdrop blur. The only blues allowed are the `riskipso-*`, `ritapi-*`, `sydecloud-*` and `minifw-*` tokens, inside their own product page. The hero stage's light is the only gradient in the system; the logo gradients belong to their assets.",
+      "Don't put a product accent in the header, footer or a house page, or two product accents on one page.",
+      "Don't place a product logo without its plate, recolour it, or use plates as icons in house lists.",
+      "Don't retype the Sydeco wordmark, redraw or recolour the mark, or use the drawn ring from Homepage v2 (a retired stand-in). Place the logo components.",
+      "Don't use `rounded-full` pills or any radius on buttons, inputs, tiles or cards.",
+      "Don't build stat-card grids or icon-card feature grids; use ledger rows, ruled tiles or the dark band.",
+      "Don't put white text on teal; the label on teal is Black Label. Product accents use their own `accent-ink`, which is white on RISKIPSO and RitAPI.",
+      "Don't show severity in red; BLOCKED is ink. Red is for form validation only.",
+      "Don't add a second dark section or a dark theme.",
+      "Don't set prose, headings or buttons in mono, and don't set numbers in Instrument Sans outside the Figure style.",
+      "Don't put kickers, eyebrows or section numbers above headings.",
+      "Don't put shadows on controls, rows, tiles or sections.",
+      "Don't put captions under images or phone numbers in a real format in mockups."
+    ]
+  }
+}
