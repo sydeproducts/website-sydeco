@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.className='js'</script><!-- reveal styles are gated on .js: no script, nothing hidden -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydeco — motion specimen (sampled from sentinelone.com)</title>
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Sovereign Ledger tokens (DESIGN.md frontmatter) */
+:root{
+  --bg:#F5F6F6; --paper:#FFFFFF; --surface:#E9EAEA; --wash:#DFF0F2;
+  --ink:#1C1E1F; --muted:#484848; --accent:#088898; --accent-text:#056A75; --accent-ink:#000000;
+  --hairline:#D9DEDE; --inv-bg:#1C1E1F; --inv-surface:#282A2B; --inv-ink:#F5F6F6; --inv-muted:#9A9C9C; --inv-accent:#38A898;
+  /* motion tokens (sampled from sentinelone.com shipped CSS) */
+  --dur-step:.12s; --dur-state:.3s; --dur-arrival:.7s; --dur-loop:2.5s;
+  --ease-house:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.22,1,.36,1);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.wrap{width:1200px;margin:0 auto;padding:0 0}
+a{color:inherit}
+/* ---------- entrance: once on load, staggered ---------- */
+[data-enter]{opacity:0;animation:rise var(--dur-arrival) var(--ease-out) both}
+[data-enter="1"]{animation-delay:0s}[data-enter="2"]{animation-delay:.1s}
+[data-enter="3"]{animation-delay:.2s}[data-enter="4"]{animation-delay:.25s}
+[data-enter="5"]{animation-delay:.3s}[data-enter="6"]{animation-delay:.15s}
+[data-enter="7"]{animation-delay:.3s}[data-enter="8"]{animation-delay:.55s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:12px;height:80px;border-bottom:1px solid var(--hairline);padding:0 120px}
+.logo-h{display:flex;align-items:center;gap:10px}
+.logo-h img{display:block}
+.brand{font:600 17px var(--sans);letter-spacing:-.3px}
+nav.menu{display:flex;gap:44px;margin-left:120px;font:400 15px/22px var(--sans);color:var(--muted)}
+nav.menu b{color:var(--ink);font-weight:400}
+.lang{margin-left:auto;margin-right:24px;font:500 12px var(--mono);letter-spacing:.3px;color:var(--muted)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:12px 24px;background:var(--accent);color:var(--accent-ink);font:500 15px/20px var(--sans);letter-spacing:-.2px;text-decoration:none;transition:background var(--dur-step) var(--ease-house),transform var(--dur-step) var(--ease-house)}
+.btn:hover{background:var(--ink);color:var(--paper)}  /* the ink step */
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.link{display:inline-flex;align-items:center;gap:6px;height:44px;font:500 15px var(--sans);text-decoration:none}
+.link span{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size var(--dur-step) var(--ease-house)}
+.link:hover span{background-size:100% 1px}
+.link i{font-style:normal;color:var(--accent);transition:transform var(--dur-step) var(--ease-house)}
+.link:hover i{transform:translateX(2px)}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:519px 1fr;gap:0;min-height:820px;padding:40px 120px 0}
+.hero h1{font:500 64px/65px var(--sans);letter-spacing:-2.3px;margin-top:0}
+.hero .lead{font:400 20px/30px var(--sans);color:var(--muted);margin-top:26px;max-width:519px}
+.cta{display:flex;align-items:center;gap:36px;margin-top:40px}
+.proof{margin-top:24px;font:500 12px var(--mono);letter-spacing:.3px;color:var(--muted)}
+/* ---------- stage + console (the living instrument) ---------- */
+.stage{position:relative;height:716px;background:linear-gradient(135deg,#EDF4F5,#D2E7E9);border-radius:12px;overflow:hidden;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(194,219,221,.55) 23px 24px),linear-gradient(135deg,#EDF4F5,#D2E7E9)}
+.spotlight{position:absolute;width:420px;height:420px;border-radius:50%;pointer-events:none;opacity:.85;
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
+  transform:translate3d(-100px,-100px,0);transition:transform .18s var(--ease-house);mix-blend-mode:soft-light}
+.console{position:absolute;left:64px;top:64px;width:592px;background:var(--paper);border-radius:8px;
+  box-shadow:0 14px 32px rgba(18,23,26,.20);font-family:var(--mono)}
+.titlebar{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 20px;background:var(--surface);border-radius:8px 8px 0 0;font:500 12px var(--mono);letter-spacing:.3px;text-transform:uppercase}
+.filters{display:flex;justify-content:space-between;padding:16px 20px 8px;font:400 12px var(--mono);color:var(--muted)}
+.filters .on{color:var(--accent-text);font-weight:500;letter-spacing:.3px}
+.thead{display:flex;justify-content:space-between;padding:12px 20px 0;font:500 11px var(--mono);letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+.row{position:relative;display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 20px;font:400 12px/16px var(--mono)}
+.row .flow{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:400px}
+.row+.row{border-top:1px solid #E9EAEA}
+/* verdict sweep: wash slides in from the left, chip lands — the 2.5s loop */
+.row.flag .wash{position:absolute;inset:0;background:var(--wash);transform:translateX(-100%);opacity:0}
+.row.flag .chip{position:relative}
+.chip{padding:3px 8px;border-radius:2px;font:500 11px/15px var(--mono);letter-spacing:.2px;text-transform:uppercase}
+.chip.pass{background:var(--surface);color:var(--muted)}
+.chip.tls{background:var(--wash);color:var(--accent-text)}
+.chip.blocked{background:var(--ink);color:var(--paper)}
+.cfoot{display:flex;justify-content:space-between;padding:16px 20px;border-top:1px solid #E9EAEA;font:400 12px var(--mono);color:var(--muted)}
+.cfoot a{color:var(--accent-text);text-decoration:none}
+/* event card: shows finished, holds, steps re-arrive 0.25s apart, holds again */
+.event{position:absolute;left:32px;bottom:44px;width:300px;padding:20px;background:var(--paper);
+  box-shadow:0 8px 20px rgba(18,23,26,.14)}
+.event b{display:block;font:500 15px/20px var(--sans)}
+.event code{display:block;margin-top:6px;font:500 12px/16px var(--mono);letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+.event p{margin-top:4px;font:400 13px/19px var(--sans);color:var(--muted)}
+.event a{display:block;margin-top:12px;font:500 13px/19px var(--sans);color:var(--accent-text);text-decoration:none}
+/* ---------- the loop (one shared 2.5s period, pure CSS, pause on hover) ---------- */
+.loop{animation-duration:var(--dur-loop);animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:var(--ease-out)}
+@keyframes sweep{0%{transform:translateX(-100%);opacity:0}10%{opacity:1}12%{transform:translateX(0)}88%{opacity:1}90%{opacity:0}100%{transform:translateX(-100%);opacity:0}}
+@keyframes land{0%{opacity:0;transform:translateY(-8px)}12%{opacity:1;transform:translateY(0)}88%{opacity:1}90%,100%{opacity:0}}
+@keyframes sweep2{0%,48%{transform:translateX(-100%);opacity:0}52%{opacity:1}54%{transform:translateX(0)}92%{opacity:1}94%{opacity:0}100%{transform:translateX(-100%);opacity:0}}
+@keyframes land2{0%,48%{opacity:0;transform:translateY(-8px)}54%{opacity:1;transform:translateY(0)}92%{opacity:1}94%,100%{opacity:0}}
+@keyframes dip1{0%,60%{opacity:1}61%{opacity:0}72%,100%{opacity:1}}
+@keyframes dip2{0%,70%{opacity:1}71%{opacity:0}82%,100%{opacity:1}}
+@keyframes dip3{0%,80%{opacity:1}81%{opacity:0}92%,100%{opacity:1}}
+@keyframes dip4{0%,90%{opacity:1}91%{opacity:0}99%,100%{opacity:1}}
+@keyframes pulse{0%,36%{opacity:1}44%{opacity:.4}52%,100%{opacity:1}}
+.f1 .wash{animation-name:sweep}.f1 .chip{animation-name:land}
+.f2 .wash{animation-name:sweep2}.f2 .chip{animation-name:land2}
+.event .l1{animation-name:dip1}.event .l2{animation-name:dip2}.event .l3{animation-name:dip3}.event .l4{animation-name:dip4}
+.dpi{animation-name:pulse}
+.stage:hover .loop{animation-play-state:paused}  /* rest under the pointer */
+/* ---------- dark band: figures roll once on enter ---------- */
+.band{background:var(--inv-bg);color:var(--inv-ink);padding:52px 120px 96px;margin-top:80px}
+.band h2{font:500 40px/42px var(--sans);letter-spacing:-1.1px}
+.band .note{font:400 18px/28px var(--sans);color:var(--inv-muted);margin-top:16px}
+.band .rule{height:1px;background:var(--inv-surface);margin-top:60px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px}
+.fig{padding-left:32px;border-left:1px solid var(--inv-surface)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .n{font:500 56px/58px var(--sans);letter-spacing:-1.6px;color:var(--inv-accent);display:flex;overflow:hidden;height:58px}
+.fig .cap{margin-top:10px;font:500 12px/16px var(--mono);letter-spacing:.4px;text-transform:uppercase}
+.fig .src{margin-top:6px;font:400 11px/15px var(--mono);letter-spacing:.6px;color:var(--inv-muted);text-transform:uppercase}
+/* odometer: each digit a 0–9 strip; rightmost spins longest */
+.fig .n span{display:block;position:relative;min-width:.62em;text-align:center}
+.fig .n span i{display:block;font-style:normal;position:absolute;left:0;right:0;top:0;transform:translateY(0)}
+.fig.entered .n span i{transition-property:transform;transition-timing-function:var(--ease-out)}
+/* ---------- spec footer ---------- */
+.spec{padding:56px 120px;color:var(--muted)}
+.spec h3{font:500 20px/26px var(--sans);color:var(--ink);margin-bottom:20px}
+.spec table{border-collapse:collapse;font:400 13px/20px var(--sans);width:100%}
+.spec th,.spec td{text-align:left;padding:10px 0;border-bottom:1px solid var(--hairline);vertical-align:top}
+.spec th{font:500 11px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.spec td:first-child{font:500 12px var(--mono);color:var(--accent-text);white-space:nowrap;width:220px}
+/* ---------- scroll transitions (sampled from sentinelone.com) ---------- */
+/* their mechanism kept: an observer adds .is-visible, CSS does the rest */
+.js [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity var(--dur-arrival) var(--ease-out),transform var(--dur-arrival) var(--ease-out);transition-delay:var(--sd,0ms)}
+.js [data-reveal].is-visible{opacity:1;transform:none}
+.js [data-rule]{transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease-out);transition-delay:var(--sd,0ms)}
+.js [data-rule].is-visible{transform:scaleX(1)}
+/* hero exits with a parallax drift: their primary-hero-parallax, transform-only, static if unsupported */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .stage{animation:driftStage linear both;animation-timeline:scroll();animation-range:0vh 90vh}
+    .hero>div:first-child{animation:driftText linear both;animation-timeline:scroll();animation-range:0vh 90vh}
+    @keyframes driftStage{to{transform:translateY(-6%)}}
+    @keyframes driftText{to{transform:translateY(-3%)}}
+  }
+}
+/* ---------- ledger + tiles (screens 02/03, the scroll-through sections) ---------- */
+.section{padding:96px 120px 0}
+.section h2{font:500 40px/42px var(--sans);letter-spacing:-1.1px}
+.section .slead{margin-top:16px;font:400 18px/28px var(--sans);color:var(--muted)}
+.ledger{margin-top:32px}
+.lrow{display:flex;align-items:center;justify-content:space-between;height:88px;transition:background var(--dur-step) var(--ease-house)}
+.lrow:hover{background:var(--wash)}   /* the row wash */
+.lrow .lt{display:flex;flex-direction:column;gap:6px}
+.lrow .lt b{font:600 20px/26px var(--sans);letter-spacing:-.5px}
+.lrow .lt span{font:400 15px/22px var(--sans);color:var(--muted)}
+.lrow .lr{display:flex;align-items:center;gap:20px}
+.lrow .lspec{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.lrow .lspec span{font:400 12px/16px var(--mono);letter-spacing:.3px;color:var(--muted);text-transform:uppercase}
+.lrow .lspec b{font:500 12px/16px var(--mono);letter-spacing:.3px}
+.lrow .arrow{font:500 18px var(--sans);color:var(--accent);transition:transform var(--dur-step) var(--ease-house)}
+.lrow:hover .arrow{transform:translateX(2px)}
+.lrule{height:1px;background:var(--hairline)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:32px}
+.tile{padding-bottom:40px}
+.tile .trule{height:1px;background:var(--hairline)}
+.tile b{display:flex;justify-content:space-between;font:600 24px/30px var(--sans);letter-spacing:-.7px;margin-top:24px}
+.tile b i{font:500 18px var(--sans);font-style:normal;color:var(--accent);transition:transform var(--dur-step) var(--ease-house)}
+.tile:hover b i{transform:translateX(2px)}
+.tile p{margin-top:12px;font:400 15px/22px var(--sans);color:var(--muted)}
+.tile em{display:block;margin-top:32px;font:500 11px/15px var(--mono);font-style:normal;letter-spacing:.6px;color:var(--accent-text);text-transform:uppercase}
+/* ---------- reduced motion: fewer, gentler; state feedback survives ---------- */
+@media (prefers-reduced-motion:reduce){
+  [data-enter]{animation:none;opacity:1}
+  .loop{animation:none;opacity:1;transform:none}
+  .row.flag .wash{opacity:1;transform:none}
+  .spotlight{display:none}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .js [data-rule]{transform:scaleX(1);transition:none}
+  .fig .n span i{transition:none!important;transform:translateY(calc(var(--d)*-1em))!important}
+}
+</style>
+<style>header,.hero,#stack,#sectors{display:none}</style><style>[data-enter]{animation:none!important;opacity:1!important;transform:none!important}.loop{animation:none!important;opacity:1!important;transform:none!important}[data-reveal]{opacity:1!important;transform:none!important}[data-rule]{transform:scaleX(1)!important}</style></head>
+<body>
+<header>
+  <div class="logo-h" role="img" aria-label="Sydeco"><img src="logo-mark.png" alt="" height="32"><img src="logo-word.png" alt="" height="21"></div>
+  <nav class="menu" aria-label="Main"><b>Products</b><a href="#stack">Sectors</a><a href="#stack">AI Doctrine</a><a href="#stack">About</a></nav>
+  <span class="lang">EN · FR · ID</span>
+  <a class="btn" href="#demo">Request a demo</a>
+</header>
+
+<main>
+<section class="hero" aria-label="Hero">
+  <div>
+    <h1 data-enter="1">Sovereign cyber<br>defense and AI<br>for institutions</h1>
+    <p class="lead" data-enter="2">Firewalls, private cloud, and document AI that run inside your infrastructure — online, offline, or air-gapped.</p>
+    <div class="cta" data-enter="3">
+      <a class="btn" href="#demo">Request a demo</a>
+      <a class="link" href="#stack"><span>Explore the stack</span><i>→</i></a>
+    </div>
+    <p class="proof" data-enter="5">24/7 SOC · ON-PREM OR PRIVATE CLOUD · AES-256</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="console" data-enter="7" role="img" aria-label="Archangel threat monitor: six network flows, two blocked by deep packet inspection">
+      <div class="titlebar"><span>Archangel · Threat monitor</span><span>Prod</span></div>
+      <div class="filters"><span>All flows ⌄</span><span class="on dpi loop">DPI on</span></div>
+      <div class="thead"><span>Source → destination</span><span style="padding-right:100px">Verdict</span></div>
+      <div class="row"><span class="flow">10.42.1.8 → 157.240.16.35 : 443</span><span class="chip tls">TLS</span></div>
+      <div class="row flag f1"><span class="wash loop"></span><span class="flow">10.42.7.14 → 91.214.6.38 : 8443</span><span class="chip blocked loop">Blocked</span></div>
+      <div class="row"><span class="flow">10.42.2.31 → 10.42.0.9 : 445</span><span class="chip pass">Pass</span></div>
+      <div class="row flag f2"><span class="wash loop"></span><span class="flow">10.42.9.5 → 45.60.11.90 : 8443</span><span class="chip blocked loop">Blocked</span></div>
+      <div class="row"><span class="flow">10.42.3.77 → 172.64.14.9 : 443</span><span class="chip tls">TLS</span></div>
+      <div class="row"><span class="flow">10.42.4.12 → 10.42.0.2 : 53</span><span class="chip pass">Pass</span></div>
+      <div class="cfoot"><span>6 flows · 2 blocked</span><a href="#log">View logs →</a></div>
+    </div>
+    <div class="event" data-enter="8">
+      <b class="loop l1">Threat contained</b>
+      <code class="loop l2">DPI · C2 beacon · finance-pc-04</code>
+      <p class="loop l3">Deep inspection stopped an outbound call to a known command-and-control host.</p>
+      <a class="loop l4" href="#event">View event →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stack" aria-label="The Sydeco stack">
+  <h2 data-reveal data-sd="0">The Sydeco stack</h2>
+  <p class="slead" data-reveal data-sd="80">Six instruments, deployed on your own ground, licensed per month.</p>
+  <div class="ledger">
+    <div class="lrow" data-reveal data-sd="160"><div class="lt"><b>Archangel</b><span>Next-generation firewall</span></div><div class="lr"><div class="lspec"><span>10 Gbps · 1M sessions</span><b>$299/mo</b></div><span class="arrow">→</span></div></div><div class="lrule" data-rule data-sd="160"></div>
+    <div class="lrow" data-reveal data-sd="208"><div class="lt"><b>Sydecloud</b><span>Private cloud storage</span></div><div class="lr"><div class="lspec"><span>AES-256 · 99.99% uptime</span><b>$199/mo</b></div><span class="arrow">→</span></div></div><div class="lrule" data-rule data-sd="208"></div>
+    <div class="lrow" data-reveal data-sd="256"><div class="lt"><b>RitAPI</b><span>Web application firewall</span></div><div class="lr"><div class="lspec"><span>&lt;1 ms · 99.9% detection</span><b>$399/mo</b></div><span class="arrow">→</span></div></div><div class="lrule" data-rule data-sd="256"></div>
+    <div class="lrow" data-reveal data-sd="304"><div class="lt"><b>MiniFW-AI</b><span>Sector-tuned firewalls</span></div><div class="lr"><div class="lspec"><span>6 editions · 5 Gbps</span><b>By sector</b></div><span class="arrow">→</span></div></div><div class="lrule" data-rule data-sd="304"></div>
+    <div class="lrow" data-reveal data-sd="352"><div class="lt"><b>Legal Doc Verifier</b><span>Contract risk analysis</span></div><div class="lr"><div class="lspec"><span>PDF report · offline</span><b>Rp 250–500k</b></div><span class="arrow">→</span></div></div><div class="lrule" data-rule data-sd="352"></div>
+    <div class="lrow" data-reveal data-sd="400"><div class="lt"><b>Deep Learning Machine</b><span>On-prem AI platform</span></div><div class="lr"><div class="lspec"><span>Offline · GPU/CPU hybrid</span><b>By config</b></div><span class="arrow">→</span></div></div><div class="lrule" data-rule data-sd="400"></div>
+  </div>
+</section>
+
+<section class="section" id="sectors" aria-label="MiniFW-AI editions" style="padding-bottom:96px">
+  <h2 data-reveal data-sd="0">MiniFW-AI, tuned to the sector</h2>
+  <p class="slead" data-reveal data-sd="80">Six editions with preset policies, deployed without specialist teams.</p>
+  <div class="tiles">
+    <div class="tile" data-reveal data-sd="120"><div class="trule" data-rule data-sd="120"></div><b>Government<i>→</i></b><p>Zero-trust segmentation for offices and public services.</p><em>Government edition</em></div>
+    <div class="tile" data-reveal data-sd="180"><div class="trule" data-rule data-sd="180"></div><b>Financial<i>→</i></b><p>Branch, ATM, and back-office templates.</p><em>Financial edition</em></div>
+    <div class="tile" data-reveal data-sd="240"><div class="trule" data-rule data-sd="240"></div><b>Hospital<i>→</i></b><p>Clinical networks and connected devices.</p><em>Hospital edition</em></div>
+    <div class="tile" data-reveal data-sd="300"><div class="trule" data-rule data-sd="300"></div><b>School<i>→</i></b><p>Labs, classrooms, and guest Wi-Fi.</p><em>School edition</em></div>
+    <div class="tile" data-reveal data-sd="360"><div class="trule" data-rule data-sd="360"></div><b>Legal<i>→</i></b><p>Confidential matters and e-discovery workflows.</p><em>Legal edition</em></div>
+    <div class="tile" data-reveal data-sd="400"><div class="trule" data-rule data-sd="400"></div><b>Establishments<i>→</i></b><p>Stores, hotels, and campuses.</p><em>Establishments edition</em></div>
+  </div>
+</section>
+
+<section class="band" id="figures" aria-label="What the instruments measure">
+  <h2 data-reveal data-sd="0">What the instruments measure</h2>
+  <p class="note" data-reveal data-sd="80">From the product datasheets. Nothing projected.</p>
+  <div class="rule"></div>
+  <div class="figs">
+    <div class="fig" data-final="99.9%"><div class="n">99.9%</div><div class="cap">Web attacks blocked</div><div class="src">RitAPI</div></div>
+    <div class="fig" data-final="10 Gbps"><div class="n">10 Gbps</div><div class="cap">Inspected throughput</div><div class="src">Archangel</div></div>
+    <div class="fig" data-final="&lt;1 ms"><div class="n">&lt;1 ms</div><div class="cap">Added latency</div><div class="src">RitAPI</div></div>
+    <div class="fig" data-final="24/7"><div class="n">24/7</div><div class="cap">SOC coverage</div><div class="src">Sydeco</div></div>
+  </div>
+</section>
+
+<section class="spec" aria-label="Motion spec">
+  <h3>Motion spec — sampled from sentinelone.com, spoken in the Sovereign Ledger</h3>
+  <table>
+    <tr><th>Token</th><th>Value</th><th>Where</th></tr>
+    <tr><td>dur/step · ease/house</td><td>120ms · cubic-bezier(.4,0,.2,1)</td><td>Feedback: button ink step, arrow nudge, underline draw, row wash on hover. SentinelOne uses .1s for the same tier.</td></tr>
+    <tr><td>dur/state · ease/house</td><td>300ms · cubic-bezier(.4,0,.2,1)</td><td>Routine state change (their most-used duration: 144 hits in their shipped CSS).</td></tr>
+    <tr><td>dur/arrival · ease/out</td><td>700ms · cubic-bezier(.22,1,.36,1)</td><td>Hero entrance (once, staggered 100ms), band figure roll, card arrival. Their confident-arrival curve, one hit, adopted as our standard.</td></tr>
+    <tr><td>dur/loop</td><td>2.5s infinite</td><td>The console cycle: wash sweeps in, BLOCKED chip lands (t≈0.3s), second event alternates (t≈1.3s), DPI pulses once, the event card re-runs its steps at 1.5s, each line dipping and re-arriving 250ms apart. Pauses under the pointer.</td></tr>
+    <tr><td>counter-rolls</td><td>once on enter</td><td>Dark-band digits roll like an odometer — leftmost settles first, rightmost spins longest. Rests on the real figures before and after.</td></tr>
+    <tr><td>cursor-spotlight</td><td>180ms, transform-only</td><td>Radial light follows the pointer over the stage; soft-light blend, no repaints.</td></tr>
+    <tr><td>scroll/enter</td><td>30px · 700ms · ease/out · once</td><td>Viewport-entry rises on sections, ledger rows and tiles, staggered ~50–80ms capped at 400ms. Sampled from their fade-in-up (1s, 10% rise) and titlePin (30px), tightened to the house arrival token.</td></tr>
+    <tr><td>scroll/rule</td><td>400ms scaleX from left</td><td>Hairlines draw in as rows enter — their highlighted-sweep family translated to a ruled sheet being written. Observer adds .is-visible; CSS does the rest (their exact mechanism).</td></tr>
+    <tr><td>scroll/hero-exit</td><td>−6% stage · −3% text</td><td>Their primary-hero-parallax, as a CSS animation-timeline on the first 90vh — transform-only, static when unsupported or under reduced motion.</td></tr>
+    <tr><td>refused</td><td>·</td><td>From the same sample: stacked-card scaling, gradient text sweeps, pinned scroll-steps, hover label swaps. Copied their timing, not their signature tricks.</td></tr>
+    <tr><td>prefers-reduced-motion</td><td>·</td><td>Loop and spotlight stop, entrance skipped, figures render final; hover steps stay because they are feedback.</td></tr>
+  </table>
+</section>
+</main>
+
+<script>
+// spotlight: pointer → transform, no layout
+const stage=document.getElementById('stage'),light=stage.querySelector('.spotlight');
+if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  stage.addEventListener('pointermove',e=>{
+    const r=stage.getBoundingClientRect();
+    light.style.transform=`translate3d(${e.clientX-r.left-210}px,${e.clientY-r.top-210}px,0)`;
+  },{passive:true});
+}
+// counter-rolls: digits roll once like an odometer when the band enters
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.fig').forEach(fig=>{
+  const chars=[...fig.dataset.final];
+  const holder=fig.querySelector('.n');
+  const settle=()=>{
+    if (reduced) { fig.classList.add('entered'); return; } // no-JS/reduced path: the final figures are already in the HTML
+    holder.innerHTML='';
+    chars.forEach((ch,idx)=>{
+      const s=document.createElement('span'),i=document.createElement('i');
+      const isDigit=/\d/.test(ch);
+      const d=+ch;
+      // digit strip 0–9; leftmost settles first, rightmost spins longest
+      i.textContent=isDigit?'0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n'.split('\n').slice(0,10).join('\n'):ch;
+      i.style.whiteSpace='pre';
+      i.style.setProperty('--d',isDigit?d:0);
+      s.appendChild(i);holder.appendChild(s);
+      if(!isDigit)return;
+      const dur=400+idx*150; // rightmost turns most
+      const delay=(chars.length-1-idx)*0;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        i.style.transitionDuration=dur+'ms';
+        i.style.transform=`translateY(${-d}em)`;
+      }));
+    });
+    fig.classList.add('entered');
+  };
+  if(reduced){settle();return;}
+  new IntersectionObserver((es,io)=>{es.forEach(en=>{if(en.isIntersecting){settle();io.disconnect();}})},{threshold:.4}).observe(fig);
+});
+// scroll entrances: sentinelone's .is-visible mechanism — observer adds the class, CSS animates, once per element
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('is-visible');io.unobserve(en.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-reveal],[data-rule]').forEach(n=>{n.style.setProperty('--sd',(n.dataset.sd||0)+'ms');io.observe(n)});
+</script>
+</body>
+</html>
