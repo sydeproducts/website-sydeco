@@ -17,16 +17,18 @@ const poppins = Poppins({
 });
 
 interface BlogPostPageProps {
-  params: {
-    slug: string;
-  };
+  // Next 15 passes route params as a Promise. Declaring them synchronously makes
+  // the page fail the generated `PageProps` constraint, which only surfaces in a
+  // webpack build (`next build` without --turbopack).
+  params: Promise<{ slug: string }>;
 }
 
 // No static params; page is generated dynamically
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
   try {
-    const res = await fetch(`https://blog.ritapi.io/api/blogs/${encodeURIComponent(params.slug)}`, { next: { revalidate: 300 } });
+    const res = await fetch(`https://blog.ritapi.io/api/blogs/${encodeURIComponent(slug)}`, { next: { revalidate: 300 } });
     if (!res.ok) return { title: 'Post Not Found | Sydeco Blog' };
     const json = await res.json();
     const post = json?.data as { title: string; thumbnail: string; content: string } | undefined;
@@ -67,7 +69,8 @@ async function fetchDetail(slug: string) {
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = await fetchDetail(params.slug);
+  const { slug } = await params;
+  const post = await fetchDetail(slug);
   if (!post) {
     notFound();
   }
