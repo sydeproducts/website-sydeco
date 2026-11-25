@@ -1015,14 +1015,38 @@ export default function RiskipsoProductPage() {
         </div>
       </section>
 
-      {/* 7. CALL TO ACTION: Buy RISKIPSO */}
+      {/* 7. CALL TO ACTION: Early access for RISKIPSO */}
+      {/*
+        RISKIPSO is in controlled evaluation, not general availability. The copy
+        below must not imply otherwise: no "thousands of organizations", no plain
+        "Buy Now". The purchase flow is still exercised (placeholder price), but it
+        is framed as reserving early access, which is what the FAQ above promises.
+      */}
       <ProductCtaSection
         slug="riskipso"
         productName="RISKIPSO"
         planCode="monthly"
-        title="Ready to Get Started?"
-        description="Join thousands of organizations who trust RISKIPSO to protect their critical assets."
-        buyLabel="Buy Now"
+        title={
+          isId
+            ? "Ajukan Akses Evaluasi Awal"
+            : isFr
+            ? "Demander un Accès Anticipé"
+            : "Request Early Access"
+        }
+        description={
+          isId
+            ? "RISKIPSO sedang dalam evaluasi terkendali bersama organisasi mitra terpilih. Reservasi akses awal untuk organisasi Anda dan tim kami akan menjadwalkan tinjauan arsitektur."
+            : isFr
+            ? "RISKIPSO est en évaluation contrôlée avec des organisations partenaires sélectionnées. Réservez un accès anticipé pour votre organisation et notre équipe planifiera une revue d'architecture."
+            : "RISKIPSO is in controlled evaluation with selected partner organizations. Reserve early access for your organization and our team will schedule an architectural review."
+        }
+        buyLabel={
+          isId
+            ? "Reservasi Akses Awal"
+            : isFr
+            ? "Réserver l'Accès Anticipé"
+            : "Reserve Early Access"
+        }
         gradient="from-blue-500 to-red-600"
         helpText={
           <>

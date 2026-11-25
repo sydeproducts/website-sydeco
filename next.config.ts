@@ -99,6 +99,22 @@ const nextConfig: NextConfig = {
             value: 'nosniff'
           }
         ]
+      },
+      {
+        // Placeholder images are deterministic per size, so they are the one API
+        // route that SHOULD be cached. Declared after the generic /api rule so
+        // this Cache-Control wins over `no-store`.
+        source: '/api/placeholder/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable'
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          }
+        ]
       }
     ];
   },
@@ -129,7 +145,13 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
-    ]
+    ],
+    // `/api/placeholder/{w}/{h}` serves an SVG. next/image refuses to optimise
+    // SVG unless this is enabled, and the accompanying CSP keeps the SVG inert
+    // (no scripts, no external fetches) so it cannot be used as an XSS vector.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   // Additional security configurations
   poweredByHeader: false, // Remove X-Powered-By header
