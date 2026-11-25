@@ -1,14 +1,32 @@
 {
   "navigation": {
-    "home": "Beranda",
-    "about": "Tentang Kami",
+    "about": "Tentang kami",
     "blog": "Blog",
     "services": "Layanan",
     "products": "Produk",
-    "allProducts": "Semua Produk"
+    "sectors": "Sektor",
+    "aiDoctrine": "Doktrin AI",
+    "allProducts": "Semua produk",
+    "allMiniFwAi": "Semua MiniFW-AI",
+    "ritapiVSentinel": "RitAPI V-Sentinel",
+    "lightmlEngine": "Sydeco LightML Engine",
+    "deepLearningMachine": "Sydeco Deep Learning Machine",
+    "artificialIntelligence": "Kecerdasan buatan",
+    "minifwAi": "MiniFW-AI",
+    "miniFwAiGovernment": "MiniFW-AI Government",
+    "miniFwAiFinancial": "MiniFW-AI Financial",
+    "miniFwAiHospital": "MiniFW-AI Hospital",
+    "miniFwAiSchool": "MiniFW-AI School",
+    "miniFwAiLegal": "MiniFW-AI Legal",
+    "miniFwAiEstablishments": "MiniFW-AI Establishments",
+    "requestDemo": "Minta demo",
+    "menu": "Menu",
+    "closeMenu": "Tutup menu",
+    "englishVersion": "Versi bahasa Inggris",
+    "frenchVersion": "Versi bahasa Prancis"
   },
   "products": {
-    "all-in-one": "All in One",
+    "all-in-one": "All In One",
     "archangel": "Archangel",
     "sydecloud": "Sydecloud",
     "ritapi": "RitAPI",
@@ -17,11 +35,20 @@
     "riskipso": "RISKIPSO dalam persiapan"
   },
   "footer": {
-    "privacyPolicy": "Kebijakan Privasi",
-    "termsConditions": "Syarat dan Ketentuan Penggunaan",
+    "privacyPolicy": "Kebijakan privasi",
+    "termsConditions": "Syarat dan ketentuan penggunaan",
     "license": "Lisensi",
-    "company": "PT. Sydeco",
-    "copyright": "© Hak Cipta {year}. Semua Hak Dilindungi"
+    "headProducts": "Produk",
+    "headSectors": "Sektor",
+    "headCompany": "Perusahaan",
+    "headContact": "Kontak",
+    "sectorGovernment": "Pemerintah",
+    "sectorFinancial": "Keuangan",
+    "sectorHospital": "Rumah sakit",
+    "sectorSchool": "Sekolah",
+    "sectorLegal": "Hukum",
+    "supportEmail": "support@sydeco.co.id",
+    "legalLine": "© {year} PT SYDECO"
   },
   "common": {
     "loading": "Memuat...",
@@ -99,28 +126,6 @@
       }
     }
   },
-  "specialPrice": {
-    "banner": {
-      "message": "Dapatkan diskon hingga 70% dan hemat hingga Rp200 juta untuk perlindungan siber Anda!",
-      "cta": "Klik di sini"
-    },
-    "slides": {
-      "school": {
-        "title": "DISKON FANTASTIS NOVEMBER!",
-        "subtitle": "Paket Sekolah",
-        "badge": "",
-        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + plug-in RitAPI Protection yang dirancang khusus untuk sektor pendidikan - Dapatkan hanya Rp25.000.000 sudah termasuk perangkat keras.",
-        "alt": "Penawaran harga spesial untuk sekolah"
-      },
-      "company": {
-        "title": "DISKON FANTASTIS NOVEMBER!",
-        "subtitle": "Paket Perusahaan",
-        "badge": "",
-        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + RitAPI Guard yang dirancang khusus untuk sektor bisnis dan industri - Dapatkan harga menarik hanya Rp35.000.000 untuk perlindungan hingga 500 perangkat & Rp55.000.000 untuk perlindungan hingga 1.000 perangkat.",
-        "alt": "Penawaran harga spesial untuk perusahaan"
-      }
-    }
-  },
   "servicesSection": {
     "badge": "Layanan Kami",
     "title": "Layanan\nKeamanan Siber\nKomprehensif",
@@ -183,50 +188,6 @@
       "emmaRodriguez": {
         "name": "Emma Rodriguez",
         "role": "Petugas Kepatuhan"
-      }
-    }
-  },
-  "customerStories": {
-    "badge": "Testimoni",
-    "title": "Cerita",
-    "titleGray": "Pelanggan",
-    "description": "Temukan bagaimana solusi keamanan siber kami telah mengubah bisnis di berbagai industri. Cerita nyata dari pelanggan nyata yang mempercayai kami dengan keamanan digital mereka.",
-    "pagination": "{current} dari {total}",
-    "stories": {
-      "emilyDavis": {
-        "name": "Emily Davis",
-        "title": "CISO di",
-        "company": "FinSecure Bank",
-        "quote": "Kemampuan deteksi ancaman canggih dan respons cepat SyDeCo telah mengubah postur keamanan kami. Pemantauan 24/7 mereka memberikan kami ketenangan pikiran dalam lanskap ancaman yang semakin kompleks.",
-        "industry": "Perbankan & Keuangan"
-      },
-      "johnSmith": {
-        "name": "John Smith",
-        "title": "Manajer Keamanan IT",
-        "company": "TechCorp Industries",
-        "quote": "Deteksi ancaman proaktif dan respons cepat mereka melampaui ekspektasi keamanan kami. Keahlian tim tidak tertandingi.",
-        "industry": "Teknologi"
-      },
-      "janeDoe": {
-        "name": "Jane Doe",
-        "title": "Direktur Kepatuhan",
-        "company": "Healthcare Plus",
-        "quote": "Kepatuhan keamanan dan respons insiden yang luar biasa. Mitra sejati dalam perjalanan perlindungan kami.",
-        "industry": "Kesehatan"
-      },
-      "michaelChenCustomer": {
-        "name": "Michael Chen",
-        "title": "CTO",
-        "company": "RetailMax",
-        "quote": "Framework keamanan komprehensif yang mereka implementasikan telah secara signifikan mengurangi eksposur risiko kami sambil mempertahankan efisiensi operasional.",
-        "industry": "Ritel"
-      },
-      "sarahWilsonCustomer": {
-        "name": "Sarah Wilson",
-        "title": "Direktur Keamanan",
-        "company": "Manufacturing Corp",
-        "quote": "Solusi keamanan siber industri mereka telah mengubah permainan untuk operasi manufaktur kami. Sangat merekomendasikan layanan mereka.",
-        "industry": "Manufaktur"
       }
     }
   },
@@ -861,110 +822,180 @@
       "note": "Tidak perlu registrasi. Tujuannya adalah edukasi, kesadaran, dan perlindungan untuk semua di Indonesia."
     }
   },
-  "homeRedesign": {
-    "topBanner": {
-      "requestDemo": "Minta Demo",
-      "whatsapp": "WhatsApp",
-      "email": "Email",
-      "trial": "Uji Coba 7 Hari"
-    },
+  "home": {
     "hero": {
-      "title": "CYBERSECURITY UNTUK ORGANISASI MODERN",
-      "subtitle": "Lindungi jaringan, pengguna, API, dan kedaulatan digital Anda.",
-      "sub_products": "Didukung oleh ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® dan Contract Risk Analyzer, dan RISKIPSO dalam persiapan.",
-      "buttons": {
-        "viewProducts": "Lihat Produk",
-        "requestDemo": "Minta Demo",
-        "contactUs": "Hubungi Kami"
+      "h1": "Pertahanan siber\nberdaulat dan AI\nuntuk institusi",
+      "lead": "Firewall, cloud privat, dan AI dokumen yang berjalan di dalam infrastruktur Anda — online, offline, atau terisolasi.",
+      "primaryButton": "Minta demo",
+      "linkButton": "Jelajahi stack →",
+      "proofLine": "SOC 24/7 · ON-PREM ATAU CLOUD PRIVAT · AES-256",
+      "console": {
+        "title": "ARCHANGEL · THREAT MONITOR",
+        "prodChip": "PROD",
+        "flowsMenu": "ALL FLOWS ⌄",
+        "dpiLabel": "DPI ON",
+        "colHeads": [
+          "SOURCE → DESTINATION",
+          "VERDICT"
+        ],
+        "rows": [
+          {
+            "flow": "10.42.1.8 → 157.240.16.35 : 443",
+            "verdict": "TLS"
+          },
+          {
+            "flow": "10.42.7.14 → 91.214.6.38 : 8443",
+            "verdict": "BLOCKED",
+            "flagged": true
+          },
+          {
+            "flow": "10.42.2.31 → 10.42.0.9 : 445",
+            "verdict": "PASS"
+          },
+          {
+            "flow": "10.42.9.5 → 45.60.11.90 : 8443",
+            "verdict": "BLOCKED"
+          },
+          {
+            "flow": "10.42.3.77 → 172.64.14.9 : 443",
+            "verdict": "TLS"
+          },
+          {
+            "flow": "10.42.4.12 → 10.42.0.2 : 53",
+            "verdict": "PASS"
+          }
+        ],
+        "footerLeft": "6 FLOWS · 2 BLOCKED",
+        "footerRight": "VIEW LOGS →"
       },
-      "products": {
-        "archangel": "ARCHANGEL 2.0",
-        "minifw": "MiniFW-AI",
-        "ritapi_adv": "RitAPI Advanced",
-        "ritapi_vsentinel": "RitAPI V-Sentinel",
-        "contract_analyzer": "Contract Risk Analyzer",
-        "riskipso": "RISKIPSO",
-        "in_preparation": "dalam persiapan"
+      "eventCard": {
+        "title": "Ancaman ditahan",
+        "meta": "DPI · C2 BEACON · FINANCE-PC-04",
+        "body": "Inspeksi mendalam menghentikan panggilan keluar ke host command-and-control yang diketahui.",
+        "link": "Lihat kejadian →"
       }
     },
-    "sectorSolutions": {
-      "title": "PILIH SOLUSI SESUAI SEKTOR",
-      "subtitle": "Perlindungan siber yang dirancang khusus untuk memenuhi tantangan dan kebutuhan unik industri Anda.",
-      "cards": {
-        "card1": {
-          "title": "MiniFW-AI_Hospital",
-          "description": "Keamanan rumah sakit dan data pasien."
+    "stack": {
+      "h2": "Stack Sydeco",
+      "lead": "Enam instrumen, diterapkan di infrastruktur Anda sendiri, dilisensikan per bulan.",
+      "rows": [
+        {
+          "name": "Archangel",
+          "role": "Firewall generasi baru",
+          "spec": "10 GBPS · 1M SESSIONS",
+          "price": "$299/MO",
+          "href": "/products/archangel"
         },
-        "card2": {
-          "title": "MiniFW-AI_Financial",
-          "description": "Keamanan lembaga keuangan."
+        {
+          "name": "Sydecloud",
+          "role": "Penyimpanan cloud privat",
+          "spec": "AES-256 · 99.99% UPTIME",
+          "price": "$199/MO",
+          "href": "/products/sydecloud"
         },
-        "card3": {
-          "title": "MiniFW-AI_Legal",
-          "description": "Keamanan firma hukum."
+        {
+          "name": "RitAPI",
+          "role": "Firewall aplikasi web",
+          "spec": "<1 MS · 99.9% DETECTION",
+          "price": "$399/MO",
+          "href": "/products/ritapi"
         },
-        "card4": {
-          "title": "MiniFW-AI_Government",
-          "description": "Keamanan instansi pemerintah."
-        },
-        "card5": {
-          "title": "MiniFW-AI_Schools",
-          "description": "Keamanan sekolah dan kampus."
-        },
-        "card6": {
-          "title": "MiniFW-AI_Establishments",
-          "description": "Perlindungan kantor dan UKM."
-        }
-      }
-    },
-    "productFamily": {
-      "title": "KELUARGA PRODUK SYDECO",
-      "subtitle": "Teknologi keamanan siber mutakhir yang dibangun dengan kecerdasan buatan untuk perlindungan tangguh.",
-      "products": {
-        "archangel": {
-          "name": "ARCHANGEL 2.0",
-          "tagline": "Network Security Platform"
-        },
-        "minifw": {
+        {
           "name": "MiniFW-AI",
-          "tagline": "Sector-Based AI Protection"
+          "role": "Firewall yang disesuaikan per sektor",
+          "spec": "6 EDITIONS · 5 GBPS",
+          "price": "BY SECTOR",
+          "href": "/products/mini-fw-ai"
         },
-        "ritapi_adv": {
-          "name": "RitAPI Advanced",
-          "tagline": "API Security Platform"
+        {
+          "name": "Legal Doc Verifier",
+          "role": "Analisis risiko kontrak",
+          "spec": "PDF REPORT · OFFLINE",
+          "price": "RP 250–500K",
+          "href": "/products/legal-doc-verifier"
         },
-        "ritapi_vsentinel": {
-          "name": "RitAPI V-Sentinel",
-          "tagline": "Illegal Gambling Detection"
-        },
-        "contract_analyzer": {
-          "name": "Contract Risk Analyzer",
-          "tagline": "AI Legal Intelligence"
-        },
-        "riskipso": {
-          "name": "RISKIPSO",
-          "tagline": "Tata Kelola Risiko & Kepatuhan AI"
+        {
+          "name": "Deep Learning Machine",
+          "role": "Platform AI on-premise",
+          "spec": "OFFLINE · GPU/CPU HYBRID",
+          "price": "BY CONFIG",
+          "href": "/products/sydeco-deep-learning-machine"
         }
-      }
+      ],
+      "proofLine": "Setiap instrumen berjalan on-premise atau di cloud privat Anda. Tidak ada komunikasi ke luar."
     },
-    "whySydeco": {
-      "title": "MENGAPA SYDECO",
-      "subtitle": "Keamanan siber berstandar tinggi yang menempatkan kedaulatan digital dan kemandirian teknologi Anda sebagai prioritas utama.",
-      "propositions": {
-        "prop1": "100% Teknologi Indonesia",
-        "prop2": "Tanpa Cloud Asing",
-        "prop3": "Instalasi On-Premise",
-        "prop4": "Kedaulatan Digital"
-      }
+    "sectors": {
+      "h2": "MiniFW-AI, disetel untuk sektor Anda",
+      "lead": "Enam edisi dengan kebijakan prabawaan, diterapkan tanpa tim spesialis.",
+      "tiles": [
+        {
+          "title": "Government",
+          "body": "Segmentasi zero-trust untuk kantor dan layanan publik.",
+          "label": "GOVERNMENT EDITION",
+          "href": "/products/mini-fw-ai-government"
+        },
+        {
+          "title": "Financial",
+          "body": "Templat cabang, ATM, dan back-office.",
+          "label": "FINANCIAL EDITION",
+          "href": "/products/mini-fw-ai-financial"
+        },
+        {
+          "title": "Hospital",
+          "body": "Jaringan klinis dan perangkat terhubung.",
+          "label": "HOSPITAL EDITION",
+          "href": "/products/mini-fw-ai-hospital"
+        },
+        {
+          "title": "School",
+          "body": "Laboratorium, ruang kelas, dan Wi-Fi tamu.",
+          "label": "SCHOOL EDITION",
+          "href": "/products/mini-fw-ai-school"
+        },
+        {
+          "title": "Legal",
+          "body": "Perkara rahasia dan alur kerja e-discovery.",
+          "label": "LEGAL EDITION",
+          "href": "/products/mini-fw-ai-legal"
+        },
+        {
+          "title": "Establishments",
+          "body": "Toko, hotel, dan kampus.",
+          "label": "ESTABLISHMENTS EDITION",
+          "href": "/products/mini-fw-ai-establishments"
+        }
+      ]
     },
-    "cta": {
-      "title": "Minta Demonstrasi Gratis",
-      "subtitle": "Hubungi tim ahli kami untuk melihat bagaimana solusi kami dapat melindungi infrastruktur digital Anda.",
-      "buttons": {
-        "whatsapp": "WhatsApp",
-        "email": "Email",
-        "schedule": "Jadwalkan Demo"
-      }
+    "figures": {
+      "h2": "Apa yang diukur instrumen",
+      "lead": "Dari lembar data produk. Tanpa proyeksi.",
+      "items": [
+        {
+          "figure": "99.9%",
+          "caption": "WEB ATTACKS BLOCKED",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "10 Gbps",
+          "caption": "INSPECTED THROUGHPUT",
+          "source": "ARCHANGEL"
+        },
+        {
+          "figure": "<1 ms",
+          "caption": "ADDED LATENCY",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "24/7",
+          "caption": "SOC COVERAGE",
+          "source": "SYDECO"
+        }
+      ]
+    },
+    "close": {
+      "word": "SYDECO",
+      "lead": "Pertahanan siber, dibangun di Indonesia.",
+      "primaryButton": "Minta demo"
     }
   }
 }

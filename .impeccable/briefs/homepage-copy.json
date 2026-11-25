@@ -1,0 +1,88 @@
+{
+  "source": "Figma file udllRQs3OotAJlx6ylKxOp, page 'Homepage v2 — Desktop 1440', section '2207:29', extracted 2026-11-25 via Desktop Bridge. Coordinates are page-absolute; each screen frame is a 1440x900 canvas whose page origin is x=120, y=<see screens>. Screen-01 hero frame page origin: (120,120); 02 stack: (120,1140); 03 sectors: (120,2160); 04 figures: (120,3180); 05 close: (120,4200). Type-style mapping per DESIGN.md: 64/Medium=Display, 128/Medium=Display Close, 56/Medium=Figure, 40/Medium=H2, 24/SemiBold=H3, 20/SemiBold=Title, 15/Regular≈Body-S/Nav, 20/Regular=Lead, 18/Regular=Lead-S, 16/Regular=Body, 13/Regular=Body-XS, 14/Regular=Body-S, 12/Medium=Mono Label, 12/Regular=Mono Data, 11/Medium=Mono Chip/Caps.",
+  "hero": {
+    "nav": ["Products ⌄", "Sectors", "AI Doctrine", "About"],
+    "localeSwitch": "EN · FR · ID",
+    "primaryButton": "Request a demo",
+    "h1": "Sovereign cyber\ndefense and AI\nfor institutions",
+    "lead": "Firewalls, private cloud, and document AI that run inside your infrastructure — online, offline, or air-gapped.",
+    "linkButton": "Explore the stack →",
+    "proofLine": "24/7 SOC · ON-PREM OR PRIVATE CLOUD · AES-256",
+    "console": {
+      "title": "ARCHANGEL · THREAT MONITOR",
+      "prodChip": "PROD",
+      "flowsMenu": "ALL FLOWS ⌄",
+      "dpiLabel": "DPI ON",
+      "colHeads": ["SOURCE → DESTINATION", "VERDICT"],
+      "rows": [
+        { "flow": "10.42.1.8 → 157.240.16.35 : 443", "verdict": "TLS" },
+        { "flow": "10.42.7.14 → 91.214.6.38 : 8443", "verdict": "BLOCKED", "flagged": true },
+        { "flow": "10.42.2.31 → 10.42.0.9 : 445", "verdict": "PASS" },
+        { "flow": "10.42.9.5 → 45.60.11.90 : 8443", "verdict": "BLOCKED" },
+        { "flow": "10.42.3.77 → 172.64.14.9 : 443", "verdict": "TLS" },
+        { "flow": "10.42.4.12 → 10.42.0.2 : 53", "verdict": "PASS" }
+      ],
+      "footerLeft": "6 FLOWS · 2 BLOCKED",
+      "footerRight": "VIEW LOGS →"
+    },
+    "eventCard": {
+      "title": "Threat contained",
+      "meta": "DPI · C2 BEACON · FINANCE-PC-04",
+      "body": "Deep inspection stopped an outbound call to a known command-and-control host.",
+      "link": "View event →"
+    }
+  },
+  "stack": {
+    "h2": "The Sydeco stack",
+    "lead": "Six instruments, deployed on your own ground, licensed per month.",
+    "rows": [
+      { "name": "Archangel", "role": "Next-generation firewall", "spec": "10 GBPS · 1M SESSIONS", "price": "$299/MO", "href": "/products/archangel" },
+      { "name": "Sydecloud", "role": "Private cloud storage", "spec": "AES-256 · 99.99% UPTIME", "price": "$199/MO", "href": "/products/sydecloud" },
+      { "name": "RitAPI", "role": "Web application firewall", "spec": "<1 MS · 99.9% DETECTION", "price": "$399/MO", "href": "/products/ritapi" },
+      { "name": "MiniFW-AI", "role": "Sector-tuned firewalls", "spec": "6 EDITIONS · 5 GBPS", "price": "BY SECTOR", "href": "/products/mini-fw-ai" },
+      { "name": "Legal Doc Verifier", "role": "Contract risk analysis", "spec": "PDF REPORT · OFFLINE", "price": "RP 250–500K", "href": "/products/legal-doc-verifier" },
+      { "name": "Deep Learning Machine", "role": "On-prem AI platform", "spec": "OFFLINE · GPU/CPU HYBRID", "price": "BY CONFIG", "href": "/products/sydeco-deep-learning-machine" }
+    ],
+    "proofLine": "Every instrument runs on-prem or in your private cloud. Nothing phones home."
+  },
+  "sectors": {
+    "h2": "MiniFW-AI, tuned to the sector",
+    "lead": "Six editions with preset policies, deployed without specialist teams.",
+    "tiles": [
+      { "title": "Government", "body": "Zero-trust segmentation for offices and public services.", "label": "GOVERNMENT EDITION", "href": "/products/mini-fw-ai-government" },
+      { "title": "Financial", "body": "Branch, ATM, and back-office templates.", "label": "FINANCIAL EDITION", "href": "/products/mini-fw-ai-financial" },
+      { "title": "Hospital", "body": "Clinical networks and connected devices.", "label": "HOSPITAL EDITION", "href": "/products/mini-fw-ai-hospital" },
+      { "title": "School", "body": "Labs, classrooms, and guest Wi-Fi.", "label": "SCHOOL EDITION", "href": "/products/mini-fw-ai-school" },
+      { "title": "Legal", "body": "Confidential matters and e-discovery workflows.", "label": "LEGAL EDITION", "href": "/products/mini-fw-ai-legal" },
+      { "title": "Establishments", "body": "Stores, hotels, and campuses.", "label": "ESTABLISHMENTS EDITION", "href": "/products/mini-fw-ai-establishments" }
+    ]
+  },
+  "figures": {
+    "h2": "What the instruments measure",
+    "lead": "From the product datasheets. Nothing projected.",
+    "items": [
+      { "figure": "99.9%", "caption": "WEB ATTACKS BLOCKED", "source": "RITAPI" },
+      { "figure": "10 Gbps", "caption": "INSPECTED THROUGHPUT", "source": "ARCHANGEL" },
+      { "figure": "<1 ms", "caption": "ADDED LATENCY", "source": "RITAPI" },
+      { "figure": "24/7", "caption": "SOC COVERAGE", "source": "SYDECO" }
+    ],
+    "sanityNote": "Deferred to the user's final pass per their instruction. Watch: PRODUCT.md says RitAPI is '99.9% detection' while the caption reads 'WEB ATTACKS BLOCKED' — wording to verify against the datasheet. '<1 ms ADDED LATENCY' is the correct framing per the datasheet learning (never time-to-block)."
+  },
+  "close": {
+    "word": "SYDECO",
+    "lead": "Cyber defense, built in Indonesia.",
+    "primaryButton": "Request a demo",
+    "footerColumns": [
+      { "head": "PRODUCTS", "links": [["Archangel", "/products/archangel"], ["Sydecloud", "/products/sydecloud"], ["RitAPI", "/products/ritapi"], ["MiniFW-AI", "/products/mini-fw-ai"], ["All In One", "/products/all-in-one"]] },
+      { "head": "SECTORS", "links": [["Government", "/products/mini-fw-ai-government"], ["Financial", "/products/mini-fw-ai-financial"], ["Hospital", "/products/mini-fw-ai-hospital"], ["School", "/products/mini-fw-ai-school"], ["Legal", "/products/mini-fw-ai-legal"]] },
+      { "head": "COMPANY", "links": [["About", "/about"], ["AI Doctrine", "/ai-doctrine/foundational-doctrine-constitution-new-intelligences-en"], ["Blog", "/blog"], ["Services", "/services"]] },
+      { "head": "CONTACT", "links": [["Request a demo", "https://sydeco.taplink.id/"], ["support@sydeco.co.id", "mailto:support@sydeco.co.id"]] }
+    ],
+    "legalLine": "© 2026 PT SYDECO",
+    "footerLocale": "EN · FR · ID",
+    "localeSeparatorRuling": "Controller, 2026-11-25: the Figma frame showed 'EN / FR / ID', but DESIGN.md §Navigation pins middle-dot separators 'in both header and footer' and is normative — the footer renders 'EN · FR · ID', matching the navbar.",
+    "socialLinksRuling": "Controller, 2026-11-25: the old footer's four social links do NOT carry into the CONTACT column; the approved design's CONTACT column is exactly the two entries below. Re-adding social links is a future design decision.",
+    "ctaTarget": "https://sydeco.taplink.id/ — the site-wide demo destination (products/services pages use it); overrides the Figma frame's unlinked placeholder.",
+    "note": "The Figma frame showed sales@sydeco.example (.example = mockup placeholder per DESIGN.md). Replaced with support@sydeco.co.id — the real address already used by top-banner and cta-section — because PRODUCT.md forbids invented addresses and this one is not invented. Swap to a dedicated sales inbox by editing one message string."
+  }
+}
