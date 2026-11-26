@@ -24,7 +24,9 @@ check() { # check <label> <expected> <actual>
 }
 
 contains() { # contains <label> <needle> <haystack>
-  if printf '%s' "$3" | grep -qF -- "$2"; then
+  # here-string, not a pipe: `printf | grep -q` under `set -o pipefail` dies with SIGPIPE
+  # (exit 141) once the haystack passes the 64KB pipe buffer — a found match counted as FAIL.
+  if grep -qF -- "$2" <<< "$3"; then
     pass=$((pass + 1)); say "PASS  $1"
   else
     fail=$((fail + 1)); say "FAIL  $1 (missing: $2)"
@@ -65,9 +67,9 @@ trap cleanup EXIT
 check "doctor /en responds" 200 "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/en")"
 
 # --- locale roots: the page AND its translated hero ------------------------------------
-for pair in "en|CYBERSECURITY FOR MODERN ORGANIZATIONS" \
-            "fr|CYBERSÉCURITÉ POUR LES ORGANISATIONS MODERNES" \
-            "id|CYBERSECURITY UNTUK ORGANISASI MODERN"; do
+for pair in "en|Sovereign cyber" \
+            "fr|Cyberdéfense souveraine" \
+            "id|Pertahanan siber"; do
   locale="${pair%%|*}"
   hero="${pair#*|}"
   body="$(curl -s -L "$BASE/$locale")"

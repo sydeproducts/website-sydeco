@@ -42,7 +42,19 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${font.variable} ${fontMono.variable}`}>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${font.variable} ${fontMono.variable}`}
+    >
+      <head>
+        {/* reveal styles are gated on .js: no script, nothing is hidden */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}

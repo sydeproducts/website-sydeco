@@ -1,589 +1,446 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { Link } from '@/i18n/navigation';
-import { usePathname } from '@/i18n/navigation';
-import { useState, useEffect } from "react";
+import { Fragment, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import Image from "next/image";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { useTranslations } from 'next-intl';
-import LanguageSwitcher from './language-switcher';
+import { useLocale, useTranslations } from "next-intl";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { Link, usePathname } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
+import LocaleSwitch from "@/components/locale-switch";
+import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
+import { linkFocus } from "@/lib/ui";
+import { cn } from "@/lib/utils";
+
+type MenuGroup = {
+  head?: string;
+  links: { name: string; href: string }[];
+};
+
+// One renderer for the desktop dropdown and the mobile sheet: the class sets are the
+// only difference, so a link change is a one-site edit and the ring comes for free.
+function MenuList({
+  groups,
+  pathname,
+  containerClassName,
+  itemClassName,
+  headClassName = "",
+  onNavigate,
+}: {
+  groups: MenuGroup[];
+  pathname: string;
+  containerClassName: string;
+  itemClassName: string;
+  headClassName?: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <div className={containerClassName}>
+      {groups.map((group, index) => (
+        <Fragment key={group.head ?? index}>
+          {group.head && <p className={headClassName}>{group.head}</p>}
+          {group.links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={onNavigate}
+              className={cn(
+                itemClassName,
+                linkFocus,
+                pathname === link.href
+                  ? "text-sy-ink"
+                  : "text-sy-muted hover:text-sy-ink"
+              )}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+const dropdownItem = "block px-4 py-2 text-nav transition-colors hover:bg-sy-wash";
+const dropdownHead =
+  "border-t border-sy-hairline px-4 pt-3 pb-1 text-mono-caps uppercase text-sy-muted";
+const sheetItem = "block py-2 pl-4 text-body-s transition-colors";
+const sheetHead = "pt-3 pl-4 text-mono-caps uppercase text-sy-muted";
+// the doctrine rows are spaced by their container, not by their own padding
+const sheetDoctrineItem = "block pl-4 text-body-s transition-colors";
 
 export default function Navbar() {
   const t = useTranslations();
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
-  const [isAIDropdownOpen, setIsAIDropdownOpen] = useState(false);
-  const [isAIDoctrineDropdownOpen, setIsAIDoctrineDropdownOpen] = useState(false);
-  const [isMiniDropdownOpen, setIsMiniDropdownOpen] = useState(false);
-  const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
-
-  const navLinks = [
-    { name: t('navigation.home'), href: "/" },
-    { name: t('navigation.about'), href: "/about" },
-    { name: t('navigation.blog'), href: "/blog" },
-    { name: t('navigation.services'), href: "/services" },
-  ];
-
-  const aiDoctrineLinks = [
-    { name: "English Version", href: "/ai-doctrine/foundational-doctrine-constitution-new-intelligences-en" },
-    { name: "Version Française", href: "/ai-doctrine/constitution-nouvelles-intelligences-fr" },
-  ];
+  const locale = useLocale();
+  const [openMenu, setOpenMenu] = useState<"products-hover" | "products" | "doctrine" | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileProducts, setMobileProducts] = useState(false);
+  const mobileDialog = useRef<HTMLDialogElement>(null);
+  const openDropdown = useRef<HTMLDivElement>(null);
+  const productsOpen = openMenu === "products" || openMenu === "products-hover";
 
   const productLinks = [
-    { name: t('navigation.allProducts'), href: "/products" },
-    { name: "All MiniFW-AI", href: "/products/mini-fw-ai" },
-    { name: t('products.all-in-one'), href: "/products/all-in-one" },
-    { name: t('products.archangel'), href: "/products/archangel" },
-    { name: t('products.sydecloud'), href: "/products/sydecloud" },
-    { name: t('products.ritapi'), href: "/products/ritapi" },
-    { name: "RitAPI V-Sentinel", href: "/products/ritapi-v-sentinel" },
-    { name: t('products.legaldocverifier'), href: "/products/legal-doc-verifier" },
-    { name: t('products.contractriskanalyzer'), href: "/products/contract-risk-analyzer" },
-    { name: t('products.riskipso'), href: "/products/riskipso" },
+    { name: t("navigation.allProducts"), href: "/products" },
+    { name: t("navigation.allMiniFwAi"), href: "/products/mini-fw-ai" },
+    { name: t("products.all-in-one"), href: "/products/all-in-one" },
+    { name: t("products.archangel"), href: "/products/archangel" },
+    { name: t("products.sydecloud"), href: "/products/sydecloud" },
+    { name: t("products.ritapi"), href: "/products/ritapi" },
+    { name: t("navigation.ritapiVSentinel"), href: "/products/ritapi-v-sentinel" },
+    { name: t("products.legaldocverifier"), href: "/products/legal-doc-verifier" },
+    { name: t("products.contractriskanalyzer"), href: "/products/contract-risk-analyzer" },
+    { name: t("products.riskipso"), href: "/products/riskipso" },
   ];
 
   const aiProductLinks = [
-    { name: "Sydeco LightML Engine", href: "/products/sydeco-light-machine-learning-engine" },
-    { name: "Sydeco Deep Learning Machine", href: "/products/sydeco-deep-learning-machine" },
+    { name: t("navigation.lightmlEngine"), href: "/products/sydeco-light-machine-learning-engine" },
+    { name: t("navigation.deepLearningMachine"), href: "/products/sydeco-deep-learning-machine" },
   ];
 
   const miniProductLinks = [
-    { name: "MiniFW-AI Establishments", href: "/products/mini-fw-ai-establishments" },
-    { name: "MiniFW-AI Financial", href: "/products/mini-fw-ai-financial" },
-    { name: "MiniFW-AI Government", href: "/products/mini-fw-ai-government" },
-    { name: "MiniFW-AI Hospital", href: "/products/mini-fw-ai-hospital" },
-    { name: "MiniFW-AI Legal", href: "/products/mini-fw-ai-legal" },
-    { name: "MiniFW-AI School", href: "/products/mini-fw-ai-school" },
+    { name: t("navigation.miniFwAiGovernment"), href: "/products/mini-fw-ai-government" },
+    { name: t("navigation.miniFwAiFinancial"), href: "/products/mini-fw-ai-financial" },
+    { name: t("navigation.miniFwAiHospital"), href: "/products/mini-fw-ai-hospital" },
+    { name: t("navigation.miniFwAiSchool"), href: "/products/mini-fw-ai-school" },
+    { name: t("navigation.miniFwAiLegal"), href: "/products/mini-fw-ai-legal" },
+    { name: t("navigation.miniFwAiEstablishments"), href: "/products/mini-fw-ai-establishments" },
   ];
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+  const doctrineLinks = [
+    { name: t("navigation.englishVersion"), href: doctrineHref("en") },
+    { name: t("navigation.frenchVersion"), href: doctrineHref("fr") },
+  ];
+
+  const productGroups: MenuGroup[] = [
+    { links: productLinks },
+    { head: t("navigation.artificialIntelligence"), links: aiProductLinks },
+    { head: t("navigation.minifwAi"), links: miniProductLinks },
+  ];
+
+  const doctrineGroups: MenuGroup[] = [{ links: doctrineLinks }];
+
+  const sectorsActive = pathname === "/products/mini-fw-ai";
+  const productsActive = pathname.startsWith("/products") && !sectorsActive;
+  const doctrineActive = pathname.startsWith("/ai-doctrine");
+  const aboutActive = pathname.startsWith("/about");
+
+  const closeMobile = () => mobileDialog.current?.close();
+
+  const leaveDropdown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(document.activeElement)) setOpenMenu(null);
+  };
+  const blurDropdown = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
   };
 
-  const handleMouseEnter = () => {
-    if (hoverTimeout) {
-      clearTimeout(hoverTimeout);
-      setHoverTimeout(null);
-    }
-    setIsProductsDropdownOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    const timeout = setTimeout(() => {
-      setIsProductsDropdownOpen(false);
-      setIsAIDropdownOpen(false);
-      setIsMiniDropdownOpen(false);
-      setIsAIDoctrineDropdownOpen(false);
-    }, 150); // 150ms delay
-    setHoverTimeout(timeout);
-  };
-
-  // Cleanup timeout on unmount
   useEffect(() => {
-    return () => {
-      if (hoverTimeout) {
-        clearTimeout(hoverTimeout);
-      }
+    const dismiss = () => {
+      setOpenMenu(null);
+      mobileDialog.current?.close();
     };
-  }, [hoverTimeout]);
+    dismiss();
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", dismiss);
+    window.addEventListener("popstate", dismiss);
+    return () => {
+      desktop.removeEventListener("change", dismiss);
+      window.removeEventListener("popstate", dismiss);
+    };
+  }, [pathname, locale]);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const dismissOutside = (event: globalThis.PointerEvent) => {
+      if (!openDropdown.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const dropdown = openDropdown.current;
+      if (dropdown?.contains(document.activeElement)) {
+        dropdown.querySelector<HTMLElement>("button, a")?.focus();
+      }
+      setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [openMenu]);
 
   return (
-    <nav className="fixed top-11 left-0 right-0 z-50 w-full">
-      <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-        <div className="relative">
-          {/* Glassmorphism background */}
-          <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-2xl shadow-lg"></div>
-          
-          {/* Content */}
-          <div className="relative flex items-center justify-between h-16 px-6">
-            {/* Logo */}
-            <Link href="/" className="flex items-center group">
-              <Image
-                src="/logo-sydeco.png"
-                alt="Sydeco"
-                width={120}
-                height={40}
-                className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-                priority
+    <header className="relative bg-sy-bg">
+      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
+        <Link href="/" className={cn("justify-self-start", linkFocus)}>
+          <Image
+            src="/logo-sydeco-horizontal-2x.png"
+            alt="Sydeco"
+            width={132}
+            height={32}
+            priority
+            className="h-8 w-auto"
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-10 lg:flex">
+          <div
+            className="relative"
+            ref={productsOpen ? openDropdown : undefined}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && !productsOpen) setOpenMenu("products-hover");
+            }}
+            onPointerLeave={leaveDropdown}
+            onBlur={blurDropdown}
+          >
+            <button
+              type="button"
+              aria-expanded={productsOpen}
+              aria-controls="navbar-products"
+              onClick={() => setOpenMenu(openMenu === "products" ? null : "products")}
+              className={cn(
+                "flex h-11 items-center gap-1 text-nav transition-colors",
+                linkFocus,
+                productsActive || productsOpen
+                  ? "text-sy-ink"
+                  : "text-sy-muted hover:text-sy-ink"
+              )}
+            >
+              {t("navigation.products")}
+              <ChevronDown
+                aria-hidden
+                className={cn(
+                  "h-3 w-3 transition-transform duration-[var(--dur-state)]",
+                  productsOpen && "rotate-180"
+                )}
               />
-            </Link>
+            </button>
 
-            {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href || (link.href === "/" && pathname === "/");
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={cn(
-                      "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm",
-                      isActive
-                        ? "text-gray-900 dark:text-white font-semibold"
-                        : "text-gray-700 dark:text-gray-200"
-                    )}
-                  >
-                    {link.name}
-                    {isActive && (
-                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gray-900 dark:bg-white rounded-full"></div>
-                    )}
-                  </Link>
-                );
-              })}
-
-
-              {/* Products Dropdown */}
-              <div className="relative"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}>
-                <button
-                  className={cn(
-                    "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm flex items-center space-x-1",
-                    pathname.startsWith("/products")
-                      ? "text-gray-900 dark:text-white font-semibold"
-                      : "text-gray-700 dark:text-gray-200"
-                  )}
-                >
-                  <span>Products</span>
-                  <ChevronDown className={cn(
-                    "w-4 h-4 transition-transform duration-200",
-                    isProductsDropdownOpen ? "rotate-180" : ""
-                  )} />
-                  {pathname.startsWith("/products") && (
-                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gray-900 dark:bg-white rounded-full"></div>
-                  )}
-                </button>
-
-                {/* Dropdown Menu */}
-                {isProductsDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-64 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-lg shadow-lg overflow-hidden">
-                    {/* Product links with AI group after 'All Products' */}
-                    {productLinks.map((product, index) => {
-                      const isActive = pathname === product.href;
-                      const isMiniActive = miniProductLinks.some((mini) => pathname === mini.href);
-                      return (
-                        <div key={product.name}>
-                          <Link
-                            href={product.href}
-                            className={cn(
-                              "block px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
-                              isActive
-                                ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
-                            )}
-                          >
-                            {product.name}
-                          </Link>
-                          {product.href === "/products/archangel" && (
-                            <>
-                              <button
-                                type="button"
-                                className={cn(
-                                  "w-full flex items-center justify-between px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 border-t border-gray-200/40 dark:border-gray-800/40",
-                                  isMiniActive
-                                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                    : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
-                                )}
-                                onClick={() => setIsMiniDropdownOpen(!isMiniDropdownOpen)}
-                              >
-                                <span>MiniFW-AI</span>
-                                <ChevronDown className={cn("w-4 h-4 transition-transform", isMiniDropdownOpen ? "rotate-180" : "")} />
-                              </button>
-                              {isMiniDropdownOpen && (
-                                <div className="pb-2">
-                                  {miniProductLinks.map((mini) => {
-                                    const miniActive = pathname === mini.href;
-                                    return (
-                                      <Link
-                                        key={mini.name}
-                                        href={mini.href}
-                                        className={cn(
-                                          "block px-6 py-2 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
-                                          miniActive
-                                            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                            : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
-                                        )}
-                                      >
-                                        {mini.name}
-                                      </Link>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </>
-                          )}
-                          {index === 0 && (
-                            <>
-                              <button
-                                type="button"
-                                className={cn(
-                                  "w-full flex items-center justify-between px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 border-t border-gray-200/40 dark:border-gray-800/40",
-                                  pathname.includes("sydeco-light-machine-learning-engine") || pathname.includes("sydeco-deep-learning-machine")
-                                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                    : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
-                                )}
-                                onClick={() => setIsAIDropdownOpen(!isAIDropdownOpen)}
-                              >
-                                <span>Artificial Intelligence</span>
-                                <ChevronDown className={cn("w-4 h-4 transition-transform", isAIDropdownOpen ? "rotate-180" : "")} />
-                              </button>
-                              {isAIDropdownOpen && (
-                                <div className="pb-2">
-                                  {aiProductLinks.map((ai) => {
-                                    const aiActive = pathname === ai.href;
-                                    return (
-                                      <Link
-                                        key={ai.name}
-                                        href={ai.href}
-                                        className={cn(
-                                          "block px-6 py-2 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
-                                          aiActive
-                                            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                            : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
-                                        )}
-                                      >
-                                        {ai.name}
-                                      </Link>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              {/* AI Doctrine Dropdown */}
-              <div className="relative"
-                onMouseEnter={() => {
-                  if (hoverTimeout) {
-                    clearTimeout(hoverTimeout);
-                    setHoverTimeout(null);
-                  }
-                  setIsAIDoctrineDropdownOpen(true);
-                }}
-                onMouseLeave={handleMouseLeave}>
-                <button
-                  className={cn(
-                    "relative px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm flex items-center space-x-1",
-                    pathname.startsWith("/ai-doctrine")
-                      ? "text-gray-900 dark:text-white font-semibold"
-                      : "text-gray-700 dark:text-gray-200"
-                  )}
-                >
-                  <span>AI Doctrine</span>
-                  <ChevronDown className={cn(
-                    "w-4 h-4 transition-transform duration-200",
-                    isAIDoctrineDropdownOpen ? "rotate-180" : ""
-                  )} />
-                  {pathname.startsWith("/ai-doctrine") && (
-                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gray-900 dark:bg-white rounded-full"></div>
-                  )}
-                </button>
-
-                {/* AI Doctrine Dropdown Menu */}
-                {isAIDoctrineDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-64 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-lg shadow-lg overflow-hidden">
-                    {aiDoctrineLinks.map((doc) => {
-                      const isActive = pathname === doc.href;
-                      return (
-                        <Link
-                          key={doc.name}
-                          href={doc.href}
-                          className={cn(
-                            "block px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-100/50 dark:hover:bg-gray-800/50",
-                            isActive
-                              ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                              : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white"
-                          )}
-                        >
-                          {doc.name}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-            {/* Language Switcher */}
-            <div className="hidden md:flex items-center space-x-2">
-              <LanguageSwitcher />
-            </div>
-
-            {/* Mobile menu button */}
-            <div className="md:hidden">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white drop-shadow-sm"
-                onClick={toggleMobileMenu}
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-5 h-5" />
-                ) : (
-                  <Menu className="w-5 h-5" />
-                )}
-              </Button>
+            <div
+              id="navbar-products"
+              className={cn(
+                "absolute left-0 top-full z-50 pt-2",
+                productsOpen ? "block" : "hidden"
+              )}
+            >
+              <MenuList
+                groups={productGroups}
+                pathname={pathname}
+                containerClassName="max-h-[calc(100vh-7rem)] w-72 overflow-y-auto border border-sy-hairline bg-sy-paper"
+                itemClassName={dropdownItem}
+                headClassName={dropdownHead}
+              />
             </div>
           </div>
+
+          <Link
+            href="/products/mini-fw-ai"
+            className={cn(
+              "flex h-11 items-center text-nav transition-colors",
+              linkFocus,
+              sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            {t("navigation.sectors")}
+          </Link>
+
+          <div
+            className="relative"
+            ref={openMenu === "doctrine" ? openDropdown : undefined}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setOpenMenu("doctrine");
+            }}
+            onPointerLeave={leaveDropdown}
+            onBlur={blurDropdown}
+          >
+            <Link
+              href={doctrineHref(locale)}
+              onFocus={() => setOpenMenu("doctrine")}
+              className={cn(
+                "flex h-11 items-center text-nav transition-colors",
+                linkFocus,
+                doctrineActive || openMenu === "doctrine"
+                  ? "text-sy-ink"
+                  : "text-sy-muted hover:text-sy-ink"
+              )}
+            >
+              {t("navigation.aiDoctrine")}
+            </Link>
+
+            <div
+              className={cn(
+                "absolute left-0 top-full z-50 pt-2",
+                openMenu === "doctrine" ? "block" : "hidden"
+              )}
+            >
+              <MenuList
+                groups={doctrineGroups}
+                pathname={pathname}
+                containerClassName="w-64 border border-sy-hairline bg-sy-paper"
+                itemClassName={dropdownItem}
+              />
+            </div>
+          </div>
+
+          <Link
+            href="/about"
+            className={cn(
+              "flex h-11 items-center text-nav transition-colors",
+              linkFocus,
+              aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            {t("navigation.about")}
+          </Link>
+        </nav>
+
+        <div className="flex items-center justify-self-end gap-8">
+          <div className="hidden items-center gap-8 lg:flex">
+            <LocaleSwitch />
+            <Button asChild>
+              <a href={DEMO_HREF}>{t("navigation.requestDemo")}</a>
+            </Button>
+          </div>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="border-sy-hairline lg:hidden"
+            aria-label={t("navigation.menu")}
+            aria-expanded={mobileOpen}
+            aria-haspopup="dialog"
+            aria-controls="navbar-mobile"
+            onClick={(event) => {
+              event.currentTarget.focus();
+              mobileDialog.current?.showModal();
+              setMobileOpen(true);
+            }}
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden fixed top-28 left-0 right-0 z-40">
-          <div className="container mx-auto px-8">
-            <div className="relative">
-              {/* Glassmorphism background */}
-              <div className="absolute inset-0 bg-white/95 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg dark:bg-gray-900/95 dark:border-gray-700/50"></div>
+      <dialog
+        id="navbar-mobile"
+        ref={mobileDialog}
+        aria-label={t("navigation.menu")}
+        data-mobile-sheet-open={mobileOpen}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-sy-bg text-sy-ink open:flex"
+        onClose={() => {
+          setMobileOpen(false);
+          setMobileProducts(false);
+        }}
+      >
+        <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
+          <Link href="/" className={linkFocus} onClick={closeMobile}>
+            <Image
+              src="/logo-sydeco-horizontal-2x.png"
+              alt="Sydeco"
+              width={132}
+              height={32}
+              className="h-8 w-auto"
+            />
+          </Link>
+          <Button
+            variant="outline"
+            size="icon"
+            className="border-sy-hairline"
+            aria-label={t("navigation.closeMenu")}
+            onClick={closeMobile}
+          >
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
 
-              {/* Mobile Menu Content */}
-              <div className="relative py-6 px-6">
-                <nav className="space-y-4">
-                  {navLinks.map((link) => {
-                    const isActive = pathname === link.href || (link.href === "/" && pathname === "/");
-                    return (
-                      <Link
-                        key={link.name}
-                        href={link.href}
-                        className={cn(
-                          "block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm",
-                          isActive
-                            ? "text-white bg-blue-500 shadow-md font-semibold"
-                            : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
-                        )}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {link.name}
-                      </Link>
-                    );
-                  })}
-
-                  {/* Mobile Products Section */}
-                  <div className="space-y-2">
-                    <button
-                      className={cn(
-                        "w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm text-left",
-                        pathname.startsWith("/products")
-                          ? "text-white bg-blue-500 shadow-md font-semibold"
-                          : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
-                      )}
-                      onClick={() => setIsProductsDropdownOpen(!isProductsDropdownOpen)}
-                    >
-                      <span>{t('navigation.products')}</span>
-                      <ChevronDown className={cn(
-                        "w-4 h-4 transition-transform duration-200",
-                        isProductsDropdownOpen ? "rotate-180" : ""
-                      )} />
-                    </button>
-
-                    {/* Mobile Products Dropdown */}
-                    {isProductsDropdownOpen && (
-                      <div className="ml-4 space-y-1">
-                        {productLinks.map((product, index) => {
-                          const isActive = pathname === product.href;
-                          return (
-                            <div key={product.name}>
-                              <Link
-                                href={product.href}
-                                className={cn(
-                                  "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
-                                  isActive
-                                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                    : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
-                                )}
-                                onClick={() => setIsMobileMenuOpen(false)}
-                              >
-                                {product.name}
-                              </Link>
-                              {product.href === "/products/archangel" && (
-                                <MobileMiniDropdown
-                                  pathname={pathname}
-                                  onNavigate={() => setIsMobileMenuOpen(false)}
-                                  miniProductLinks={miniProductLinks}
-                                />
-                              )}
-                              {index === 0 && (
-                                <MobileAIDropdown
-                                  pathname={pathname}
-                                  onNavigate={() => setIsMobileMenuOpen(false)}
-                                  aiProductLinks={aiProductLinks}
-                                />
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Mobile AI Doctrine Section */}
-                  <div className="space-y-2">
-                    <button
-                      className={cn(
-                        "w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 drop-shadow-sm text-left",
-                        pathname.startsWith("/ai-doctrine")
-                          ? "text-white bg-blue-500 shadow-md font-semibold"
-                          : "text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
-                      )}
-                      onClick={() => setIsAIDoctrineDropdownOpen(!isAIDoctrineDropdownOpen)}
-                    >
-                      <span>AI Doctrine</span>
-                      <ChevronDown className={cn(
-                        "w-4 h-4 transition-transform duration-200",
-                        isAIDoctrineDropdownOpen ? "rotate-180" : ""
-                      )} />
-                    </button>
-
-                    {/* Mobile AI Doctrine Dropdown */}
-                    {isAIDoctrineDropdownOpen && (
-                      <div className="ml-4 space-y-1">
-                        {aiDoctrineLinks.map((doc) => {
-                          const isActive = pathname === doc.href;
-                          return (
-                            <Link
-                              key={doc.name}
-                              href={doc.href}
-                              className={cn(
-                                "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
-                                isActive
-                                  ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                                  : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
-                              )}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                              {doc.name}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Mobile Language Switcher */}
-                  <div className="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between">
-                    <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
-                      Settings
-                    </span>
-                    <div className="flex items-center space-x-2">
-                      <LanguageSwitcher />
-                    </div>
-                  </div>
-                </nav>
-              </div>
-            </div>
+        <div className="flex-1 overflow-y-auto wrap-pad">
+          <div className="border-b border-sy-hairline">
+            <button
+              type="button"
+              aria-expanded={mobileProducts}
+              onClick={() => setMobileProducts(!mobileProducts)}
+              className={cn(
+                "flex w-full items-center justify-between py-4 text-left text-title-s transition-colors",
+                linkFocus,
+                productsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+              )}
+            >
+              {t("navigation.products")}
+              <ChevronDown
+                aria-hidden
+                className={cn(
+                  "h-4 w-4 transition-transform duration-[var(--dur-state)]",
+                  mobileProducts && "rotate-180"
+                )}
+              />
+            </button>
+            {mobileProducts && (
+              <MenuList
+                groups={productGroups}
+                pathname={pathname}
+                containerClassName="pb-3"
+                itemClassName={sheetItem}
+                headClassName={sheetHead}
+                onNavigate={closeMobile}
+              />
+            )}
           </div>
-        </div>
-      )}
-    </nav>
-  );
-}
 
-function MobileMiniDropdown({
-  pathname,
-  onNavigate,
-  miniProductLinks
-}: {
-  pathname: string;
-  onNavigate: () => void;
-  miniProductLinks: { name: string; href: string }[];
-}) {
-  const [open, setOpen] = useState(false);
-  const isMiniActive = miniProductLinks.some((product) => pathname === product.href);
+          <Link
+            href="/products/mini-fw-ai"
+            onClick={closeMobile}
+            className={cn(
+              "block border-b border-sy-hairline py-4 text-title-s transition-colors",
+              linkFocus,
+              sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            {t("navigation.sectors")}
+          </Link>
 
-  return (
-    <div className="mt-2">
-      <button
-        className={cn(
-          "w-full flex items-center justify-between px-4 py-2 text-sm rounded-lg transition-all duration-200 text-left",
-          isMiniActive
-            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-            : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
-        )}
-        onClick={() => setOpen(!open)}
-      >
-        <span>MiniFW-AI</span>
-        <ChevronDown className={cn("w-4 h-4 transition-transform", open ? "rotate-180" : "")} />
-      </button>
-      {open && (
-        <div className="ml-4 mt-1 space-y-1">
-          {miniProductLinks.map((product) => {
-            const isActive = pathname === product.href;
-            return (
-              <Link
-                key={product.name}
-                href={product.href}
-                className={cn(
-                  "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
-                  isActive
-                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                    : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
-                )}
-                onClick={onNavigate}
-              >
-                {product.name}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
+          <div className="border-b border-sy-hairline py-4">
+            <Link
+              href={doctrineHref(locale)}
+              onClick={closeMobile}
+              className={cn(
+                "block text-title-s transition-colors",
+                linkFocus,
+                doctrineActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+              )}
+            >
+              {t("navigation.aiDoctrine")}
+            </Link>
+            <MenuList
+              groups={doctrineGroups}
+              pathname={pathname}
+              containerClassName="mt-2 space-y-2"
+              itemClassName={sheetDoctrineItem}
+              onNavigate={closeMobile}
+            />
+          </div>
 
-function MobileAIDropdown({
-  pathname,
-  onNavigate,
-  aiProductLinks
-}: {
-  pathname: string;
-  onNavigate: () => void;
-  aiProductLinks: { name: string; href: string }[];
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="mt-2">
-      <button
-        className={cn(
-          "w-full flex items-center justify-between px-4 py-2 text-sm rounded-lg transition-all duration-200 text-left",
-          pathname.includes("sydeco-light-machine-learning-engine") || pathname.includes("sydeco-deep-learning-machine")
-            ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-            : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
-        )}
-        onClick={() => setOpen(!open)}
-      >
-        <span>Artificial Intelligence</span>
-        <ChevronDown className={cn("w-4 h-4 transition-transform", open ? "rotate-180" : "")} />
-      </button>
-      {open && (
-        <div className="ml-4 mt-1 space-y-1">
-          {aiProductLinks.map((product) => {
-            const isActive = pathname === product.href;
-            return (
-              <Link
-                key={product.name}
-                href={product.href}
-                className={cn(
-                  "block px-4 py-2 text-sm rounded-lg transition-all duration-200",
-                  isActive
-                    ? "text-blue-500 bg-blue-50/50 dark:bg-blue-900/20 font-medium"
-                    : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100/30 dark:hover:bg-gray-800/30"
-                )}
-                onClick={onNavigate}
-              >
-                {product.name}
-              </Link>
-            );
-          })}
+          <Link
+            href="/about"
+            onClick={closeMobile}
+            className={cn(
+              "block border-b border-sy-hairline py-4 text-title-s transition-colors",
+              linkFocus,
+              aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            {t("navigation.about")}
+          </Link>
         </div>
-      )}
-    </div>
+
+        <div className="shrink-0 space-y-5 border-t border-sy-hairline py-5 wrap-pad">
+          <LocaleSwitch />
+          <Button asChild className="w-full">
+            <a href={DEMO_HREF} onClick={closeMobile}>
+              {t("navigation.requestDemo")}
+            </a>
+          </Button>
+        </div>
+      </dialog>
+    </header>
   );
 }

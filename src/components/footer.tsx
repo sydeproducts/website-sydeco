@@ -1,114 +1,124 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import LocaleSwitch from "@/components/locale-switch";
+import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
+import { linkFocus } from "@/lib/ui";
+import { cn } from "@/lib/utils";
 
 export default function Footer() {
   const t = useTranslations();
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const locale = useLocale();
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.1
-      }
-    }
-  };
+  const columns = [
+    {
+      head: t("footer.headProducts"),
+      links: [
+        { label: t("products.archangel"), href: "/products/archangel" },
+        { label: t("products.sydecloud"), href: "/products/sydecloud" },
+        { label: t("products.ritapi"), href: "/products/ritapi" },
+        { label: t("navigation.minifwAi"), href: "/products/mini-fw-ai" },
+        { label: t("products.all-in-one"), href: "/products/all-in-one" },
+      ],
+    },
+    {
+      head: t("footer.headSectors"),
+      links: [
+        { label: t("footer.sectorGovernment"), href: "/products/mini-fw-ai-government" },
+        { label: t("footer.sectorFinancial"), href: "/products/mini-fw-ai-financial" },
+        { label: t("footer.sectorHospital"), href: "/products/mini-fw-ai-hospital" },
+        { label: t("footer.sectorSchool"), href: "/products/mini-fw-ai-school" },
+        { label: t("footer.sectorLegal"), href: "/products/mini-fw-ai-legal" },
+      ],
+    },
+    {
+      head: t("footer.headCompany"),
+      links: [
+        { label: t("navigation.about"), href: "/about" },
+        { label: t("navigation.aiDoctrine"), href: doctrineHref(locale) },
+        { label: t("navigation.blog"), href: "/blog" },
+        { label: t("navigation.services"), href: "/services" },
+      ],
+    },
+    {
+      head: t("footer.headContact"),
+      links: [
+        { label: t("navigation.requestDemo"), href: DEMO_HREF },
+        { label: t("footer.supportEmail"), href: "mailto:support@sydeco.co.id" },
+      ],
+    },
+  ];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
+  const legalLinks = [
+    { label: t("footer.privacyPolicy"), href: "/privacy-policy" },
+    { label: t("footer.termsConditions"), href: "/terms-of-use" },
+    { label: t("footer.license"), href: "/license" },
+  ];
+
+  const linkClass = cn(
+    "inline-block text-body-s text-sy-ink transition-colors hover:underline",
+    linkFocus
+  );
 
   return (
-    <motion.footer
-      ref={ref}
-      className="bg-gray-900 dark:bg-black text-white py-12"
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={containerVariants}
-    >
-      <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-        {/* Social Media Text Links */}
-        <motion.div
-          className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mb-8 text-sm text-gray-400"
-          variants={itemVariants}
-        >
-          {[
-            { label: "Facebook", href: "https://web.facebook.com/ssp.sydeco" },
-            { label: "Twitter", href: "https://x.com/sspsydecoid" },
-            { label: "Instagram", href: "https://www.instagram.com/sydeco_/" },
-            { label: "LinkedIn", href: "https://www.linkedin.com/company/pt-sydeco/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3BGYc7eWKQRUaIuB6Anw%2FbZA%3D%3D" }
-          ].map((social, index, arr) => (
-            <div key={social.label} className="flex items-center gap-x-6">
-              <motion.a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors cursor-pointer"
-                whileHover={{ scale: 1.05 }}
-              >
-                {social.label}
-              </motion.a>
-              {index < arr.length - 1 && <span className="text-gray-600">•</span>}
+    <footer className="border-t border-sy-hairline bg-sy-bg text-sy-ink">
+      <div className="mx-auto max-w-[1440px] wrap-pad">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 pb-10 md:grid-cols-4 lg:grid-cols-12">
+          {columns.map((column) => (
+            <div key={column.head} className="lg:col-span-3">
+              <h2 className="font-mono text-mono-caps uppercase text-sy-muted">{column.head}</h2>
+              <ul className="mt-4 space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    {link.href.startsWith("/") ? (
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        {...(link.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className={linkClass}
+                      >
+                        {link.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Bottom Bar: PT. Sydeco (Left) | Legal Links (Center) | Copyright (Right) */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 items-center justify-between pt-8 border-t border-gray-800/80 gap-4 text-sm text-gray-400"
-          variants={itemVariants}
-        >
-          {/* Left: PT. Sydeco */}
-          <div className="text-center md:text-left">
-            {t('footer.company')}
-          </div>
+        <div className="border-t border-sy-hairline py-6">
+          <div className="flex flex-col gap-4 font-mono text-mono-data text-sy-muted sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span>{t("footer.legalLine", { year: new Date().getFullYear() })}</span>
+              {legalLinks.map((link) => (
+                <span key={link.href} className="flex items-center gap-3">
+                  <span aria-hidden className="text-sy-hairline">
+                    ·
+                  </span>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "inline-flex items-center transition-colors hover:text-sy-ink hover:underline",
+                      linkFocus
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </span>
+              ))}
+            </div>
 
-          {/* Center: Legal Links */}
-          <div className="flex flex-wrap justify-center items-center gap-x-4 sm:gap-x-6">
-            <motion.a
-              href="/privacy-policy"
-              className="hover:text-white transition-colors cursor-pointer"
-              whileHover={{ scale: 1.05 }}
-            >
-              {t('footer.privacyPolicy')}
-            </motion.a>
-            <span className="text-gray-600">•</span>
-            <motion.a
-              href="/terms-of-use"
-              className="hover:text-white transition-colors cursor-pointer"
-              whileHover={{ scale: 1.05 }}
-            >
-              {t('footer.termsConditions')}
-            </motion.a>
-            <span className="text-gray-600">•</span>
-            <motion.a
-              href="/license"
-              className="hover:text-white transition-colors cursor-pointer"
-              whileHover={{ scale: 1.05 }}
-            >
-              {t('footer.license')}
-            </motion.a>
+            <LocaleSwitch />
           </div>
-
-          {/* Right: Copyright */}
-          <div className="text-center md:text-right">
-            {t('footer.copyright', { year: new Date().getFullYear() })}
-          </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 }
