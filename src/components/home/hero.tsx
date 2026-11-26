@@ -5,6 +5,7 @@ import { ConsoleWindow, type ConsoleRowData } from "@/components/ledger/console-
 import { EventCard } from "@/components/ledger/event-card";
 import { Button } from "@/components/ui/button";
 import { DEMO_HREF } from "@/i18n/locale";
+import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export default function Hero() {
             data-enter="3"
           >
             <Button asChild>
-              <a href={DEMO_HREF}>{t("primaryButton")}</a>
+              <Link href={DEMO_HREF}>{t("primaryButton")}</Link>
             </Button>
             <a
               href="#stack"

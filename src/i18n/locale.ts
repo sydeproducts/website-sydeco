@@ -10,4 +10,7 @@ export const doctrineHref = (locale: string) =>
     : "/ai-doctrine/foundational-doctrine-constitution-new-intelligences-en";
 
 /** Every "request a demo" CTA points here. */
-export const DEMO_HREF = "https://sydeco.taplink.id/";
+export const DEMO_HREF = "/demo";
+
+/** Direct sales consultation link preserved on bespoke product pages. */
+export const TAPLINK_HREF = "https://sydeco.taplink.id/";

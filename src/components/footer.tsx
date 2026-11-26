@@ -1,15 +1,14 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitch from "@/components/locale-switch";
-import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
+import { DEMO_HREF } from "@/i18n/locale";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export default function Footer() {
   const t = useTranslations();
-  const locale = useLocale();
 
   const columns = [
     {
@@ -36,7 +35,7 @@ export default function Footer() {
       head: t("footer.headCompany"),
       links: [
         { label: t("navigation.about"), href: "/about" },
-        { label: t("navigation.aiDoctrine"), href: doctrineHref(locale) },
+        { label: t("navigation.aiDoctrine"), href: "/ai-doctrine" },
         { label: t("navigation.blog"), href: "/blog" },
         { label: t("navigation.services"), href: "/services" },
       ],

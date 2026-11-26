@@ -228,162 +228,222 @@
     "networkError": "Network error. Please check your connection and try again."
   },
   "aboutPage": {
-    "hero": {
-      "badge": "About PT. Sydeco",
-      "title": "Trusted Cybersecurity Partner\nSince 2013",
-      "description": "We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and cutting-edge technology."
-    },
-    "mission": {
-      "badge": "Our Purpose",
-      "title": "Mission & Vision",
-      "missionTitle": "Our Mission",
-      "missionContent": "To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.",
-      "visionTitle": "Our Vision",
-      "visionContent": "To be a global leader in cybersecurity, empowering businesses to thrive in a secure digital ecosystem while fostering trust and resilience in the digital age.",
-      "achievementsTitle": "Our Achievements",
-      "achievementsDescription": "Proven track record of excellence in cybersecurity solutions and client satisfaction"
-    },
-    "timeline": {
-      "badge": "Our Journey",
-      "title": "12 Years of Security Excellence"
-    },
-    "board": {
-      "badge": "Board of Directors",
-      "title": "Leadership & Governance",
-      "description": "Our Board of Directors consists of experienced leaders and industry experts who provide strategic guidance and governance to ensure PT. Sydeco's continued growth and success."
-    },
-    "values": {
-      "badge": "Our Values",
-      "title": "What Drives Us Forward",
-      "securityFirst": {
-        "title": "Security First",
-        "description": "We prioritize security in every solution we deliver, ensuring the highest level of protection for our clients."
+    "h2": "The record of the house",
+    "lead": "Sovereign security and AI, built in Indonesia, run on your ground.",
+    "milestones": [
+      {
+        "year": "2016",
+        "event": "SmartCooperative \"Saving & Loan\" launches",
+        "label": "LAUNCH"
       },
-      "excellence": {
-        "title": "Excellence",
-        "description": "We strive for excellence in all our services, continuously improving our capabilities and expertise."
+      {
+        "year": "CEBIT",
+        "event": "CeBIT Hanover participant",
+        "label": "EXHIBITION"
       },
-      "clientFocus": {
-        "title": "Client Focus",
-        "description": "Our clients' success is our success. We build long-term partnerships based on trust and results."
+      {
+        "year": "COMMUNICASIA",
+        "event": "CommunicAsia Singapore participant",
+        "label": "EXHIBITION"
       },
-      "integrity": {
-        "title": "Integrity",
-        "description": "We conduct business with the highest ethical standards and transparency in all our interactions."
+      {
+        "year": "ARCHANGEL LINE",
+        "event": "Next-generation firewall with antivirus, AI and VPN server",
+        "label": "PRODUCT"
+      },
+      {
+        "year": "PQC",
+        "event": "Post-quantum encryption without keys",
+        "label": "RESEARCH"
+      },
+      {
+        "year": "E2E",
+        "event": "Professional messenger, zero-trust end to end",
+        "label": "PRODUCT"
       }
-    }
+    ],
+    "leadershipHead": "LEADERSHIP",
+    "leadership": [
+      {
+        "name": "Patrick HOUYOUX, LL.M.",
+        "role": "President-Director & major shareholder"
+      },
+      {
+        "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.",
+        "role": "Commissioner and shareholder"
+      }
+    ]
   },
   "servicesPage": {
-    "hero": {
-      "badge": "Our Services",
-      "title": "Comprehensive\nCybersecurity Solutions",
-      "description": "Protect your business with our comprehensive suite of cybersecurity services designed to defend against evolving threats and ensure business continuity."
-    },
-    "mainServices": {
-      "title": "Core Security Services",
-      "description": "Our flagship cybersecurity services provide comprehensive protection for your digital infrastructure.",
-      "keyFeatures": "Key Features:",
-      "learnMore": "Learn More"
-    },
-    "additionalServices": {
-      "badge": "Additional Services",
-      "title": "Specialized Security Solutions"
-    },
-    "process": {
-      "badge": "Our Process",
-      "title": "How We Secure Your Business",
-      "description": "Our proven methodology ensures comprehensive security implementation tailored to your specific business needs."
-    },
-    "cta": {
-      "title": "Ready to Secure Your Business?",
-      "description": "Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.",
-      "freeAssessment": "Get Free Security Assessment",
-      "contactSales": "Contact Sales Team",
-      "stats": {
-        "monitoring": {
-          "value": "24/7",
-          "label": "Security Monitoring"
-        },
-        "uptime": {
-          "value": "99.9%",
-          "label": "Uptime Guarantee"
-        },
-        "clients": {
-          "value": "500+",
-          "label": "Protected Clients"
-        }
+    "leadLabel": "FOUR REGISTERS",
+    "h2": "Services",
+    "lead": "Assessment, protection, response and training from the house that builds the instruments.",
+    "cta": "Talk to the team",
+    "proofLine": "Every engagement runs on your infrastructure. Nothing leaves your walls.",
+    "registers": [
+      {
+        "head": "CLOUD SECURITY",
+        "items": [
+          "Cloud security assessment",
+          "Cloud compliance management",
+          "Cloud access security broker"
+        ]
+      },
+      {
+        "head": "DATA PROTECTION",
+        "items": [
+          "Data encryption & protection",
+          "Data loss prevention",
+          "Key management systems"
+        ]
+      },
+      {
+        "head": "INCIDENT RESPONSE",
+        "items": [
+          "Emergency response team",
+          "Incident containment",
+          "Digital forensics"
+        ]
+      },
+      {
+        "head": "PEOPLE",
+        "items": [
+          "Employee security training",
+          "Compliance training",
+          "Executive security briefings"
+        ]
       }
-    }
+    ]
   },
   "productsPage": {
-    "hero": {
-      "badge": "Our Products",
-      "title": "Advanced\nCybersecurity Products",
-      "description": "Discover our comprehensive suite of cybersecurity products designed to protect your business from evolving threats with cutting-edge technology and innovative solutions."
-    },
-    "featured": {
-      "title": "Featured Products",
-      "description": "Our most popular and powerful cybersecurity solutions trusted by enterprises worldwide.",
-      "keyFeatures": "Key Features:",
-      "viewDetails": "View Details"
-    },
-    "cta": {
-      "title": "Ready to Protect Your Business?",
-      "description": "Contact our experts to find the perfect cybersecurity products for your organization's unique needs.",
-      "requestDemo": "Request Demo",
-      "downloadCatalog": "Download Catalog",
-      "stats": {
-        "products": {
-          "value": "50+",
-          "label": "Security Products"
-        },
-        "deployments": {
-          "value": "10K+",
-          "label": "Active Deployments"
-        },
-        "satisfaction": {
-          "value": "99.9%",
-          "label": "Customer Satisfaction"
-        }
+    "h2": "Every instrument",
+    "lead": "Sixteen products in six registers, one stack.",
+    "registers": [
+      {
+        "head": "FIREWALLS",
+        "products": [
+          {
+            "slug": "archangel",
+            "spec": "10 Gbps",
+            "price": "$299/mo"
+          },
+          {
+            "slug": "mini-fw-ai-establishments",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-financial",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-government",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-hospital",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-legal",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-school",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          }
+        ]
+      },
+      {
+        "head": "AI & DOCUMENTS",
+        "products": [
+          {
+            "slug": "sydeco-deep-learning-machine",
+            "spec": "on-prem",
+            "price": "contact sales"
+          },
+          {
+            "slug": "sydeco-light-machine-learning-engine",
+            "spec": "CPU-only",
+            "price": "contact sales"
+          },
+          {
+            "slug": "legal-doc-verifier",
+            "spec": "PDF report",
+            "price": "contact sales"
+          },
+          {
+            "slug": "contract-risk-analyzer",
+            "spec": "risk score",
+            "price": "Rp 250–500k"
+          }
+        ]
+      },
+      {
+        "head": "CLOUD",
+        "products": [
+          {
+            "slug": "sydecloud",
+            "spec": "AES-256",
+            "price": "$199/mo"
+          }
+        ]
+      },
+      {
+        "head": "APPLICATION SECURITY",
+        "products": [
+          {
+            "slug": "ritapi",
+            "spec": "<1 ms",
+            "price": "$399/mo"
+          },
+          {
+            "slug": "ritapi-v-sentinel",
+            "spec": "1M req/s",
+            "price": "contact sales"
+          }
+        ]
+      },
+      {
+        "head": "GOVERNANCE",
+        "products": [
+          {
+            "slug": "riskipso",
+            "spec": "SOC-AI-SOAR",
+            "price": "in preparation"
+          }
+        ]
+      },
+      {
+        "head": "BUNDLES",
+        "products": [
+          {
+            "slug": "all-in-one",
+            "spec": "four products",
+            "price": "$799/mo"
+          }
+        ]
       }
-    }
+    ],
+    "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies."
   },
   "productDetail": {
     "breadcrumb": {
       "home": "Home",
       "products": "Products"
     },
-    "hero": {
-      "getStarted": "Get Started",
-      "viewDemo": "View Demo",
-      "reviewsLabel": "reviews"
-    },
-    "features": {
-      "title": "Key Features",
-      "description": "Discover what makes {productName} the perfect solution for your cybersecurity needs."
-    },
-    "about": {
-      "title": "About {productName}",
-      "industryLeading": "Industry Leading",
-      "trustedByOrgs": "Trusted by over 10,000+ organizations worldwide for mission-critical security operations."
-    },
-    "specifications": {
-      "title": "Technical Specifications",
-      "description": "Detailed technical information about {productName} capabilities and requirements."
-    },
-    "benefits": {
-      "title": "Business Benefits",
-      "description": "See how {productName} can transform your business operations and security posture."
-    },
-    "cta": {
-      "title": "Ready to Get Started?",
-      "description": "Join thousands of organizations who trust {productName} to protect their critical assets.",
-      "startTrial": "Start Free Trial",
-      "downloadDatasheet": "Download Datasheet",
-      "needHelp": "Need help choosing the right plan?",
-      "contactExperts": "Contact our experts",
-      "consultation": "for a personalized consultation."
-    }
+    "requestDemo": "Request a demo",
+    "readDatasheet": "Read the datasheet",
+    "whatItDoes": "What it does",
+    "specifications": "Specifications",
+    "bundled": "Bundled in All In One",
+    "bySydeco": "by Sydeco",
+    "contactSales": "Contact sales"
   },
   "breadcrumb": {
     "home": "Home",
@@ -697,6 +757,14 @@
         "government": "Local government, agencies and critical infrastructure operators"
       },
       "note": "No registration required. The goal is awareness, education and protection for everyone in Indonesia."
+    },
+    "statement": {
+      "h1": "Cybersecurity\nfor Indonesia.",
+      "lead": "A national guide to digital safety — from the country's own security house.",
+      "readGuide": "Read the guide",
+      "requestDemo": "Request a demo",
+      "proofLine": "PT SYDECO · FREE PDF · MADE IN INDONESIA",
+      "downloadPdf": "Download PDF"
     }
   },
   "home": {
@@ -874,5 +942,102 @@
       "lead": "Cyber defense, built in Indonesia.",
       "primaryButton": "Request a demo"
     }
+  },
+  "doctrinePage": {
+    "h2": "AI Doctrine",
+    "lead": "How Sydeco's intelligence is allowed to work.",
+    "articlesHead": "CONSTITUTIONAL TEXTS",
+    "articles": [
+      {
+        "lang": "en",
+        "code": "EN · V1.0",
+        "title": "Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences",
+        "date": "JULY 2026"
+      },
+      {
+        "lang": "fr",
+        "code": "FR · V1.0",
+        "title": "Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences",
+        "date": "JUILLET 2026"
+      }
+    ],
+    "charterTitle": "AI is advisory. Authority is human.",
+    "charterLabel": "RISKIPSO CHARTER · IN PREPARATION",
+    "principles": [
+      {
+        "num": "01",
+        "title": "Advisory only",
+        "body": "Sydeco AI observes and recommends. It never acts alone."
+      },
+      {
+        "num": "02",
+        "title": "Bounded and reversible",
+        "body": "Every automated action stays inside isolated, reversible bounds."
+      },
+      {
+        "num": "03",
+        "title": "Dual human key",
+        "body": "A requester never approves their own action."
+      },
+      {
+        "num": "04",
+        "title": "Evidence kept",
+        "body": "Each decision writes a cryptographic hash to the audit trail."
+      },
+      {
+        "num": "05",
+        "title": "Sovereign by default",
+        "body": "Models run on-prem. Nothing leaves your walls."
+      }
+    ]
+  },
+  "blogPage": {
+    "h2": "Field notes",
+    "lead": "From the Sydeco blog.",
+    "latestLabel": "LATEST ENTRY",
+    "readEntry": "READ ENTRY",
+    "archiveHead": "ALL ENTRIES",
+    "loading": "LOADING FIELD NOTES...",
+    "emptyLabel": "NO ENTRIES PUBLISHED",
+    "emptyBody": "No field notes are available for this locale right now. Check back as new publications arrive."
+  },
+  "demoPage": {
+    "h2": "Request a demo",
+    "lead": "Tell us what to show you.",
+    "preferEmail": "Prefer email?",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Rina Kusuma"
+      },
+      "email": {
+        "label": "Work email",
+        "placeholder": "name@agency.example"
+      },
+      "organisation": {
+        "label": "Organisation",
+        "placeholder": "Ministry, hospital or company name"
+      },
+      "message": {
+        "label": "What should the demo cover?",
+        "placeholder": "Which instruments should we show you?"
+      }
+    },
+    "errors": {
+      "name": "Enter your name (at least 2 characters).",
+      "email": "Enter a full work email, like name@agency.example.",
+      "organisation": "Enter your organisation name.",
+      "message": "Describe what you would like to see (at least 10 characters).",
+      "expired": "Security token refreshed. Please submit your request again.",
+      "rateLimit": "Too many requests from this address. Please wait a few minutes and try again.",
+      "server": "Could not send your request. Please try again or email support@sydeco.co.id.",
+      "network": "Network error. Check your connection and try again."
+    },
+    "submit": "Request a demo",
+    "submitting": "Sending request...",
+    "successLabel": "REQUEST RECEIVED",
+    "successTitle": "Your demo request has been recorded.",
+    "successBody": "We have received your message. You can also reach our team directly at support@sydeco.co.id.",
+    "sendAnother": "Send another request"
   }
 }

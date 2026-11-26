@@ -228,162 +228,222 @@
     "networkError": "Erreur réseau. Veuillez vérifier votre connexion et réessayer."
   },
   "aboutPage": {
-    "hero": {
-      "badge": "À Propos de PT. Sydeco",
-      "title": "Partenaire de Cybersécurité de Confiance\nDepuis 2013",
-      "description": "Nous nous consacrons à protéger les entreprises contre les cybermenaces évolutives grâce à des solutions de sécurité complètes, des conseils d'experts et une technologie de pointe."
-    },
-    "mission": {
-      "badge": "Notre Objectif",
-      "title": "Mission & Vision",
-      "missionTitle": "Notre Mission",
-      "missionContent": "Fournir des solutions de cybersécurité innovantes et robustes qui protègent les organisations contre les menaces numériques évolutives, garantissant l'intégrité des données, la confidentialité et la tranquillité d'esprit.",
-      "visionTitle": "Notre Vision",
-      "visionContent": "Être un leader mondial en cybersécurité, permettant aux entreprises de prospérer dans un écosystème numérique sécurisé tout en favorisant la confiance et la résilience à l'ère numérique.",
-      "achievementsTitle": "Nos Réalisations",
-      "achievementsDescription": "Historique prouvé d'excellence en solutions de cybersécurité et satisfaction client"
-    },
-    "timeline": {
-      "badge": "Notre Parcours",
-      "title": "12 Années d'Excellence en Sécurité"
-    },
-    "board": {
-      "badge": "Conseil d'Administration",
-      "title": "Direction & Gouvernance",
-      "description": "Notre Conseil d'Administration se compose de dirigeants expérimentés et d'experts de l'industrie qui fournissent des conseils stratégiques et une gouvernance pour assurer la croissance continue et le succès de PT. Sydeco."
-    },
-    "values": {
-      "badge": "Nos Valeurs",
-      "title": "Ce Qui Nous Fait Avancer",
-      "securityFirst": {
-        "title": "Sécurité d'Abord",
-        "description": "Nous priorisons la sécurité dans chaque solution que nous livrons, garantissant le plus haut niveau de protection pour nos clients."
+    "h2": "Le registre de la maison",
+    "lead": "Sécurité souveraine et IA, conçues en Indonésie, exploitées sur votre terrain.",
+    "milestones": [
+      {
+        "year": "2016",
+        "event": "Lancement de SmartCooperative « Saving & Loan »",
+        "label": "LANCEMENT"
       },
-      "excellence": {
-        "title": "Excellence",
-        "description": "Nous visons l'excellence dans tous nos services, améliorant continuellement nos capacités et notre expertise."
+      {
+        "year": "CEBIT",
+        "event": "Participant au CeBIT Hanovre",
+        "label": "EXPOSITION"
       },
-      "clientFocus": {
-        "title": "Focus Client",
-        "description": "Le succès de nos clients est notre succès. Nous construisons des partenariats à long terme basés sur la confiance et les résultats."
+      {
+        "year": "COMMUNICASIA",
+        "event": "Participant à CommunicAsia Singapour",
+        "label": "EXPOSITION"
       },
-      "integrity": {
-        "title": "Intégrité",
-        "description": "Nous menons nos affaires avec les plus hauts standards éthiques et la transparence dans toutes nos interactions."
+      {
+        "year": "GAMME ARCHANGEL",
+        "event": "Pare-feu nouvelle génération avec antivirus, IA et serveur VPN",
+        "label": "PRODUIT"
+      },
+      {
+        "year": "PQC",
+        "event": "Chiffrement post-quantique sans clé",
+        "label": "RECHERCHE"
+      },
+      {
+        "year": "E2E",
+        "event": "Messagerie professionnelle, zéro confiance de bout en bout",
+        "label": "PRODUIT"
       }
-    }
+    ],
+    "leadershipHead": "DIRECTION",
+    "leadership": [
+      {
+        "name": "Patrick HOUYOUX, LL.M.",
+        "role": "Président-Directeur et actionnaire principal"
+      },
+      {
+        "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.",
+        "role": "Commissaire et actionnaire"
+      }
+    ]
   },
   "servicesPage": {
-    "hero": {
-      "badge": "Nos Services",
-      "title": "Solutions de\nCybersécurité Complètes",
-      "description": "Protégez votre entreprise avec notre suite complète de services de cybersécurité conçus pour défendre contre les menaces évolutives et assurer la continuité d'activité."
-    },
-    "mainServices": {
-      "title": "Services de Sécurité Principaux",
-      "description": "Nos services de cybersécurité phares fournissent une protection complète pour votre infrastructure numérique.",
-      "keyFeatures": "Caractéristiques Principales:",
-      "learnMore": "En Savoir Plus"
-    },
-    "additionalServices": {
-      "badge": "Services Additionnels",
-      "title": "Solutions de Sécurité Spécialisées"
-    },
-    "process": {
-      "badge": "Notre Processus",
-      "title": "Comment Nous Sécurisons Votre Entreprise",
-      "description": "Notre méthodologie éprouvée garantit une implémentation de sécurité complète adaptée aux besoins spécifiques de votre entreprise."
-    },
-    "cta": {
-      "title": "Prêt à Sécuriser Votre Entreprise?",
-      "description": "Contactez nos experts en cybersécurité pour discuter de vos besoins de sécurité et découvrir comment nous pouvons protéger vos actifs numériques.",
-      "freeAssessment": "Obtenir une Évaluation de Sécurité Gratuite",
-      "contactSales": "Contacter l'Équipe de Vente",
-      "stats": {
-        "monitoring": {
-          "value": "24/7",
-          "label": "Surveillance de Sécurité"
-        },
-        "uptime": {
-          "value": "99.9%",
-          "label": "Garantie de Disponibilité"
-        },
-        "clients": {
-          "value": "500+",
-          "label": "Clients Protégés"
-        }
+    "leadLabel": "QUATRE REGISTRES",
+    "h2": "Services",
+    "lead": "Évaluation, protection, réponse et formation par la maison qui conçoit les instruments.",
+    "cta": "Parler à l'équipe",
+    "proofLine": "Chaque mission s'exécute sur votre infrastructure. Rien ne sort de vos murs.",
+    "registers": [
+      {
+        "head": "SÉCURITÉ CLOUD",
+        "items": [
+          "Évaluation de la sécurité cloud",
+          "Gestion de la conformité cloud",
+          "Courtier en sécurité d'accès au cloud (CASB)"
+        ]
+      },
+      {
+        "head": "PROTECTION DES DONNÉES",
+        "items": [
+          "Chiffrement et protection des données",
+          "Prévention des pertes de données",
+          "Gestion des clés de chiffrement"
+        ]
+      },
+      {
+        "head": "RÉPONSE AUX INCIDENTS",
+        "items": [
+          "Équipe d'intervention d'urgence",
+          "Confinement d'incident",
+          "Analyse forensique numérique"
+        ]
+      },
+      {
+        "head": "ÉQUIPES",
+        "items": [
+          "Formation sécurité des employés",
+          "Formation à la conformité",
+          "Briefings sécurité pour dirigeants"
+        ]
       }
-    }
+    ]
   },
   "productsPage": {
-    "hero": {
-      "badge": "Nos Produits",
-      "title": "Produits de\nCybersécurité Avancés",
-      "description": "Découvrez notre suite complète de produits de cybersécurité conçus pour protéger votre entreprise contre les menaces évolutives avec une technologie de pointe et des solutions innovantes."
-    },
-    "featured": {
-      "title": "Produits Vedettes",
-      "description": "Nos solutions de cybersécurité les plus populaires et puissantes, approuvées par les entreprises du monde entier.",
-      "keyFeatures": "Caractéristiques Principales:",
-      "viewDetails": "Voir les Détails"
-    },
-    "cta": {
-      "title": "Prêt à Protéger Votre Entreprise?",
-      "description": "Contactez nos experts pour trouver les produits de cybersécurité parfaits pour les besoins uniques de votre organisation.",
-      "requestDemo": "Demander une Démo",
-      "downloadCatalog": "Télécharger le Catalogue",
-      "stats": {
-        "products": {
-          "value": "50+",
-          "label": "Produits de Sécurité"
-        },
-        "deployments": {
-          "value": "10K+",
-          "label": "Déploiements Actifs"
-        },
-        "satisfaction": {
-          "value": "99.9%",
-          "label": "Satisfaction Client"
-        }
+    "h2": "Chaque instrument",
+    "lead": "Seize produits en six registres, une seule gamme.",
+    "registers": [
+      {
+        "head": "PARE-FEUX",
+        "products": [
+          {
+            "slug": "archangel",
+            "spec": "10 Gbps",
+            "price": "$299/mo"
+          },
+          {
+            "slug": "mini-fw-ai-establishments",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-financial",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-government",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-hospital",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-legal",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-school",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          }
+        ]
+      },
+      {
+        "head": "IA ET DOCUMENTS",
+        "products": [
+          {
+            "slug": "sydeco-deep-learning-machine",
+            "spec": "on-prem",
+            "price": "contact sales"
+          },
+          {
+            "slug": "sydeco-light-machine-learning-engine",
+            "spec": "CPU-only",
+            "price": "contact sales"
+          },
+          {
+            "slug": "legal-doc-verifier",
+            "spec": "PDF report",
+            "price": "contact sales"
+          },
+          {
+            "slug": "contract-risk-analyzer",
+            "spec": "risk score",
+            "price": "Rp 250–500k"
+          }
+        ]
+      },
+      {
+        "head": "CLOUD",
+        "products": [
+          {
+            "slug": "sydecloud",
+            "spec": "AES-256",
+            "price": "$199/mo"
+          }
+        ]
+      },
+      {
+        "head": "SÉCURITÉ APPLICATIVE",
+        "products": [
+          {
+            "slug": "ritapi",
+            "spec": "<1 ms",
+            "price": "$399/mo"
+          },
+          {
+            "slug": "ritapi-v-sentinel",
+            "spec": "1M req/s",
+            "price": "contact sales"
+          }
+        ]
+      },
+      {
+        "head": "GOUVERNANCE",
+        "products": [
+          {
+            "slug": "riskipso",
+            "spec": "SOC-AI-SOAR",
+            "price": "in preparation"
+          }
+        ]
+      },
+      {
+        "head": "FORFAITS",
+        "products": [
+          {
+            "slug": "all-in-one",
+            "spec": "four products",
+            "price": "$799/mo"
+          }
+        ]
       }
-    }
+    ],
+    "proofLine": "Prix et caractéristiques issus des fiches techniques des produits. Les éditions sectorielles incluent des politiques prédéfinies."
   },
   "productDetail": {
     "breadcrumb": {
       "home": "Accueil",
       "products": "Produits"
     },
-    "hero": {
-      "getStarted": "Commencer",
-      "viewDemo": "Voir la Démo",
-      "reviewsLabel": "avis"
-    },
-    "features": {
-      "title": "Caractéristiques Principales",
-      "description": "Découvrez ce qui fait de {productName} la solution parfaite pour vos besoins de cybersécurité."
-    },
-    "about": {
-      "title": "À Propos de {productName}",
-      "industryLeading": "Leader de l'Industrie",
-      "trustedByOrgs": "Approuvé par plus de 10 000+ organisations dans le monde pour des opérations de sécurité critiques."
-    },
-    "specifications": {
-      "title": "Spécifications Techniques",
-      "description": "Informations techniques détaillées sur les capacités et exigences de {productName}."
-    },
-    "benefits": {
-      "title": "Avantages Business",
-      "description": "Voyez comment {productName} peut transformer vos opérations business et votre posture de sécurité."
-    },
-    "cta": {
-      "title": "Prêt à Commencer?",
-      "description": "Rejoignez des milliers d'organisations qui font confiance à {productName} pour protéger leurs actifs critiques.",
-      "startTrial": "Commencer l'Essai Gratuit",
-      "downloadDatasheet": "Télécharger la Fiche Technique",
-      "needHelp": "Besoin d'aide pour choisir le bon plan?",
-      "contactExperts": "Contactez nos experts",
-      "consultation": "pour une consultation personnalisée."
-    }
+    "requestDemo": "Demander une démo",
+    "readDatasheet": "Lire la fiche technique",
+    "whatItDoes": "Ce qu'il fait",
+    "specifications": "Spécifications",
+    "bundled": "Inclus dans All In One",
+    "bySydeco": "par Sydeco",
+    "contactSales": "Contacter les ventes"
   },
   "breadcrumb": {
     "home": "Accueil",
@@ -697,6 +757,14 @@
         "government": "Collectivites locales, agences et operateurs d'infrastructures critiques"
       },
       "note": "Aucune inscription requise. L'objectif est la sensibilisation, la formation et la protection pour tous en Indonesie."
+    },
+    "statement": {
+      "h1": "Cybersécurité\npour l'Indonésie.",
+      "lead": "Un guide national de sécurité numérique — par la maison de sécurité du pays.",
+      "readGuide": "Lire le guide",
+      "requestDemo": "Demander une démo",
+      "proofLine": "PT SYDECO · PDF GRATUIT · CONÇU EN INDONÉSIE",
+      "downloadPdf": "Télécharger le PDF"
     }
   },
   "home": {
@@ -874,5 +942,102 @@
       "lead": "Cyberdéfense, conçue en Indonésie.",
       "primaryButton": "Demander une démo"
     }
+  },
+  "doctrinePage": {
+    "h2": "Doctrine IA",
+    "lead": "Comment l'intelligence de Sydeco est autorisée à opérer.",
+    "articlesHead": "TEXTES CONSTITUTIONNELS",
+    "articles": [
+      {
+        "lang": "en",
+        "code": "EN · V1.0",
+        "title": "Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences",
+        "date": "JULY 2026"
+      },
+      {
+        "lang": "fr",
+        "code": "FR · V1.0",
+        "title": "Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences",
+        "date": "JUILLET 2026"
+      }
+    ],
+    "charterTitle": "L'IA conseille. L'autorité reste humaine.",
+    "charterLabel": "CHARTE RISKIPSO · EN PRÉPARATION",
+    "principles": [
+      {
+        "num": "01",
+        "title": "Conseil uniquement",
+        "body": "L'IA Sydeco observe et recommande. Elle n'agit jamais seule."
+      },
+      {
+        "num": "02",
+        "title": "Bornée et réversible",
+        "body": "Chaque action automatisée reste dans des limites isolées et réversibles."
+      },
+      {
+        "num": "03",
+        "title": "Double clé humaine",
+        "body": "Un demandeur n'approuve jamais sa propre action."
+      },
+      {
+        "num": "04",
+        "title": "Preuve conservée",
+        "body": "Chaque décision inscrit une empreinte cryptographique au journal d'audit."
+      },
+      {
+        "num": "05",
+        "title": "Souveraine par défaut",
+        "body": "Les modèles tournent sur site. Rien ne quitte vos murs."
+      }
+    ]
+  },
+  "blogPage": {
+    "h2": "Notes de terrain",
+    "lead": "Depuis le blog Sydeco.",
+    "latestLabel": "DERNIÈRE ENTRÉE",
+    "readEntry": "LIRE L'ENTRÉE",
+    "archiveHead": "TOUTES LES ENTRÉES",
+    "loading": "CHARGEMENT DES NOTES...",
+    "emptyLabel": "AUCUNE ENTRÉE PUBLIÉE",
+    "emptyBody": "Aucune note de terrain n'est disponible pour cette langue actuellement. Revenez lors des prochaines publications."
+  },
+  "demoPage": {
+    "h2": "Demander une démo",
+    "lead": "Dites-nous ce que vous souhaitez voir.",
+    "preferEmail": "Vous préférez l'e-mail ?",
+    "fields": {
+      "name": {
+        "label": "Nom",
+        "placeholder": "Rina Kusuma"
+      },
+      "email": {
+        "label": "E-mail professionnel",
+        "placeholder": "name@agency.example"
+      },
+      "organisation": {
+        "label": "Organisation",
+        "placeholder": "Ministère, hôpital ou entreprise"
+      },
+      "message": {
+        "label": "Que doit couvrir la démo ?",
+        "placeholder": "Quels instruments souhaitez-vous examiner ?"
+      }
+    },
+    "errors": {
+      "name": "Saisissez votre nom (au moins 2 caractères).",
+      "email": "Saisissez un e-mail professionnel complet, comme name@agency.example.",
+      "organisation": "Saisissez le nom de votre organisation.",
+      "message": "Précisez ce que vous souhaitez voir (au moins 10 caractères).",
+      "expired": "Jeton de sécurité renouvelé. Veuillez soumettre votre demande à nouveau.",
+      "rateLimit": "Trop de demandes depuis cette adresse. Patientez quelques minutes avant de réessayer.",
+      "server": "Impossible d'envoyer votre demande. Réessayez ou écrivez à support@sydeco.co.id.",
+      "network": "Erreur réseau. Vérifiez votre connexion et réessayez."
+    },
+    "submit": "Demander une démo",
+    "submitting": "Envoi en cours...",
+    "successLabel": "DEMANDE ENREGISTRÉE",
+    "successTitle": "Votre demande de démo a bien été enregistrée.",
+    "successBody": "Nous avons bien reçu votre message. Vous pouvez également joindre notre équipe directement à support@sydeco.co.id.",
+    "sendAnother": "Envoyer une autre demande"
   }
 }

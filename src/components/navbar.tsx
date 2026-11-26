@@ -254,7 +254,7 @@ export default function Navbar() {
             onBlur={blurDropdown}
           >
             <Link
-              href={doctrineHref(locale)}
+              href="/ai-doctrine"
               onFocus={() => setOpenMenu("doctrine")}
               className={cn(
                 "flex h-11 items-center text-nav transition-colors",
@@ -298,7 +298,7 @@ export default function Navbar() {
           <div className="hidden items-center gap-8 lg:flex">
             <LocaleSwitch />
             <Button asChild>
-              <a href={DEMO_HREF}>{t("navigation.requestDemo")}</a>
+              <Link href={DEMO_HREF}>{t("navigation.requestDemo")}</Link>
             </Button>
           </div>
 
@@ -400,7 +400,7 @@ export default function Navbar() {
 
           <div className="border-b border-sy-hairline py-4">
             <Link
-              href={doctrineHref(locale)}
+              href="/ai-doctrine"
               onClick={closeMobile}
               className={cn(
                 "block text-title-s transition-colors",
@@ -435,9 +435,9 @@ export default function Navbar() {
         <div className="shrink-0 space-y-5 border-t border-sy-hairline py-5 wrap-pad">
           <LocaleSwitch />
           <Button asChild className="w-full">
-            <a href={DEMO_HREF} onClick={closeMobile}>
+            <Link href={DEMO_HREF} onClick={closeMobile}>
               {t("navigation.requestDemo")}
-            </a>
+            </Link>
           </Button>
         </div>
       </dialog>

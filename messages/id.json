@@ -228,162 +228,222 @@
     "networkError": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi."
   },
   "aboutPage": {
-    "hero": {
-      "badge": "Tentang PT. Sydeco",
-      "title": "Mitra Keamanan Siber Terpercaya\nSejak 2013",
-      "description": "Kami berdedikasi untuk melindungi bisnis dari ancaman siber yang berkembang melalui solusi keamanan komprehensif, konsultasi ahli, dan teknologi terdepan."
-    },
-    "mission": {
-      "badge": "Tujuan Kami",
-      "title": "Misi & Visi",
-      "missionTitle": "Misi Kami",
-      "missionContent": "Menyediakan solusi keamanan siber yang inovatif dan kuat yang melindungi organisasi dari ancaman digital yang berkembang, memastikan integritas data, privasi, dan ketenangan pikiran.",
-      "visionTitle": "Visi Kami",
-      "visionContent": "Menjadi pemimpin global dalam keamanan siber, memberdayakan bisnis untuk berkembang dalam ekosistem digital yang aman sambil memupuk kepercayaan dan ketahanan di era digital.",
-      "achievementsTitle": "Pencapaian Kami",
-      "achievementsDescription": "Rekam jejak terbukti keunggulan dalam solusi keamanan siber dan kepuasan klien"
-    },
-    "timeline": {
-      "badge": "Perjalanan Kami",
-      "title": "12 Tahun Keunggulan Keamanan"
-    },
-    "board": {
-      "badge": "Dewan Direksi",
-      "title": "Kepemimpinan & Tata Kelola",
-      "description": "Dewan Direksi kami terdiri dari pemimpin berpengalaman dan ahli industri yang memberikan panduan strategis dan tata kelola untuk memastikan pertumbuhan berkelanjutan dan kesuksesan PT. Sydeco."
-    },
-    "values": {
-      "badge": "Nilai-Nilai Kami",
-      "title": "Yang Mendorong Kami Maju",
-      "securityFirst": {
-        "title": "Keamanan Utama",
-        "description": "Kami mengutamakan keamanan dalam setiap solusi yang kami berikan, memastikan tingkat perlindungan tertinggi untuk klien kami."
+    "h2": "Catatan rumah Sydeco",
+    "lead": "Keamanan berdaulat dan AI, dibangun di Indonesia, berjalan di infrastruktur Anda.",
+    "milestones": [
+      {
+        "year": "2016",
+        "event": "Peluncuran SmartCooperative \"Saving & Loan\"",
+        "label": "PELUNCURAN"
       },
-      "excellence": {
-        "title": "Keunggulan",
-        "description": "Kami berusaha untuk keunggulan dalam semua layanan kami, terus meningkatkan kemampuan dan keahlian kami."
+      {
+        "year": "CEBIT",
+        "event": "Peserta CeBIT Hanover",
+        "label": "PAMERAN"
       },
-      "clientFocus": {
-        "title": "Fokus Klien",
-        "description": "Kesuksesan klien kami adalah kesuksesan kami. Kami membangun kemitraan jangka panjang berdasarkan kepercayaan dan hasil."
+      {
+        "year": "COMMUNICASIA",
+        "event": "Peserta CommunicAsia Singapura",
+        "label": "PAMERAN"
       },
-      "integrity": {
-        "title": "Integritas",
-        "description": "Kami menjalankan bisnis dengan standar etika tertinggi dan transparansi dalam semua interaksi kami."
+      {
+        "year": "LINI ARCHANGEL",
+        "event": "Firewall generasi berikutnya dengan antivirus, AI, dan server VPN",
+        "label": "PRODUK"
+      },
+      {
+        "year": "PQC",
+        "event": "Enkripsi pasca-kuantum tanpa kunci",
+        "label": "RISET"
+      },
+      {
+        "year": "E2E",
+        "event": "Aplikasi pesan profesional, zero-trust end to end",
+        "label": "PRODUK"
       }
-    }
+    ],
+    "leadershipHead": "PIMPINAN",
+    "leadership": [
+      {
+        "name": "Patrick HOUYOUX, LL.M.",
+        "role": "Presiden Direktur & pemegang saham utama"
+      },
+      {
+        "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.",
+        "role": "Komisaris dan pemegang saham"
+      }
+    ]
   },
   "servicesPage": {
-    "hero": {
-      "badge": "Layanan Kami",
-      "title": "Solusi Keamanan Siber\nKomprehensif",
-      "description": "Lindungi bisnis Anda dengan rangkaian lengkap layanan keamanan siber kami yang dirancang untuk bertahan melawan ancaman yang berkembang dan memastikan kontinuitas bisnis."
-    },
-    "mainServices": {
-      "title": "Layanan Keamanan Inti",
-      "description": "Layanan keamanan siber unggulan kami menyediakan perlindungan komprehensif untuk infrastruktur digital Anda.",
-      "keyFeatures": "Fitur Utama:",
-      "learnMore": "Pelajari Lebih Lanjut"
-    },
-    "additionalServices": {
-      "badge": "Layanan Tambahan",
-      "title": "Solusi Keamanan Khusus"
-    },
-    "process": {
-      "badge": "Proses Kami",
-      "title": "Bagaimana Kami Mengamankan Bisnis Anda",
-      "description": "Metodologi terbukti kami memastikan implementasi keamanan komprehensif yang disesuaikan dengan kebutuhan bisnis spesifik Anda."
-    },
-    "cta": {
-      "title": "Siap Mengamankan Bisnis Anda?",
-      "description": "Hubungi ahli keamanan siber kami untuk mendiskusikan kebutuhan keamanan Anda dan temukan bagaimana kami dapat melindungi aset digital Anda.",
-      "freeAssessment": "Dapatkan Penilaian Keamanan Gratis",
-      "contactSales": "Hubungi Tim Penjualan",
-      "stats": {
-        "monitoring": {
-          "value": "24/7",
-          "label": "Pemantauan Keamanan"
-        },
-        "uptime": {
-          "value": "99.9%",
-          "label": "Jaminan Uptime"
-        },
-        "clients": {
-          "value": "500+",
-          "label": "Klien Terlindungi"
-        }
+    "leadLabel": "EMPAT REGISTER",
+    "h2": "Layanan",
+    "lead": "Asesmen, perlindungan, respons, dan pelatihan dari rumah yang membangun instrumennya.",
+    "cta": "Bicara dengan tim",
+    "proofLine": "Setiap pekerjaan berjalan di infrastruktur Anda. Tidak ada yang meninggalkan tembok Anda.",
+    "registers": [
+      {
+        "head": "KEAMANAN CLOUD",
+        "items": [
+          "Asesmen keamanan cloud",
+          "Manajemen kepatuhan cloud",
+          "Cloud access security broker"
+        ]
+      },
+      {
+        "head": "PERLINDUNGAN DATA",
+        "items": [
+          "Enkripsi & perlindungan data",
+          "Pencegahan kebocoran data",
+          "Sistem manajemen kunci"
+        ]
+      },
+      {
+        "head": "RESPONS INSIDEN",
+        "items": [
+          "Tim respons darurat",
+          "Isolasi insiden",
+          "Forensik digital"
+        ]
+      },
+      {
+        "head": "SUMBER DAYA MANUSIA",
+        "items": [
+          "Pelatihan keamanan karyawan",
+          "Pelatihan kepatuhan",
+          "Briefing keamanan eksekutif"
+        ]
       }
-    }
+    ]
   },
   "productsPage": {
-    "hero": {
-      "badge": "Produk Kami",
-      "title": "Produk Keamanan Siber\nCanggih",
-      "description": "Temukan rangkaian lengkap produk keamanan siber kami yang dirancang untuk melindungi bisnis Anda dari ancaman yang berkembang dengan teknologi terdepan dan solusi inovatif."
-    },
-    "featured": {
-      "title": "Produk Unggulan",
-      "description": "Solusi keamanan siber kami yang paling populer dan kuat, dipercaya oleh perusahaan di seluruh dunia.",
-      "keyFeatures": "Fitur Utama:",
-      "viewDetails": "Lihat Detail"
-    },
-    "cta": {
-      "title": "Siap Melindungi Bisnis Anda?",
-      "description": "Hubungi ahli kami untuk menemukan produk keamanan siber yang sempurna untuk kebutuhan unik organisasi Anda.",
-      "requestDemo": "Minta Demo",
-      "downloadCatalog": "Unduh Katalog",
-      "stats": {
-        "products": {
-          "value": "50+",
-          "label": "Produk Keamanan"
-        },
-        "deployments": {
-          "value": "10K+",
-          "label": "Deployment Aktif"
-        },
-        "satisfaction": {
-          "value": "99.9%",
-          "label": "Kepuasan Pelanggan"
-        }
+    "h2": "Setiap instrumen",
+    "lead": "Enam belas produk dalam enam register, satu stack.",
+    "registers": [
+      {
+        "head": "FIREWALL",
+        "products": [
+          {
+            "slug": "archangel",
+            "spec": "10 Gbps",
+            "price": "$299/mo"
+          },
+          {
+            "slug": "mini-fw-ai-establishments",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-financial",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-government",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-hospital",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-legal",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          },
+          {
+            "slug": "mini-fw-ai-school",
+            "spec": "5 Gbps",
+            "price": "by sector"
+          }
+        ]
+      },
+      {
+        "head": "AI & DOKUMEN",
+        "products": [
+          {
+            "slug": "sydeco-deep-learning-machine",
+            "spec": "on-prem",
+            "price": "contact sales"
+          },
+          {
+            "slug": "sydeco-light-machine-learning-engine",
+            "spec": "CPU-only",
+            "price": "contact sales"
+          },
+          {
+            "slug": "legal-doc-verifier",
+            "spec": "PDF report",
+            "price": "contact sales"
+          },
+          {
+            "slug": "contract-risk-analyzer",
+            "spec": "risk score",
+            "price": "Rp 250–500k"
+          }
+        ]
+      },
+      {
+        "head": "CLOUD",
+        "products": [
+          {
+            "slug": "sydecloud",
+            "spec": "AES-256",
+            "price": "$199/mo"
+          }
+        ]
+      },
+      {
+        "head": "KEAMANAN APLIKASI",
+        "products": [
+          {
+            "slug": "ritapi",
+            "spec": "<1 ms",
+            "price": "$399/mo"
+          },
+          {
+            "slug": "ritapi-v-sentinel",
+            "spec": "1M req/s",
+            "price": "contact sales"
+          }
+        ]
+      },
+      {
+        "head": "TATA KELOLA",
+        "products": [
+          {
+            "slug": "riskipso",
+            "spec": "SOC-AI-SOAR",
+            "price": "in preparation"
+          }
+        ]
+      },
+      {
+        "head": "PAKET",
+        "products": [
+          {
+            "slug": "all-in-one",
+            "spec": "four products",
+            "price": "$799/mo"
+          }
+        ]
       }
-    }
+    ],
+    "proofLine": "Harga dan spesifikasi dari lembar data produk. Edisi sektor hadir dengan kebijakan yang telah ditetapkan."
   },
   "productDetail": {
     "breadcrumb": {
       "home": "Beranda",
       "products": "Produk"
     },
-    "hero": {
-      "getStarted": "Mulai Sekarang",
-      "viewDemo": "Lihat Demo",
-      "reviewsLabel": "ulasan"
-    },
-    "features": {
-      "title": "Fitur Utama",
-      "description": "Temukan apa yang membuat {productName} solusi sempurna untuk kebutuhan keamanan siber Anda."
-    },
-    "about": {
-      "title": "Tentang {productName}",
-      "industryLeading": "Pemimpin Industri",
-      "trustedByOrgs": "Dipercaya oleh lebih dari 10.000+ organisasi di seluruh dunia untuk operasi keamanan yang sangat penting."
-    },
-    "specifications": {
-      "title": "Spesifikasi Teknis",
-      "description": "Informasi teknis detail tentang kemampuan dan persyaratan {productName}."
-    },
-    "benefits": {
-      "title": "Manfaat Bisnis",
-      "description": "Lihat bagaimana {productName} dapat mengubah operasi bisnis dan postur keamanan Anda."
-    },
-    "cta": {
-      "title": "Siap Untuk Memulai?",
-      "description": "Bergabunglah dengan ribuan organisasi yang mempercayai {productName} untuk melindungi aset penting mereka.",
-      "startTrial": "Mulai Uji Coba Gratis",
-      "downloadDatasheet": "Unduh Lembar Data",
-      "needHelp": "Butuh bantuan memilih paket yang tepat?",
-      "contactExperts": "Hubungi ahli kami",
-      "consultation": "untuk konsultasi yang dipersonalisasi."
-    }
+    "requestDemo": "Minta demo",
+    "readDatasheet": "Baca lembar data",
+    "whatItDoes": "Apa yang dilakukannya",
+    "specifications": "Spesifikasi",
+    "bundled": "Termasuk dalam All In One",
+    "bySydeco": "oleh Sydeco",
+    "contactSales": "Hubungi penjualan"
   },
   "breadcrumb": {
     "home": "Beranda",
@@ -820,6 +880,14 @@
         "government": "Pemerintah daerah, lembaga, dan operator infrastruktur kritis"
       },
       "note": "Tidak perlu registrasi. Tujuannya adalah edukasi, kesadaran, dan perlindungan untuk semua di Indonesia."
+    },
+    "statement": {
+      "h1": "Keamanan siber\nuntuk Indonesia.",
+      "lead": "Panduan nasional keselamatan digital — dari rumah keamanan dalam negeri.",
+      "readGuide": "Baca panduan",
+      "requestDemo": "Minta demo",
+      "proofLine": "PT SYDECO · PDF GRATIS · DIBANGUN DI INDONESIA",
+      "downloadPdf": "Unduh PDF"
     }
   },
   "home": {
@@ -997,5 +1065,102 @@
       "lead": "Pertahanan siber, dibangun di Indonesia.",
       "primaryButton": "Minta demo"
     }
+  },
+  "doctrinePage": {
+    "h2": "Doktrin AI",
+    "lead": "Bagaimana kecerdasan Sydeco diizinkan bekerja.",
+    "articlesHead": "NASKAH KONSTITUSI",
+    "articles": [
+      {
+        "lang": "en",
+        "code": "EN · V1.0",
+        "title": "Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences",
+        "date": "JULY 2026"
+      },
+      {
+        "lang": "fr",
+        "code": "FR · V1.0",
+        "title": "Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences",
+        "date": "JUILLET 2026"
+      }
+    ],
+    "charterTitle": "AI bersifat penasihat. Otoritas tetap di tangan manusia.",
+    "charterLabel": "PIAGAM RISKIPSO · DALAM PERSIAPAN",
+    "principles": [
+      {
+        "num": "01",
+        "title": "Hanya sebagai penasihat",
+        "body": "AI Sydeco mengamati dan memberi rekomendasi. Ia tidak pernah bertindak sendiri."
+      },
+      {
+        "num": "02",
+        "title": "Terbatas dan dapat dibalikkan",
+        "body": "Setiap tindakan otomatis berada dalam batas terisolasi yang dapat dipulihkan."
+      },
+      {
+        "num": "03",
+        "title": "Kunci ganda manusia",
+        "body": "Pemohon tidak pernah menyetujui tindakannya sendiri."
+      },
+      {
+        "num": "04",
+        "title": "Bukti tersimpan",
+        "body": "Setiap keputusan menulis hash kriptografis ke jejak audit."
+      },
+      {
+        "num": "05",
+        "title": "Berdaulat secara bawaan",
+        "body": "Model berjalan on-prem. Tidak ada yang meninggalkan tembok Anda."
+      }
+    ]
+  },
+  "blogPage": {
+    "h2": "Catatan lapangan",
+    "lead": "Dari blog Sydeco.",
+    "latestLabel": "ENTRI TERBARU",
+    "readEntry": "BACA ENTRI",
+    "archiveHead": "SEMUA ENTRI",
+    "loading": "MEMUAT CATATAN LAPANGAN...",
+    "emptyLabel": "BELUM ADA ENTRI",
+    "emptyBody": "Belum ada catatan lapangan yang tersedia untuk bahasa ini saat ini. Kembali lagi saat publikasi baru terbit."
+  },
+  "demoPage": {
+    "h2": "Minta demo",
+    "lead": "Beri tahu kami apa yang ingin Anda lihat.",
+    "preferEmail": "Lebih suka email?",
+    "fields": {
+      "name": {
+        "label": "Nama",
+        "placeholder": "Rina Kusuma"
+      },
+      "email": {
+        "label": "Email kerja",
+        "placeholder": "name@agency.example"
+      },
+      "organisation": {
+        "label": "Organisasi",
+        "placeholder": "Kementerian, rumah sakit, atau perusahaan"
+      },
+      "message": {
+        "label": "Apa yang perlu dibahas dalam demo?",
+        "placeholder": "Instrumen mana yang ingin kami tampilkan?"
+      }
+    },
+    "errors": {
+      "name": "Masukkan nama Anda (minimal 2 karakter).",
+      "email": "Masukkan alamat email kerja lengkap, seperti name@agency.example.",
+      "organisation": "Masukkan nama organisasi Anda.",
+      "message": "Jelaskan hal yang ingin Anda lihat (minimal 10 karakter).",
+      "expired": "Token keamanan diperbarui. Silakan kirim permintaan Anda sekali lagi.",
+      "rateLimit": "Terlalu banyak permintaan dari alamat ini. Tunggu beberapa menit lalu coba lagi.",
+      "server": "Gagal mengirim permintaan. Silakan coba lagi atau kirim email ke support@sydeco.co.id.",
+      "network": "Gangguan jaringan. Periksa koneksi Anda lalu coba lagi."
+    },
+    "submit": "Minta demo",
+    "submitting": "Mengirim permintaan...",
+    "successLabel": "PERMINTAAN DITERIMA",
+    "successTitle": "Permintaan demo Anda telah dicatat.",
+    "successBody": "Kami telah menerima pesan Anda. Anda juga dapat menghubungi tim kami langsung di support@sydeco.co.id.",
+    "sendAnother": "Kirim permintaan lain"
   }
 }

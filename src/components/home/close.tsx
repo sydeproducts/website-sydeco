@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { DEMO_HREF } from "@/i18n/locale";
+import { Link } from "@/i18n/navigation";
 
 import { Screen } from "./screen";
 
@@ -28,7 +29,7 @@ export default function Close() {
           style={{ "--sd": "160ms" } as CSSProperties}
         >
           <Button asChild>
-            <a href={DEMO_HREF}>{t("primaryButton")}</a>
+            <Link href={DEMO_HREF}>{t("primaryButton")}</Link>
           </Button>
         </div>
       </div>
