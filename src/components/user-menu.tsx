@@ -32,6 +32,7 @@ export default function UserMenu() {
     return (
       <button
         type="button"
+        aria-label={t('signIn')}
         onClick={() => router.push(`/${locale}/login`)}
         className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-gray-600 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
       >
@@ -45,11 +46,25 @@ export default function UserMenu() {
   const initial = (user.name ?? user.email ?? '?').charAt(0).toUpperCase();
 
   return (
-    <div className="relative" ref={ref}>
+    <div
+      className="relative"
+      ref={ref}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (!open || event.key !== 'Escape') return;
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+        event.currentTarget.querySelector('button')?.focus();
+      }}
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-2 rounded-full pl-1 pr-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        aria-label={user.name ?? user.email ?? undefined}
         aria-haspopup="menu"
         aria-expanded={open}
       >

@@ -1,25 +1,23 @@
-import TopBanner from "@/components/top-banner";
 import Navbar from "@/components/navbar";
-import Hero from "@/components/hero";
-import SectorSolutions from "@/components/sector-solutions";
-import ProductFamily from "@/components/product-family";
-import WhySydeco from "@/components/why-sydeco";
-import CTASection from "@/components/cta-section";
+import HomeHero from "@/components/home/hero";
+import HomeStack from "@/components/home/stack";
+import HomeSectors from "@/components/home/sectors";
+import HomeFigures from "@/components/home/figures";
+import HomeClose from "@/components/home/close";
+import { Motion } from "@/components/home/motion";
 import Footer from "@/components/footer";
-import HomePopup from "@/components/home-popup";
 
 export default function Home() {
   return (
     <div className="font-sans">
-      <HomePopup />
-      <TopBanner />
       <Navbar />
-      <Hero />
-      <SectorSolutions />
-      <ProductFamily />
-      <WhySydeco />
-      <CTASection />
+      <HomeHero />
+      <HomeStack />
+      <HomeSectors />
+      <HomeFigures />
+      <HomeClose />
       <Footer />
+      <Motion />
     </div>
   );
 }

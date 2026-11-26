@@ -1,91 +1,32 @@
 {
-  "auth": {
-    "title": "Connectez-vous pour continuer",
-    "subtitle": "Utilisez votre compte Google pour acheter des produits et recevoir votre reçu par email.",
-    "continueWithGoogle": "Continuer avec Google",
-    "signIn": "Se Connecter",
-    "signOut": "Se Déconnecter",
-    "myOrders": "Mes Commandes",
-    "browseProducts": "Voir les Produits",
-    "backHome": "Retour à l'accueil",
-    "errorGeneric": "Échec de la connexion. Veuillez réessayer.",
-    "accessCheckFailedTitle": "Nous n'avons pas pu vérifier le rôle de votre compte",
-    "accessCheckFailed": "Votre compte est connecté, mais son rôle n'a pas pu être confirmé. Aucun espace protégé n'a été ouvert. Contactez un administrateur.",
-    "termsNotice": "En vous connectant, vous acceptez nos Conditions d'Utilisation et notre Politique de Confidentialité."
-  },
-  "adminAccess": {
-    "title": "Espace administrateur",
-    "roleLabel": "Rôle vérifié",
-    "description": "Votre accès administrateur a été vérifié côté serveur.",
-    "dashboardStatus": "Consultez les commandes payées et demandez un remboursement intégral via Xendit.",
-    "viewOrders": "Voir les commandes",
-    "orders": "Commandes payées et remboursées",
-    "refund": "Demander un remboursement intégral",
-    "reason": "Motif",
-    "requested": "Remboursement demandé",
-    "pending": "En cours",
-    "failed": "Échec du remboursement",
-    "refundStatus": "Statut du remboursement",
-    "noOrders": "Aucune commande payée ou remboursée pour le moment."
-  },
-  "checkout": {
-    "title": "Scannez pour Payer",
-    "subtitle": "Finalisez votre paiement avec n'importe quelle application compatible QRIS.",
-    "amountLabel": "Montant",
-    "expiresIn": "Expire dans",
-    "expired": "Expiré",
-    "statusLabel": "Statut",
-    "statusPending": "En attente de paiement",
-    "statusPaid": "Payé",
-    "statusExpired": "Expiré",
-    "statusFailed": "Échoué",
-    "waiting": "Préparation de votre code QR...",
-    "scanHint": "Ouvrez GoPay, OVO, DANA, ShopeePay ou votre application bancaire et scannez le code QR ci-dessus.",
-    "retry": "Réessayer",
-    "liveConnected": "En direct — statut mis à jour automatiquement",
-    "liveReconnecting": "Reconnexion…",
-    "statusCheckFailed": "Nous ne pouvons pas vérifier le paiement pour le moment. Cette page réessaiera ; ne payez pas à nouveau avant d'avoir vérifié le statut de la commande.",
-    "manualRenewalNote": "Cet abonnement est réglé manuellement par QRIS à chaque période de facturation. Le prélèvement automatique QRIS n'est pas activé.",
-    "backToProduct": "Retour au produit",
-    "paymentUnavailableTitle": "Paiement QRIS indisponible",
-    "paymentUnavailable": "Nous n'avons pas pu charger un QR de paiement valide. Aucun paiement réussi n'est enregistré. Consultez vos commandes ou contactez l'assistance avant de réessayer.",
-    "paymentStatusNeedsReview": "Nos dossiers indiquent que cette commande est payée, mais les détails de confirmation sont incomplets. Ne payez pas à nouveau ; contactez l'assistance avec cet identifiant de commande.",
-    "viewOrders": "Voir mes commandes",
-    "successTitle": "Paiement Réussi",
-    "successSubtitle": "Merci. Votre commande a été confirmée.",
-    "orderIdLabel": "N° de commande",
-    "productLabel": "Produit",
-    "paidAtLabel": "Payé le",
-    "emailSentTo": "Un reçu a été envoyé à {email}.",
-    "emailPending": "Paiement confirmé. L'envoi du reçu à {email} est en attente.",
-    "emailFailed": "Paiement confirmé, mais le reçu n'a pas pu être envoyé à {email}. Contactez l'assistance.",
-    "emailUnknown": "Paiement confirmé. Le statut d'envoi du reçu est indisponible ; contactez l'assistance s'il n'arrive pas.",
-    "backToProducts": "Retour aux produits"
-  },
-  "orders": {
-    "title": "Mes Commandes",
-    "subtitle": "Votre historique d'achats et le statut des paiements.",
-    "empty": "Vous n'avez aucune commande.",
-    "browseProducts": "Voir les produits",
-    "continuePayment": "Continuer le paiement",
-    "status": {
-      "PENDING": "En attente",
-      "PAID": "Payé",
-      "EXPIRED": "Expiré",
-      "FAILED": "Échoué",
-      "REFUNDED": "Remboursé"
-    }
-  },
   "navigation": {
-    "home": "Accueil",
-    "about": "À Propos",
+    "about": "À propos",
     "blog": "Blog",
     "services": "Services",
     "products": "Produits",
-    "allProducts": "Tous les Produits"
+    "sectors": "Secteurs",
+    "aiDoctrine": "Doctrine IA",
+    "allProducts": "Tous les produits",
+    "allMiniFwAi": "Tous les MiniFW-AI",
+    "ritapiVSentinel": "RitAPI V-Sentinel",
+    "lightmlEngine": "Sydeco LightML Engine",
+    "deepLearningMachine": "Sydeco Deep Learning Machine",
+    "artificialIntelligence": "Intelligence artificielle",
+    "minifwAi": "MiniFW-AI",
+    "miniFwAiGovernment": "MiniFW-AI Government",
+    "miniFwAiFinancial": "MiniFW-AI Financial",
+    "miniFwAiHospital": "MiniFW-AI Hospital",
+    "miniFwAiSchool": "MiniFW-AI School",
+    "miniFwAiLegal": "MiniFW-AI Legal",
+    "miniFwAiEstablishments": "MiniFW-AI Establishments",
+    "requestDemo": "Demander une démo",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "englishVersion": "Version anglaise",
+    "frenchVersion": "Version française"
   },
   "products": {
-    "all-in-one": "All in One",
+    "all-in-one": "All In One",
     "archangel": "Archangel",
     "sydecloud": "Sydecloud",
     "ritapi": "RitAPI",
@@ -94,11 +35,20 @@
     "riskipso": "RISKIPSO en préparation"
   },
   "footer": {
-    "privacyPolicy": "Politique de Confidentialité",
-    "termsConditions": "Conditions d'Utilisation",
-    "license": "License",
-    "company": "PT. Sydeco",
-    "copyright": "© Copyright {year}. Tous Droits Réservés"
+    "privacyPolicy": "Politique de confidentialité",
+    "termsConditions": "Conditions d'utilisation",
+    "license": "Licence",
+    "headProducts": "Produits",
+    "headSectors": "Secteurs",
+    "headCompany": "Entreprise",
+    "headContact": "Contact",
+    "sectorGovernment": "Gouvernement",
+    "sectorFinancial": "Finance",
+    "sectorHospital": "Hôpital",
+    "sectorSchool": "École",
+    "sectorLegal": "Juridique",
+    "supportEmail": "support@sydeco.co.id",
+    "legalLine": "© {year} PT SYDECO"
   },
   "common": {
     "loading": "Chargement...",
@@ -176,28 +126,6 @@
       }
     }
   },
-  "specialPrice": {
-    "banner": {
-      "message": "Profitez jusqu a 70% de reduction et economisez jusqu a 200 millions IDR sur votre cyberprotection !",
-      "cta": "Cliquez ici"
-    },
-    "slides": {
-      "school": {
-        "title": "OFFRE FANTASTIQUE DE NOVEMBRE !",
-        "subtitle": "Offre Ecoles",
-        "badge": "",
-        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + module RitAPI Protection concu specialement pour le secteur de l education - Disponible a seulement 25 000 000 IDR materiel inclus.",
-        "alt": "Offre speciale pour les ecoles"
-      },
-      "company": {
-        "title": "OFFRE FANTASTIQUE DE NOVEMBRE !",
-        "subtitle": "Offre Entreprises",
-        "badge": "",
-        "description": "ARCHANGEL 2.0 MiniFW-AI_Education + RitAPI Guard concu specialement pour les secteurs professionnel et industriel - Profitez d un tarif attractif de seulement 35 000 000 IDR pour proteger jusqu a 500 appareils et 55 000 000 IDR pour proteger jusqu a 1 000 appareils.",
-        "alt": "Offre speciale pour les entreprises"
-      }
-    }
-  },
   "servicesSection": {
     "badge": "Nos Services",
     "title": "Services de\nCybersécurité\nComplets",
@@ -260,50 +188,6 @@
       "emmaRodriguez": {
         "name": "Emma Rodriguez",
         "role": "Responsable de Conformité"
-      }
-    }
-  },
-  "customerStories": {
-    "badge": "Témoignages",
-    "title": "Histoires",
-    "titleGray": "Clients",
-    "description": "Découvrez comment nos solutions de cybersécurité ont transformé les entreprises dans tous les secteurs. De vraies histoires de vrais clients qui nous font confiance pour leur sécurité numérique.",
-    "pagination": "{current} sur {total}",
-    "stories": {
-      "emilyDavis": {
-        "name": "Emily Davis",
-        "title": "RSSI chez",
-        "company": "FinSecure Bank",
-        "quote": "Les capacités avancées de détection des menaces et de réponse rapide de SyDeCo ont transformé notre posture de sécurité. Leur surveillance 24/7 nous donne la tranquillité d'esprit dans un paysage de menaces de plus en plus complexe.",
-        "industry": "Banque & Finance"
-      },
-      "johnSmith": {
-        "name": "John Smith",
-        "title": "Gestionnaire de Sécurité IT",
-        "company": "TechCorp Industries",
-        "quote": "Leur détection proactive des menaces et leur réponse rapide ont dépassé nos attentes en matière de sécurité. L'expertise de l'équipe est inégalée.",
-        "industry": "Technologie"
-      },
-      "janeDoe": {
-        "name": "Jane Doe",
-        "title": "Directrice de Conformité",
-        "company": "Healthcare Plus",
-        "quote": "Conformité de sécurité et réponse aux incidents exceptionnelles. Un vrai partenaire dans notre parcours de protection.",
-        "industry": "Soins de Santé"
-      },
-      "michaelChenCustomer": {
-        "name": "Michael Chen",
-        "title": "CTO",
-        "company": "RetailMax",
-        "quote": "Le cadre de sécurité complet qu'ils ont mis en place a considérablement réduit notre exposition aux risques tout en maintenant l'efficacité opérationnelle.",
-        "industry": "Commerce de Détail"
-      },
-      "sarahWilsonCustomer": {
-        "name": "Sarah Wilson",
-        "title": "Directrice de Sécurité",
-        "company": "Manufacturing Corp",
-        "quote": "Leurs solutions de cybersécurité industrielle ont été révolutionnaires pour nos opérations manufacturières. Je recommande vivement leurs services.",
-        "industry": "Fabrication"
       }
     }
   },
@@ -495,11 +379,11 @@
       "title": "Prêt à Commencer?",
       "description": "Rejoignez des milliers d'organisations qui font confiance à {productName} pour protéger leurs actifs critiques.",
       "startTrial": "Commencer l'Essai Gratuit",
-      "buyNow": "Acheter Maintenant",
       "downloadDatasheet": "Télécharger la Fiche Technique",
       "needHelp": "Besoin d'aide pour choisir le bon plan?",
       "contactExperts": "Contactez nos experts",
-      "consultation": "pour une consultation personnalisée."
+      "consultation": "pour une consultation personnalisée.",
+      "buyNow": "Acheter Maintenant"
     }
   },
   "breadcrumb": {
@@ -816,110 +700,257 @@
       "note": "Aucune inscription requise. L'objectif est la sensibilisation, la formation et la protection pour tous en Indonesie."
     }
   },
-  "homeRedesign": {
-    "topBanner": {
-      "requestDemo": "Demander une démo",
-      "whatsapp": "WhatsApp",
-      "email": "E-mail",
-      "trial": "Essai de 7 jours"
-    },
+  "home": {
     "hero": {
-      "title": "CYBERSÉCURITÉ POUR LES ORGANISATIONS MODERNES",
-      "subtitle": "Protégez votre réseau, vos utilisateurs, vos API et votre souveraineté numérique.",
-      "sub_products": "Propulsé par ARCHANGEL® 2.0, MiniFW-AI®, RitAPI® et Contract Risk Analyzer, et RISKIPSO en préparation.",
-      "buttons": {
-        "viewProducts": "Voir les produits",
-        "requestDemo": "Demander une démo",
-        "contactUs": "Contactez-nous"
+      "h1": "Cyberdéfense souveraine\net IA au service\ndes institutions",
+      "lead": "Pare-feu, cloud privé et IA documentaire qui s'exécutent dans votre infrastructure — en ligne, hors ligne ou en réseau isolé.",
+      "primaryButton": "Demander une démo",
+      "linkButton": "Explorer la gamme →",
+      "proofLine": "SOC 24/7 · ON-PREM OU CLOUD PRIVÉ · AES-256",
+      "console": {
+        "title": "ARCHANGEL · THREAT MONITOR",
+        "prodChip": "PROD",
+        "flowsMenu": "ALL FLOWS ⌄",
+        "dpiLabel": "DPI ON",
+        "colHeads": [
+          "SOURCE → DESTINATION",
+          "VERDICT"
+        ],
+        "rows": [
+          {
+            "flow": "10.42.1.8 → 157.240.16.35 : 443",
+            "verdict": "TLS"
+          },
+          {
+            "flow": "10.42.7.14 → 91.214.6.38 : 8443",
+            "verdict": "BLOCKED",
+            "flagged": true
+          },
+          {
+            "flow": "10.42.2.31 → 10.42.0.9 : 445",
+            "verdict": "PASS"
+          },
+          {
+            "flow": "10.42.9.5 → 45.60.11.90 : 8443",
+            "verdict": "BLOCKED"
+          },
+          {
+            "flow": "10.42.3.77 → 172.64.14.9 : 443",
+            "verdict": "TLS"
+          },
+          {
+            "flow": "10.42.4.12 → 10.42.0.2 : 53",
+            "verdict": "PASS"
+          }
+        ],
+        "footerLeft": "6 FLOWS · 2 BLOCKED",
+        "footerRight": "VIEW LOGS →"
       },
-      "products": {
-        "archangel": "ARCHANGEL 2.0",
-        "minifw": "MiniFW-AI",
-        "ritapi_adv": "RitAPI Advanced",
-        "ritapi_vsentinel": "RitAPI V-Sentinel",
-        "contract_analyzer": "Contract Risk Analyzer",
-        "riskipso": "RISKIPSO",
-        "in_preparation": "en préparation"
+      "eventCard": {
+        "title": "Menace neutralisée",
+        "meta": "DPI · C2 BEACON · FINANCE-PC-04",
+        "body": "L'inspection approfondie a stoppé un appel sortant vers un hôte de commande et contrôle connu.",
+        "link": "Voir l'événement →"
       }
     },
-    "sectorSolutions": {
-      "title": "CHOISISSEZ LES SOLUTIONS PAR SECTEUR",
-      "subtitle": "La cybersécurité conçue sur mesure pour relever les défis et répondre aux besoins uniques de votre secteur.",
-      "cards": {
-        "card1": {
-          "title": "MiniFW-AI_Hospital",
-          "description": "Sécurité des hôpitaux et protection des données des patients."
+    "stack": {
+      "h2": "La gamme Sydeco",
+      "lead": "Six instruments, déployés sur votre propre infrastructure, sous licence mensuelle.",
+      "rows": [
+        {
+          "name": "Archangel",
+          "role": "Pare-feu de nouvelle génération",
+          "spec": "10 GBPS · 1M SESSIONS",
+          "price": "$299/MO",
+          "href": "/products/archangel"
         },
-        "card2": {
-          "title": "MiniFW-AI_Financial",
-          "description": "Sécurité des institutions financières."
+        {
+          "name": "Sydecloud",
+          "role": "Stockage cloud privé",
+          "spec": "AES-256 · 99.99% UPTIME",
+          "price": "$199/MO",
+          "href": "/products/sydecloud"
         },
-        "card3": {
-          "title": "MiniFW-AI_Legal",
-          "description": "Sécurité des cabinets d'avocats."
+        {
+          "name": "RitAPI",
+          "role": "Pare-feu applicatif web",
+          "spec": "<1 MS · 99.9% DETECTION",
+          "price": "$399/MO",
+          "href": "/products/ritapi"
         },
-        "card4": {
-          "title": "MiniFW-AI_Government",
-          "description": "Sécurité des agences gouvernementales."
-        },
-        "card5": {
-          "title": "MiniFW-AI_Schools",
-          "description": "Sécurité des écoles et des campus."
-        },
-        "card6": {
-          "title": "MiniFW-AI_Establishments",
-          "description": "Protection des bureaux et des PME."
-        }
-      }
-    },
-    "productFamily": {
-      "title": "FAMILLE DE PRODUITS SYDECO",
-      "subtitle": "Technologies de cybersécurité de pointe intégrant l'IA pour une protection robuste.",
-      "products": {
-        "archangel": {
-          "name": "ARCHANGEL 2.0",
-          "tagline": "Network Security Platform"
-        },
-        "minifw": {
+        {
           "name": "MiniFW-AI",
-          "tagline": "Sector-Based AI Protection"
+          "role": "Pare-feu adaptés au secteur",
+          "spec": "6 EDITIONS · 5 GBPS",
+          "price": "BY SECTOR",
+          "href": "/products/mini-fw-ai"
         },
-        "ritapi_adv": {
-          "name": "RitAPI Advanced",
-          "tagline": "API Security Platform"
+        {
+          "name": "Legal Doc Verifier",
+          "role": "Analyse des risques contractuels",
+          "spec": "PDF REPORT · OFFLINE",
+          "price": "RP 250–500K",
+          "href": "/products/legal-doc-verifier"
         },
-        "ritapi_vsentinel": {
-          "name": "RitAPI V-Sentinel",
-          "tagline": "Illegal Gambling Detection"
-        },
-        "contract_analyzer": {
-          "name": "Contract Risk Analyzer",
-          "tagline": "AI Legal Intelligence"
-        },
-        "riskipso": {
-          "name": "RISKIPSO",
-          "tagline": "Gouvernance des Risques et Conformité IA"
+        {
+          "name": "Deep Learning Machine",
+          "role": "Plateforme IA sur site",
+          "spec": "OFFLINE · GPU/CPU HYBRID",
+          "price": "BY CONFIG",
+          "href": "/products/sydeco-deep-learning-machine"
         }
-      }
+      ],
+      "proofLine": "Chaque instrument fonctionne sur site ou dans votre cloud privé. Rien ne communique avec l'extérieur."
     },
-    "whySydeco": {
-      "title": "POURQUOI SYDECO",
-      "subtitle": "Une cybersécurité de haut niveau qui place votre souveraineté numérique et votre indépendance technologique en priorité absolue.",
-      "propositions": {
-        "prop1": "Technologie 100% Indonésienne",
-        "prop2": "Sans Cloud Étranger",
-        "prop3": "Installation sur Site (On-Premise)",
-        "prop4": "Souveraineté Numérique"
-      }
+    "sectors": {
+      "h2": "MiniFW-AI, réglé pour le secteur",
+      "lead": "Six éditions avec des politiques prédéfinies, déployées sans équipe spécialisée.",
+      "tiles": [
+        {
+          "title": "Government",
+          "body": "Segmentation zéro confiance pour les bureaux et les services publics.",
+          "label": "GOVERNMENT EDITION",
+          "href": "/products/mini-fw-ai-government"
+        },
+        {
+          "title": "Financial",
+          "body": "Modèles pour agences, distributeurs automatiques et back-office.",
+          "label": "FINANCIAL EDITION",
+          "href": "/products/mini-fw-ai-financial"
+        },
+        {
+          "title": "Hospital",
+          "body": "Réseaux cliniques et dispositifs connectés.",
+          "label": "HOSPITAL EDITION",
+          "href": "/products/mini-fw-ai-hospital"
+        },
+        {
+          "title": "School",
+          "body": "Laboratoires, salles de classe et Wi-Fi invité.",
+          "label": "SCHOOL EDITION",
+          "href": "/products/mini-fw-ai-school"
+        },
+        {
+          "title": "Legal",
+          "body": "Dossiers confidentiels et flux de e-discovery.",
+          "label": "LEGAL EDITION",
+          "href": "/products/mini-fw-ai-legal"
+        },
+        {
+          "title": "Establishments",
+          "body": "Magasins, hôtels et campus.",
+          "label": "ESTABLISHMENTS EDITION",
+          "href": "/products/mini-fw-ai-establishments"
+        }
+      ]
     },
-    "cta": {
-      "title": "Demander une démonstration gratuite",
-      "subtitle": "Contactez notre équipe d'experts pour voir comment nos solutions peuvent protéger votre infrastructure numérique.",
-      "buttons": {
-        "whatsapp": "WhatsApp",
-        "email": "E-mail",
-        "schedule": "Planifier une démo"
-      }
+    "figures": {
+      "h2": "Ce que mesurent les instruments",
+      "lead": "D'après les fiches techniques des produits. Aucune projection.",
+      "items": [
+        {
+          "figure": "99.9%",
+          "caption": "WEB ATTACKS BLOCKED",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "10 Gbps",
+          "caption": "INSPECTED THROUGHPUT",
+          "source": "ARCHANGEL"
+        },
+        {
+          "figure": "<1 ms",
+          "caption": "ADDED LATENCY",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "24/7",
+          "caption": "SOC COVERAGE",
+          "source": "SYDECO"
+        }
+      ]
+    },
+    "close": {
+      "word": "SYDECO",
+      "lead": "Cyberdéfense, conçue en Indonésie.",
+      "primaryButton": "Demander une démo"
     }
+  },
+  "auth": {
+    "title": "Connectez-vous pour continuer",
+    "subtitle": "Utilisez votre compte Google pour acheter des produits et recevoir votre reçu par email.",
+    "continueWithGoogle": "Continuer avec Google",
+    "signIn": "Se Connecter",
+    "signOut": "Se Déconnecter",
+    "myOrders": "Mes Commandes",
+    "browseProducts": "Voir les Produits",
+    "backHome": "Retour à l'accueil",
+    "errorGeneric": "Échec de la connexion. Veuillez réessayer.",
+    "accessCheckFailedTitle": "Nous n'avons pas pu vérifier le rôle de votre compte",
+    "accessCheckFailed": "Votre compte est connecté, mais son rôle n'a pas pu être confirmé. Aucun espace protégé n'a été ouvert. Contactez un administrateur.",
+    "termsNotice": "En vous connectant, vous acceptez nos Conditions d'Utilisation et notre Politique de Confidentialité."
+  },
+  "adminAccess": {
+    "title": "Espace administrateur",
+    "roleLabel": "Rôle vérifié",
+    "description": "Votre accès administrateur a été vérifié côté serveur.",
+    "dashboardStatus": "Consultez les commandes payées et demandez un remboursement intégral via Xendit.",
+    "viewOrders": "Voir les commandes",
+    "orders": "Commandes payées et remboursées",
+    "refund": "Demander un remboursement intégral",
+    "reason": "Motif",
+    "requested": "Remboursement demandé",
+    "pending": "En cours",
+    "failed": "Échec du remboursement",
+    "refundStatus": "Statut du remboursement",
+    "noOrders": "Aucune commande payée ou remboursée pour le moment."
+  },
+  "orders": {
+    "title": "Mes Commandes",
+    "subtitle": "Votre historique d'achats et le statut des paiements.",
+    "empty": "Vous n'avez aucune commande.",
+    "browseProducts": "Voir les produits",
+    "continuePayment": "Continuer le paiement",
+    "status": {
+      "PENDING": "En attente",
+      "PAID": "Payé",
+      "EXPIRED": "Expiré",
+      "FAILED": "Échoué",
+      "REFUNDED": "Remboursé"
+    }
+  },
+  "checkout": {
+    "title": "Scannez pour Payer",
+    "subtitle": "Finalisez votre paiement avec n'importe quelle application compatible QRIS.",
+    "amountLabel": "Montant",
+    "expiresIn": "Expire dans",
+    "expired": "Expiré",
+    "statusLabel": "Statut",
+    "statusPending": "En attente de paiement",
+    "statusPaid": "Payé",
+    "statusExpired": "Expiré",
+    "statusFailed": "Échoué",
+    "waiting": "Préparation de votre code QR...",
+    "scanHint": "Ouvrez GoPay, OVO, DANA, ShopeePay ou votre application bancaire et scannez le code QR ci-dessus.",
+    "retry": "Réessayer",
+    "liveConnected": "En direct — statut mis à jour automatiquement",
+    "liveReconnecting": "Reconnexion…",
+    "statusCheckFailed": "Nous ne pouvons pas vérifier le paiement pour le moment. Cette page réessaiera ; ne payez pas à nouveau avant d'avoir vérifié le statut de la commande.",
+    "manualRenewalNote": "Cet abonnement est réglé manuellement par QRIS à chaque période de facturation. Le prélèvement automatique QRIS n'est pas activé.",
+    "backToProduct": "Retour au produit",
+    "paymentUnavailableTitle": "Paiement QRIS indisponible",
+    "paymentUnavailable": "Nous n'avons pas pu charger un QR de paiement valide. Aucun paiement réussi n'est enregistré. Consultez vos commandes ou contactez l'assistance avant de réessayer.",
+    "paymentStatusNeedsReview": "Nos dossiers indiquent que cette commande est payée, mais les détails de confirmation sont incomplets. Ne payez pas à nouveau ; contactez l'assistance avec cet identifiant de commande.",
+    "viewOrders": "Voir mes commandes",
+    "successTitle": "Paiement Réussi",
+    "successSubtitle": "Merci. Votre commande a été confirmée.",
+    "orderIdLabel": "N° de commande",
+    "productLabel": "Produit",
+    "paidAtLabel": "Payé le",
+    "emailSentTo": "Un reçu a été envoyé à {email}.",
+    "emailPending": "Paiement confirmé. L'envoi du reçu à {email} est en attente.",
+    "emailFailed": "Paiement confirmé, mais le reçu n'a pas pu être envoyé à {email}. Contactez l'assistance.",
+    "emailUnknown": "Paiement confirmé. Le statut d'envoi du reçu est indisponible ; contactez l'assistance s'il n'arrive pas.",
+    "backToProducts": "Retour aux produits"
   }
 }

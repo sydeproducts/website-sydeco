@@ -23,6 +23,7 @@ const eslintConfig = [
       // would fail a `--max-warnings 0` gate.
       "coverage/**",
       ".trail/**",
+      ".worktrees/**",
       ".agents/**",
     ],
   },
