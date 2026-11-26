@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- MiniFW-AI "Verdict M": left flow reaches the scoring node, right flow is dropped. -->
+  <path d="M20 78V24L47 59M80 78V24L64 43" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="63" r="9" fill="currentColor"/>
+</svg>
