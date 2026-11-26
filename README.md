@@ -99,6 +99,24 @@ the baseline migration. Mark it as already applied instead:
 npx prisma migrate resolve --applied 20261124000000_init_auth_payments
 ```
 
+### Upgrading a database with orders
+
+Pause checkout, callback processing, and billing workers during the upgrade.
+Reconcile existing pending and paid orders against Xendit before applying
+`20261126000000_payment_cutover`. Every pending order needs a pending Payment
+with the verified provider request ID. Every paid order needs a successful
+Payment with the verified provider payment ID. Both need the original plan
+and purchase type. Subscription orders also need the corresponding subscription.
+If a pending QR has actually expired, confirm that status with the provider
+before marking the order expired. Preserve existing paid orders and their
+terms when reconciling records.
+
+If the migration reports unreconciled orders, it rolls back. Reconcile the
+affected records against the provider, mark the failed migration as rolled
+back with `npx prisma migrate resolve --rolled-back 20261126000000_payment_cutover`,
+and run `npm run db:migrate:deploy` again. Resume checkout and billing after
+successful migration and verification.
+
 ### Resetting a local database
 
 ```bash

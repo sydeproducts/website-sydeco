@@ -1,7 +1,8 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/admin';
-import { createRefund, type XenditRefundReason } from '@/lib/xendit';
+import { createRefund, XenditRefundRejectedError, type XenditRefund, type XenditRefundReason } from '@/lib/xendit';
 import { sendRefundNotice } from '@/lib/mailer';
 
 const REASONS = new Set<XenditRefundReason>([
@@ -11,6 +12,28 @@ const REASONS = new Set<XenditRefundReason>([
   'CANCELLATION',
   'OTHERS',
 ]);
+
+function refundResponse(status: XenditRefund['status'], refundId: string | null) {
+  if (status === 'FAILED') {
+    return NextResponse.json(
+      { ok: false, error: 'The payment provider rejected this refund.', code: 'REFUND_FAILED', status, refundId },
+      { status: 422, headers: { 'Cache-Control': 'no-store' } }
+    );
+  }
+  return NextResponse.json(
+    { ok: true, refundId, status },
+    { status: status === 'PENDING' ? 202 : 200, headers: { 'Cache-Control': 'no-store' } }
+  );
+}
+
+const refundFields = { refundReference: true, refundStatus: true, refundRef: true } as const;
+
+function settledRefund(current: { refundReference: string | null; refundStatus: string | null; refundRef: string | null } | null, referenceId: string) {
+  if (current?.refundReference === referenceId && (current.refundStatus === 'SUCCEEDED' || current.refundStatus === 'FAILED')) {
+    return { status: current.refundStatus, refundId: current.refundRef, sendNotice: false } as const;
+  }
+  return null;
+}
 
 export async function POST(
   request: NextRequest,
@@ -28,7 +51,7 @@ export async function POST(
   } catch {
     return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
   }
-  const reason = typeof body.reason === 'string' && REASONS.has(body.reason as XenditRefundReason)
+  const reason = typeof body?.reason === 'string' && REASONS.has(body.reason as XenditRefundReason)
     ? (body.reason as XenditRefundReason)
     : null;
   if (!reason) return NextResponse.json({ error: 'Invalid Xendit refund reason.' }, { status: 400 });
@@ -40,7 +63,8 @@ export async function POST(
   });
   if (!order) return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
   if (order.status !== 'PAID') return NextResponse.json({ error: 'Only paid orders can be refunded.' }, { status: 409 });
-  if (order.refundStatus || order.refundReference || order.refundRef) {
+  const retry = order.refundStatus === 'FAILED';
+  if (!retry && (order.refundStatus || order.refundReference || order.refundRef)) {
     return NextResponse.json({ error: 'A refund has already been requested for this order.' }, { status: 409 });
   }
 
@@ -49,28 +73,32 @@ export async function POST(
     return NextResponse.json({ error: 'The successful Xendit payment ID is unavailable; refund was not requested.' }, { status: 409 });
   }
 
-  // Persist a stable unique reference before the external call. If the HTTP
-  // result is ambiguous, later clicks cannot create a second refund.
-  const referenceId = `refund-${order.orderId}`;
+  // Every attempt keeps its own reference so late callbacks cannot finish a later attempt.
+  const referenceId = retry ? `refund-${randomUUID()}` : `refund-${order.orderId}`;
   const claimed = await prisma.order.updateMany({
     where: {
       id: order.id,
       status: 'PAID',
-      refundStatus: null,
-      refundReference: null,
-      refundRef: null,
+      refundStatus: order.refundStatus,
+      refundReference: order.refundReference,
+      refundRef: order.refundRef,
     },
     data: {
       refundStatus: 'PENDING',
       refundAmount: order.amount,
       refundReason: reason,
       refundReference: referenceId,
+      refundRef: null,
+      refundFailureCode: null,
     },
   });
   if (claimed.count !== 1) {
     return NextResponse.json({ error: 'A refund request is already in progress.' }, { status: 409 });
   }
 
+  let status: XenditRefund['status'];
+  let refundId: string | null = null;
+  let failureCode: string | null = null;
   try {
     const refund = await createRefund({
       paymentId: payment.providerPaymentId,
@@ -79,19 +107,49 @@ export async function POST(
       referenceId,
       orderId: order.orderId,
     });
-    let effectiveStatus = refund.status;
-
-    await prisma.$transaction(async (tx) => {
-      const updated = await tx.order.updateMany({
-        where: { id: order.id, refundStatus: 'PENDING', refundReference: referenceId },
+    status = refund.status;
+    refundId = refund.refund_id;
+    failureCode = refund.failure_code ?? null;
+  } catch (error) {
+    if (error instanceof XenditRefundRejectedError) {
+      status = 'FAILED';
+      failureCode = error.code;
+    } else {
+      // The webhook may have completed this attempt before the connection failed.
+      const settled = settledRefund(await prisma.order.findUnique({ where: { id: order.id }, select: refundFields }), referenceId);
+      if (settled) return refundResponse(settled.status, settled.refundId);
+      await prisma.auditLog.create({
         data: {
-          refundRef: refund.refund_id,
-          refundStatus: refund.status,
-          refundFailureCode: refund.failure_code ?? null,
-          ...(refund.status === 'SUCCEEDED' ? { status: 'REFUNDED', refundedAt: new Date() } : {}),
+          actorId: admin.userId,
+          action: 'ORDER_REFUND_RESULT_UNKNOWN',
+          entityType: 'Order',
+          entityId: order.id,
+          details: { referenceId, message: error instanceof Error ? error.message : String(error) },
         },
       });
-      if (updated.count === 1 && refund.status === 'SUCCEEDED') {
+      return NextResponse.json(
+        { error: 'Refund result is unknown. Check Xendit before retrying.', code: 'REFUND_RESULT_UNKNOWN' },
+        { status: 502, headers: { 'Cache-Control': 'no-store' } }
+      );
+    }
+  }
+
+  let result;
+  try {
+    result = await prisma.$transaction(async (tx) => {
+      const updated = await tx.order.updateMany({
+        where: { id: order.id, refundStatus: 'PENDING', refundReference: referenceId, OR: [{ refundRef: null }, { refundRef: refundId }] },
+        data: {
+          refundRef: refundId,
+          refundStatus: status,
+          refundFailureCode: failureCode,
+          ...(status === 'SUCCEEDED' ? { status: 'REFUNDED', refundedAt: new Date() } : {}),
+        },
+      });
+      if (updated.count === 0) {
+        return settledRefund(await tx.order.findUnique({ where: { id: order.id }, select: refundFields }), referenceId);
+      }
+      if (status === 'SUCCEEDED') {
         await tx.payment.update({ where: { id: payment.id }, data: { status: 'REFUNDED' } });
         await tx.entitlement.updateMany({
           where: { orderId: order.id, status: 'ACTIVE' },
@@ -103,15 +161,6 @@ export async function POST(
             data: { status: 'CANCELED', canceledAt: new Date(), cancelAtPeriodEnd: false },
           });
         }
-      } else if (updated.count === 0) {
-        const current = await tx.order.findUnique({
-          where: { id: order.id },
-          select: { refundRef: true, refundStatus: true },
-        });
-        if (current?.refundRef !== refund.refund_id || !current.refundStatus) {
-          throw new Error('Refund state changed unexpectedly while applying provider response');
-        }
-        effectiveStatus = current.refundStatus as typeof refund.status;
       }
       await tx.auditLog.create({
         data: {
@@ -119,12 +168,22 @@ export async function POST(
           action: 'ORDER_REFUND_REQUESTED',
           entityType: 'Order',
           entityId: order.id,
-          details: { referenceId, refundId: refund.refund_id, amount: refund.amount, status: effectiveStatus, reason },
+          details: { referenceId, refundId, amount: order.amount, status, reason, failureCode },
         },
       });
+      return { status, refundId, sendNotice: status === 'SUCCEEDED' };
     });
+  } catch (error) {
+    console.error('[admin/refund] Could not record refund result', { orderId, referenceId, status, error });
+    return NextResponse.json(
+      { error: 'Could not record the provider response. Reconcile this attempt before retrying.', code: 'REFUND_RECONCILIATION_REQUIRED' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } }
+    );
+  }
 
-    if (effectiveStatus === 'SUCCEEDED') {
+  if (!result) return NextResponse.json({ error: 'This refund attempt was superseded.' }, { status: 409 });
+  if (result.sendNotice) {
+    try {
       await sendRefundNotice({
         orderId: order.orderId,
         to: order.user.email,
@@ -133,29 +192,9 @@ export async function POST(
         amount: order.amount,
         reason,
       });
+    } catch (error) {
+      console.error('[admin/refund] Refund succeeded but its notice could not be recorded', { orderId, error });
     }
-
-    return NextResponse.json(
-      { ok: true, refundId: refund.refund_id, status: effectiveStatus },
-      { status: effectiveStatus === 'PENDING' ? 202 : 200, headers: { 'Cache-Control': 'no-store' } }
-    );
-  } catch (error) {
-    // The provider may have accepted the request before a network error. Keep
-    // the order locked in PENDING and require status reconciliation/manual
-    // review rather than risking a second refund.
-    await prisma.auditLog.create({
-      data: {
-        actorId: admin.userId,
-        action: 'ORDER_REFUND_RESULT_UNKNOWN',
-        entityType: 'Order',
-        entityId: order.id,
-        details: { referenceId, message: error instanceof Error ? error.message : String(error) },
-      },
-    });
-    console.error('[admin/refund] Xendit refund result is unknown; order remains locked', { orderId, error });
-    return NextResponse.json(
-      { error: 'Refund request result is unknown. Do not retry; check Xendit and the refund webhook.', code: 'REFUND_RESULT_UNKNOWN' },
-      { status: 502, headers: { 'Cache-Control': 'no-store' } }
-    );
   }
+  return refundResponse(result.status, result.refundId);
 }

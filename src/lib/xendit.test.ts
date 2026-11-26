@@ -1,3 +1,4 @@
+import { getRefundForReference, XenditRefundRejectedError } from '@/lib/xendit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
@@ -62,5 +63,24 @@ describe('getPaymentRequestStatus', () => {
     vi.stubGlobal('fetch', fetchMock);
     await getPaymentRequestStatus('pr-test');
     expect(fetchMock).toHaveBeenCalledWith('https://api.xendit.co/v3/payment_requests/pr-test', expect.objectContaining({ method: 'GET' }));
+  });
+});
+
+describe('refund recovery', () => {
+  it.each([
+    ['API_VALIDATION_ERROR', true], ['INSUFFICIENT_BALANCE', true], ['REFUND_IN_PROGRESS', false], ['UNKNOWN', false],
+  ])('classifies %s as a definitive rejection only when documented', async (error_code, definite) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ error_code }, { status: 400 })));
+    const request = createRefund({ paymentId: 'py-test', amount: 12000, referenceId: 'merchant-1', orderId: 'order-1', reason: 'OTHERS' });
+    if (definite) await expect(request).rejects.toBeInstanceOf(XenditRefundRejectedError);
+    else await expect(request).rejects.not.toBeInstanceOf(XenditRefundRejectedError);
+  });
+
+  it('retrieves only the matching refund attempt for a payment', async () => {
+    const refund = { payment_id: 'py-original', reference_id: 'attempt-2', refund_id: 'rfd-ok' };
+    const fetchMock = vi.fn().mockResolvedValue(Response.json([{ ...refund, reference_id: 'attempt-1' }, refund]));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(getRefundForReference('py-original', 'attempt-2')).resolves.toEqual(refund);
+    expect(String(fetchMock.mock.calls[0][0])).toBe('https://api.xendit.co/v3/refunds?payment_id=py-original');
   });
 });

@@ -51,7 +51,7 @@ export default async function AdminHomePage() {
               {canManagePayments && (
                 <RefundAction
                   orderId={order.orderId}
-                  disabled={order.status !== 'PAID' || !!order.refundStatus}
+                  disabled={order.status !== 'PAID' || (order.refundStatus !== null && order.refundStatus !== 'FAILED')}
                   labels={{ refund: t('refund'), reason: t('reason'), requested: t('requested'), pending: t('pending'), failed: t('failed') }}
                 />
               )}

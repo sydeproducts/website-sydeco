@@ -1,30 +1,20 @@
 import nodemailer from 'nodemailer';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { env } from '@/lib/env';
 
-/**
- * Receipt email delivery with retry support (issue #07).
- *
- * Design:
- * - `EmailLog` is a small work queue. A row is created with status PENDING
- *   *before* the first delivery attempt, so a crash mid-send still leaves a
- *   retryable record behind.
- * - `attempts` counts delivery attempts already made.
- * - `nextRetryAt` is set on failure with exponential backoff; NULL means the
- *   row is terminal (SENT, FAILED, or SKIPPED).
- * - `/api/cron/retry-emails` picks up PENDING rows whose `nextRetryAt` passed.
- *
- * The webhook must never fail because of email problems, so nothing in this
- * module throws on a delivery error — callers get the resulting status back.
- */
-
-/** After this many failed attempts the row becomes FAILED and stops retrying. */
+// PENDING jobs use nextRetryAt for both retry scheduling and a finite delivery
+// lease. A crashed worker leaves a due job once its lease expires.
 export const MAX_EMAIL_ATTEMPTS = 5;
+const DELIVERY_LEASE_MS = 10 * 60_000;
 
 const transporter = nodemailer.createTransport({
   host: env.SMTP_HOST,
   port: env.SMTP_PORT,
   secure: env.SMTP_PORT === 465,
+  connectionTimeout: 30_000,
+  greetingTimeout: 30_000,
+  socketTimeout: 60_000,
   auth: {
     user: env.SMTP_USER,
     pass: env.SMTP_PASS,
@@ -186,116 +176,36 @@ async function notifyPermanentFailure(logId: string, orderId: string, to: string
   }
 }
 
-interface DeliverableLog {
-  id: string;
-  attempts: number;
-  to: string;
-  orderId: string;
+async function queueBillingEmail(
+  tx: Prisma.TransactionClient,
+  orderId: string,
+  kind: 'PAYMENT_RECEIPT' | 'REFUND_NOTICE',
+  to: string,
+  subject: string
+): Promise<string> {
+  const dedupeKey = kind === 'PAYMENT_RECEIPT' ? `receipt:${orderId}` : `refund:${orderId}`;
+  const log = await tx.emailLog.upsert({
+    where: { dedupeKey },
+    create: { orderId, kind, dedupeKey, to, subject, status: 'PENDING', nextRetryAt: new Date() },
+    update: { dedupeKey },
+    select: { id: true },
+  });
+  return log.id;
 }
 
-/**
- * Performs one delivery attempt for an existing log row and records the
- * outcome. Returns the resulting status; never throws.
- */
-async function deliver(log: DeliverableLog, input: PaymentReceiptInput): Promise<EmailStatus> {
-  const content = buildReceiptContent(input);
-  const attempts = log.attempts + 1;
-
-  try {
-    await transporter.sendMail({
-      from: `"Sydeco Billing" <${env.SMTP_USER}>`,
-      to: input.to,
-      subject: content.subject,
-      html: content.html,
-      text: content.text,
-    });
-
-    await prisma.emailLog.update({
-      where: { id: log.id },
-      data: {
-        status: 'SENT',
-        attempts,
-        error: null,
-        nextRetryAt: null,
-        sentAt: new Date(),
-      },
-    });
-
-    return 'SENT';
-  } catch (error) {
-    const message = toMessage(error);
-    const terminal = attempts >= MAX_EMAIL_ATTEMPTS;
-
-    console.error('[mailer] delivery attempt failed', {
-      logId: log.id,
-      attempts,
-      terminal,
-      error: message,
-    });
-
-    await prisma.emailLog.update({
-      where: { id: log.id },
-      data: {
-        status: terminal ? 'FAILED' : 'PENDING',
-        attempts,
-        error: message,
-        nextRetryAt: terminal ? null : new Date(Date.now() + backoffMs(attempts)),
-      },
-    });
-
-    if (terminal) {
-      await notifyPermanentFailure(log.id, log.orderId, log.to, message);
-    }
-
-    return terminal ? 'FAILED' : 'PENDING';
-  }
+export function queuePaymentReceipt(
+  tx: Prisma.TransactionClient,
+  orderDbId: string,
+  input: PaymentReceiptInput
+): Promise<string> {
+  return queueBillingEmail(tx, orderDbId, 'PAYMENT_RECEIPT', input.to, buildReceiptContent(input).subject);
 }
 
-/**
- * Sends the payment receipt to the email address the user logged in with.
- *
- * Creates a PENDING log row first, then attempts delivery. If a receipt for
- * this order was already delivered, nothing is sent again.
- */
 export async function sendPaymentReceipt(input: PaymentReceiptInput): Promise<EmailStatus> {
-  const order = await prisma.order.findUnique({
-    where: { orderId: input.orderId },
-    select: { id: true },
-  });
-
-  if (!order) {
-    // Without an order row we cannot track or retry the email.
-    throw new Error(`Order ${input.orderId} tidak ditemukan; email struk tidak dikirim`);
-  }
-
-  // Never send the same receipt twice for one order.
-  const alreadySent = await prisma.emailLog.findFirst({
-    where: { orderId: order.id, status: 'SENT' },
-    select: { id: true },
-  });
-
-  if (alreadySent) {
-    console.warn('[mailer] receipt already sent, skipping', {
-      orderId: input.orderId,
-      emailLogId: alreadySent.id,
-    });
-    return 'SENT';
-  }
-
-  const log = await prisma.emailLog.create({
-    data: {
-      orderId: order.id,
-      to: input.to,
-      subject: buildReceiptContent(input).subject,
-      status: 'PENDING',
-      attempts: 0,
-    },
-  });
-
-  return deliver(
-    { id: log.id, attempts: log.attempts, to: log.to, orderId: input.orderId },
-    input
-  );
+  const order = await prisma.order.findUnique({ where: { orderId: input.orderId }, select: { id: true } });
+  if (!order) throw new Error(`Order ${input.orderId} tidak ditemukan; email struk tidak dikirim`);
+  const logId = await queuePaymentReceipt(prisma, order.id, input);
+  return retryEmailLog(logId);
 }
 
 interface RefundNoticeInput {
@@ -321,132 +231,88 @@ export function buildRefundContent(input: RefundNoticeInput) {
   return { subject, html, text };
 }
 
-async function deliverRefundNotice(log: DeliverableLog, input: RefundNoticeInput): Promise<EmailStatus> {
-  const content = buildRefundContent(input);
-  const attempts = log.attempts + 1;
-  try {
-    await transporter.sendMail({
-      from: `"Sydeco Billing" <${env.SMTP_USER}>`,
-      to: input.to,
-      subject: content.subject,
-      html: content.html,
-      text: content.text,
-    });
-    await prisma.emailLog.update({
-      where: { id: log.id },
-      data: { status: 'SENT', attempts, error: null, nextRetryAt: null, sentAt: new Date() },
-    });
-    return 'SENT';
-  } catch (error) {
-    const message = toMessage(error);
-    const terminal = attempts >= MAX_EMAIL_ATTEMPTS;
-    console.error('[mailer] refund notice delivery attempt failed', { orderId: input.orderId, attempts, error: message });
-    await prisma.emailLog.update({
-      where: { id: log.id },
-      data: {
-        status: terminal ? 'FAILED' : 'PENDING',
-        attempts,
-        error: message,
-        nextRetryAt: terminal ? null : new Date(Date.now() + backoffMs(attempts)),
-      },
-    });
-    if (terminal) await notifyPermanentFailure(log.id, input.orderId, input.to, message);
-    return terminal ? 'FAILED' : 'PENDING';
-  }
-}
-
 export async function sendRefundNotice(input: RefundNoticeInput): Promise<EmailStatus> {
-  const order = await prisma.order.findUnique({
-    where: { orderId: input.orderId },
-    select: { id: true },
-  });
+  const order = await prisma.order.findUnique({ where: { orderId: input.orderId }, select: { id: true } });
   if (!order) throw new Error(`Order ${input.orderId} tidak ditemukan; email refund tidak dikirim`);
-
-  const content = buildRefundContent(input);
-  let log;
-  try {
-    log = await prisma.emailLog.create({
-      data: {
-        orderId: order.id,
-        kind: 'REFUND_NOTICE',
-        dedupeKey: `refund:${order.id}`,
-        to: input.to,
-        subject: content.subject,
-        status: 'PENDING',
-      },
-    });
-  } catch (error) {
-    const existing = await prisma.emailLog.findUnique({ where: { dedupeKey: `refund:${order.id}` } });
-    if (existing) return existing.status as EmailStatus;
-    throw error;
-  }
-  return deliverRefundNotice(
-    { id: log.id, attempts: log.attempts, to: log.to, orderId: input.orderId },
-    input
-  );
+  const logId = await queueBillingEmail(prisma, order.id, 'REFUND_NOTICE', input.to, buildRefundContent(input).subject);
+  return retryEmailLog(logId);
 }
 
-/**
- * Retries a single log row. Used by the cron endpoint and the admin resend
- * endpoint. Rebuilds the email from the order so no data is duplicated.
- */
 export async function retryEmailLog(logId: string): Promise<EmailStatus> {
   const log = await prisma.emailLog.findUnique({
     where: { id: logId },
-    include: {
-      order: { include: { user: true, product: true } },
-    },
+    include: { order: { include: { user: true, product: true } } },
   });
+  if (!log) throw new Error(`EmailLog ${logId} tidak ditemukan`);
+  if (log.status !== 'PENDING') return log.status as EmailStatus;
 
-  if (!log) {
-    throw new Error(`EmailLog ${logId} tidak ditemukan`);
+  const now = new Date();
+  if (log.nextRetryAt && log.nextRetryAt > now) return 'PENDING';
+  const leaseUntil = new Date(now.getTime() + DELIVERY_LEASE_MS);
+  const claim = await prisma.emailLog.updateMany({
+    where: { id: log.id, status: 'PENDING', attempts: log.attempts, nextRetryAt: log.nextRetryAt },
+    data: { nextRetryAt: leaseUntil, error: null },
+  });
+  if (claim.count === 0) return 'PENDING';
+
+  const order = log.order;
+  const recipient = { name: order.user.name ?? 'Customer', to: log.to, orderId: order.orderId };
+  const content = log.kind === 'REFUND_NOTICE'
+    ? buildRefundContent({
+        ...recipient,
+        productName: order.planNameSnapshot ?? order.product.name,
+        amount: order.refundAmount ?? order.amount,
+        reason: order.refundReason ?? 'OTHERS',
+      })
+    : buildReceiptContent({
+        ...recipient,
+        productName: order.product.name,
+        amount: order.amount,
+        paidAt: order.paidAt ?? order.updatedAt,
+      });
+
+  const attempts = log.attempts + 1;
+  const ownedLease = { id: log.id, status: 'PENDING', nextRetryAt: leaseUntil };
+  try {
+    await transporter.sendMail({ from: `"Sydeco Billing" <${env.SMTP_USER}>`, to: log.to, ...content });
+  } catch (error) {
+    const message = toMessage(error);
+    const status = attempts >= MAX_EMAIL_ATTEMPTS ? 'FAILED' : 'PENDING';
+    console.error('[mailer] delivery attempt failed', { logId, attempts, error: message });
+    const result = await prisma.emailLog.updateMany({
+      where: ownedLease,
+      data: {
+        status, attempts, error: message,
+        nextRetryAt: status === 'FAILED' ? null : new Date(Date.now() + backoffMs(attempts)),
+      },
+    });
+    if (result.count === 0) return 'PENDING';
+    if (status === 'FAILED') await notifyPermanentFailure(logId, order.orderId, log.to, message);
+    return status;
   }
 
-  if (log.status === 'SENT') {
-    return 'SENT';
-  }
-
-  if (log.kind === 'REFUND_NOTICE') {
-    return deliverRefundNotice(
-      { id: log.id, attempts: log.attempts, to: log.to, orderId: log.order.orderId },
-      {
-        to: log.to,
-        name: log.order.user.name ?? 'Customer',
-        orderId: log.order.orderId,
-        productName: log.order.planNameSnapshot ?? log.order.product.name,
-        amount: log.order.refundAmount ?? log.order.amount,
-        reason: log.order.refundReason ?? 'OTHERS',
-      }
-    );
-  }
-
-  const input: PaymentReceiptInput = {
-    to: log.to,
-    name: log.order.user.name ?? 'Customer',
-    orderId: log.order.orderId,
-    productName: log.order.product.name,
-    amount: log.order.amount,
-    paidAt: log.order.paidAt ?? log.order.updatedAt,
-  };
-
-  return deliver(
-    { id: log.id, attempts: log.attempts, to: log.to, orderId: log.order.orderId },
-    input
-  );
+  // A database failure after SMTP accepts the message leaves the lease intact.
+  const result = await prisma.emailLog.updateMany({
+    where: ownedLease,
+    data: { status: 'SENT', attempts, error: null, nextRetryAt: null, sentAt: new Date() },
+  });
+  return result.count === 1 ? 'SENT' : 'PENDING';
 }
 
-/**
- * Resets a log row so the next cron run (or an immediate retry) picks it up.
- * Used by the admin resend endpoint.
- */
-export async function resetEmailLogForRetry(logId: string): Promise<void> {
-  await prisma.emailLog.update({
-    where: { id: logId },
-    data: {
-      status: 'PENDING',
-      attempts: 0,
-      error: null,
-      nextRetryAt: new Date(),
+/** An explicit resend may override backoff or a terminal state, but never an active worker. */
+export async function resetEmailLogForRetry(logId: string): Promise<boolean> {
+  const now = new Date();
+  const reset = await prisma.emailLog.updateMany({
+    where: {
+      id: logId,
+      OR: [
+        { status: { not: 'PENDING' } },
+        { error: { not: null } },
+        { nextRetryAt: null },
+        { nextRetryAt: { lte: now } },
+      ],
     },
+    data: { status: 'PENDING', attempts: 0, error: null, nextRetryAt: now },
   });
+  return reset.count === 1;
 }

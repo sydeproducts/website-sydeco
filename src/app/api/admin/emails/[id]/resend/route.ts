@@ -42,7 +42,9 @@ export async function POST(
   const resetOnly = request.nextUrl.searchParams.get('resetOnly') === 'true';
 
   try {
-    await resetEmailLogForRetry(log.id);
+    if (!await resetEmailLogForRetry(log.id)) {
+      return NextResponse.json({ error: 'Email delivery is in progress.' }, { status: 409 });
+    }
 
     if (resetOnly) {
       return NextResponse.json({

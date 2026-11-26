@@ -1,3 +1,4 @@
+import { getCheckoutPlan } from '@/data/commerce-plans';
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { auth } from '@/auth';
@@ -47,6 +48,10 @@ export async function POST(request: NextRequest) {
   const planCode = typeof body.planCode === 'string' ? body.planCode.trim() : '';
   if (!productSlug || productSlug.length > 100 || !planCode || planCode.length > 100) {
     return NextResponse.json({ error: 'Produk atau paket tidak valid.' }, { status: 400, headers: securityHeaders });
+  }
+
+  if (!getCheckoutPlan(productSlug, planCode)) {
+    return NextResponse.json({ error: 'Paket ini belum tersedia untuk pembayaran online.' }, { status: 404, headers: securityHeaders });
   }
 
   try {

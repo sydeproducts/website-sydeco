@@ -32,9 +32,9 @@ vi.mock('@/lib/xendit', () => ({
 import { POST } from '@/app/api/checkout/route';
 
 const offer = {
-  id: 'plan-id', code: 'basic-monthly', name: 'Basic monthly', purchaseType: 'ONE_TIME',
+  id: 'plan-id', code: 'monthly', name: 'Basic monthly', purchaseType: 'ONE_TIME',
   priceIdr: 45000, currency: 'IDR', intervalUnit: null, intervalCount: null,
-  productId: 'product-id', product: { name: 'Product', slug: 'product', active: true },
+  productId: 'product-id', product: { name: 'Product', slug: 'archangel', active: true },
 };
 
 function request(body: string) {
@@ -67,7 +67,7 @@ beforeEach(() => {
 describe('POST /api/checkout', () => {
   it('requires a signed-in user', async () => {
     mocks.auth.mockResolvedValue(null);
-    const response = await POST(request('{"productSlug":"product","planCode":"basic-monthly"}'));
+    const response = await POST(request('{"productSlug":"archangel","planCode":"monthly"}'));
     expect(response.status).toBe(401);
     expect(await response.json()).toMatchObject({ code: 'AUTH_REQUIRED' });
   });
@@ -78,18 +78,25 @@ describe('POST /api/checkout', () => {
   });
 
   it('requires both product and plan identifiers', async () => {
-    const response = await POST(request('{"productSlug":"product"}'));
+    const response = await POST(request('{"productSlug":"archangel"}'));
     expect(response.status).toBe(400);
   });
 
   it('rejects an unavailable plan', async () => {
     mocks.prisma.productPlan.findFirst.mockResolvedValue(null);
-    const response = await POST(request('{"productSlug":"product","planCode":"missing"}'));
+    const response = await POST(request('{"productSlug":"archangel","planCode":"missing"}'));
     expect(response.status).toBe(404);
   });
 
+  it.each(['riskipso', ...['hospital', 'legal', 'financial', 'government', 'school', 'establishments'].map((s) => 'mini-fw-ai-' + s)])('keeps %s off checkout even if the old seed is active', async (productSlug) => {
+    const response = await POST(request(JSON.stringify({ productSlug, planCode: 'monthly' })));
+    expect(response.status).toBe(404);
+    expect(mocks.prisma.productPlan.findFirst).not.toHaveBeenCalled();
+    expect(mocks.createPayment).not.toHaveBeenCalled();
+  });
+
   it('uses the database plan price and ignores a client supplied amount', async () => {
-    const response = await POST(request('{"productSlug":"product","planCode":"basic-monthly","amount":1}'));
+    const response = await POST(request('{"productSlug":"archangel","planCode":"monthly","amount":1}'));
     expect(response.status).toBe(200);
     expect(mocks.createPayment).toHaveBeenCalledWith(expect.objectContaining({ amount: 45000 }));
     expect(await response.json()).toMatchObject({ amount: 45000, qrString: '000201-test-qr' });
@@ -97,7 +104,7 @@ describe('POST /api/checkout', () => {
 
   it('returns 429 when the distributed limiter blocks the request', async () => {
     mocks.rateLimit.mockResolvedValue({ success: false, remaining: 0, resetTime: Date.now() + 10_000 });
-    const response = await POST(request('{"productSlug":"product","planCode":"basic-monthly"}'));
+    const response = await POST(request('{"productSlug":"archangel","planCode":"monthly"}'));
     expect(response.status).toBe(429);
     expect(response.headers.get('retry-after')).toBeTruthy();
     expect(mocks.createPayment).not.toHaveBeenCalled();
@@ -105,7 +112,7 @@ describe('POST /api/checkout', () => {
 
   it('does not present provider failure as a successful checkout', async () => {
     mocks.createPayment.mockRejectedValue(new Error('Xendit unavailable'));
-    const response = await POST(request('{"productSlug":"product","planCode":"basic-monthly"}'));
+    const response = await POST(request('{"productSlug":"archangel","planCode":"monthly"}'));
     expect(response.status).toBe(502);
     expect(await response.json()).toMatchObject({ error: expect.stringContaining('belum dibayar') });
     expect(mocks.prisma.payment.update).toHaveBeenCalledWith(expect.objectContaining({ data: { status: 'FAILED' } }));

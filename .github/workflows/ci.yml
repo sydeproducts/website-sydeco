@@ -35,6 +35,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
       DIRECT_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
+      PAYMENT_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
       SHADOW_DATABASE_URL: postgresql://postgres:postgres@localhost:5433/sydeco_shadow
       AUTH_SECRET: ci-secret-that-is-long-enough-for-authentication
       AUTH_GOOGLE_ID: ci-google-client-id

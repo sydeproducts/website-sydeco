@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { sendPaymentReceipt, sendRefundNotice } from '@/lib/mailer';
+import { queuePaymentReceipt, retryEmailLog, sendRefundNotice } from '@/lib/mailer';
 import { publishOrderUpdate } from '@/lib/order-events';
 import { env } from '@/lib/env';
 import { securityAlertTracker } from '@/lib/security';
@@ -90,6 +90,7 @@ async function processRefundWebhook(body: XenditWebhook, event: string) {
   let newlyRefunded = false;
   try {
     await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${order.id} FOR UPDATE`;
       const prior = await tx.webhookEvent.findUnique({ where: { eventId } });
       if (prior?.processedAt) return;
       if (!prior) {
@@ -280,9 +281,11 @@ export async function POST(request: NextRequest) {
       failure_code: typeof data?.failure_code === 'string' ? data.failure_code : null,
     };
 
-    let newlyPaid = false;
+    let receiptId: string | undefined;
+    let changedStatus: 'PAID' | 'FAILED' | 'EXPIRED' | undefined;
     const paidAt = new Date();
     await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${order.id} FOR UPDATE`;
       const priorEvent = await tx.webhookEvent.findUnique({ where: { eventId } });
       if (priorEvent?.processedAt) {
         if (priorEvent.processingError) throw new Error(`WEBHOOK_REJECTED:${priorEvent.processingError}`);
@@ -326,7 +329,11 @@ export async function POST(request: NextRequest) {
             },
           });
           await tx.order.update({ where: { id: currentOrder.id }, data: { status: 'PAID', paidAt } });
-          newlyPaid = true;
+          changedStatus = 'PAID';
+          receiptId = await queuePaymentReceipt(tx, order.id, {
+            to: order.user.email, name: order.user.name ?? 'Customer', orderId: order.orderId,
+            productName: order.product.name, amount: order.amount, paidAt,
+          });
 
           if (!currentOrder.plan || !currentOrder.planId || !currentOrder.purchaseTypeSnapshot) {
             throw new Error('Paid order is missing its configured product plan');
@@ -385,6 +392,7 @@ export async function POST(request: NextRequest) {
           },
         });
         if (currentOrder.status === 'PENDING') {
+          changedStatus = outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED';
           await tx.order.update({
             where: { id: currentOrder.id },
             data: { status: outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED' },
@@ -404,29 +412,13 @@ export async function POST(request: NextRequest) {
       });
     });
 
-    if (outcome === 'SUCCEEDED' && newlyPaid) {
-      await publishOrderUpdate(order.orderId, 'PAID');
+    if (changedStatus) await publishOrderUpdate(order.orderId, changedStatus);
+    if (receiptId) {
       try {
-        const receiptStatus = await sendPaymentReceipt({
-          to: order.user.email,
-          name: order.user.name ?? 'Customer',
-          orderId: order.orderId,
-          productName: order.product.name,
-          amount: order.amount,
-          paidAt,
-        });
-        if (receiptStatus !== 'SENT') {
-          console.error('[webhook] payment is recorded but receipt delivery is pending/failed', {
-            orderId: order.orderId,
-            receiptStatus,
-          });
-        }
+        await retryEmailLog(receiptId);
       } catch (error) {
-        // The payment is already atomically recorded; email retry is handled separately.
-        console.error('[webhook] payment recorded, but receipt processing failed', { orderId, error });
+        console.error('[webhook] receipt queued for retry', { orderId, error });
       }
-    } else if (outcome === 'FAILED' || outcome === 'EXPIRED' || outcome === 'CANCELED') {
-      await publishOrderUpdate(order.orderId, outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED');
     }
 
     return NextResponse.json({ received: true, orderStatus: outcome }, { headers: { 'Cache-Control': 'no-store' } });

@@ -94,6 +94,27 @@ export interface XenditRefund {
   failure_code?: string | null;
 }
 
+export class XenditRefundRejectedError extends Error {
+  constructor(readonly code: string) {
+    super(`Xendit rejected the refund: ${code}`);
+  }
+}
+
+export async function getRefundForReference(paymentId: string, referenceId: string): Promise<XenditRefund | undefined> {
+  const url = new URL('/v3/refunds', BASE_URL);
+  url.searchParams.set('payment_id', paymentId);
+  const response = await fetch(url, {
+    headers: { Accept: 'application/json', Authorization: authHeader(), 'api-version': API_VERSION },
+    cache: 'no-store',
+  });
+  if (!response.ok) throw new Error(`Xendit refund lookup failed (${response.status})`);
+  const refunds: unknown = await response.json();
+  if (!Array.isArray(refunds)) throw new Error('Unexpected Xendit refund list');
+  const matches = refunds.filter((refund) => refund?.payment_id === paymentId && refund.reference_id === referenceId);
+  if (matches.length > 1) throw new Error('Ambiguous Xendit refund reference');
+  return matches[0];
+}
+
 export async function createRefund(input: {
   paymentId: string;
   amount: number;
@@ -120,7 +141,16 @@ export async function createRefund(input: {
   });
   const responseText = await res.text();
   if (!res.ok) {
-    throw new Error(`Xendit create refund failed (${res.status}): ${responseText}`);
+    if (res.status === 400) {
+      let code: unknown;
+      try { code = JSON.parse(responseText)?.error_code; } catch { /* Unknown response stays pending. */ }
+      if (typeof code === 'string' && ['INVALID_VALUE_ERROR', 'API_VALIDATION_ERROR', 'REFUND_NOT_SUPPORTED',
+        'INSUFFICIENT_BALANCE', 'REFUND_AMOUNT_EXCEEDED', 'PARTIAL_REFUND_COUNTS_EXCEEDED'].includes(code)) {
+        throw new XenditRefundRejectedError(code);
+      }
+    }
+    if (res.status === 401 || res.status === 403) throw new XenditRefundRejectedError(`HTTP_${res.status}`);
+    throw new Error(`Xendit create refund failed (${res.status})`);
   }
   try {
     const refund = JSON.parse(responseText) as XenditRefund;
