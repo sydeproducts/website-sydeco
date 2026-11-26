@@ -103,3 +103,28 @@ Work never lands on `main`. Every change goes gate → branch → commit → pus
 - `npm run build` fetches Google Fonts through `next/font/google`. Offline, it fails with
   `module-not-found` on `poppins` / `jetbrains_mono`: that is the network, not a code error —
   retry once before believing it.
+
+## Stage environment
+
+One shared stage: **https://sydeco-server.tail244657.ts.net**. It is public with no login, sends
+`X-Robots-Tag: noindex`, and serves whatever was deployed last.
+
+- Deploy with `bash scripts/deploy-stage.sh [ref]` (default `HEAD`). It ships committed code
+  only: commit first, and the work does not need to be merged. It takes about 5 minutes: a
+  ~60 MB upload, then the build on the server. It needs Tailscale up on your
+  machine and tailnet SSH as `sydeco@sydeco-server`. If `ssh sydeco@sydeco-server true` is
+  refused, ask the tailnet admin to allow your account; do not try `root@`.
+- The stage is shared, so a deploy replaces whatever someone else put there. Check what's live
+  first with `ssh sydeco@sydeco-server cat sydeco-stage/DEPLOYED`, and say in the PR or chat
+  when you deploy over another branch.
+- A green stage is a preview, not proof. The verify gate above still decides whether a change
+  is ready.
+- How the server is set up: Node 22 lives in `~/node22`, and the systemd unit `sydeco-stage`
+  runs `next start` on `127.0.0.1:3000` with `MemoryMax=2G`. nginx sits on `127.0.0.1:3080`,
+  and Tailscale Funnel points at nginx. nginx carries a `proxy_redirect` because the next-intl
+  middleware builds redirects from Next's internal `localhost:3000` URL. Any proxy in front of
+  this app needs one.
+- Env vars for stage (`SMTP_*` for the contact form) go in `~/sydeco-stage.env` on the server.
+  Without them the contact form fails on stage. Restart with
+  `ssh sydeco@sydeco-server sudo -n systemctl restart sydeco-stage`. Every other root change
+  needs `sudo` with the `sydeco` password.
