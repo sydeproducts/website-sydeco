@@ -35,14 +35,34 @@ npm ci --no-audit --no-fund >~/sydeco-stage-build.log 2>&1 \
 echo "$sha $ref deployed by $who at $(date -Is)" > DEPLOYED
 cd ~
 
-up() { for _ in $(seq 30); do curl -fs -o /dev/null http://127.0.0.1:3000/en && return 0; sleep 1; done; return 1; }
-rm -rf sydeco-stage.prev && mv sydeco-stage sydeco-stage.prev && mv "$incoming" sydeco-stage
-sudo -n systemctl restart sydeco-stage
-if ! up; then
-  rm -rf sydeco-stage.failed && mv sydeco-stage sydeco-stage.failed && mv sydeco-stage.prev sydeco-stage
-  sudo -n systemctl restart sydeco-stage
-  echo "stage: $sha did not answer on /en; rolled back (journalctl -u sydeco-stage)" >&2
-  exit 1
+up() {
+  local deadline=$((SECONDS + 30)) status
+  while (( SECONDS < deadline )); do
+    if status=$(curl -fs --max-time 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/en) && [[ $status == 200 ]]; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+[[ -d sydeco-stage ]] || { echo "stage: live directory missing; check sydeco-stage.prev" >&2; exit 1; }
+rm -rf sydeco-stage.prev
+mv sydeco-stage sydeco-stage.prev
+if mv "$incoming" sydeco-stage; then
+  if sudo -n systemctl restart sydeco-stage && up; then
+    exit 0
+  fi
+  mv sydeco-stage "$incoming"
 fi
+mv sydeco-stage.prev sydeco-stage
+if sudo -n systemctl restart sydeco-stage && up; then
+  echo "stage: $sha failed; previous release restored and healthy" >&2
+else
+  echo "stage: previous release restored on disk but unhealthy; inspect journalctl -u sydeco-stage" >&2
+fi
+rm -rf sydeco-stage.failed
+mv "$incoming" sydeco-stage.failed
+exit 1
 REMOTE
 echo "stage: live — https://sydeco-server.tail244657.ts.net ($sha)"
