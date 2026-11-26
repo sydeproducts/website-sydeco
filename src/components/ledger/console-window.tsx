@@ -49,7 +49,7 @@ export function ConsoleWindow({
         className
       )}
     >
-      <div className="flex h-10 items-center justify-between gap-4 bg-sy-surface px-5 text-mono-label uppercase">
+      <div className="flex h-10 items-center justify-between gap-4 bg-sy-surface pl-5 pr-10 text-mono-label uppercase lg:pr-12">
         <span>{title}</span>
         <span className="shrink-0 text-sy-muted">{chip}</span>
       </div>

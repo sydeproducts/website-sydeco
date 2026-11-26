@@ -1158,7 +1158,8 @@
       },
       "message": {
         "label": "Apa yang perlu dibahas dalam demo?",
-        "placeholder": "Instrumen mana yang ingin kami tampilkan?"
+        "placeholder": "Instrumen mana yang ingin kami tampilkan?",
+        "prefill": "Kami ingin melihat demo {productName} untuk infrastruktur kami."
       }
     },
     "errors": {

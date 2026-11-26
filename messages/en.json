@@ -1035,7 +1035,8 @@
       },
       "message": {
         "label": "What should the demo cover?",
-        "placeholder": "Which instruments should we show you?"
+        "placeholder": "Which instruments should we show you?",
+        "prefill": "We would like a walkthrough of {productName} for our environment."
       }
     },
     "errors": {

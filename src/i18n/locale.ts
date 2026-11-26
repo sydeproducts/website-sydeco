@@ -12,5 +12,9 @@ export const doctrineHref = (locale: string) =>
 /** Every "request a demo" CTA points here. */
 export const DEMO_HREF = "/demo";
 
-/** Direct sales consultation link preserved on bespoke product pages. */
+/** Build a demo route that preserves which product the visitor came from. */
+export const demoHref = (product?: string) =>
+  product ? `${DEMO_HREF}?product=${encodeURIComponent(product)}` : DEMO_HREF;
+
+/** Direct sales consultation link preserved where explicitly needed. */
 export const TAPLINK_HREF = "https://sydeco.taplink.id/";

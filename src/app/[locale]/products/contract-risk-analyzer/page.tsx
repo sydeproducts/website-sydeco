@@ -18,7 +18,7 @@ import {
   craStats,
   craUseCases,
 } from "@/data/contract-risk-analyzer";
-import { TAPLINK_HREF } from "@/i18n/locale";
+import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
@@ -81,9 +81,9 @@ export default function ContractRiskAnalyzerPage() {
                 data-enter="5"
               >
                 <Button asChild>
-                  <a href={TAPLINK_HREF} target="_blank" rel="noopener noreferrer">
+                  <Link href={demoHref("contract-risk-analyzer")}>
                     Coba Sekarang
-                  </a>
+                  </Link>
                 </Button>
                 <a
                   href="#pricing"
@@ -300,9 +300,7 @@ export default function ContractRiskAnalyzerPage() {
                       variant={plan.highlight ? "default" : "outline"}
                       className="w-full"
                     >
-                      <a href={TAPLINK_HREF} target="_blank" rel="noopener noreferrer">
-                        {plan.cta}
-                      </a>
+                      <Link href={demoHref("contract-risk-analyzer")}>{plan.cta}</Link>
                     </Button>
                   </div>
                 </div>
@@ -311,17 +309,15 @@ export default function ContractRiskAnalyzerPage() {
 
             <p className="mt-8 text-body-s text-sy-muted">
               Butuh volume lebih besar atau deployment on-premises?{" "}
-              <a
-                href={TAPLINK_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={demoHref("contract-risk-analyzer")}
                 className={cn(
                   "text-sy-accent-text underline-offset-4 hover:underline",
                   linkFocus
                 )}
               >
                 Hubungi tim sales kami →
-              </a>
+              </Link>
             </p>
           </div>
         </section>
@@ -355,9 +351,9 @@ export default function ContractRiskAnalyzerPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-3">
               <Button asChild>
-                <a href={TAPLINK_HREF} target="_blank" rel="noopener noreferrer">
+                <Link href={demoHref("contract-risk-analyzer")}>
                   Hubungi Kami
-                </a>
+                </Link>
               </Button>
               <Link
                 href="/products"

@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { getProductBySlug } from "@/data/products";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -32,9 +34,22 @@ const TEXT_FIELDS: {
   { name: "organisation", type: "text", autoComplete: "organization" },
 ];
 
+function resolveSelectedProduct(slug: string | null): string | null {
+  if (!slug) return null;
+  if (slug === "mini-fw-ai") return "MiniFW-AI";
+  return getProductBySlug(slug)?.name ?? null;
+}
+
 export function DemoForm() {
   const t = useTranslations("demoPage");
-  const [values, setValues] = useState<FormValues>(EMPTY_VALUES);
+  const searchParams = useSearchParams();
+  const selectedProduct = resolveSelectedProduct(searchParams.get("product"));
+  const [values, setValues] = useState<FormValues>(() => ({
+    ...EMPTY_VALUES,
+    message: selectedProduct
+      ? t("fields.message.prefill", { productName: selectedProduct })
+      : "",
+  }));
   const [website, setWebsite] = useState("");
   const [csrfToken, setCsrfToken] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -131,6 +146,14 @@ export function DemoForm() {
         <h1 className="text-h2 text-sy-ink" data-enter="1">
           {t("h2")}
         </h1>
+        {selectedProduct && (
+          <p
+            className="mt-4 font-mono text-mono-caps uppercase text-sy-accent-text"
+            data-enter="2"
+          >
+            {selectedProduct}
+          </p>
+        )}
         <p className="mt-4 text-lead-s text-sy-muted" data-enter="2">
           {t("lead")}
         </p>

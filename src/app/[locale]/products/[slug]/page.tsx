@@ -12,7 +12,7 @@ import { SpecSheet } from "@/components/ledger/spec-sheet";
 import Navbar from "@/components/navbar";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
-import { DEMO_HREF } from "@/i18n/locale";
+import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { productPlateAsset } from "@/lib/product-plate";
 import { linkFocus } from "@/lib/ui";
@@ -102,7 +102,7 @@ export default async function ProductDetailPage({
               ) : null}
               <div className="mt-6 flex flex-wrap items-center gap-x-9 gap-y-2">
                 <Button asChild>
-                  <Link href={DEMO_HREF}>
+                  <Link href={demoHref(slug)}>
                     {isContactSales || isInPreparation
                       ? t("contactSales")
                       : t("requestDemo")}
@@ -346,7 +346,7 @@ export default async function ProductDetailPage({
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-3">
               <Button asChild>
-                <Link href={DEMO_HREF}>
+                <Link href={demoHref(slug)}>
                   {isContactSales || isInPreparation
                     ? t("contactSales")
                     : t("requestDemo")}

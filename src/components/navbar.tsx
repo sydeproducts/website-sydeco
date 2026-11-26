@@ -172,7 +172,7 @@ export default function Navbar() {
   return (
     <header className="relative bg-sy-bg">
       <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
-        <Link href="/" className={cn("justify-self-start", linkFocus)}>
+        <Link href="/" className={cn("inline-flex min-h-11 items-center justify-self-start", linkFocus)}>
           <Image
             src="/logo-sydeco-horizontal-2x.png"
             alt="Sydeco"
@@ -236,7 +236,7 @@ export default function Navbar() {
           <Link
             href="/products/mini-fw-ai"
             className={cn(
-              "flex h-11 items-center text-nav transition-colors",
+              "flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors",
               linkFocus,
               sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
             )}
@@ -257,7 +257,7 @@ export default function Navbar() {
               href="/ai-doctrine"
               onFocus={() => setOpenMenu("doctrine")}
               className={cn(
-                "flex h-11 items-center text-nav transition-colors",
+                "flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors",
                 linkFocus,
                 doctrineActive || openMenu === "doctrine"
                   ? "text-sy-ink"
@@ -285,7 +285,7 @@ export default function Navbar() {
           <Link
             href="/about"
             className={cn(
-              "flex h-11 items-center text-nav transition-colors",
+              "flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors",
               linkFocus,
               aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
             )}
@@ -333,12 +333,13 @@ export default function Navbar() {
         }}
       >
         <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
-          <Link href="/" className={linkFocus} onClick={closeMobile}>
+          <Link href="/" className={cn("inline-flex min-h-11 items-center", linkFocus)} onClick={closeMobile}>
             <Image
               src="/logo-sydeco-horizontal-2x.png"
               alt="Sydeco"
               width={132}
               height={32}
+              priority
               className="h-8 w-auto"
             />
           </Link>

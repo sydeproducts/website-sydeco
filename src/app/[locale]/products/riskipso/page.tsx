@@ -7,6 +7,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useLocale } from "next-intl";
 
 import Footer from "@/components/footer";
+import Close from "@/components/home/close";
 import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
@@ -14,7 +15,8 @@ import Navbar from "@/components/navbar";
 import { RiskipsoConsole } from "@/components/products/riskipso-console";
 import { Button } from "@/components/ui/button";
 import { getRiskipsoCopy } from "@/data/riskipso";
-import { TAPLINK_HREF } from "@/i18n/locale";
+import { demoHref } from "@/i18n/locale";
+import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -63,9 +65,7 @@ export default function RiskipsoProductPage() {
                 data-enter="3"
               >
                 <Button asChild>
-                  <a href={TAPLINK_HREF} target="_blank" rel="noopener noreferrer">
-                    {copy.hero.primaryCta}
-                  </a>
+                  <Link href={demoHref("riskipso")}>{copy.hero.primaryCta}</Link>
                 </Button>
                 <a
                   href="#how-it-works"
@@ -133,7 +133,7 @@ export default function RiskipsoProductPage() {
               </div>
               <div className="lg:col-span-7">
                 <p
-                  className="max-w-[68ch] text-lead-s text-sy-muted"
+                  className="max-w-[54ch] text-lead-s text-sy-muted"
                   data-reveal=""
                   style={{ "--sd": "80ms" } as CSSProperties}
                 >
@@ -154,7 +154,7 @@ export default function RiskipsoProductPage() {
               {copy.workflow.title}
             </h2>
             <p
-              className="mt-4 max-w-[68ch] text-lead-s text-sy-inv-muted"
+              className="mt-4 max-w-[54ch] text-lead-s text-sy-inv-muted"
               data-reveal=""
               style={{ "--sd": "80ms" } as CSSProperties}
             >
@@ -191,7 +191,7 @@ export default function RiskipsoProductPage() {
               {copy.benefits.title}
             </h2>
             <p
-              className="mt-4 max-w-[68ch] text-lead-s text-sy-muted"
+              className="mt-4 max-w-[54ch] text-lead-s text-sy-muted"
               data-reveal=""
               style={{ "--sd": "80ms" } as CSSProperties}
             >
@@ -225,7 +225,7 @@ export default function RiskipsoProductPage() {
               {copy.preview.title}
             </h2>
             <p
-              className="mt-4 max-w-[68ch] text-lead-s text-sy-muted"
+              className="mt-4 max-w-[54ch] text-lead-s text-sy-muted"
               data-reveal=""
               style={{ "--sd": "80ms" } as CSSProperties}
             >
@@ -282,7 +282,7 @@ export default function RiskipsoProductPage() {
                       />
                     </button>
                     {isOpen && (
-                      <p className="max-w-[68ch] pb-6 pl-9 text-body text-sy-muted">
+                      <p className="max-w-[54ch] pb-6 pl-9 text-body text-sy-muted">
                         {faq.a}
                       </p>
                     )}
@@ -291,14 +291,13 @@ export default function RiskipsoProductPage() {
               })}
             </div>
             <div className="mt-10">
-              <Button asChild>
-                <a href={TAPLINK_HREF} target="_blank" rel="noopener noreferrer">
-                  {copy.faq.cta}
-                </a>
+              <Button asChild className="whitespace-normal text-center sm:whitespace-nowrap">
+                <Link href={demoHref("riskipso")}>{copy.faq.cta}</Link>
               </Button>
             </div>
           </div>
         </section>
+        <Close href={demoHref("riskipso")} className="border-t border-sy-hairline" />
       </main>
       <Footer />
       <Motion />

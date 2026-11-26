@@ -23,22 +23,18 @@ export default function AboutPage() {
 
   const values = [
     {
-      num: "01",
       title: t("values.securityFirst.title"),
       description: t("values.securityFirst.description"),
     },
     {
-      num: "02",
       title: t("values.excellence.title"),
       description: t("values.excellence.description"),
     },
     {
-      num: "03",
       title: t("values.clientFocus.title"),
       description: t("values.clientFocus.description"),
     },
     {
-      num: "04",
       title: t("values.integrity.title"),
       description: t("values.integrity.description"),
     },
@@ -55,7 +51,7 @@ export default function AboutPage() {
               {t("hero.title")}
             </h1>
             <p
-              className="mt-6 max-w-[68ch] text-lead text-sy-muted"
+              className="mt-6 max-w-[54ch] text-lead text-sy-muted"
               data-enter="2"
             >
               {t("hero.description")}
@@ -79,7 +75,7 @@ export default function AboutPage() {
                   style={{ "--sd": "80ms" } as CSSProperties}
                 >
                   <h3 className="text-h3 text-sy-ink">{t("mission.missionTitle")}</h3>
-                  <p className="mt-3 max-w-[60ch] text-body text-sy-muted">
+                  <p className="mt-3 max-w-[54ch] text-body text-sy-muted">
                     {t("mission.missionContent")}
                   </p>
                 </div>
@@ -89,7 +85,7 @@ export default function AboutPage() {
                   style={{ "--sd": "160ms" } as CSSProperties}
                 >
                   <h3 className="text-h3 text-sy-ink">{t("mission.visionTitle")}</h3>
-                  <p className="mt-3 max-w-[60ch] text-body text-sy-muted">
+                  <p className="mt-3 max-w-[54ch] text-body text-sy-muted">
                     {t("mission.visionContent")}
                   </p>
                 </div>
@@ -132,7 +128,7 @@ export default function AboutPage() {
                     />
                   </div>
                   <h3 className="mt-5 text-title text-sy-ink">{item.title}</h3>
-                  <p className="mt-2 max-w-[60ch] text-body-s text-sy-muted">
+                  <p className="mt-2 max-w-[54ch] text-body-s text-sy-muted">
                     {item.description}
                   </p>
                 </article>
@@ -169,7 +165,7 @@ export default function AboutPage() {
                     {item.year}
                   </span>
                   <span className="text-title text-sy-inv-ink">{item.title}</span>
-                  <span className="max-w-[60ch] text-body-s text-sy-inv-muted">
+                  <span className="max-w-[54ch] text-body-s text-sy-inv-muted">
                     {item.description}
                   </span>
                 </li>
@@ -207,7 +203,7 @@ export default function AboutPage() {
                       src={member.image}
                       alt={member.name}
                       fill
-                      sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 100vw"
+                      sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 350px"
                       className="object-cover object-top"
                     />
                   </div>
@@ -263,13 +259,12 @@ export default function AboutPage() {
             <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {values.map((value, index) => (
                 <div
-                  key={value.num}
+                  key={value.title}
                   data-reveal=""
                   style={{ "--sd": `${160 + index * 80}ms` } as CSSProperties}
                   className="sy-rule-t pt-6 pb-4"
                 >
-                  <p className="font-mono text-mono-data text-sy-muted">{value.num}</p>
-                  <h3 className="mt-3 text-title text-sy-ink">{value.title}</h3>
+                  <h3 className="text-title text-sy-ink">{value.title}</h3>
                   <p className="mt-2 text-body-s text-sy-muted">
                     {value.description}
                   </p>

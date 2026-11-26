@@ -127,7 +127,7 @@ export function RiskipsoConsole({
                   type="button"
                   onClick={() => handleCopy(INTEGRITY_HASH)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline",
+                    "-mx-2 -my-2.5 inline-flex min-h-11 items-center gap-1.5 px-2 py-2.5 font-mono text-mono-data text-sy-accent-text hover:underline",
                     linkFocus
                   )}
                 >
@@ -281,7 +281,7 @@ export function RiskipsoConsole({
                 type="button"
                 onClick={() => handleCopy(AUDIT_HASH)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-sy-accent-text hover:underline",
+                  "-mx-2 -my-2.5 inline-flex min-h-11 items-center gap-1.5 px-2 py-2.5 text-sy-accent-text hover:underline",
                   linkFocus
                 )}
               >
@@ -299,7 +299,7 @@ export function RiskipsoConsole({
         <p className="font-mono text-mono-caps uppercase text-sy-accent-text">
           {noticeTitle}
         </p>
-        <p className="mt-2 max-w-[68ch] text-body-s text-sy-muted">{noticeBody}</p>
+        <p className="mt-2 max-w-[54ch] text-body-s text-sy-muted">{noticeBody}</p>
       </div>
 
       {/* Toast */}

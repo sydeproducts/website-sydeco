@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import Footer from "@/components/footer";
 import { DemoForm } from "@/components/demo/demo-form";
 import { Motion } from "@/components/home/motion";
@@ -10,7 +12,9 @@ export default function DemoPage() {
       <Navbar />
       <main>
         <Screen>
-          <DemoForm />
+          <Suspense fallback={null}>
+            <DemoForm />
+          </Suspense>
         </Screen>
       </main>
       <Footer />

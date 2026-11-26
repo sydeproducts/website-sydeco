@@ -1035,7 +1035,8 @@
       },
       "message": {
         "label": "Que doit couvrir la démo ?",
-        "placeholder": "Quels instruments souhaitez-vous examiner ?"
+        "placeholder": "Quels instruments souhaitez-vous examiner ?",
+        "prefill": "Nous souhaitons une présentation de {productName} pour notre infrastructure."
       }
     },
     "errors": {

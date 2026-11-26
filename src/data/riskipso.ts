@@ -138,7 +138,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
           a: "The architecture is designed to ingest standard syslog and security telemetry, with initial adapters prepared for Wazuh and standard endpoint monitoring agents. Custom connectors can be qualified and configured for specific enterprise environments upon consultation.",
         },
       ],
-      cta: "Contact the SYDECO Team for More Information",
+      cta: "Contact sales",
     },
   },
   fr: {
@@ -238,7 +238,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
           a: "L'architecture est compatible avec les flux syslog standardisés et la télémétrie de sécurité, avec des adaptateurs préparés pour Wazuh et les agents d'infrastructure standard. Des connecteurs spécifiques peuvent être qualifiés sur mesure pour votre environnement d'entreprise.",
         },
       ],
-      cta: "Contacter l'Équipe SYDECO pour Plus d'Informations",
+      cta: "Contacter les ventes",
     },
   },
   id: {
@@ -338,7 +338,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
           a: "Arsitektur RISKIPSO dibangun untuk menerima format syslog standar dan telemetri keamanan, dengan adapter tahap awal disiapkan untuk Wazuh dan agen pemantauan endpoint standar. Konektor tambahan dapat dikualifikasikan secara khusus sesuai dengan lingkungan target yang akan diimplementasikan.",
         },
       ],
-      cta: "Hubungi Tim SYDECO untuk Informasi Lebih Lanjut",
+      cta: "Hubungi penjualan",
     },
   },
 };
