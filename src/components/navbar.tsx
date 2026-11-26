@@ -9,7 +9,6 @@ import Image from "next/image";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './language-switcher';
-import ThemeToggle from './theme-toggle';
 import UserMenu from './user-menu';
 
 export default function Navbar() {
@@ -98,7 +97,7 @@ export default function Navbar() {
         <div className="relative">
           {/* Glassmorphism background */}
           <div className="absolute inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border border-white/20 dark:border-gray-700/50 rounded-2xl shadow-lg"></div>
-          
+
           {/* Content */}
           <div className="relative flex items-center justify-between h-16 px-6">
             {/* Logo */}
@@ -314,9 +313,8 @@ export default function Navbar() {
                 )}
               </div>
             </div>
-            {/* Theme Toggle & Language Switcher */}
+            {/* Language Switcher */}
             <div className="hidden md:flex items-center space-x-2">
-              <ThemeToggle />
               <LanguageSwitcher />
               <UserMenu />
             </div>
@@ -471,13 +469,12 @@ export default function Navbar() {
                     )}
                   </div>
 
-                  {/* Mobile Theme & Language Switcher */}
+                  {/* Mobile Language Switcher */}
                   <div className="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between">
                     <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
                       Settings
                     </span>
                     <div className="flex items-center space-x-2">
-                      <ThemeToggle />
                       <LanguageSwitcher />
                     </div>
                   </div>

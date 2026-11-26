@@ -22,6 +22,8 @@ const eslintConfig = [
       // warnings (e.g. an unused eslint-disable in block-navigation.js) that
       // would fail a `--max-warnings 0` gate.
       "coverage/**",
+      ".trail/**",
+      ".agents/**",
     ],
   },
 ];

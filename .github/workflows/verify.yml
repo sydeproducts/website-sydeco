@@ -1,0 +1,54 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: install
+        run: npm ci
+
+      - name: lint
+        run: npm run lint
+
+      - name: build
+        # transient: next/font/google fetches fonts and those requests drop sometimes
+        run: npm run build || npm run build
+
+      - name: serve the production build
+        run: |
+          npm run start -- -p 3123 > "$RUNNER_TEMP/server.log" 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3123/en && exit 0
+            sleep 1
+          done
+          echo "server never answered on 3123" >&2
+          cat "$RUNNER_TEMP/server.log" >&2
+          exit 1
+
+      # reuses the server above, so it exercises the same build users get
+      - name: verify
+        run: bash .claude/skills/verify-sydeco/verify.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-evidence
+          path: .verify/last-run.txt
+          if-no-files-found: ignore

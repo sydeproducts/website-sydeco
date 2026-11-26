@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.verify/
 
 # next.js
 /.next/
@@ -50,3 +51,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent tooling (local only, never ships)
+.agents/
+.taste-skill/
+skills-lock.json

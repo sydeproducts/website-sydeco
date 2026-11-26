@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Blocks pushes to main and force-ish pushes, and re-proves the app for any other push,
+# so no agent can publish unverified code by calling `git push` directly.
+set -uo pipefail
+
+blocked=0
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      if [ "${SHIP_ALLOW_MAIN:-0}" != 1 ]; then
+        echo "pre-push: refused — main is protected. Open a PR instead:" >&2
+        echo "  bash .claude/skills/ship-sydeco/ship.sh \"type(scope): subject\"" >&2
+        blocked=1
+      fi
+      ;;
+  esac
+done
+[ "$blocked" = 1 ] && exit 1
+
+# ship.sh sets SHIP_SKIP_GATE=1 because it already ran this exact gate before committing.
+[ "${SHIP_SKIP_GATE:-0}" = 1 ] && exit 0
+
+if ! bash .claude/skills/verify-sydeco/verify.sh >/dev/null 2>&1; then
+  echo "pre-push: refused — verify-sydeco failed. Evidence: .verify/last-run.txt" >&2
+  exit 1
+fi
