@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -72,10 +72,12 @@ export default function Navbar() {
   const t = useTranslations();
   const pathname = usePathname();
   const locale = useLocale();
-  const [openMenu, setOpenMenu] = useState<"products" | "doctrine" | null>(null);
+  const [openMenu, setOpenMenu] = useState<"products-hover" | "products" | "doctrine" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProducts, setMobileProducts] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mobileDialog = useRef<HTMLDialogElement>(null);
+  const openDropdown = useRef<HTMLDivElement>(null);
+  const productsOpen = openMenu === "products" || openMenu === "products-hover";
 
   const productLinks = [
     { name: t("navigation.allProducts"), href: "/products" },
@@ -122,41 +124,54 @@ export default function Navbar() {
   const doctrineActive = pathname.startsWith("/ai-doctrine");
   const aboutActive = pathname.startsWith("/about");
 
-  const closeMobile = () => {
-    setMobileOpen(false);
-    setMobileProducts(false);
-  };
+  const closeMobile = () => mobileDialog.current?.close();
 
-  const holdOpen = (menu: "products" | "doctrine") => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpenMenu(menu);
+  const leaveDropdown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(document.activeElement)) setOpenMenu(null);
   };
-
-  const scheduleClose = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
+  const blurDropdown = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
   };
 
   useEffect(() => {
-    setOpenMenu(null);
-    setMobileOpen(false);
-    setMobileProducts(false);
-  }, [pathname]);
-
-  // Reset the remembered Products state on close; the scroll lock is the sheet's data attribute.
-  useEffect(() => {
-    if (!mobileOpen) setMobileProducts(false);
-  }, [mobileOpen]);
-
-  useEffect(() => {
-    return () => {
-      if (closeTimer.current) clearTimeout(closeTimer.current);
+    const dismiss = () => {
+      setOpenMenu(null);
+      mobileDialog.current?.close();
     };
-  }, []);
+    dismiss();
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", dismiss);
+    window.addEventListener("popstate", dismiss);
+    return () => {
+      desktop.removeEventListener("change", dismiss);
+      window.removeEventListener("popstate", dismiss);
+    };
+  }, [pathname, locale]);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const dismissOutside = (event: globalThis.PointerEvent) => {
+      if (!openDropdown.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const dropdown = openDropdown.current;
+      if (dropdown?.contains(document.activeElement)) {
+        dropdown.querySelector<HTMLElement>("button, a")?.focus();
+      }
+      setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [openMenu]);
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
+      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
         <Link href="/" className={cn("justify-self-start", linkFocus)}>
           <Image
             src="/logo-sydeco-horizontal-2x.png"
@@ -171,18 +186,22 @@ export default function Navbar() {
         <nav className="hidden items-center gap-10 lg:flex">
           <div
             className="relative"
-            onMouseEnter={() => holdOpen("products")}
-            onMouseLeave={scheduleClose}
+            ref={productsOpen ? openDropdown : undefined}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && !productsOpen) setOpenMenu("products-hover");
+            }}
+            onPointerLeave={leaveDropdown}
+            onBlur={blurDropdown}
           >
             <button
               type="button"
-              aria-expanded={openMenu === "products"}
-              aria-haspopup="true"
+              aria-expanded={productsOpen}
+              aria-controls="navbar-products"
               onClick={() => setOpenMenu(openMenu === "products" ? null : "products")}
               className={cn(
                 "flex h-11 items-center gap-1 text-nav transition-colors",
                 linkFocus,
-                productsActive || openMenu === "products"
+                productsActive || productsOpen
                   ? "text-sy-ink"
                   : "text-sy-muted hover:text-sy-ink"
               )}
@@ -192,15 +211,16 @@ export default function Navbar() {
                 aria-hidden
                 className={cn(
                   "h-3 w-3 transition-transform duration-[var(--dur-state)]",
-                  openMenu === "products" && "rotate-180"
+                  productsOpen && "rotate-180"
                 )}
               />
             </button>
 
             <div
+              id="navbar-products"
               className={cn(
                 "absolute left-0 top-full z-50 pt-2",
-                openMenu === "products" ? "block" : "hidden"
+                productsOpen ? "block" : "hidden"
               )}
             >
               <MenuList
@@ -226,12 +246,16 @@ export default function Navbar() {
 
           <div
             className="relative"
-            onMouseEnter={() => holdOpen("doctrine")}
-            onMouseLeave={scheduleClose}
+            ref={openMenu === "doctrine" ? openDropdown : undefined}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setOpenMenu("doctrine");
+            }}
+            onPointerLeave={leaveDropdown}
+            onBlur={blurDropdown}
           >
             <Link
               href={doctrineHref(locale)}
-              onFocus={() => holdOpen("doctrine")}
+              onFocus={() => setOpenMenu("doctrine")}
               className={cn(
                 "flex h-11 items-center text-nav transition-colors",
                 linkFocus,
@@ -284,128 +308,139 @@ export default function Navbar() {
             className="border-sy-hairline lg:hidden"
             aria-label={t("navigation.menu")}
             aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(true)}
+            aria-haspopup="dialog"
+            aria-controls="navbar-mobile"
+            onClick={(event) => {
+              event.currentTarget.focus();
+              mobileDialog.current?.showModal();
+              setMobileOpen(true);
+            }}
           >
             <Menu className="h-5 w-5" />
           </Button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col bg-sy-bg lg:hidden"
-          data-mobile-sheet-open="true"
-        >
-          <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
-            <Link href="/" className={linkFocus} onClick={closeMobile}>
-              <Image
-                src="/logo-sydeco-horizontal-2x.png"
-                alt="Sydeco"
-                width={132}
-                height={32}
-                className="h-8 w-auto"
-              />
-            </Link>
-            <Button
-              variant="outline"
-              size="icon"
-              className="border-sy-hairline"
-              aria-label={t("navigation.closeMenu")}
-              onClick={closeMobile}
-            >
-              <X className="h-5 w-5" />
-            </Button>
-          </div>
+      <dialog
+        id="navbar-mobile"
+        ref={mobileDialog}
+        aria-label={t("navigation.menu")}
+        data-mobile-sheet-open={mobileOpen}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-sy-bg text-sy-ink open:flex"
+        onClose={() => {
+          setMobileOpen(false);
+          setMobileProducts(false);
+        }}
+      >
+        <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
+          <Link href="/" className={linkFocus} onClick={closeMobile}>
+            <Image
+              src="/logo-sydeco-horizontal-2x.png"
+              alt="Sydeco"
+              width={132}
+              height={32}
+              className="h-8 w-auto"
+            />
+          </Link>
+          <Button
+            variant="outline"
+            size="icon"
+            className="border-sy-hairline"
+            aria-label={t("navigation.closeMenu")}
+            onClick={closeMobile}
+          >
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
 
-          <div className="flex-1 overflow-y-auto wrap-pad">
-            <div className="border-b border-sy-hairline">
-              <button
-                type="button"
-                aria-expanded={mobileProducts}
-                onClick={() => setMobileProducts(!mobileProducts)}
-                className={cn(
-                  "flex w-full items-center justify-between py-4 text-left text-title-s transition-colors",
-                  linkFocus,
-                  productsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
-                )}
-              >
-                {t("navigation.products")}
-                <ChevronDown
-                  aria-hidden
-                  className={cn(
-                    "h-4 w-4 transition-transform duration-[var(--dur-state)]",
-                    mobileProducts && "rotate-180"
-                  )}
-                />
-              </button>
-              {mobileProducts && (
-                <MenuList
-                  groups={productGroups}
-                  pathname={pathname}
-                  containerClassName="pb-3"
-                  itemClassName={sheetItem}
-                  headClassName={sheetHead}
-                  onNavigate={closeMobile}
-                />
-              )}
-            </div>
-
-            <Link
-              href="/products/mini-fw-ai"
-              onClick={closeMobile}
+        <div className="flex-1 overflow-y-auto wrap-pad">
+          <div className="border-b border-sy-hairline">
+            <button
+              type="button"
+              aria-expanded={mobileProducts}
+              onClick={() => setMobileProducts(!mobileProducts)}
               className={cn(
-                "block border-b border-sy-hairline py-4 text-title-s transition-colors",
+                "flex w-full items-center justify-between py-4 text-left text-title-s transition-colors",
                 linkFocus,
-                sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+                productsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
               )}
             >
-              {t("navigation.sectors")}
-            </Link>
-
-            <div className="border-b border-sy-hairline py-4">
-              <Link
-                href={doctrineHref(locale)}
-                onClick={closeMobile}
+              {t("navigation.products")}
+              <ChevronDown
+                aria-hidden
                 className={cn(
-                  "block text-title-s transition-colors",
-                  linkFocus,
-                  doctrineActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+                  "h-4 w-4 transition-transform duration-[var(--dur-state)]",
+                  mobileProducts && "rotate-180"
                 )}
-              >
-                {t("navigation.aiDoctrine")}
-              </Link>
+              />
+            </button>
+            {mobileProducts && (
               <MenuList
-                groups={doctrineGroups}
+                groups={productGroups}
                 pathname={pathname}
-                containerClassName="mt-2 space-y-2"
-                itemClassName={sheetDoctrineItem}
+                containerClassName="pb-3"
+                itemClassName={sheetItem}
+                headClassName={sheetHead}
                 onNavigate={closeMobile}
               />
-            </div>
+            )}
+          </div>
 
+          <Link
+            href="/products/mini-fw-ai"
+            onClick={closeMobile}
+            className={cn(
+              "block border-b border-sy-hairline py-4 text-title-s transition-colors",
+              linkFocus,
+              sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            {t("navigation.sectors")}
+          </Link>
+
+          <div className="border-b border-sy-hairline py-4">
             <Link
-              href="/about"
+              href={doctrineHref(locale)}
               onClick={closeMobile}
               className={cn(
-                "block border-b border-sy-hairline py-4 text-title-s transition-colors",
+                "block text-title-s transition-colors",
                 linkFocus,
-                aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+                doctrineActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
               )}
             >
-              {t("navigation.about")}
+              {t("navigation.aiDoctrine")}
             </Link>
+            <MenuList
+              groups={doctrineGroups}
+              pathname={pathname}
+              containerClassName="mt-2 space-y-2"
+              itemClassName={sheetDoctrineItem}
+              onNavigate={closeMobile}
+            />
           </div>
 
-          <div className="shrink-0 space-y-5 border-t border-sy-hairline py-5 wrap-pad">
-            <LocaleSwitch />
-            <Button asChild className="w-full">
-              <a href={DEMO_HREF} onClick={closeMobile}>
-                {t("navigation.requestDemo")}
-              </a>
-            </Button>
-          </div>
+          <Link
+            href="/about"
+            onClick={closeMobile}
+            className={cn(
+              "block border-b border-sy-hairline py-4 text-title-s transition-colors",
+              linkFocus,
+              aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            {t("navigation.about")}
+          </Link>
         </div>
-      )}
+
+        <div className="shrink-0 space-y-5 border-t border-sy-hairline py-5 wrap-pad">
+          <LocaleSwitch />
+          <Button asChild className="w-full">
+            <a href={DEMO_HREF} onClick={closeMobile}>
+              {t("navigation.requestDemo")}
+            </a>
+          </Button>
+        </div>
+      </dialog>
     </header>
   );
 }
