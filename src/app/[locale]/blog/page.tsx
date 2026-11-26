@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -10,7 +11,12 @@ import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
 import { Link } from "@/i18n/navigation";
-import { formatIsoDate, plainExcerpt, type ApiBlog } from "@/lib/blog";
+import {
+  blogThumbnailUrl,
+  formatIsoDate,
+  plainExcerpt,
+  type ApiBlog,
+} from "@/lib/blog";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -54,6 +60,7 @@ export default function BlogPage() {
   }, [locale]);
 
   const [latest, ...rest] = posts;
+  const latestThumb = latest ? blogThumbnailUrl(latest.thumbnail) : null;
 
   return (
     <div className="font-sans">
@@ -88,46 +95,77 @@ export default function BlogPage() {
             ) : (
               <>
                 {/* Latest entry */}
-                <article className="mt-10 border-t border-b border-sy-hairline py-8">
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <span className="font-mono text-mono-caps uppercase text-sy-accent-text">
-                      {t("latestLabel")}
-                    </span>
-                    <time
-                      dateTime={latest.created_at}
-                      className="font-mono text-mono-data text-sy-muted"
-                    >
-                      {formatIsoDate(latest.created_at)}
-                    </time>
-                  </div>
-                  <h2 className="mt-4 max-w-[68ch] text-title text-sy-ink">
-                    <Link
-                      href={`/blog/${latest.slug}`}
-                      className={cn("hover:underline underline-offset-4", linkFocus)}
-                    >
-                      {latest.title}
-                    </Link>
-                  </h2>
-                  {latest.content && (
-                    <p className="mt-3 max-w-[68ch] text-body text-sy-muted">
-                      {plainExcerpt(latest.content)}
-                    </p>
+                <article
+                  className={cn(
+                    "mt-10 grid grid-cols-1 items-start gap-8 border-t border-b border-sy-hairline py-8",
+                    latestThumb && "lg:grid-cols-[1fr_420px]"
                   )}
-                  <div className="mt-6">
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <span className="font-mono text-mono-caps uppercase text-sy-accent-text">
+                        {t("latestLabel")}
+                      </span>
+                      <time
+                        dateTime={latest.created_at}
+                        className="font-mono text-mono-data text-sy-muted"
+                      >
+                        {formatIsoDate(latest.created_at)}
+                      </time>
+                      {latest.writer && (
+                        <span className="font-mono text-mono-data text-sy-muted">
+                          · {latest.writer}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="mt-4 max-w-[68ch] text-h3 text-sy-ink">
+                      <Link
+                        href={`/blog/${latest.slug}`}
+                        className={cn("hover:underline underline-offset-4", linkFocus)}
+                      >
+                        {latest.title}
+                      </Link>
+                    </h2>
+                    {latest.content && (
+                      <p className="mt-3 max-w-[68ch] text-body text-sy-muted">
+                        {plainExcerpt(latest.content)}
+                      </p>
+                    )}
+                    <div className="mt-6">
+                      <Link
+                        href={`/blog/${latest.slug}`}
+                        className={cn(
+                          "group inline-flex h-11 items-center gap-2 font-mono text-mono-label uppercase text-sy-ink hover:underline underline-offset-4",
+                          linkFocus
+                        )}
+                      >
+                        {t("readEntry")}
+                        <ArrowRight
+                          aria-hidden
+                          className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                        />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {latestThumb && (
                     <Link
                       href={`/blog/${latest.slug}`}
                       className={cn(
-                        "group inline-flex h-11 items-center gap-2 font-mono text-mono-label uppercase text-sy-ink hover:underline underline-offset-4",
+                        "relative block aspect-[16/10] w-full overflow-hidden border border-sy-hairline bg-sy-surface",
                         linkFocus
                       )}
                     >
-                      {t("readEntry")}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                      <Image
+                        src={latestThumb}
+                        alt={latest.title}
+                        fill
+                        sizes="(min-width: 1024px) 420px, 100vw"
+                        className="object-cover"
+                        priority
                       />
                     </Link>
-                  </div>
+                  )}
                 </article>
 
                 {/* Archive rows */}
@@ -137,33 +175,51 @@ export default function BlogPage() {
                       {t("archiveHead")}
                     </h2>
                     <ul className="border-t border-sy-hairline">
-                      {rest.map((post) => (
-                        <li key={post.slug}>
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            className={cn(
-                              "group grid min-h-11 grid-cols-[1fr_24px] items-center gap-x-6 gap-y-1 border-b border-sy-hairline py-3 text-sy-ink transition-colors hover:bg-sy-wash min-[768px]:grid-cols-[120px_1fr_24px]",
-                              linkFocus
-                            )}
-                          >
-                            <time
-                              dateTime={post.created_at}
-                              className="font-mono text-mono-data text-sy-muted"
+                      {rest.map((post) => {
+                        const thumb = blogThumbnailUrl(post.thumbnail);
+                        return (
+                          <li key={post.slug}>
+                            <Link
+                              href={`/blog/${post.slug}`}
+                              className={cn(
+                                "group grid min-h-14 grid-cols-[1fr_24px] items-center gap-x-5 gap-y-2 border-b border-sy-hairline py-3 text-sy-ink transition-colors hover:bg-sy-wash min-[768px]:grid-cols-[110px_80px_1fr_24px]",
+                                linkFocus
+                              )}
                             >
-                              {formatIsoDate(post.created_at)}
-                            </time>
-                            <span className="col-start-1 row-start-2 text-body-s text-sy-ink min-[768px]:col-start-2 min-[768px]:row-start-1">
-                              {post.title}
-                            </span>
-                            <span className="col-start-2 row-span-2 row-start-1 flex size-6 items-center justify-center min-[768px]:col-start-3 min-[768px]:row-span-1">
-                              <ArrowRight
-                                aria-hidden
-                                className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
-                              />
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
+                              <time
+                                dateTime={post.created_at}
+                                className="font-mono text-mono-data text-sy-muted"
+                              >
+                                {formatIsoDate(post.created_at)}
+                              </time>
+                              <span className="hidden min-[768px]:block">
+                                {thumb ? (
+                                  <span className="relative block aspect-[16/10] w-20 overflow-hidden border border-sy-hairline bg-sy-surface">
+                                    <Image
+                                      src={thumb}
+                                      alt=""
+                                      fill
+                                      sizes="80px"
+                                      className="object-cover"
+                                    />
+                                  </span>
+                                ) : (
+                                  <span className="block aspect-[16/10] w-20 border border-sy-hairline bg-sy-surface" />
+                                )}
+                              </span>
+                              <span className="col-start-1 row-start-2 text-body-s text-sy-ink min-[768px]:col-start-3 min-[768px]:row-start-1">
+                                {post.title}
+                              </span>
+                              <span className="col-start-2 row-span-2 row-start-1 flex size-6 items-center justify-center min-[768px]:col-start-4 min-[768px]:row-span-1">
+                                <ArrowRight
+                                  aria-hidden
+                                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                                />
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 )}

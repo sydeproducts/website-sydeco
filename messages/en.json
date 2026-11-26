@@ -230,90 +230,81 @@
   "aboutPage": {
     "h2": "The record of the house",
     "lead": "Sovereign security and AI, built in Indonesia, run on your ground.",
-    "milestones": [
-      {
-        "year": "2016",
-        "event": "SmartCooperative \"Saving & Loan\" launches",
-        "label": "LAUNCH"
+    "partnersTitle": "Partners",
+    "partnersLead": "Institutions collaborating with PT SYDECO on sovereign cybersecurity and AI.",
+    "hero": {
+      "badge": "About PT. Sydeco",
+      "title": "Trusted Cybersecurity Partner\nSince 2013",
+      "description": "We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and cutting-edge technology."
+    },
+    "mission": {
+      "badge": "Our Purpose",
+      "title": "Mission & Vision",
+      "missionTitle": "Our Mission",
+      "missionContent": "To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.",
+      "visionTitle": "Our Vision",
+      "visionContent": "To be a global leader in cybersecurity, empowering businesses to thrive in a secure digital ecosystem while fostering trust and resilience in the digital age.",
+      "achievementsTitle": "Our Achievements",
+      "achievementsDescription": "Proven track record of excellence in cybersecurity solutions and client satisfaction"
+    },
+    "timeline": {
+      "badge": "Our Journey",
+      "title": "12 Years of Security Excellence"
+    },
+    "board": {
+      "badge": "Board of Directors",
+      "title": "Leadership & Governance",
+      "description": "Our Board of Directors consists of experienced leaders and industry experts who provide strategic guidance and governance to ensure PT. Sydeco's continued growth and success."
+    },
+    "values": {
+      "badge": "Our Values",
+      "title": "What Drives Us Forward",
+      "securityFirst": {
+        "title": "Security First",
+        "description": "We prioritize security in every solution we deliver, ensuring the highest level of protection for our clients."
       },
-      {
-        "year": "CEBIT",
-        "event": "CeBIT Hanover participant",
-        "label": "EXHIBITION"
+      "excellence": {
+        "title": "Excellence",
+        "description": "We strive for excellence in all our services, continuously improving our capabilities and expertise."
       },
-      {
-        "year": "COMMUNICASIA",
-        "event": "CommunicAsia Singapore participant",
-        "label": "EXHIBITION"
+      "clientFocus": {
+        "title": "Client Focus",
+        "description": "Our clients' success is our success. We build long-term partnerships based on trust and results."
       },
-      {
-        "year": "ARCHANGEL LINE",
-        "event": "Next-generation firewall with antivirus, AI and VPN server",
-        "label": "PRODUCT"
-      },
-      {
-        "year": "PQC",
-        "event": "Post-quantum encryption without keys",
-        "label": "RESEARCH"
-      },
-      {
-        "year": "E2E",
-        "event": "Professional messenger, zero-trust end to end",
-        "label": "PRODUCT"
+      "integrity": {
+        "title": "Integrity",
+        "description": "We conduct business with the highest ethical standards and transparency in all our interactions."
       }
-    ],
-    "leadershipHead": "LEADERSHIP",
-    "leadership": [
-      {
-        "name": "Patrick HOUYOUX, LL.M.",
-        "role": "President-Director & major shareholder"
-      },
-      {
-        "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.",
-        "role": "Commissioner and shareholder"
-      }
-    ]
+    }
   },
   "servicesPage": {
-    "leadLabel": "FOUR REGISTERS",
-    "h2": "Services",
-    "lead": "Assessment, protection, response and training from the house that builds the instruments.",
-    "cta": "Talk to the team",
     "proofLine": "Every engagement runs on your infrastructure. Nothing leaves your walls.",
-    "registers": [
-      {
-        "head": "CLOUD SECURITY",
-        "items": [
-          "Cloud security assessment",
-          "Cloud compliance management",
-          "Cloud access security broker"
-        ]
-      },
-      {
-        "head": "DATA PROTECTION",
-        "items": [
-          "Data encryption & protection",
-          "Data loss prevention",
-          "Key management systems"
-        ]
-      },
-      {
-        "head": "INCIDENT RESPONSE",
-        "items": [
-          "Emergency response team",
-          "Incident containment",
-          "Digital forensics"
-        ]
-      },
-      {
-        "head": "PEOPLE",
-        "items": [
-          "Employee security training",
-          "Compliance training",
-          "Executive security briefings"
-        ]
-      }
-    ]
+    "hero": {
+      "badge": "Our Services",
+      "title": "Comprehensive\nCybersecurity Solutions",
+      "description": "Protect your business with our comprehensive suite of cybersecurity services designed to defend against evolving threats and ensure business continuity."
+    },
+    "mainServices": {
+      "title": "Core Security Services",
+      "description": "Our flagship cybersecurity services provide comprehensive protection for your digital infrastructure.",
+      "keyFeatures": "Key Features:",
+      "learnMore": "Learn More"
+    },
+    "additionalServices": {
+      "badge": "Additional Services",
+      "title": "Specialized Security Solutions"
+    },
+    "process": {
+      "badge": "Our Process",
+      "title": "How We Secure Your Business",
+      "description": "Our proven methodology ensures comprehensive security implementation tailored to your specific business needs."
+    },
+    "cta": {
+      "title": "Ready to Secure Your Business?",
+      "description": "Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.",
+      "freeAssessment": "Get Free Security Assessment",
+      "contactSales": "Contact Sales Team"
+    }
   },
   "productsPage": {
     "h2": "Every instrument",
@@ -430,7 +421,13 @@
         ]
       }
     ],
-    "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies."
+    "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies.",
+    "cta": {
+      "title": "Ready to Protect Your Business?",
+      "description": "Contact our experts to find the perfect cybersecurity products for your organization's unique needs.",
+      "requestDemo": "Request Demo",
+      "exploreServices": "Explore services"
+    }
   },
   "productDetail": {
     "breadcrumb": {
@@ -443,7 +440,25 @@
     "specifications": "Specifications",
     "bundled": "Bundled in All In One",
     "bySydeco": "by Sydeco",
-    "contactSales": "Contact sales"
+    "contactSales": "Contact sales",
+    "presentationTitle": "{productName} presentation",
+    "features": {
+      "title": "Key Features",
+      "description": "Discover what makes {productName} the perfect solution for your cybersecurity needs."
+    },
+    "benefits": {
+      "title": "Business Benefits",
+      "description": "See how {productName} can transform your business operations and security posture."
+    },
+    "bundleSection": {
+      "title": "Included products",
+      "description": "This security suite includes {count} products covering network defense, private cloud storage, system protection, and encrypted transmission."
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "description": "Request a walkthrough of {productName} on your own infrastructure."
+    },
+    "allProducts": "View all products"
   },
   "breadcrumb": {
     "home": "Home",

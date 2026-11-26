@@ -1,86 +1,283 @@
 import type { CSSProperties } from "react";
-import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
 import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
+import {
+  achievements,
+  boardMembers,
+  partners,
+  timelineMilestones,
+} from "@/data/about";
 
-type Milestone = {
-  year: string;
-  event: string;
-  label: string;
-};
-
-type Leader = {
-  name: string;
-  role: string;
-};
+type LocaleKey = "en" | "fr" | "id";
 
 export default function AboutPage() {
   const t = useTranslations("aboutPage");
-  const milestones = t.raw("milestones") as Milestone[];
-  const leadership = t.raw("leadership") as Leader[];
+  const locale = useLocale();
+  const localeKey: LocaleKey =
+    locale === "fr" || locale === "id" ? locale : "en";
+
+  const values = [
+    {
+      num: "01",
+      title: t("values.securityFirst.title"),
+      description: t("values.securityFirst.description"),
+    },
+    {
+      num: "02",
+      title: t("values.excellence.title"),
+      description: t("values.excellence.description"),
+    },
+    {
+      num: "03",
+      title: t("values.clientFocus.title"),
+      description: t("values.clientFocus.description"),
+    },
+    {
+      num: "04",
+      title: t("values.integrity.title"),
+      description: t("values.integrity.description"),
+    },
+  ];
 
   return (
     <div className="font-sans">
       <Navbar />
       <main>
-        <Screen>
-          <div className="pt-10 pb-24">
-            <h1 className="text-h2 text-sy-ink" data-reveal="">
-              {t("h2")}
+        {/* 1. Hero & Mission / Vision */}
+        <Screen className="min-[1024px]:min-h-0">
+          <div className="pt-10 pb-20">
+            <h1 className="whitespace-pre-line text-display text-sy-ink" data-enter="1">
+              {t("hero.title")}
             </h1>
+            <p
+              className="mt-6 max-w-[68ch] text-lead text-sy-muted"
+              data-enter="2"
+            >
+              {t("hero.description")}
+            </p>
+            <p
+              className="mt-6 font-mono text-mono-caps uppercase text-sy-accent-text"
+              data-enter="3"
+            >
+              {t("h2")} · YOGYAKARTA, INDONESIA · EST. 2013
+            </p>
+
+            {/* Mission & Vision */}
+            <div className="mt-14 border-t border-sy-hairline pt-12">
+              <h2 className="text-h2 text-sy-ink" data-reveal="">
+                {t("mission.title")}
+              </h2>
+              <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+                <div
+                  className="sy-rule-t pt-6"
+                  data-reveal=""
+                  style={{ "--sd": "80ms" } as CSSProperties}
+                >
+                  <h3 className="text-h3 text-sy-ink">{t("mission.missionTitle")}</h3>
+                  <p className="mt-3 max-w-[60ch] text-body text-sy-muted">
+                    {t("mission.missionContent")}
+                  </p>
+                </div>
+                <div
+                  className="sy-rule-t pt-6"
+                  data-reveal=""
+                  style={{ "--sd": "160ms" } as CSSProperties}
+                >
+                  <h3 className="text-h3 text-sy-ink">{t("mission.visionTitle")}</h3>
+                  <p className="mt-3 max-w-[60ch] text-body text-sy-muted">
+                    {t("mission.visionContent")}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Screen>
+
+        {/* 2. Field record & achievements — all 6 real photographs */}
+        <section className="border-t border-sy-hairline bg-sy-bg">
+          <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
+            <h2 className="text-h2 text-sy-ink" data-reveal="">
+              {t("mission.achievementsTitle")}
+            </h2>
             <p
               className="mt-4 max-w-[68ch] text-lead-s text-sy-muted"
               data-reveal=""
               style={{ "--sd": "80ms" } as CSSProperties}
             >
-              {t("lead")}
+              {t("mission.achievementsDescription")}
             </p>
 
-            {/* Milestone ledger */}
-            <ol className="mt-10 border-t border-sy-hairline">
-              {milestones.map((item, index) => (
-                <li
-                  key={`${item.year}-${item.event}`}
+            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+              {achievements.map((item, index) => (
+                <article
+                  key={item.image}
                   data-reveal=""
                   style={
                     { "--sd": `${Math.min(160 + index * 80, 400)}ms` } as CSSProperties
                   }
-                  className="sy-rule grid grid-cols-1 items-baseline gap-x-6 gap-y-2 py-4 min-[768px]:grid-cols-[180px_1fr_auto] min-[768px]:items-center min-[768px]:py-5"
+                  className="sy-rule-t pt-6 pb-4"
                 >
-                  <span className="w-fit rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-label uppercase text-sy-ink">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-sy-hairline bg-sy-surface">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 768px) 588px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <h3 className="mt-5 text-title text-sy-ink">{item.title}</h3>
+                  <p className="mt-2 max-w-[60ch] text-body-s text-sy-muted">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Company Timeline (2013–2025) — the single dark band on /about */}
+        <section className="bg-sy-inv-bg text-sy-inv-ink">
+          <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
+            <h2 className="text-h2 text-sy-inv-ink" data-reveal="">
+              {t("timeline.title")}
+            </h2>
+            <p
+              className="mt-3 font-mono text-mono-caps uppercase text-sy-inv-accent"
+              data-reveal=""
+              style={{ "--sd": "80ms" } as CSSProperties}
+            >
+              2013 — 2025 · PT SYDECO
+            </p>
+
+            <ol className="mt-10 border-t border-sy-inv-surface">
+              {timelineMilestones.map((item, index) => (
+                <li
+                  key={`${item.year}-${item.title}`}
+                  data-reveal=""
+                  style={
+                    { "--sd": `${Math.min(120 + index * 50, 400)}ms` } as CSSProperties
+                  }
+                  className="grid grid-cols-1 items-baseline gap-x-8 gap-y-2 border-b border-sy-inv-surface py-5 md:grid-cols-[100px_220px_1fr]"
+                >
+                  <span className="font-mono text-mono-label text-sy-inv-accent">
                     {item.year}
                   </span>
-                  <span className="text-body-s text-sy-ink">{item.event}</span>
-                  <span className="w-fit rounded-chip bg-sy-wash px-2 py-1 font-mono text-mono-chip uppercase text-sy-accent-text min-[768px]:justify-self-end">
-                    {item.label}
+                  <span className="text-title text-sy-inv-ink">{item.title}</span>
+                  <span className="max-w-[60ch] text-body-s text-sy-inv-muted">
+                    {item.description}
                   </span>
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
 
-            {/* Leadership block */}
-            <div
-              className="mt-16 border-t border-sy-hairline pt-8"
+        {/* 4. Board of Directors — all 5 real portraits */}
+        <section className="bg-sy-bg">
+          <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
+            <h2 className="text-h2 text-sy-ink" data-reveal="">
+              {t("board.title")}
+            </h2>
+            <p
+              className="mt-4 max-w-[68ch] text-lead-s text-sy-muted"
               data-reveal=""
-              style={{ "--sd": "400ms" } as CSSProperties}
+              style={{ "--sd": "80ms" } as CSSProperties}
             >
-              <h2 className="font-mono text-mono-caps uppercase text-sy-muted">
-                {t("leadershipHead")}
-              </h2>
-              <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 min-[768px]:grid-cols-2">
-                {leadership.map((leader) => (
-                  <div key={leader.name}>
-                    <p className="text-title text-sy-ink">{leader.name}</p>
-                    <p className="mt-1.5 text-body-s text-sy-muted">{leader.role}</p>
+              {t("board.description")}
+            </p>
+
+            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {boardMembers.map((member, index) => (
+                <div
+                  key={member.id}
+                  data-reveal=""
+                  style={
+                    { "--sd": `${Math.min(160 + index * 80, 400)}ms` } as CSSProperties
+                  }
+                  className="sy-rule-t pt-6"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden border border-sy-hairline bg-sy-paper">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 100vw"
+                      className="object-cover object-top"
+                    />
                   </div>
-                ))}
-              </div>
+                  <h3 className="mt-4 text-title text-sy-ink">{member.name}</h3>
+                  <p className="mt-1 text-body-s text-sy-muted">
+                    {member.role[localeKey]}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </Screen>
+        </section>
+
+        {/* 5. Partners — paper plates */}
+        <section className="border-t border-sy-hairline bg-sy-bg">
+          <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
+            <h2 className="text-h2 text-sy-ink" data-reveal="">
+              {t("partnersTitle")}
+            </h2>
+            <p
+              className="mt-4 max-w-[68ch] text-lead-s text-sy-muted"
+              data-reveal=""
+              style={{ "--sd": "80ms" } as CSSProperties}
+            >
+              {t("partnersLead")}
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              {partners.map((partner) => (
+                <div
+                  key={partner.image}
+                  className="flex h-36 w-60 items-center justify-center border border-sy-hairline bg-sy-paper p-6"
+                >
+                  <Image
+                    src={partner.image}
+                    alt={partner.name}
+                    width={180}
+                    height={96}
+                    className="max-h-24 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Values — 4 ruled columns */}
+        <section className="border-t border-sy-hairline bg-sy-bg">
+          <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
+            <h2 className="text-h2 text-sy-ink" data-reveal="">
+              {t("values.title")}
+            </h2>
+            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {values.map((value, index) => (
+                <div
+                  key={value.num}
+                  data-reveal=""
+                  style={{ "--sd": `${160 + index * 80}ms` } as CSSProperties}
+                  className="sy-rule-t pt-6 pb-4"
+                >
+                  <p className="font-mono text-mono-data text-sy-muted">{value.num}</p>
+                  <h3 className="mt-3 text-title text-sy-ink">{value.title}</h3>
+                  <p className="mt-2 text-body-s text-sy-muted">
+                    {value.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
       <Motion />

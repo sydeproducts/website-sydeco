@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import Footer from "@/components/footer";
@@ -12,6 +13,7 @@ export function DoctrineArticleShell({
   langCode,
   title,
   author,
+  authorImage,
   role,
   date,
   readTime,
@@ -26,6 +28,7 @@ export function DoctrineArticleShell({
   langCode: string;
   title: string;
   author: string;
+  authorImage?: string;
   role: string;
   date: string;
   readTime: string;
@@ -64,9 +67,22 @@ export function DoctrineArticleShell({
             <h1 className="mt-4 text-h2 text-sy-ink">{title}</h1>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-b border-sy-hairline py-4">
-              <div>
-                <p className="text-title-s text-sy-ink">{author}</p>
-                <p className="text-body-xs text-sy-muted">{role}</p>
+              <div className="flex items-center gap-4">
+                {authorImage && (
+                  <div className="relative size-12 shrink-0 overflow-hidden border border-sy-hairline bg-sy-paper">
+                    <Image
+                      src={authorImage}
+                      alt={author}
+                      fill
+                      sizes="48px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                )}
+                <div>
+                  <p className="text-title-s text-sy-ink">{author}</p>
+                  <p className="text-body-xs text-sy-muted">{role}</p>
+                </div>
               </div>
               <a
                 href={pdfHref}
@@ -87,10 +103,25 @@ export function DoctrineArticleShell({
             <div className="mt-10 space-y-6 text-body text-sy-ink">{children}</div>
 
             <aside className="mt-16 border-t border-sy-hairline pt-8">
-              <h2 className="font-mono text-mono-caps uppercase text-sy-muted">
-                {bioTitle}
-              </h2>
-              <p className="mt-3 text-body-s text-sy-muted">{bioBody}</p>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                {authorImage && (
+                  <div className="relative size-20 shrink-0 overflow-hidden border border-sy-hairline bg-sy-paper">
+                    <Image
+                      src={authorImage}
+                      alt={author}
+                      fill
+                      sizes="80px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                )}
+                <div>
+                  <h2 className="font-mono text-mono-caps uppercase text-sy-muted">
+                    {bioTitle}
+                  </h2>
+                  <p className="mt-3 text-body-s text-sy-muted">{bioBody}</p>
+                </div>
+              </div>
             </aside>
           </div>
         </article>

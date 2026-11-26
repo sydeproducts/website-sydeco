@@ -230,90 +230,81 @@
   "aboutPage": {
     "h2": "Catatan rumah Sydeco",
     "lead": "Keamanan berdaulat dan AI, dibangun di Indonesia, berjalan di infrastruktur Anda.",
-    "milestones": [
-      {
-        "year": "2016",
-        "event": "Peluncuran SmartCooperative \"Saving & Loan\"",
-        "label": "PELUNCURAN"
+    "partnersTitle": "Mitra",
+    "partnersLead": "Institusi yang berkolaborasi dengan PT SYDECO dalam keamanan siber berdaulat dan AI.",
+    "hero": {
+      "badge": "Tentang PT. Sydeco",
+      "title": "Mitra Keamanan Siber Terpercaya\nSejak 2013",
+      "description": "Kami berdedikasi untuk melindungi bisnis dari ancaman siber yang berkembang melalui solusi keamanan komprehensif, konsultasi ahli, dan teknologi terdepan."
+    },
+    "mission": {
+      "badge": "Tujuan Kami",
+      "title": "Misi & Visi",
+      "missionTitle": "Misi Kami",
+      "missionContent": "Menyediakan solusi keamanan siber yang inovatif dan kuat yang melindungi organisasi dari ancaman digital yang berkembang, memastikan integritas data, privasi, dan ketenangan pikiran.",
+      "visionTitle": "Visi Kami",
+      "visionContent": "Menjadi pemimpin global dalam keamanan siber, memberdayakan bisnis untuk berkembang dalam ekosistem digital yang aman sambil memupuk kepercayaan dan ketahanan di era digital.",
+      "achievementsTitle": "Pencapaian Kami",
+      "achievementsDescription": "Rekam jejak terbukti keunggulan dalam solusi keamanan siber dan kepuasan klien"
+    },
+    "timeline": {
+      "badge": "Perjalanan Kami",
+      "title": "12 Tahun Keunggulan Keamanan"
+    },
+    "board": {
+      "badge": "Dewan Direksi",
+      "title": "Kepemimpinan & Tata Kelola",
+      "description": "Dewan Direksi kami terdiri dari pemimpin berpengalaman dan ahli industri yang memberikan panduan strategis dan tata kelola untuk memastikan pertumbuhan berkelanjutan dan kesuksesan PT. Sydeco."
+    },
+    "values": {
+      "badge": "Nilai-Nilai Kami",
+      "title": "Yang Mendorong Kami Maju",
+      "securityFirst": {
+        "title": "Keamanan Utama",
+        "description": "Kami mengutamakan keamanan dalam setiap solusi yang kami berikan, memastikan tingkat perlindungan tertinggi untuk klien kami."
       },
-      {
-        "year": "CEBIT",
-        "event": "Peserta CeBIT Hanover",
-        "label": "PAMERAN"
+      "excellence": {
+        "title": "Keunggulan",
+        "description": "Kami berusaha untuk keunggulan dalam semua layanan kami, terus meningkatkan kemampuan dan keahlian kami."
       },
-      {
-        "year": "COMMUNICASIA",
-        "event": "Peserta CommunicAsia Singapura",
-        "label": "PAMERAN"
+      "clientFocus": {
+        "title": "Fokus Klien",
+        "description": "Kesuksesan klien kami adalah kesuksesan kami. Kami membangun kemitraan jangka panjang berdasarkan kepercayaan dan hasil."
       },
-      {
-        "year": "LINI ARCHANGEL",
-        "event": "Firewall generasi berikutnya dengan antivirus, AI, dan server VPN",
-        "label": "PRODUK"
-      },
-      {
-        "year": "PQC",
-        "event": "Enkripsi pasca-kuantum tanpa kunci",
-        "label": "RISET"
-      },
-      {
-        "year": "E2E",
-        "event": "Aplikasi pesan profesional, zero-trust end to end",
-        "label": "PRODUK"
+      "integrity": {
+        "title": "Integritas",
+        "description": "Kami menjalankan bisnis dengan standar etika tertinggi dan transparansi dalam semua interaksi kami."
       }
-    ],
-    "leadershipHead": "PIMPINAN",
-    "leadership": [
-      {
-        "name": "Patrick HOUYOUX, LL.M.",
-        "role": "Presiden Direktur & pemegang saham utama"
-      },
-      {
-        "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.",
-        "role": "Komisaris dan pemegang saham"
-      }
-    ]
+    }
   },
   "servicesPage": {
-    "leadLabel": "EMPAT REGISTER",
-    "h2": "Layanan",
-    "lead": "Asesmen, perlindungan, respons, dan pelatihan dari rumah yang membangun instrumennya.",
-    "cta": "Bicara dengan tim",
     "proofLine": "Setiap pekerjaan berjalan di infrastruktur Anda. Tidak ada yang meninggalkan tembok Anda.",
-    "registers": [
-      {
-        "head": "KEAMANAN CLOUD",
-        "items": [
-          "Asesmen keamanan cloud",
-          "Manajemen kepatuhan cloud",
-          "Cloud access security broker"
-        ]
-      },
-      {
-        "head": "PERLINDUNGAN DATA",
-        "items": [
-          "Enkripsi & perlindungan data",
-          "Pencegahan kebocoran data",
-          "Sistem manajemen kunci"
-        ]
-      },
-      {
-        "head": "RESPONS INSIDEN",
-        "items": [
-          "Tim respons darurat",
-          "Isolasi insiden",
-          "Forensik digital"
-        ]
-      },
-      {
-        "head": "SUMBER DAYA MANUSIA",
-        "items": [
-          "Pelatihan keamanan karyawan",
-          "Pelatihan kepatuhan",
-          "Briefing keamanan eksekutif"
-        ]
-      }
-    ]
+    "hero": {
+      "badge": "Layanan Kami",
+      "title": "Solusi Keamanan Siber\nKomprehensif",
+      "description": "Lindungi bisnis Anda dengan rangkaian lengkap layanan keamanan siber kami yang dirancang untuk bertahan melawan ancaman yang berkembang dan memastikan kontinuitas bisnis."
+    },
+    "mainServices": {
+      "title": "Layanan Keamanan Inti",
+      "description": "Layanan keamanan siber unggulan kami menyediakan perlindungan komprehensif untuk infrastruktur digital Anda.",
+      "keyFeatures": "Fitur Utama:",
+      "learnMore": "Pelajari Lebih Lanjut"
+    },
+    "additionalServices": {
+      "badge": "Layanan Tambahan",
+      "title": "Solusi Keamanan Khusus"
+    },
+    "process": {
+      "badge": "Proses Kami",
+      "title": "Bagaimana Kami Mengamankan Bisnis Anda",
+      "description": "Metodologi terbukti kami memastikan implementasi keamanan komprehensif yang disesuaikan dengan kebutuhan bisnis spesifik Anda."
+    },
+    "cta": {
+      "title": "Siap Mengamankan Bisnis Anda?",
+      "description": "Hubungi ahli keamanan siber kami untuk mendiskusikan kebutuhan keamanan Anda dan temukan bagaimana kami dapat melindungi aset digital Anda.",
+      "freeAssessment": "Dapatkan Penilaian Keamanan Gratis",
+      "contactSales": "Hubungi Tim Penjualan"
+    }
   },
   "productsPage": {
     "h2": "Setiap instrumen",
@@ -430,7 +421,13 @@
         ]
       }
     ],
-    "proofLine": "Harga dan spesifikasi dari lembar data produk. Edisi sektor hadir dengan kebijakan yang telah ditetapkan."
+    "proofLine": "Harga dan spesifikasi dari lembar data produk. Edisi sektor hadir dengan kebijakan yang telah ditetapkan.",
+    "cta": {
+      "title": "Siap Melindungi Bisnis Anda?",
+      "description": "Hubungi ahli kami untuk menemukan produk keamanan siber yang sempurna untuk kebutuhan unik organisasi Anda.",
+      "requestDemo": "Minta Demo",
+      "exploreServices": "Lihat layanan"
+    }
   },
   "productDetail": {
     "breadcrumb": {
@@ -443,7 +440,25 @@
     "specifications": "Spesifikasi",
     "bundled": "Termasuk dalam All In One",
     "bySydeco": "oleh Sydeco",
-    "contactSales": "Hubungi penjualan"
+    "contactSales": "Hubungi penjualan",
+    "presentationTitle": "Presentasi {productName}",
+    "features": {
+      "title": "Fitur Utama",
+      "description": "Temukan apa yang membuat {productName} solusi sempurna untuk kebutuhan keamanan siber Anda."
+    },
+    "benefits": {
+      "title": "Manfaat Bisnis",
+      "description": "Lihat bagaimana {productName} dapat mengubah operasi bisnis dan postur keamanan Anda."
+    },
+    "bundleSection": {
+      "title": "Produk dalam paket",
+      "description": "Paket keamanan ini mencakup {count} produk untuk perlindungan jaringan, penyimpanan cloud privat, proteksi sistem, dan transmisi terenkripsi."
+    },
+    "cta": {
+      "title": "Siap Untuk Memulai?",
+      "description": "Minta demonstrasi {productName} untuk infrastruktur organisasi Anda."
+    },
+    "allProducts": "Lihat semua produk"
   },
   "breadcrumb": {
     "home": "Beranda",

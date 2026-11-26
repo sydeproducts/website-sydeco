@@ -230,90 +230,81 @@
   "aboutPage": {
     "h2": "Le registre de la maison",
     "lead": "Sécurité souveraine et IA, conçues en Indonésie, exploitées sur votre terrain.",
-    "milestones": [
-      {
-        "year": "2016",
-        "event": "Lancement de SmartCooperative « Saving & Loan »",
-        "label": "LANCEMENT"
+    "partnersTitle": "Partenaires",
+    "partnersLead": "Institutions collaborant avec PT SYDECO sur la cybersécurité souveraine et l'IA.",
+    "hero": {
+      "badge": "À Propos de PT. Sydeco",
+      "title": "Partenaire de Cybersécurité de Confiance\nDepuis 2013",
+      "description": "Nous nous consacrons à protéger les entreprises contre les cybermenaces évolutives grâce à des solutions de sécurité complètes, des conseils d'experts et une technologie de pointe."
+    },
+    "mission": {
+      "badge": "Notre Objectif",
+      "title": "Mission & Vision",
+      "missionTitle": "Notre Mission",
+      "missionContent": "Fournir des solutions de cybersécurité innovantes et robustes qui protègent les organisations contre les menaces numériques évolutives, garantissant l'intégrité des données, la confidentialité et la tranquillité d'esprit.",
+      "visionTitle": "Notre Vision",
+      "visionContent": "Être un leader mondial en cybersécurité, permettant aux entreprises de prospérer dans un écosystème numérique sécurisé tout en favorisant la confiance et la résilience à l'ère numérique.",
+      "achievementsTitle": "Nos Réalisations",
+      "achievementsDescription": "Historique prouvé d'excellence en solutions de cybersécurité et satisfaction client"
+    },
+    "timeline": {
+      "badge": "Notre Parcours",
+      "title": "12 Années d'Excellence en Sécurité"
+    },
+    "board": {
+      "badge": "Conseil d'Administration",
+      "title": "Direction & Gouvernance",
+      "description": "Notre Conseil d'Administration se compose de dirigeants expérimentés et d'experts de l'industrie qui fournissent des conseils stratégiques et une gouvernance pour assurer la croissance continue et le succès de PT. Sydeco."
+    },
+    "values": {
+      "badge": "Nos Valeurs",
+      "title": "Ce Qui Nous Fait Avancer",
+      "securityFirst": {
+        "title": "Sécurité d'Abord",
+        "description": "Nous priorisons la sécurité dans chaque solution que nous livrons, garantissant le plus haut niveau de protection pour nos clients."
       },
-      {
-        "year": "CEBIT",
-        "event": "Participant au CeBIT Hanovre",
-        "label": "EXPOSITION"
+      "excellence": {
+        "title": "Excellence",
+        "description": "Nous visons l'excellence dans tous nos services, améliorant continuellement nos capacités et notre expertise."
       },
-      {
-        "year": "COMMUNICASIA",
-        "event": "Participant à CommunicAsia Singapour",
-        "label": "EXPOSITION"
+      "clientFocus": {
+        "title": "Focus Client",
+        "description": "Le succès de nos clients est notre succès. Nous construisons des partenariats à long terme basés sur la confiance et les résultats."
       },
-      {
-        "year": "GAMME ARCHANGEL",
-        "event": "Pare-feu nouvelle génération avec antivirus, IA et serveur VPN",
-        "label": "PRODUIT"
-      },
-      {
-        "year": "PQC",
-        "event": "Chiffrement post-quantique sans clé",
-        "label": "RECHERCHE"
-      },
-      {
-        "year": "E2E",
-        "event": "Messagerie professionnelle, zéro confiance de bout en bout",
-        "label": "PRODUIT"
+      "integrity": {
+        "title": "Intégrité",
+        "description": "Nous menons nos affaires avec les plus hauts standards éthiques et la transparence dans toutes nos interactions."
       }
-    ],
-    "leadershipHead": "DIRECTION",
-    "leadership": [
-      {
-        "name": "Patrick HOUYOUX, LL.M.",
-        "role": "Président-Directeur et actionnaire principal"
-      },
-      {
-        "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.",
-        "role": "Commissaire et actionnaire"
-      }
-    ]
+    }
   },
   "servicesPage": {
-    "leadLabel": "QUATRE REGISTRES",
-    "h2": "Services",
-    "lead": "Évaluation, protection, réponse et formation par la maison qui conçoit les instruments.",
-    "cta": "Parler à l'équipe",
     "proofLine": "Chaque mission s'exécute sur votre infrastructure. Rien ne sort de vos murs.",
-    "registers": [
-      {
-        "head": "SÉCURITÉ CLOUD",
-        "items": [
-          "Évaluation de la sécurité cloud",
-          "Gestion de la conformité cloud",
-          "Courtier en sécurité d'accès au cloud (CASB)"
-        ]
-      },
-      {
-        "head": "PROTECTION DES DONNÉES",
-        "items": [
-          "Chiffrement et protection des données",
-          "Prévention des pertes de données",
-          "Gestion des clés de chiffrement"
-        ]
-      },
-      {
-        "head": "RÉPONSE AUX INCIDENTS",
-        "items": [
-          "Équipe d'intervention d'urgence",
-          "Confinement d'incident",
-          "Analyse forensique numérique"
-        ]
-      },
-      {
-        "head": "ÉQUIPES",
-        "items": [
-          "Formation sécurité des employés",
-          "Formation à la conformité",
-          "Briefings sécurité pour dirigeants"
-        ]
-      }
-    ]
+    "hero": {
+      "badge": "Nos Services",
+      "title": "Solutions de\nCybersécurité Complètes",
+      "description": "Protégez votre entreprise avec notre suite complète de services de cybersécurité conçus pour défendre contre les menaces évolutives et assurer la continuité d'activité."
+    },
+    "mainServices": {
+      "title": "Services de Sécurité Principaux",
+      "description": "Nos services de cybersécurité phares fournissent une protection complète pour votre infrastructure numérique.",
+      "keyFeatures": "Caractéristiques Principales:",
+      "learnMore": "En Savoir Plus"
+    },
+    "additionalServices": {
+      "badge": "Services Additionnels",
+      "title": "Solutions de Sécurité Spécialisées"
+    },
+    "process": {
+      "badge": "Notre Processus",
+      "title": "Comment Nous Sécurisons Votre Entreprise",
+      "description": "Notre méthodologie éprouvée garantit une implémentation de sécurité complète adaptée aux besoins spécifiques de votre entreprise."
+    },
+    "cta": {
+      "title": "Prêt à Sécuriser Votre Entreprise?",
+      "description": "Contactez nos experts en cybersécurité pour discuter de vos besoins de sécurité et découvrir comment nous pouvons protéger vos actifs numériques.",
+      "freeAssessment": "Obtenir une Évaluation de Sécurité Gratuite",
+      "contactSales": "Contacter l'Équipe de Vente"
+    }
   },
   "productsPage": {
     "h2": "Chaque instrument",
@@ -430,7 +421,13 @@
         ]
       }
     ],
-    "proofLine": "Prix et caractéristiques issus des fiches techniques des produits. Les éditions sectorielles incluent des politiques prédéfinies."
+    "proofLine": "Prix et caractéristiques issus des fiches techniques des produits. Les éditions sectorielles incluent des politiques prédéfinies.",
+    "cta": {
+      "title": "Prêt à Protéger Votre Entreprise?",
+      "description": "Contactez nos experts pour trouver les produits de cybersécurité parfaits pour les besoins uniques de votre organisation.",
+      "requestDemo": "Demander une Démo",
+      "exploreServices": "Explorer les services"
+    }
   },
   "productDetail": {
     "breadcrumb": {
@@ -443,7 +440,25 @@
     "specifications": "Spécifications",
     "bundled": "Inclus dans All In One",
     "bySydeco": "par Sydeco",
-    "contactSales": "Contacter les ventes"
+    "contactSales": "Contacter les ventes",
+    "presentationTitle": "Présentation de {productName}",
+    "features": {
+      "title": "Caractéristiques Principales",
+      "description": "Découvrez ce qui fait de {productName} la solution parfaite pour vos besoins de cybersécurité."
+    },
+    "benefits": {
+      "title": "Avantages Business",
+      "description": "Voyez comment {productName} peut transformer vos opérations business et votre posture de sécurité."
+    },
+    "bundleSection": {
+      "title": "Produits inclus",
+      "description": "Cette suite de sécurité réunit {count} produits couvrant le pare-feu, le stockage cloud privé, la protection système et la transmission chiffrée."
+    },
+    "cta": {
+      "title": "Prêt à Commencer?",
+      "description": "Demandez une présentation de {productName} déployé sur votre infrastructure."
+    },
+    "allProducts": "Voir tous les produits"
   },
   "breadcrumb": {
     "home": "Accueil",

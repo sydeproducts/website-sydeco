@@ -14,6 +14,7 @@ export function ConstitutionFrArticle({
       langCode="FR · V1.0"
       title="Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences"
       author="Patrick Houyoux, LL.M."
+      authorImage="/person/patrick-haouyux.png"
       role="Président & Fondateur, PT SYDECO"
       date="JUILLET 2026"
       readTime="~10 MIN DE LECTURE"

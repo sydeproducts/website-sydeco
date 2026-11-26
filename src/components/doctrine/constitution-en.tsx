@@ -14,6 +14,7 @@ export function ConstitutionEnArticle({
       langCode="EN · V1.0"
       title="Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences"
       author="Patrick Houyoux, LL.M."
+      authorImage="/person/patrick-haouyux.png"
       role="President & Founder, PT SYDECO"
       date="JULY 2026"
       readTime="~10 MIN READ"

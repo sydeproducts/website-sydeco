@@ -9,6 +9,26 @@ export type ApiBlog = {
   created_at: string;
 };
 
+export const BLOG_STORAGE_BASE = "https://blog.ritapi.io/storage/";
+
+export function blogThumbnailUrl(thumbnail?: string): string | null {
+  if (!thumbnail) return null;
+  return thumbnail.startsWith("http")
+    ? thumbnail
+    : `${BLOG_STORAGE_BASE}${thumbnail}`;
+}
+
+export function writerPortrait(writer?: string): string {
+  const lower = (writer ?? "").toLowerCase();
+  if (lower.includes("patrick") && !lower.includes("sydney")) {
+    return "/person/patrick-haouyux.png";
+  }
+  if (lower.includes("rizal")) return "/person/rizal-hendra-wardana.jpg";
+  if (lower.includes("arya")) return "/person/arya-khoirul-hammam.png";
+  if (lower.includes("ali")) return "/person/ali-agus.png";
+  return "/person/sydney-guy.png";
+}
+
 export function formatIsoDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value.slice(0, 10);

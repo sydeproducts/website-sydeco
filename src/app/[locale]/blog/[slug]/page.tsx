@@ -6,7 +6,13 @@ import { ArrowLeft } from "lucide-react";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import { Link } from "@/i18n/navigation";
-import { formatIsoDate, renderBlogHtml, type ApiBlog } from "@/lib/blog";
+import {
+  blogThumbnailUrl,
+  formatIsoDate,
+  renderBlogHtml,
+  writerPortrait,
+  type ApiBlog,
+} from "@/lib/blog";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import "@/styles/blog.css";
@@ -56,6 +62,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) notFound();
 
   const html = renderBlogHtml(post.content);
+  const thumbnailUrl = blogThumbnailUrl(post.thumbnail);
+  const portrait = writerPortrait(post.writer);
 
   return (
     <div className="font-sans">
@@ -76,20 +84,32 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             <h1 className="mt-6 text-h2 text-sy-ink">{post.title}</h1>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-b border-sy-hairline py-4 font-mono text-mono-data text-sy-muted">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-b border-sy-hairline py-4 font-mono text-mono-data text-sy-muted">
+              <div className="flex items-center gap-3">
+                <div className="relative size-10 shrink-0 overflow-hidden border border-sy-hairline bg-sy-paper">
+                  <Image
+                    src={portrait}
+                    alt={post.writer}
+                    fill
+                    sizes="40px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <span className="text-sy-ink">{post.writer}</span>
+              </div>
               <span className="rounded-chip bg-sy-surface px-2 py-0.5 text-mono-chip uppercase text-sy-ink">
                 {post.lang}
               </span>
-              <span>{post.writer}</span>
               <time dateTime={post.created_at}>{formatIsoDate(post.created_at)}</time>
             </div>
 
-            {post.thumbnail && (
+            {thumbnailUrl && (
               <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-sy-hairline bg-sy-paper">
                 <Image
-                  src={`https://blog.ritapi.io/storage/${post.thumbnail}`}
+                  src={thumbnailUrl}
                   alt={post.title}
                   fill
+                  sizes="(min-width: 768px) 680px, 100vw"
                   className="object-cover"
                   priority
                 />
