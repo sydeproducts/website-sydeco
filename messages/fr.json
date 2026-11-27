@@ -249,7 +249,7 @@
     },
     "timeline": {
       "badge": "Notre Parcours",
-      "title": "12 Années d'Excellence en Sécurité"
+      "title": "Jalons de sécurité depuis 2013"
     },
     "board": {
       "badge": "Conseil d'Administration",
@@ -1054,6 +1054,17 @@
     "successLabel": "DEMANDE ENREGISTRÉE",
     "successTitle": "Votre demande de démo a bien été enregistrée.",
     "successBody": "Nous avons bien reçu votre message. Vous pouvez également joindre notre équipe directement à support@sydeco.co.id.",
-    "sendAnother": "Envoyer une autre demande"
+    "sendAnother": "Envoyer une autre demande",
+    "productLabel": "Produit",
+    "next": {
+      "title": "Et ensuite",
+      "step1": "Votre demande est envoyée par e-mail à l'équipe Sydeco.",
+      "step2": "Nous répondons à l'e-mail professionnel que vous indiquez.",
+      "step3": "La démo est adaptée au produit et à l'organisation que vous nommez."
+    },
+    "privacy": {
+      "text": "Nous ne vendons ni ne louons vos données. Voir notre",
+      "link": "politique de confidentialité"
+    }
   }
 }

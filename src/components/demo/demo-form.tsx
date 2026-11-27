@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductBySlug } from "@/data/products";
+import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -146,17 +147,34 @@ export function DemoForm() {
         <h1 className="text-h2 text-sy-ink" data-enter="1">
           {t("h2")}
         </h1>
-        {selectedProduct && (
-          <p
-            className="mt-4 font-mono text-mono-caps uppercase text-sy-accent-text"
-            data-enter="2"
-          >
-            {selectedProduct}
-          </p>
-        )}
         <p className="mt-4 text-lead-s text-sy-muted" data-enter="2">
           {t("lead")}
         </p>
+        <section className="mt-10" data-enter="3" aria-labelledby="demo-next">
+          <h2 id="demo-next" className="text-h3 text-sy-ink">
+            {t("next.title")}
+          </h2>
+          <ol className="mt-4 border-t border-sy-hairline">
+            {(["1", "2", "3"] as const).map((n) => (
+              <li
+                key={n}
+                className="grid grid-cols-[2rem_1fr] gap-3 border-b border-sy-hairline py-4"
+              >
+                <span className="font-mono text-mono-data text-sy-muted">{n}</span>
+                <span className="text-body-s text-sy-ink">{t(`next.step${n}`)}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-body-xs text-sy-muted">
+            {t("privacy.text")}{" "}
+            <Link
+              href="/privacy-policy"
+              className={cn("text-sy-accent-text underline underline-offset-4", linkFocus)}
+            >
+              {t("privacy.link")}
+            </Link>
+          </p>
+        </section>
         <p className="mt-8 text-body-s text-sy-muted" data-enter="3">
           {t("preferEmail")}{" "}
           <a
@@ -176,6 +194,14 @@ export function DemoForm() {
       </div>
 
       <div className="max-w-[588px]">
+        {selectedProduct && !submitted && (
+          <p className="mb-6 flex items-center gap-3 border border-sy-hairline px-3 py-2 text-body-s text-sy-ink">
+            <span className="font-mono text-mono-caps uppercase text-sy-muted">
+              {t("productLabel")}
+            </span>
+            <span className="font-medium">{selectedProduct}</span>
+          </p>
+        )}
         {submitted ? (
           <div className="border border-sy-hairline bg-sy-paper p-8">
             <p className="font-mono text-mono-caps uppercase text-sy-accent-text">

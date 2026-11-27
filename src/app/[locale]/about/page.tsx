@@ -94,7 +94,7 @@ export default function AboutPage() {
           </div>
         </Screen>
 
-        {/* 2. Field record & achievements — all 6 real photographs */}
+        {/* 2. Field record & achievements — text-only tiles */}
         <section className="border-t border-sy-hairline bg-sy-bg">
           <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
             <h2 className="text-h2 text-sy-ink" data-reveal="">
@@ -111,25 +111,19 @@ export default function AboutPage() {
             <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
               {achievements.map((item, index) => (
                 <article
-                  key={item.image}
+                  key={item.title}
                   data-reveal=""
                   style={
                     { "--sd": `${Math.min(160 + index * 80, 400)}ms` } as CSSProperties
                   }
                   className="sy-rule-t pt-6 pb-4"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-sy-hairline bg-sy-surface">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(min-width: 768px) 588px, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <h3 className="mt-5 text-title text-sy-ink">{item.title}</h3>
-                  <p className="mt-2 max-w-[54ch] text-body-s text-sy-muted">
+                  <h3 className="text-title text-sy-ink">{item.title}</h3>
+                  <p className="mt-3 max-w-[54ch] text-body-s text-sy-muted">
                     {item.description}
+                  </p>
+                  <p className="mt-5 font-mono text-mono-label text-sy-accent-text">
+                    {item.date}
                   </p>
                 </article>
               ))}
@@ -165,7 +159,7 @@ export default function AboutPage() {
                     {item.year}
                   </span>
                   <span className="text-title text-sy-inv-ink">{item.title}</span>
-                  <span className="max-w-[54ch] text-body-s text-sy-inv-muted">
+                  <span className="max-w-[54ch] text-body-s text-sy-inv-ink">
                     {item.description}
                   </span>
                 </li>
@@ -174,7 +168,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 4. Board of Directors — all 5 real portraits */}
+        {/* 4. Board of Directors — ruled rows */}
         <section className="bg-sy-bg">
           <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
             <h2 className="text-h2 text-sy-ink" data-reveal="">
@@ -188,32 +182,21 @@ export default function AboutPage() {
               {t("board.description")}
             </p>
 
-            <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 border-t border-sy-hairline">
               {boardMembers.map((member, index) => (
-                <div
+                <li
                   key={member.id}
                   data-reveal=""
                   style={
-                    { "--sd": `${Math.min(160 + index * 80, 400)}ms` } as CSSProperties
+                    { "--sd": `${Math.min(160 + index * 60, 400)}ms` } as CSSProperties
                   }
-                  className="sy-rule-t pt-6"
+                  className="grid grid-cols-1 gap-x-8 gap-y-1 border-b border-sy-hairline py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden border border-sy-hairline bg-sy-paper">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 350px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <h3 className="mt-4 text-title text-sy-ink">{member.name}</h3>
-                  <p className="mt-1 text-body-s text-sy-muted">
-                    {member.role[localeKey]}
-                  </p>
-                </div>
+                  <h3 className="text-title text-sy-ink">{member.name}</h3>
+                  <p className="text-body-s text-sy-muted">{member.role[localeKey]}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 

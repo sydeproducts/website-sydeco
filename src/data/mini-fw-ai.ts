@@ -29,10 +29,6 @@ export interface MiniFwCopy {
   productDetailLink: string;
   specsHead: string;
   downloadPresentationPrefix: string;
-  allEditionsTitle: string;
-  allEditionsLead: string;
-  viewDetails: string;
-  productPageLink: string;
   sectors: MiniFWSector[];
 }
 
@@ -72,11 +68,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
     productDetailLink: "Product datasheet",
     specsHead: "Technical specifications",
     downloadPresentationPrefix: "Download presentation:",
-    allEditionsTitle: "All MiniFW-AI editions",
-    allEditionsLead:
-      "Every MiniFW-AI edition is purpose-built for its sector's network topology and compliance requirements.",
-    viewDetails: "Inspect edition",
-    productPageLink: "Product page",
     sectors: [
       {
         id: "hospital",
@@ -266,15 +257,10 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
     productDetailLink: "Fiche technique",
     specsHead: "Spécifications techniques",
     downloadPresentationPrefix: "Télécharger la présentation :",
-    allEditionsTitle: "Toutes les éditions MiniFW-AI",
-    allEditionsLead:
-      "Chaque édition MiniFW-AI est calibrée pour la topologie réseau et les exigences de conformité de son secteur.",
-    viewDetails: "Voir l'édition",
-    productPageLink: "Page produit",
     sectors: [
       {
         id: "hospital",
-        name: "Hospital",
+        name: "Hôpital",
         slug: "mini-fw-ai-hospital",
         tagline: "Sécurité Réseau Hospitalière",
         description:
@@ -301,7 +287,7 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "financial",
-        name: "Financial",
+        name: "Finance",
         slug: "mini-fw-ai-financial",
         tagline: "Protection Bancaire",
         description:
@@ -328,7 +314,7 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "legal",
-        name: "Legal",
+        name: "Juridique",
         slug: "mini-fw-ai-legal",
         tagline: "Protection Centrée Documents",
         description:
@@ -355,7 +341,7 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "government",
-        name: "Government",
+        name: "Gouvernement",
         slug: "mini-fw-ai-government",
         tagline: "Sécurité Gouvernementale Zero-Trust",
         description:
@@ -382,7 +368,7 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "school",
-        name: "School",
+        name: "École",
         slug: "mini-fw-ai-school",
         tagline: "Réseaux Éducatifs Sécurisés",
         description:
@@ -409,7 +395,7 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "establishments",
-        name: "Establishments",
+        name: "Établissements",
         slug: "mini-fw-ai-establishments",
         tagline: "Sécurité Commerce, Hôtellerie & Campus",
         description:
@@ -437,7 +423,7 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
     ],
   },
   id: {
-    badge: "Next-Gen Firewall",
+    badge: "Firewall Generasi Berikutnya",
     bySydeco: "oleh Sydeco",
     heroLead:
       "Solusi firewall bertenaga AI yang dirancang khusus untuk sektor teregulasi. Dari rumah sakit hingga sekolah, MiniFW-AI hadir dengan kebijakan siap pakai, analisis perilaku real-time, dan proteksi on-premise.",
@@ -460,17 +446,12 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
     productDetailLink: "Detail produk",
     specsHead: "Spesifikasi teknis",
     downloadPresentationPrefix: "Unduh presentasi:",
-    allEditionsTitle: "Semua edisi MiniFW-AI",
-    allEditionsLead:
-      "Setiap edisi MiniFW-AI dirancang khusus untuk topologi jaringan dan kepatuhan sektornya.",
-    viewDetails: "Lihat detail",
-    productPageLink: "Halaman produk",
     sectors: [
       {
         id: "hospital",
-        name: "Hospital",
+        name: "Rumah Sakit",
         slug: "mini-fw-ai-hospital",
-        tagline: "Healthcare-Grade Network Security",
+        tagline: "Keamanan Jaringan Standar Layanan Kesehatan",
         description:
           "Proteksi jaringan klinis dan perangkat medis terhubung dengan MiniFW-AI edisi rumah sakit.",
         longDescription:
@@ -495,9 +476,9 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "financial",
-        name: "Financial",
+        name: "Keuangan",
         slug: "mini-fw-ai-financial",
-        tagline: "Banking-Grade Protection",
+        tagline: "Proteksi Standar Perbankan",
         description:
           "Perlindungan tingkat perbankan dengan template untuk jaringan cabang, ATM, dan sistem back-office.",
         longDescription:
@@ -522,9 +503,9 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "legal",
-        name: "Legal",
+        name: "Hukum",
         slug: "mini-fw-ai-legal",
-        tagline: "Document-Centric Protection",
+        tagline: "Proteksi Berfokus Dokumen",
         description:
           "Firewall untuk firma hukum dengan perlindungan berpusat pada dokumen dan pemantauan kepatuhan AI.",
         longDescription:
@@ -549,9 +530,9 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "government",
-        name: "Government",
+        name: "Pemerintah",
         slug: "mini-fw-ai-government",
-        tagline: "Zero-Trust Government Security",
+        tagline: "Keamanan Pemerintah Zero-Trust",
         description:
           "Segmentasi aman untuk kantor dan layanan pemerintah dengan kontrol akses ketat berbasis zero-trust.",
         longDescription:
@@ -576,9 +557,9 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "school",
-        name: "School",
+        name: "Sekolah",
         slug: "mini-fw-ai-school",
-        tagline: "Safe Learning Networks",
+        tagline: "Jaringan Belajar yang Aman",
         description:
           "Firewall edisi pendidikan untuk sekolah dan universitas dengan kebijakan aman ruang kelas dan analisis perilaku AI.",
         longDescription:
@@ -603,9 +584,9 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
       },
       {
         id: "establishments",
-        name: "Establishments",
+        name: "Usaha & Fasilitas",
         slug: "mini-fw-ai-establishments",
-        tagline: "Retail, Hotel & Campus Security",
+        tagline: "Keamanan Ritel, Hotel & Kampus",
         description:
           "MiniFW-AI untuk toko, hotel, dan kampus dengan preset siap-pakai dan deteksi ancaman AI.",
         longDescription:

@@ -47,7 +47,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
       status: "RISKIPSO · In Preparation",
       title: "AI-Assisted Incident Response. Human Decisions.",
       lead: "RISKIPSO helps security teams evaluate incidents with local AI guidance while reserving all response decisions for authorized operators. Kept on-premise, your security data and response workflows remain under your direct control.",
-      primaryCta: "Discuss with SYDECO",
+      primaryCta: "Contact sales",
       secondaryCta: "How It Works",
       plateTagline: "Sovereign Incident Response Platform",
       specs: ["Authoritative Human Sign-Off", "Private On-Premise Deployment"],
@@ -127,7 +127,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
       items: [
         {
           q: "What is RISKIPSO's current availability?",
-          a: "RISKIPSO is currently in active preparation and architectural evaluation (in preparation). We are conducting controlled demonstrations of its core response workflows and local AI engine with selected partner organizations ahead of commercial release. Contact the PT SYDECO team to discuss your operational requirements and schedule an architectural review.",
+          a: "RISKIPSO is currently in active preparation and architectural evaluation (in preparation). We are conducting controlled demonstrations of its core response workflows and local AI engine with selected partner organizations ahead of commercial release. Contact the PT Sydeco team to discuss your operational requirements and schedule an architectural review.",
         },
         {
           q: "Where is RISKIPSO deployed and where does data go?",
@@ -147,7 +147,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
       status: "RISKIPSO · En Préparation",
       title: "Réponse aux Incidents Assistée par l'IA. Décisions Humaines.",
       lead: "RISKIPSO aide les équipes de sécurité à évaluer les incidents grâce à une IA locale tout en réservant chaque décision de réponse aux opérateurs habilités. Déployé sur site, vos données de sécurité et vos flux restent sous votre contrôle direct.",
-      primaryCta: "Échanger avec SYDECO",
+      primaryCta: "Contacter le service commercial",
       secondaryCta: "Comment ça marche",
       plateTagline: "Plateforme de Réponse Souveraine",
       specs: ["Autorisation Humaine Dédiée", "Déploiement Sur Site Privé"],
@@ -227,7 +227,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
       items: [
         {
           q: "Quelle est la disponibilité actuelle de RISKIPSO ?",
-          a: "RISKIPSO est actuellement en phase de préparation active et d'évaluation d'architecture (in preparation). Nous menons des démonstrations contrôlées de ses flux de réponse et de son moteur d'IA local avec des organisations partenaires avant sa commercialisation générale. Vous pouvez contacter l'équipe de PT SYDECO pour échanger sur vos exigences opérationnelles.",
+          a: "RISKIPSO est actuellement en phase de préparation active et d'évaluation d'architecture (in preparation). Nous menons des démonstrations contrôlées de ses flux de réponse et de son moteur d'IA local avec des organisations partenaires avant sa commercialisation générale. Vous pouvez contacter l'équipe de PT Sydeco pour échanger sur vos exigences opérationnelles.",
         },
         {
           q: "Où RISKIPSO est-il déployé et où vont les données ?",
@@ -238,7 +238,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
           a: "L'architecture est compatible avec les flux syslog standardisés et la télémétrie de sécurité, avec des adaptateurs préparés pour Wazuh et les agents d'infrastructure standard. Des connecteurs spécifiques peuvent être qualifiés sur mesure pour votre environnement d'entreprise.",
         },
       ],
-      cta: "Contacter les ventes",
+      cta: "Contacter le service commercial",
     },
   },
   id: {
@@ -247,7 +247,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
       status: "RISKIPSO · Dalam Persiapan",
       title: "Respons Insiden Berbantuan AI. Keputusan di Tangan Manusia.",
       lead: "RISKIPSO membantu tim keamanan mengevaluasi insiden dengan panduan AI lokal sementara seluruh keputusan respons tetap berada di tangan personel berwenang. Berjalan on-premise, data keamanan dan alur kerja Anda tetap di bawah kendali langsung.",
-      primaryCta: "Diskusikan dengan Tim SYDECO",
+      primaryCta: "Hubungi penjualan",
       secondaryCta: "Pelajari Cara Kerja",
       plateTagline: "Platform Respons Keamanan Berdaulat",
       specs: ["Otorisasi Manusia Mandiri", "Instalasi On-Premise Lokal"],
@@ -327,7 +327,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
       items: [
         {
           q: "Bagaimana status ketersediaan RISKIPSO saat ini?",
-          a: "RISKIPSO saat ini berstatus dalam persiapan aktif dan evaluasi arsitektur (in preparation). Kami sedang menjalankan demonstrasi alur kerja respons terkendali dan pengujian mesin AI lokal bersama organisasi mitra terpilih sebelum rilis komersial penuh. Anda dapat menghubungi tim PT SYDECO untuk mendiskusikan kebutuhan teknis organisasi Anda dan jadwal evaluasi arsitektur.",
+          a: "RISKIPSO saat ini berstatus dalam persiapan aktif dan evaluasi arsitektur (in preparation). Kami sedang menjalankan demonstrasi alur kerja respons terkendali dan pengujian mesin AI lokal bersama organisasi mitra terpilih sebelum rilis komersial penuh. Anda dapat menghubungi tim PT Sydeco untuk mendiskusikan kebutuhan teknis organisasi Anda dan jadwal evaluasi arsitektur.",
         },
         {
           q: "Di mana RISKIPSO diinstal dan ke mana data dikirim?",

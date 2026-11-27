@@ -56,7 +56,7 @@ export default function Footer() {
   ];
 
   const linkClass = cn(
-    "inline-block text-body-s text-sy-ink transition-colors hover:underline",
+    "inline-flex min-h-11 items-center text-body-s text-sy-ink transition-colors hover:underline",
     linkFocus
   );
 
@@ -67,7 +67,7 @@ export default function Footer() {
           {columns.map((column) => (
             <div key={column.head} className="lg:col-span-3">
               <h2 className="font-mono text-mono-caps uppercase text-sy-muted">{column.head}</h2>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-2">
                 {column.links.map((link) => (
                   <li key={link.href}>
                     {link.href.startsWith("/") ? (
@@ -104,7 +104,7 @@ export default function Footer() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "inline-flex items-center transition-colors hover:text-sy-ink hover:underline",
+                      "inline-flex min-h-11 items-center transition-colors hover:text-sy-ink hover:underline",
                       linkFocus
                     )}
                   >

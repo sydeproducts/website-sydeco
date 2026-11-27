@@ -16,27 +16,27 @@ export function ProductBreadcrumb({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="border-b border-sy-hairline bg-sy-bg">
-      <div className="mx-auto max-w-[1440px] py-3 wrap-pad">
-        <ol className="flex flex-wrap items-center gap-2 font-mono text-mono-data text-sy-muted">
+      <div className="mx-auto max-w-[1440px] wrap-pad">
+        <ol className="flex flex-wrap items-center gap-x-2 font-mono text-mono-data text-sy-muted">
           <li>
             <Link
               href="/"
-              className={cn("hover:text-sy-ink hover:underline", linkFocus)}
+              className={cn("inline-flex min-h-11 items-center hover:text-sy-ink hover:underline", linkFocus)}
             >
               {homeLabel}
             </Link>
           </li>
-          <li aria-hidden>/</li>
+          <li aria-hidden className="flex min-h-11 items-center">/</li>
           <li>
             <Link
               href="/products"
-              className={cn("hover:text-sy-ink hover:underline", linkFocus)}
+              className={cn("inline-flex min-h-11 items-center hover:text-sy-ink hover:underline", linkFocus)}
             >
               {productsLabel}
             </Link>
           </li>
-          <li aria-hidden>/</li>
-          <li className="flex items-center gap-2 text-sy-ink">
+          <li aria-hidden className="flex min-h-11 items-center">/</li>
+          <li className="flex min-h-11 items-center gap-2 text-sy-ink">
             <span>{current}</span>
             {status && (
               <span className="rounded-chip bg-sy-surface px-2 py-0.5 font-mono text-mono-chip uppercase text-sy-muted">

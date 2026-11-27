@@ -6,7 +6,7 @@ export interface BoardMember {
 }
 
 export interface AchievementRecord {
-  image: string;
+  date: string;
   title: string;
   description: string;
 }
@@ -77,37 +77,37 @@ export const boardMembers: BoardMember[] = [
 
 export const achievements: AchievementRecord[] = [
   {
-    image: "/achievements/icss-2025.jpg",
+    date: "2025",
     title: "PT SYDECO attended ICSS 2025",
     description:
       "PT SYDECO was invited as a guest speaker on cybersecurity, sharing hands-on experience strengthening digital defenses and best practices for countering cyber threats, with Mr. Patrick speaking with Prof. Dr. Pratikno, M.Soc.Sc., Coordinating Minister for Human Development and Cultural Affairs of the Republic of Indonesia, and the guests.",
   },
   {
-    image: "/achievements/signed-mou.jpg",
+    date: "2016 · 2019",
     title: "PT SYDECO has signed an MOU with UGM & AMIKOM",
     description:
       "UGM (Gadjah Mada University) Faculty of Animal Science and AMIKOM Yogyakarta University established a center of excellence for research on artificial intelligence and its applications in IT security on November 10, 2016 and UGM (Gadjah Mada University) Faculty of Engineering, December 23, 2019.",
   },
   {
-    image: "/achievements/cebit-hanover.jpg",
+    date: "2017",
     title: "CeBIT Hanover Participant",
     description:
       "PT SYDECO has also been invited by the Ministry of Industry to present SSP in the Indonesian Pavilion in CeBIT Hanover 2017.",
   },
   {
-    image: "/achievements/e2ecommerce-indonesia.jpg",
+    date: "2016",
     title: "e2eCommerce Indonesia Participant",
     description:
-      "PT SYDECO has participated to e2eCommerce Indonesia 2016. On the picture, H.E. Mr. Patrick HERMAN, Ambassador of the King of Belgium in Jakarta with the team.",
+      "PT SYDECO has participated to e2eCommerce Indonesia 2016. H.E. Mr. Patrick HERMAN, Ambassador of the King of Belgium in Jakarta, was there with the team.",
   },
   {
-    image: "/achievements/communicasia-singapore.jpg",
+    date: "2017",
     title: "COMMUNICASIA SINGAPORE Participant",
     description:
       "PT SYDECO has been invited by the Ministry of Industry to present SSP in the Indonesian Pavilion in CommunicAsia Singapore 2017.",
   },
   {
-    image: "/achievements/smart-cooperative.jpg",
+    date: "2016",
     title: "Launching SmartCooperative 'Saving & Loan', 8th November 2016",
     description:
       "Early in 2016, PT SYDECO has been invited to create the program for the cooperative in Indonesia using SSP as way of payment. The program has been officially launched last 11 August 2016 in Yogyakarta with the participation of the Ministry of Cooperatives.",

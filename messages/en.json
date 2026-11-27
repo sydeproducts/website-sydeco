@@ -249,7 +249,7 @@
     },
     "timeline": {
       "badge": "Our Journey",
-      "title": "12 Years of Security Excellence"
+      "title": "Security milestones since 2013"
     },
     "board": {
       "badge": "Board of Directors",
@@ -1054,6 +1054,17 @@
     "successLabel": "REQUEST RECEIVED",
     "successTitle": "Your demo request has been recorded.",
     "successBody": "We have received your message. You can also reach our team directly at support@sydeco.co.id.",
-    "sendAnother": "Send another request"
+    "sendAnother": "Send another request",
+    "productLabel": "Product",
+    "next": {
+      "title": "What happens next",
+      "step1": "Your request goes by email to the Sydeco team.",
+      "step2": "We reply to the work email you give us.",
+      "step3": "The demo is scoped to the product and organisation you name."
+    },
+    "privacy": {
+      "text": "We do not sell or rent your details. See our",
+      "link": "privacy policy"
+    }
   }
 }

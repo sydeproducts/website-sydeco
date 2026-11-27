@@ -249,7 +249,7 @@
     },
     "timeline": {
       "badge": "Perjalanan Kami",
-      "title": "12 Tahun Keunggulan Keamanan"
+      "title": "Tonggak keamanan sejak 2013"
     },
     "board": {
       "badge": "Dewan Direksi",
@@ -1177,6 +1177,17 @@
     "successLabel": "PERMINTAAN DITERIMA",
     "successTitle": "Permintaan demo Anda telah dicatat.",
     "successBody": "Kami telah menerima pesan Anda. Anda juga dapat menghubungi tim kami langsung di support@sydeco.co.id.",
-    "sendAnother": "Kirim permintaan lain"
+    "sendAnother": "Kirim permintaan lain",
+    "productLabel": "Produk",
+    "next": {
+      "title": "Langkah berikutnya",
+      "step1": "Permintaan Anda dikirim melalui email ke tim Sydeco.",
+      "step2": "Kami membalas ke email kerja yang Anda berikan.",
+      "step3": "Demo disesuaikan dengan produk dan organisasi yang Anda sebutkan."
+    },
+    "privacy": {
+      "text": "Kami tidak menjual atau menyewakan data Anda. Lihat",
+      "link": "kebijakan privasi"
+    }
   }
 }

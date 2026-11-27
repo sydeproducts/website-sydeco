@@ -29,11 +29,6 @@ export default function MiniFWAIPage() {
   const currentSector =
     copy.sectors.find((s) => s.id === activeSector) ?? copy.sectors[0];
 
-  const selectSector = (id: string) => {
-    setActiveSector(id);
-    document.getElementById("sector-detail")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div className="font-sans">
       <Navbar />
@@ -45,7 +40,7 @@ export default function MiniFWAIPage() {
         />
 
         {/* Hero */}
-        <Screen>
+        <Screen className="min-[1024px]:min-h-0">
           <div className="grid grid-cols-1 items-start gap-10 pt-10 pb-20 lg:grid-cols-[55%_45%]">
             <div className="max-w-[588px]">
               <div className="flex flex-wrap items-center gap-3">
@@ -123,7 +118,7 @@ export default function MiniFWAIPage() {
         </section>
 
         {/* Interactive Sector Switcher + Active Detail */}
-        <Screen>
+        <Screen className="min-[1024px]:min-h-0">
           <div id="sector-detail" className="py-24">
             <h2 className="text-h2 text-sy-ink" data-reveal="">
               {copy.selectorTitle}
@@ -243,66 +238,6 @@ export default function MiniFWAIPage() {
             </div>
           </div>
         </Screen>
-
-        {/* All Editions Overview */}
-        <section className="border-t border-sy-hairline bg-sy-bg">
-          <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
-            <h2 className="text-h2 text-sy-ink" data-reveal="">
-              {copy.allEditionsTitle}
-            </h2>
-            <p
-              className="mt-4 max-w-[54ch] text-lead-s text-sy-muted"
-              data-reveal=""
-              style={{ "--sd": "80ms" } as CSSProperties}
-            >
-              {copy.allEditionsLead}
-            </p>
-            <div className="mt-10 grid grid-cols-1 gap-x-6 min-[768px]:grid-cols-2">
-              {copy.sectors.map((sector, index) => (
-                <div
-                  key={sector.id}
-                  data-reveal=""
-                  style={
-                    { "--sd": `${Math.min(160 + index * 80, 400)}ms` } as CSSProperties
-                  }
-                  className="sy-rule-t flex flex-col justify-between pt-6 pb-10"
-                >
-                  <div>
-                    <h3 className="text-h3 text-sy-ink">MiniFW-AI {sector.name}</h3>
-                    <p className="mt-3 max-w-[54ch] text-body-s text-sy-muted">
-                      {sector.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2">
-                    <button
-                      type="button"
-                      onClick={() => selectSector(sector.id)}
-                      className={cn(
-                        "inline-flex h-11 items-center font-mono text-mono-caps uppercase text-sy-accent-text hover:underline underline-offset-4",
-                        linkFocus
-                      )}
-                    >
-                      {copy.viewDetails}
-                    </button>
-                    <Link
-                      href={`/products/${sector.slug}`}
-                      className={cn(
-                        "group inline-flex h-11 items-center gap-2 text-button text-sy-ink hover:underline underline-offset-4",
-                        linkFocus
-                      )}
-                    >
-                      {copy.productPageLink}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <Close href={demoHref("mini-fw-ai")} className="border-t border-sy-hairline" />
       </main>

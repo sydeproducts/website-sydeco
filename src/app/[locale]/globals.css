@@ -241,6 +241,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
 }
 
 /* ---------------------------------------------------------------------------
