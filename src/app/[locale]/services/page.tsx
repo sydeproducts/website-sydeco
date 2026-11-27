@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 export default function ServicesPage() {
   const t = useTranslations("servicesPage");
+  const nav = useTranslations("navigation");
 
   return (
     <div className="font-sans">
@@ -34,7 +35,7 @@ export default function ServicesPage() {
               data-enter="3"
             >
               <Button asChild>
-                <Link href={DEMO_HREF}>{t("cta.freeAssessment")}</Link>
+                <Link href={DEMO_HREF}>{nav("requestDemo")}</Link>
               </Button>
               <a
                 href={TAPLINK_HREF}
@@ -190,7 +191,7 @@ export default function ServicesPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-3">
               <Button asChild>
-                <Link href={DEMO_HREF}>{t("cta.freeAssessment")}</Link>
+                <Link href={DEMO_HREF}>{nav("requestDemo")}</Link>
               </Button>
               <a
                 href={TAPLINK_HREF}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -11,60 +11,45 @@ import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-type MenuGroup = {
-  head?: string;
-  links: { name: string; href: string }[];
-};
+type MenuLink = { name: string; href: string };
 
 // One renderer for the desktop dropdown and the mobile sheet: the class sets are the
 // only difference, so a link change is a one-site edit and the ring comes for free.
 function MenuList({
-  groups,
+  links,
   pathname,
   containerClassName,
   itemClassName,
-  headClassName = "",
   onNavigate,
 }: {
-  groups: MenuGroup[];
+  links: MenuLink[];
   pathname: string;
   containerClassName: string;
   itemClassName: string;
-  headClassName?: string;
   onNavigate?: () => void;
 }) {
   return (
     <div className={containerClassName}>
-      {groups.map((group, index) => (
-        <Fragment key={group.head ?? index}>
-          {group.head && <p className={headClassName}>{group.head}</p>}
-          {group.links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={onNavigate}
-              className={cn(
-                itemClassName,
-                linkFocus,
-                pathname === link.href
-                  ? "text-sy-ink"
-                  : "text-sy-muted hover:text-sy-ink"
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </Fragment>
+      {links.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={onNavigate}
+          className={cn(
+            itemClassName,
+            linkFocus,
+            pathname === link.href ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+          )}
+        >
+          {link.name}
+        </Link>
       ))}
     </div>
   );
 }
 
-const dropdownItem = "block px-4 py-2 text-nav transition-colors hover:bg-sy-wash";
-const dropdownHead =
-  "border-t border-sy-hairline px-4 pt-3 pb-1 text-mono-caps uppercase text-sy-muted";
-const sheetItem = "block py-2 pl-4 text-body-s transition-colors";
-const sheetHead = "pt-3 pl-4 text-mono-caps uppercase text-sy-muted";
+const dropdownItem = "flex min-h-11 items-center px-4 py-2 text-nav transition-colors hover:bg-sy-wash";
+const sheetItem = "flex min-h-11 items-center py-2 pl-4 text-body-s transition-colors";
 // the doctrine rows are spaced by their container, not by their own padding
 const sheetDoctrineItem = "block pl-4 text-body-s transition-colors";
 
@@ -79,45 +64,16 @@ export default function Navbar() {
   const openDropdown = useRef<HTMLDivElement>(null);
   const productsOpen = openMenu === "products" || openMenu === "products-hover";
 
+  const registers = t.raw("productsPage.registers") as { id: string; head: string }[];
   const productLinks = [
     { name: t("navigation.allProducts"), href: "/products" },
-    { name: t("navigation.allMiniFwAi"), href: "/products/mini-fw-ai" },
-    { name: t("products.all-in-one"), href: "/products/all-in-one" },
-    { name: t("products.archangel"), href: "/products/archangel" },
-    { name: t("products.sydecloud"), href: "/products/sydecloud" },
-    { name: t("products.ritapi"), href: "/products/ritapi" },
-    { name: t("navigation.ritapiVSentinel"), href: "/products/ritapi-v-sentinel" },
-    { name: t("products.legaldocverifier"), href: "/products/legal-doc-verifier" },
-    { name: t("products.contractriskanalyzer"), href: "/products/contract-risk-analyzer" },
-    { name: t("products.riskipso"), href: "/products/riskipso" },
-  ];
-
-  const aiProductLinks = [
-    { name: t("navigation.lightmlEngine"), href: "/products/sydeco-light-machine-learning-engine" },
-    { name: t("navigation.deepLearningMachine"), href: "/products/sydeco-deep-learning-machine" },
-  ];
-
-  const miniProductLinks = [
-    { name: t("navigation.miniFwAiGovernment"), href: "/products/mini-fw-ai-government" },
-    { name: t("navigation.miniFwAiFinancial"), href: "/products/mini-fw-ai-financial" },
-    { name: t("navigation.miniFwAiHospital"), href: "/products/mini-fw-ai-hospital" },
-    { name: t("navigation.miniFwAiSchool"), href: "/products/mini-fw-ai-school" },
-    { name: t("navigation.miniFwAiLegal"), href: "/products/mini-fw-ai-legal" },
-    { name: t("navigation.miniFwAiEstablishments"), href: "/products/mini-fw-ai-establishments" },
+    ...registers.map(({ id, head }) => ({ name: head, href: `/products#${id}` })),
   ];
 
   const doctrineLinks = [
     { name: t("navigation.englishVersion"), href: doctrineHref("en") },
     { name: t("navigation.frenchVersion"), href: doctrineHref("fr") },
   ];
-
-  const productGroups: MenuGroup[] = [
-    { links: productLinks },
-    { head: t("navigation.artificialIntelligence"), links: aiProductLinks },
-    { head: t("navigation.minifwAi"), links: miniProductLinks },
-  ];
-
-  const doctrineGroups: MenuGroup[] = [{ links: doctrineLinks }];
 
   const sectorsActive = pathname === "/products/mini-fw-ai";
   const productsActive = pathname.startsWith("/products") && !sectorsActive;
@@ -224,11 +180,11 @@ export default function Navbar() {
               )}
             >
               <MenuList
-                groups={productGroups}
+                links={productLinks}
                 pathname={pathname}
                 containerClassName="max-h-[calc(100vh-7rem)] w-72 overflow-y-auto border border-sy-hairline bg-sy-paper"
                 itemClassName={dropdownItem}
-                headClassName={dropdownHead}
+                onNavigate={() => setOpenMenu(null)}
               />
             </div>
           </div>
@@ -274,7 +230,7 @@ export default function Navbar() {
               )}
             >
               <MenuList
-                groups={doctrineGroups}
+                links={doctrineLinks}
                 pathname={pathname}
                 containerClassName="w-64 border border-sy-hairline bg-sy-paper"
                 itemClassName={dropdownItem}
@@ -377,11 +333,10 @@ export default function Navbar() {
             </button>
             {mobileProducts && (
               <MenuList
-                groups={productGroups}
+                links={productLinks}
                 pathname={pathname}
                 containerClassName="pb-3"
                 itemClassName={sheetItem}
-                headClassName={sheetHead}
                 onNavigate={closeMobile}
               />
             )}
@@ -412,7 +367,7 @@ export default function Navbar() {
               {t("navigation.aiDoctrine")}
             </Link>
             <MenuList
-              groups={doctrineGroups}
+              links={doctrineLinks}
               pathname={pathname}
               containerClassName="mt-2 space-y-2"
               itemClassName={sheetDoctrineItem}

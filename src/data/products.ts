@@ -1,5 +1,7 @@
 import { Shield, Lock, Eye, LucideIcon, Package, ShieldCheck } from "lucide-react";
 
+import { craPriceRange } from "./contract-risk-analyzer";
+
 export interface BundledProduct {
   name: string;
   description: string;
@@ -66,10 +68,10 @@ export const featuredProducts: Product[] = [
       "Operating Temperature": "0°C to 40°C"
     },
     benefits: [
-      "Reduce security incidents by up to 95%",
+      "Detect and respond to threats in real time",
       "Improve network performance with intelligent traffic management",
       "Lower operational costs with automated threat response",
-      "Ensure compliance with industry regulations",
+      "Support compliance efforts",
       "Scale seamlessly as your business grows"
     ],
     icon: Shield,
@@ -817,7 +819,7 @@ export const featuredProducts: Product[] = [
     category: "Legal AI",
     description: "AI Legal Intelligence",
     longDescription: "Contract Risk Analyzer dari Sydeco menggunakan kecerdasan buatan untuk menganalisis dokumen kontrak secara mendalam. Sistem ini mengenali pola klausul berbahaya, abusif, atau yang hilang; memberikan skor risiko keseluruhan; dan menghasilkan laporan PDF yang siap digunakan oleh tim hukum, pengadaan, dan manajemen risiko. Mendukung berbagai bahasa dan dapat beroperasi sepenuhnya secara offline untuk keamanan data tertinggi.",
-    price: "Rp 250.000 – Rp 500.000",
+    price: craPriceRange,
     rating: 4.8,
     reviews: 180,
     features: [
@@ -838,7 +840,7 @@ export const featuredProducts: Product[] = [
       "Deployment": "On-Prem / Cloud"
     },
     benefits: [
-      "Hemat waktu review kontrak hingga 80%",
+      "Percepat peninjauan kontrak dengan analisis berbasis AI",
       "Identifikasi risiko sebelum penandatanganan",
       "Laporan profesional siap untuk audit",
       "Mendukung tim hukum, pengadaan, dan manajemen",

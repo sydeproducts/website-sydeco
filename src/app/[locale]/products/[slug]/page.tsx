@@ -51,11 +51,23 @@ export default async function ProductDetailPage({
   const t = await getTranslations("productDetail");
   const datasheet = datasheets[slug];
   const plate = productPlateAsset(slug, product.image, product.useIconInsteadOfImage);
+  const archangel = slug === "archangel" && t.has("archangel.category")
+    ? t.raw("archangel") as {
+        category: string;
+        description: string;
+        specs: Record<string, [label: string, value?: string]>;
+        features: string[];
+        benefits: string[];
+      }
+    : null;
+  const datasheetLabel = archangel ? t("readEnglishDatasheet") : t("readDatasheet");
+  const benefits = archangel?.benefits ?? product.benefits;
 
   const isContactSales = /^contact sales$/i.test(product.price);
   const isInPreparation = /^in preparation$/i.test(product.price);
-  const priceLine = /\/month$/i.test(product.price)
-    ? `FROM ${product.price}`
+  const monthlyPrice = product.price.match(/^(.+)\/month$/i);
+  const priceLine = monthlyPrice
+    ? t("monthlyFrom", { price: monthlyPrice[1] })
     : product.price;
 
   const allInOne = getProductBySlug("all-in-one");
@@ -81,7 +93,7 @@ export default async function ProductDetailPage({
             <div className="max-w-[588px]">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="w-fit rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-label uppercase text-sy-muted">
-                  {product.category}
+                  {archangel?.category ?? product.category}
                 </p>
                 <span className="font-mono text-mono-caps uppercase text-sy-muted">
                   {t("bySydeco")}
@@ -89,11 +101,11 @@ export default async function ProductDetailPage({
               </div>
               <h1 className="mt-6 text-display text-sy-ink">{product.name}</h1>
               <p className="mt-6 max-w-[519px] text-lead text-sy-muted">
-                {product.longDescription}
+                {archangel?.description ?? product.longDescription}
               </p>
               {isInPreparation ? (
                 <p className="mt-10 w-fit rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-chip uppercase text-sy-muted">
-                  {product.price}
+                  {t("inPreparation")}
                 </p>
               ) : !isContactSales ? (
                 <p className="mt-10 font-mono text-mono-label uppercase text-sy-ink">
@@ -118,7 +130,7 @@ export default async function ProductDetailPage({
                       linkFocus
                     )}
                   >
-                    {t("readDatasheet")}
+                    {datasheetLabel}
                     <ArrowRight
                       aria-hidden
                       className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
@@ -159,8 +171,8 @@ export default async function ProductDetailPage({
               <SpecSheet
                 head={t("specifications")}
                 rows={Object.entries(product.specifications).map(([label, value]) => ({
-                  label,
-                  value,
+                  label: archangel?.specs[label]?.[0] ?? label,
+                  value: archangel?.specs[label]?.[1] ?? value,
                 }))}
                 className="mt-8"
               />
@@ -190,7 +202,7 @@ export default async function ProductDetailPage({
                     linkFocus
                   )}
                 >
-                  {t("readDatasheet")}
+                  {datasheetLabel}
                   <ArrowRight
                     aria-hidden
                     className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
@@ -201,7 +213,7 @@ export default async function ProductDetailPage({
                 <div className="aspect-[16/10] w-full bg-sy-surface">
                   <iframe
                     src={`${datasheet}#toolbar=0&navpanes=0&statusbar=0&scrollbar=0`}
-                    title={`${product.name} presentation`}
+                    title={t("presentationTitle", { productName: product.name })}
                     className="size-full"
                     loading="lazy"
                   />
@@ -225,7 +237,7 @@ export default async function ProductDetailPage({
               {t("features.description", { productName: product.name })}
             </p>
             <ul className="mt-10 grid grid-cols-1 gap-x-8 border-t border-sy-hairline md:grid-cols-2">
-              {product.features.map((feature, index) => (
+              {(archangel?.features ?? product.features).map((feature, index) => (
                 <li
                   key={feature}
                   className="flex items-baseline gap-4 border-b border-sy-hairline py-4"
@@ -307,7 +319,7 @@ export default async function ProductDetailPage({
         )}
 
         {/* 5. Business Benefits (migrated from old site) */}
-        {product.benefits.length > 0 && (
+        {benefits.length > 0 && (
           <section className="border-t border-sy-hairline bg-sy-bg">
             <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
               <h2 className="text-h2 text-sy-ink" data-reveal="">
@@ -321,7 +333,7 @@ export default async function ProductDetailPage({
                 {t("benefits.description", { productName: product.name })}
               </p>
               <ol className="mt-10 grid grid-cols-1 gap-x-8 border-t border-sy-hairline md:grid-cols-2">
-                {product.benefits.map((benefit, index) => (
+                {benefits.map((benefit, index) => (
                   <li
                     key={benefit}
                     className="flex items-baseline gap-4 border-b border-sy-hairline py-4"

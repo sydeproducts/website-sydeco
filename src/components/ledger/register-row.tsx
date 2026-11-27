@@ -45,18 +45,20 @@ export function RegisterRow({
           </span>
         )}
         <span className="min-w-0">
-          <span className="block truncate text-title-s font-semibold">{name}</span>
+          <span className="block text-title-s font-semibold">{name}</span>
           {description && (
-            <span className="mt-0.5 block truncate text-body-xs text-sy-muted">
+            <span className="mt-0.5 line-clamp-2 text-body-xs text-sy-muted">
               {description}
             </span>
           )}
         </span>
       </span>
       {/* below 768 the spec sits under the name, per the responsive ledger rule */}
-      <span className="col-start-1 row-start-2 flex items-baseline gap-x-4 font-mono min-[768px]:col-start-2 min-[768px]:row-start-1 min-[768px]:justify-self-end">
+      <span className="col-start-1 row-start-2 flex flex-wrap items-baseline gap-x-4 font-mono min-[768px]:col-start-2 min-[768px]:row-start-1 min-[768px]:justify-self-end">
         <span className="text-mono-data text-sy-muted">{spec}</span>
-        <span className="text-mono-label uppercase">{price}</span>
+        <span className={cn("text-mono-label", !price.startsWith("Rp") && "uppercase")}>
+          {price}
+        </span>
       </span>
       <span className="col-start-2 row-span-2 row-start-1 flex size-6 items-center justify-center min-[768px]:col-start-3 min-[768px]:row-span-1">
         <ArrowRight

@@ -1,5 +1,3 @@
-import { ArrowRight } from "lucide-react";
-
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -20,22 +18,20 @@ const verdictVariant = {
 export function ConsoleWindow({
   title,
   chip,
-  flowsMenu,
+  flowsLabel,
   dpiLabel,
   colHeads,
   rows,
-  footerLeft,
-  footerRight,
+  summary,
   className,
 }: {
   title: string;
   chip: string;
-  flowsMenu: string;
+  flowsLabel: string;
   dpiLabel: string;
   colHeads: readonly [string, string];
   rows: readonly ConsoleRowData[];
-  footerLeft: string;
-  footerRight: string;
+  summary: string;
   className?: string;
 }) {
   const blockedIndexes = rows.flatMap((row, index) =>
@@ -45,25 +41,25 @@ export function ConsoleWindow({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-window bg-sy-paper pb-20 font-mono text-sy-ink shadow-[0_14px_32px_rgba(18,23,26,0.20)]",
+        "overflow-hidden rounded-window bg-sy-paper font-mono text-sy-ink shadow-[0_14px_32px_rgba(18,23,26,0.20)]",
         className
       )}
     >
-      <div className="flex h-10 items-center justify-between gap-4 bg-sy-surface pl-5 pr-10 text-mono-label uppercase lg:pr-12">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-sy-surface px-3 py-2 text-mono-label uppercase lg:pl-5 lg:pr-12">
         <span>{title}</span>
         <span className="shrink-0 text-sy-muted">{chip}</span>
       </div>
 
-      <div className="flex items-center justify-between gap-4 pl-5 pr-7 pb-2 pt-4 text-mono-data text-sy-muted lg:pr-12">
-        <span className="truncate">{flowsMenu}</span>
+      <div className="flex items-center justify-between gap-4 px-3 pb-2 pt-4 text-mono-data text-sy-muted lg:pl-5 lg:pr-12">
+        <span>{flowsLabel}</span>
         <span className="sy-dpi sy-loop shrink-0 text-mono-label uppercase text-sy-accent-text">
           {dpiLabel}
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-4 pl-5 pr-7 pt-3 text-mono-chip uppercase text-sy-muted lg:pr-5">
+      <div className="grid grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 px-3 pt-3 text-mono-chip uppercase text-sy-muted lg:grid-cols-[minmax(0,1fr)_117px] lg:px-5">
         <span>{colHeads[0]}</span>
-        <span className="w-16 shrink-0 lg:w-[117px]">{colHeads[1]}</span>
+        <span>{colHeads[1]}</span>
       </div>
 
       <div>
@@ -74,7 +70,7 @@ export function ConsoleWindow({
             <div
               key={row.flow}
               className={cn(
-                "relative flex h-11 items-center justify-between gap-2 px-5 text-mono-data lg:gap-4",
+                "relative grid h-11 grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 px-3 text-mono-data lg:grid-cols-[minmax(0,1fr)_117px] lg:px-5",
                 index > 0 && "border-t border-sy-surface",
                 threat === 0 && "sy-threat sy-f1",
                 threat === 1 && "sy-threat sy-f2",
@@ -83,12 +79,7 @@ export function ConsoleWindow({
             >
               {threat >= 0 && <span aria-hidden className="sy-wash sy-loop" />}
               <span className="relative truncate">{row.flow}</span>
-              <span
-                className={cn(
-                  "relative w-16 shrink-0 lg:w-[117px]",
-                  threat >= 0 && "sy-chip sy-loop"
-                )}
-              >
+              <span className={cn("relative", threat >= 0 && "sy-chip sy-loop")}>
                 <Badge variant={verdictVariant[row.verdict] ?? "default"}>{row.verdict}</Badge>
               </span>
             </div>
@@ -96,13 +87,8 @@ export function ConsoleWindow({
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-sy-surface pl-5 pr-7 py-4 text-mono-data text-sy-muted lg:pr-12">
-        <span>{footerLeft}</span>
-        {/* depicted control: the console is an image of a product, so this is text, not a link */}
-        <span className="inline-flex items-center gap-1 text-mono-label uppercase text-sy-accent-text">
-          {footerRight.replace(/\s*→\s*$/, "")}
-          <ArrowRight className="size-[18px]" />
-        </span>
+      <div className="border-t border-sy-surface px-3 py-4 text-mono-data text-sy-muted lg:px-5">
+        {summary}
       </div>
     </div>
   );

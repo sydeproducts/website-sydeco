@@ -302,7 +302,6 @@
     "cta": {
       "title": "Prêt à Sécuriser Votre Entreprise?",
       "description": "Contactez nos experts en cybersécurité pour discuter de vos besoins de sécurité et découvrir comment nous pouvons protéger vos actifs numériques.",
-      "freeAssessment": "Obtenir une Évaluation de Sécurité Gratuite",
       "contactSales": "Contacter l'Équipe de Vente"
     }
   },
@@ -311,47 +310,55 @@
     "lead": "Seize produits en six registres, une seule gamme.",
     "registers": [
       {
-        "head": "PARE-FEUX",
+        "head": "Pare-feux",
         "products": [
           {
             "slug": "archangel",
             "spec": "10 Gbps",
-            "price": "$299/mo"
+            "price": "$299/mois",
+            "description": "Pare-feu réseau avec détection des menaces par IA et supervision en temps réel."
           },
           {
             "slug": "mini-fw-ai-establishments",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "par secteur",
+            "description": "Règles réseau pour les commerces, hôtels et campus."
           },
           {
             "slug": "mini-fw-ai-financial",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "par secteur",
+            "description": "Contrôles pour les agences, distributeurs et systèmes bancaires."
           },
           {
             "slug": "mini-fw-ai-government",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "par secteur",
+            "description": "Segmentation et contrôles d’accès stricts pour les réseaux publics."
           },
           {
             "slug": "mini-fw-ai-hospital",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "par secteur",
+            "description": "Protection des réseaux cliniques et des dispositifs médicaux connectés."
           },
           {
             "slug": "mini-fw-ai-legal",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "par secteur",
+            "description": "Dossiers confidentiels et recherche de preuves."
           },
           {
             "slug": "mini-fw-ai-school",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "par secteur",
+            "description": "Profils distincts pour les laboratoires, les classes et le Wi-Fi invité."
           }
-        ]
+        ],
+        "id": "firewalls"
       },
       {
-        "head": "IA ET DOCUMENTS",
+        "head": "IA et documents",
         "products": [
           {
             "slug": "sydeco-deep-learning-machine",
@@ -370,23 +377,25 @@
           },
           {
             "slug": "contract-risk-analyzer",
-            "spec": "risk score",
-            "price": "Rp 250–500k"
+            "spec": "score de risque",
+            "description": "Évaluation des risques contractuels et rapports PDF."
           }
-        ]
+        ],
+        "id": "ai-and-documents"
       },
       {
-        "head": "CLOUD",
+        "head": "Cloud",
         "products": [
           {
             "slug": "sydecloud",
             "spec": "AES-256",
             "price": "$199/mo"
           }
-        ]
+        ],
+        "id": "cloud"
       },
       {
-        "head": "SÉCURITÉ APPLICATIVE",
+        "head": "Sécurité applicative",
         "products": [
           {
             "slug": "ritapi",
@@ -398,27 +407,30 @@
             "spec": "1M req/s",
             "price": "contact sales"
           }
-        ]
+        ],
+        "id": "application-security"
       },
       {
-        "head": "GOUVERNANCE",
+        "head": "Gouvernance",
         "products": [
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
             "price": "in preparation"
           }
-        ]
+        ],
+        "id": "governance"
       },
       {
-        "head": "FORFAITS",
+        "head": "Forfaits",
         "products": [
           {
             "slug": "all-in-one",
             "spec": "four products",
             "price": "$799/mo"
           }
-        ]
+        ],
+        "id": "bundles"
       }
     ],
     "proofLine": "Prix et caractéristiques issus des fiches techniques des produits. Les éditions sectorielles incluent des politiques prédéfinies.",
@@ -458,7 +470,64 @@
       "title": "Prêt à Commencer?",
       "description": "Demandez une présentation de {productName} déployé sur votre infrastructure."
     },
-    "allProducts": "Voir tous les produits"
+    "allProducts": "Voir tous les produits",
+    "monthlyFrom": "À partir de {price}/mois",
+    "inPreparation": "En préparation",
+    "archangel": {
+      "category": "Pare-feu",
+      "description": "Archangel 2.0 est un pare-feu de nouvelle génération. Il protège votre réseau en profondeur contre les attaques provenant de l’extérieur comme de l’intérieur.",
+      "specs": {
+        "Throughput": [
+          "Débit"
+        ],
+        "Concurrent Sessions": [
+          "Sessions simultanées"
+        ],
+        "VPN Tunnels": [
+          "Tunnels VPN"
+        ],
+        "Users": [
+          "Utilisateurs",
+          "Illimités"
+        ],
+        "High Availability": [
+          "Haute disponibilité",
+          "Actif/passif et actif/actif"
+        ],
+        "Form Factor": [
+          "Format",
+          "Montage en rack 1U"
+        ],
+        "Power Consumption": [
+          "Consommation électrique"
+        ],
+        "Operating Temperature": [
+          "Température de fonctionnement",
+          "De 0 °C à 40 °C"
+        ]
+      },
+      "features": [
+        "Détection des menaces et protection par IA",
+        "Surveillance et protection du réseau en temps réel",
+        "Protection avancée par pare-feu",
+        "Système de prévention des intrusions",
+        "Centre d’opérations de sécurité 24 h/24, 7 j/7",
+        "Analyse du trafic",
+        "Inspection approfondie des paquets",
+        "Blocage par géolocalisation",
+        "Contrôle des applications",
+        "Prise en charge des VPN",
+        "NIDS / HIDS / IPS / DPI"
+      ],
+      "benefits": [
+        "Détecter les menaces et y répondre en temps réel",
+        "Améliorer les performances du réseau grâce à la gestion intelligente du trafic",
+        "Réduire les coûts d’exploitation grâce à la réponse automatisée aux menaces",
+        "Soutenir les démarches de conformité",
+        "Adapter la protection à la croissance de l’organisation"
+      ]
+    },
+    "readEnglishDatasheet": "Lire la fiche technique (en anglais)"
   },
   "breadcrumb": {
     "home": "Accueil",
@@ -791,12 +860,10 @@
       "proofLine": "SOC 24/7 · ON-PREM OU CLOUD PRIVÉ · AES-256",
       "console": {
         "title": "ARCHANGEL · THREAT MONITOR",
-        "prodChip": "PROD",
-        "flowsMenu": "ALL FLOWS ⌄",
         "dpiLabel": "DPI ON",
         "colHeads": [
-          "SOURCE → DESTINATION",
-          "VERDICT"
+          "Source → destination",
+          "Verdict"
         ],
         "rows": [
           {
@@ -825,14 +892,14 @@
             "verdict": "PASS"
           }
         ],
-        "footerLeft": "6 FLOWS · 2 BLOCKED",
-        "footerRight": "VIEW LOGS →"
+        "sampleChip": "Exemple illustratif",
+        "flowsLabel": "Tous les flux",
+        "summary": "6 flux · 2 bloqués"
       },
       "eventCard": {
         "title": "Menace neutralisée",
         "meta": "DPI · C2 BEACON · FINANCE-PC-04",
-        "body": "L'inspection approfondie a stoppé un appel sortant vers un hôte de commande et contrôle connu.",
-        "link": "Voir l'événement →"
+        "body": "L'inspection approfondie a stoppé un appel sortant vers un hôte de commande et contrôle connu."
       }
     },
     "stack": {
@@ -1065,6 +1132,151 @@
     "privacy": {
       "text": "Nous ne vendons ni ne louons vos données. Voir notre",
       "link": "politique de confidentialité"
+    }
+  },
+  "contractRiskAnalyzer": {
+    "category": "IA juridique",
+    "lead": "Analysez vos contrats avec l’IA. Repérez les clauses préjudiciables, abusives ou manquantes, consultez un score de risque global et exportez un rapport PDF.",
+    "example": {
+      "title": "Contrat d’approvisionnement",
+      "label": "Exemple illustratif",
+      "score": "Score de risque",
+      "verdict": "Risque modéré. Examen recommandé.",
+      "missing": "Clauses manquantes",
+      "harmful": "Clauses préjudiciables",
+      "safe": "Clauses sans risque",
+      "result": "Rapport PDF prêt"
+    },
+    "figures": {
+      "report": "Format du rapport",
+      "score": "Évaluation du risque",
+      "onPrem": "Sur site",
+      "deployment": "Option de déploiement"
+    },
+    "capabilities": {
+      "title": "Fonctionnalités principales",
+      "lead": "Examinez le document, vérifiez les clauses signalées et partagez les résultats.",
+      "items": [
+        {
+          "title": "Import de contrats",
+          "description": "Importez vos contrats PDF ou DOCX pour un traitement automatique."
+        },
+        {
+          "title": "Score de risque automatique",
+          "description": "Obtenez un score global à partir de l’analyse du contrat."
+        },
+        {
+          "title": "Clauses manquantes",
+          "description": "Repérez les dispositions importantes absentes du contrat."
+        },
+        {
+          "title": "Clauses préjudiciables et abusives",
+          "description": "Signalez les formulations susceptibles de léser une partie."
+        },
+        {
+          "title": "Rapport PDF",
+          "description": "Exportez la synthèse des risques, les constats détaillés et les recommandations."
+        },
+        {
+          "title": "Analyse multilingue",
+          "description": "Analysez les contrats en indonésien, en anglais et dans les autres langues prises en charge."
+        }
+      ]
+    },
+    "useCases": {
+      "title": "À qui s’adresse l’outil",
+      "lead": "Pour les équipes qui examinent régulièrement des contrats.",
+      "items": [
+        {
+          "title": "Cabinets d’avocats",
+          "description": "Repérez les clauses problématiques dans les contrats de vos clients."
+        },
+        {
+          "title": "Équipes achats",
+          "description": "Examinez les contrats fournisseurs avant signature."
+        },
+        {
+          "title": "Gestion des risques",
+          "description": "Surveillez les risques potentiels d’un portefeuille de contrats."
+        },
+        {
+          "title": "Administrations",
+          "description": "Examinez les marchés publics au regard des exigences applicables."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Offres et tarifs",
+      "period": "par mois",
+      "view": "Voir les tarifs",
+      "lead": "Comparez les offres mensuelles selon le volume de contrats et vos besoins d’analyse.",
+      "enterprise": "Besoin de traiter plus de contrats ou de déployer l’outil sur site ?",
+      "starter": {
+        "description": "Pour les indépendants et les petites équipes qui découvrent l’analyse de contrats assistée par IA.",
+        "features": [
+          "Jusqu’à 10 contrats par mois",
+          "Score de risque automatique",
+          "Détection des clauses manquantes",
+          "Détection des clauses préjudiciables",
+          "Rapport PDF standard",
+          "Prise en charge de l’indonésien et de l’anglais"
+        ]
+      },
+      "professional": {
+        "description": "Pour les cabinets d’avocats, les équipes achats et les organisations qui traitent de gros volumes.",
+        "features": [
+          "Contrats illimités",
+          "Score de risque automatique",
+          "Détection de tous les types de clauses problématiques pris en charge",
+          "Rapport PDF détaillé",
+          "Analyse des juridictions et des réglementations",
+          "Prise en charge multilingue complète",
+          "Traitement par lots",
+          "Assistance technique prioritaire"
+        ]
+      }
+    },
+    "specifications": {
+      "title": "Spécifications techniques",
+      "lead": "Formats de documents, modes de traitement et déploiement.",
+      "rows": [
+        {
+          "label": "Formats d’entrée",
+          "value": "PDF, DOCX"
+        },
+        {
+          "label": "Sortie",
+          "value": "Rapport PDF"
+        },
+        {
+          "label": "Langues",
+          "value": "Multilingue"
+        },
+        {
+          "label": "Mode de traitement",
+          "value": "En ligne et hors ligne"
+        },
+        {
+          "label": "Évaluation du risque",
+          "value": "Automatique (IA)"
+        },
+        {
+          "label": "Déploiement",
+          "value": "Sur site ou dans le cloud"
+        },
+        {
+          "label": "Analyse par lots",
+          "value": "Offre Professional"
+        },
+        {
+          "label": "Sécurité des données",
+          "value": "Chiffrement de bout en bout"
+        }
+      ]
+    },
+    "closing": {
+      "title": "Découvrez l’analyse de contrats",
+      "lead": "Demandez une présentation du score de risque, des clauses signalées et du rapport PDF."
     }
   }
 }

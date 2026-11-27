@@ -64,32 +64,30 @@ export default function Hero() {
 
         <div className="relative mt-10 lg:mt-0" data-parallax="stage">
           <div
-            className="relative h-[640px] overflow-hidden rounded-stage lg:-mr-10 lg:h-[716px]"
+            className="relative overflow-hidden rounded-stage p-4 lg:-mr-10 lg:h-[716px] lg:p-0"
             style={stageArt}
             data-stage
             data-enter="7"
           >
             <div className="sy-spotlight" aria-hidden />
             <ConsoleWindow
-              className="absolute left-4 right-[-24px] top-8 lg:left-16 lg:right-[-28px] lg:top-16 lg:h-[550px]"
+              className="relative lg:absolute lg:left-16 lg:right-[-28px] lg:top-16 lg:h-[550px]"
               title={t("console.title")}
-              chip={t("console.prodChip")}
-              flowsMenu={t("console.flowsMenu")}
+              chip={t("console.sampleChip")}
+              flowsLabel={t("console.flowsLabel")}
               dpiLabel={t("console.dpiLabel")}
               colHeads={colHeads}
               rows={rows}
-              footerLeft={t("console.footerLeft")}
-              footerRight={t("console.footerRight")}
+              summary={t("console.summary")}
             />
             <div
-              className="absolute bottom-4 left-4 lg:bottom-8 lg:left-8"
+              className="relative mt-4 lg:absolute lg:bottom-8 lg:left-8 lg:mt-0 lg:w-[300px]"
               data-enter="8"
             >
               <EventCard
                 title={t("eventCard.title")}
                 meta={t("eventCard.meta")}
                 body={t("eventCard.body")}
-                link={t("eventCard.link")}
               />
             </div>
           </div>

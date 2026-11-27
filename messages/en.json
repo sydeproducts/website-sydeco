@@ -302,7 +302,6 @@
     "cta": {
       "title": "Ready to Secure Your Business?",
       "description": "Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.",
-      "freeAssessment": "Get Free Security Assessment",
       "contactSales": "Contact Sales Team"
     }
   },
@@ -311,47 +310,55 @@
     "lead": "Sixteen products in six registers, one stack.",
     "registers": [
       {
-        "head": "FIREWALLS",
+        "head": "Firewalls",
         "products": [
           {
             "slug": "archangel",
             "spec": "10 Gbps",
-            "price": "$299/mo"
+            "price": "$299/mo",
+            "description": "Network firewall with AI threat detection and live monitoring."
           },
           {
             "slug": "mini-fw-ai-establishments",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "by sector",
+            "description": "Network policies for shops, hotels and campuses."
           },
           {
             "slug": "mini-fw-ai-financial",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "by sector",
+            "description": "Controls for branches, ATMs and banking systems."
           },
           {
             "slug": "mini-fw-ai-government",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "by sector",
+            "description": "Segmentation and strict access controls for public networks."
           },
           {
             "slug": "mini-fw-ai-hospital",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "by sector",
+            "description": "Protection for clinical networks and connected medical devices."
           },
           {
             "slug": "mini-fw-ai-legal",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "by sector",
+            "description": "Confidential files and e-discovery workflows."
           },
           {
             "slug": "mini-fw-ai-school",
             "spec": "5 Gbps",
-            "price": "by sector"
+            "price": "by sector",
+            "description": "Separate profiles for labs, classrooms and guest Wi-Fi."
           }
-        ]
+        ],
+        "id": "firewalls"
       },
       {
-        "head": "AI & DOCUMENTS",
+        "head": "AI & documents",
         "products": [
           {
             "slug": "sydeco-deep-learning-machine",
@@ -371,22 +378,24 @@
           {
             "slug": "contract-risk-analyzer",
             "spec": "risk score",
-            "price": "Rp 250–500k"
+            "description": "Contract risk scoring and PDF reports."
           }
-        ]
+        ],
+        "id": "ai-and-documents"
       },
       {
-        "head": "CLOUD",
+        "head": "Cloud",
         "products": [
           {
             "slug": "sydecloud",
             "spec": "AES-256",
             "price": "$199/mo"
           }
-        ]
+        ],
+        "id": "cloud"
       },
       {
-        "head": "APPLICATION SECURITY",
+        "head": "Application security",
         "products": [
           {
             "slug": "ritapi",
@@ -398,27 +407,30 @@
             "spec": "1M req/s",
             "price": "contact sales"
           }
-        ]
+        ],
+        "id": "application-security"
       },
       {
-        "head": "GOVERNANCE",
+        "head": "Governance",
         "products": [
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
             "price": "in preparation"
           }
-        ]
+        ],
+        "id": "governance"
       },
       {
-        "head": "BUNDLES",
+        "head": "Bundles",
         "products": [
           {
             "slug": "all-in-one",
             "spec": "four products",
             "price": "$799/mo"
           }
-        ]
+        ],
+        "id": "bundles"
       }
     ],
     "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies.",
@@ -458,7 +470,9 @@
       "title": "Ready to Get Started?",
       "description": "Request a walkthrough of {productName} on your own infrastructure."
     },
-    "allProducts": "View all products"
+    "allProducts": "View all products",
+    "monthlyFrom": "From {price}/month",
+    "inPreparation": "In preparation"
   },
   "breadcrumb": {
     "home": "Home",
@@ -791,12 +805,10 @@
       "proofLine": "24/7 SOC · ON-PREM OR PRIVATE CLOUD · AES-256",
       "console": {
         "title": "ARCHANGEL · THREAT MONITOR",
-        "prodChip": "PROD",
-        "flowsMenu": "ALL FLOWS ⌄",
         "dpiLabel": "DPI ON",
         "colHeads": [
-          "SOURCE → DESTINATION",
-          "VERDICT"
+          "Source → destination",
+          "Verdict"
         ],
         "rows": [
           {
@@ -825,14 +837,14 @@
             "verdict": "PASS"
           }
         ],
-        "footerLeft": "6 FLOWS · 2 BLOCKED",
-        "footerRight": "VIEW LOGS →"
+        "sampleChip": "Illustrative example",
+        "flowsLabel": "All flows",
+        "summary": "6 flows · 2 blocked"
       },
       "eventCard": {
         "title": "Threat contained",
         "meta": "DPI · C2 BEACON · FINANCE-PC-04",
-        "body": "Deep inspection stopped an outbound call to a known command-and-control host.",
-        "link": "View event →"
+        "body": "Deep inspection stopped an outbound call to a known command-and-control host."
       }
     },
     "stack": {
@@ -1065,6 +1077,151 @@
     "privacy": {
       "text": "We do not sell or rent your details. See our",
       "link": "privacy policy"
+    }
+  },
+  "contractRiskAnalyzer": {
+    "category": "Legal AI",
+    "lead": "Review contracts with AI. Flag harmful, unfair and missing clauses, see an overall risk score, and export a PDF report.",
+    "example": {
+      "title": "Procurement contract",
+      "label": "Illustrative example",
+      "score": "Risk score",
+      "verdict": "Medium risk. Review recommended.",
+      "missing": "Missing clauses",
+      "harmful": "Harmful clauses",
+      "safe": "Safe clauses",
+      "result": "PDF report ready"
+    },
+    "figures": {
+      "report": "Report format",
+      "score": "Risk scoring",
+      "onPrem": "On-prem",
+      "deployment": "Deployment option"
+    },
+    "capabilities": {
+      "title": "Key capabilities",
+      "lead": "Review the document, investigate flagged clauses and share the findings.",
+      "items": [
+        {
+          "title": "Contract upload",
+          "description": "Upload PDF or DOCX contracts for automatic processing."
+        },
+        {
+          "title": "Automatic risk score",
+          "description": "Get an overall score based on the contract analysis."
+        },
+        {
+          "title": "Missing clauses",
+          "description": "Identify important provisions that are absent from the contract."
+        },
+        {
+          "title": "Harmful and unfair clauses",
+          "description": "Flag language that may disadvantage a party."
+        },
+        {
+          "title": "PDF report",
+          "description": "Export the risk summary, detailed findings and recommendations."
+        },
+        {
+          "title": "Multilingual analysis",
+          "description": "Analyze contracts in Indonesian, English and other supported languages."
+        }
+      ]
+    },
+    "useCases": {
+      "title": "Who uses it",
+      "lead": "For teams that regularly review contracts.",
+      "items": [
+        {
+          "title": "Law firms",
+          "description": "Find problematic clauses in client contracts."
+        },
+        {
+          "title": "Procurement teams",
+          "description": "Review supplier contracts before signing."
+        },
+        {
+          "title": "Risk management",
+          "description": "Monitor contract portfolios for potential risk."
+        },
+        {
+          "title": "Government",
+          "description": "Review public procurement contracts against applicable requirements."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Plans and pricing",
+      "period": "per month",
+      "view": "See pricing",
+      "lead": "Compare the monthly plans by contract volume and review needs.",
+      "enterprise": "Need higher volumes or on-premises deployment?",
+      "starter": {
+        "description": "For individuals and small teams starting with AI-assisted contract review.",
+        "features": [
+          "Up to 10 contracts per month",
+          "Automatic risk score",
+          "Missing-clause detection",
+          "Harmful-clause detection",
+          "Standard PDF report",
+          "Indonesian and English support"
+        ]
+      },
+      "professional": {
+        "description": "For law firms, procurement teams and organizations that review contracts at scale.",
+        "features": [
+          "Unlimited contracts",
+          "Automatic risk score",
+          "Detection of all supported clause issues",
+          "Detailed PDF report",
+          "Jurisdiction and regulatory analysis",
+          "Full multilingual support",
+          "Batch processing",
+          "Priority technical support"
+        ]
+      }
+    },
+    "specifications": {
+      "title": "Technical specifications",
+      "lead": "Document formats, processing modes and deployment.",
+      "rows": [
+        {
+          "label": "Input formats",
+          "value": "PDF, DOCX"
+        },
+        {
+          "label": "Output",
+          "value": "PDF report"
+        },
+        {
+          "label": "Languages",
+          "value": "Multilingual"
+        },
+        {
+          "label": "Processing mode",
+          "value": "Online and offline"
+        },
+        {
+          "label": "Risk scoring",
+          "value": "Automated (AI)"
+        },
+        {
+          "label": "Deployment",
+          "value": "On-premises or cloud"
+        },
+        {
+          "label": "Batch analysis",
+          "value": "Professional plan"
+        },
+        {
+          "label": "Data security",
+          "value": "End-to-end encryption"
+        }
+      ]
+    },
+    "closing": {
+      "title": "See how contract review works",
+      "lead": "Request a walkthrough of risk scoring, flagged clauses and PDF reporting."
     }
   }
 }

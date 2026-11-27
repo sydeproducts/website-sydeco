@@ -10,8 +10,9 @@ import Navbar from "@/components/navbar";
 import { getProductBySlug } from "@/data/products";
 
 type Register = {
+  id: string;
   head: string;
-  products: { slug: string; spec: string; price: string }[];
+  products: { slug: string; spec: string; price?: string; description?: string }[];
 };
 
 export default function ProductsPage() {
@@ -40,7 +41,8 @@ export default function ProductsPage() {
                 <div key={columnIndex} className="space-y-10">
                   {column.map((register, index) => (
                     <div
-                      key={register.head}
+                      key={register.id}
+                      id={register.id}
                       data-reveal=""
                       style={
                         {
@@ -59,10 +61,10 @@ export default function ProductsPage() {
                             <RegisterRow
                               key={row.slug}
                               name={product.name}
-                              description={product.description}
+                              description={row.description ?? product.description}
                               href={`/products/${product.slug}`}
                               spec={row.spec}
-                              price={row.price}
+                              price={row.price ?? product.price}
                             />
                           );
                         })}

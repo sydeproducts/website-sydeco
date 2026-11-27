@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -99,8 +100,14 @@ export function DemoForm() {
     setFormError(null);
 
     const validation = validate();
-    setErrors(validation);
-    if (Object.keys(validation).length > 0) return;
+    const firstInvalid = Object.keys(validation)[0];
+    if (firstInvalid) {
+      const field = event.currentTarget.elements.namedItem(firstInvalid);
+      // Commit the error description before focus reaches the field.
+      flushSync(() => setErrors(validation));
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
 
     setSubmitting(true);
     try {
