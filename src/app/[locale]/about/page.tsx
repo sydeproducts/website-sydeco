@@ -94,7 +94,7 @@ export default function AboutPage() {
           </div>
         </Screen>
 
-        {/* 2. Field record & achievements — text-only tiles */}
+        {/* 2. Field record & achievements */}
         <section className="border-t border-sy-hairline bg-sy-bg">
           <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
             <h2 className="text-h2 text-sy-ink" data-reveal="">
@@ -111,12 +111,12 @@ export default function AboutPage() {
             <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
               {achievements.map((item, index) => (
                 <article
-                  key={item.title}
+                  key={item.image}
                   data-reveal=""
                   style={
                     { "--sd": `${Math.min(160 + index * 80, 400)}ms` } as CSSProperties
                   }
-                  className="sy-rule-t pt-6 pb-4"
+                  className="sy-rule-t flex flex-col pt-6 pb-4"
                 >
                   <h3 className="text-title text-sy-ink">{item.title}</h3>
                   <p className="mt-3 max-w-[54ch] text-body-s text-sy-muted">
@@ -125,6 +125,17 @@ export default function AboutPage() {
                   <p className="mt-5 font-mono text-mono-label text-sy-accent-text">
                     {item.date}
                   </p>
+                  <div className="mt-auto pt-5">
+                    <div className="relative aspect-[16/10] overflow-hidden border border-sy-hairline bg-sy-paper">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(min-width: 1440px) 588px, (min-width: 768px) 50vw, 100vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
@@ -168,7 +179,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 4. Board of Directors — ruled rows */}
+        {/* 4. Board of Directors */}
         <section className="bg-sy-bg">
           <div className="mx-auto max-w-[1440px] py-24 wrap-pad">
             <h2 className="text-h2 text-sy-ink" data-reveal="">
@@ -182,7 +193,7 @@ export default function AboutPage() {
               {t("board.description")}
             </p>
 
-            <ul className="mt-10 border-t border-sy-hairline">
+            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {boardMembers.map((member, index) => (
                 <li
                   key={member.id}
@@ -190,10 +201,21 @@ export default function AboutPage() {
                   style={
                     { "--sd": `${Math.min(160 + index * 60, 400)}ms` } as CSSProperties
                   }
-                  className="grid grid-cols-1 gap-x-8 gap-y-1 border-b border-sy-hairline py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+                  className="sy-rule-t flex flex-col pt-6"
                 >
                   <h3 className="text-title text-sy-ink">{member.name}</h3>
-                  <p className="text-body-s text-sy-muted">{member.role[localeKey]}</p>
+                  <p className="mt-1 text-body-s text-sy-muted">{member.role[localeKey]}</p>
+                  <div className="mt-auto pt-5">
+                    <div className="relative aspect-square overflow-hidden border border-sy-hairline bg-sy-paper">
+                      <Image
+                        src={member.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1440px) 384px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>
