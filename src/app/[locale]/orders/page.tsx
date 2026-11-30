@@ -1,21 +1,28 @@
-import { auth } from '@/auth';
-import { redirect } from 'next/navigation';
-import { prisma } from '@/lib/prisma';
-import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { Receipt, ArrowRight } from 'lucide-react';
+import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+import { ArrowRight } from 'lucide-react';
+import { auth } from '@/auth';
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { formatRupiah } from '@/lib/format';
 import { orderLineSummary } from '@/lib/order-lines';
+import { prisma } from '@/lib/prisma';
+import { linkFocus } from '@/lib/ui';
+import { cn } from '@/lib/utils';
 
 interface OrdersPageProps {
   params: Promise<{ locale: string }>;
 }
 
-const STATUS_STYLES: Record<string, string> = {
-  PAID: 'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300',
-  PENDING: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
-  EXPIRED: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
-  FAILED: 'bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300',
-  REFUNDED: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+const STATUS_BADGE: Record<string, 'tls' | 'default' | 'blocked' | 'outline'> = {
+  PAID: 'tls',
+  PENDING: 'default',
+  EXPIRED: 'blocked',
+  FAILED: 'blocked',
+  REFUNDED: 'outline',
 };
 
 export default async function OrdersPage({ params }: OrdersPageProps) {
@@ -39,89 +46,105 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
     },
   });
 
-  const rupiah = (n: number) =>
-    new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      maximumFractionDigits: 0,
-    }).format(n);
+  const now = new Date();
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 px-6">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          {t('title')}
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 mb-8">{t('subtitle')}</p>
+    <div className="min-h-screen bg-sy-bg font-sans">
+      <Navbar />
+      <main id="main" tabIndex={-1} className="wrap-pad mx-auto max-w-[1440px] py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-sy-hairline pb-8">
+          <div>
+            <h1 className="text-h2 text-sy-ink">{t('title')}</h1>
+            <p className="mt-3 text-lead-s text-sy-muted">{t('subtitle')}</p>
+          </div>
+          {orders.length > 0 && (
+            <span className="font-mono text-mono-caps uppercase text-sy-muted">
+              {String(orders.length).padStart(2, '0')}
+            </span>
+          )}
+        </div>
 
         {orders.length === 0 ? (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-12 text-center">
-            <Receipt className="h-12 w-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-            <p className="text-gray-600 dark:text-gray-400 mb-6">{t('empty')}</p>
-            <Link
-              href={`/${locale}/products`}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
-            >
-              {t('browseProducts')}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+          <div className="mt-10 border border-sy-hairline bg-sy-paper p-10">
+            <p className="text-title text-sy-ink">{t('empty')}</p>
+            <div className="mt-6">
+              <Button asChild>
+                <Link href={`/${locale}/products`}>
+                  {t('browseProducts')}
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
         ) : (
-          <div className="space-y-3">
-            {orders.map((order) => (
-              (() => {
-                const paymentExpired = order.status === 'PENDING' && !!order.payments[0]?.expiresAt && order.payments[0].expiresAt <= new Date();
-                const displayStatus = paymentExpired ? 'EXPIRED' : order.status;
-                return (
-              <div
-                key={order.id}
-                className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-              >
-                <div className="min-w-0">
-                  <p className="font-semibold text-gray-900 dark:text-white truncate">
-                    {orderLineSummary(order)}
-                  </p>
-                  <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
-                    {order.orderId}
-                  </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    {order.createdAt.toLocaleString('id-ID', {
-                      timeZone: 'Asia/Jakarta',
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    })}{' '}
-                    WIB
-                  </p>
-                </div>
+          <ul className="border-b border-sy-hairline">
+            {orders.map((order) => {
+              const paymentExpired =
+                order.status === 'PENDING' &&
+                !!order.payments[0]?.expiresAt &&
+                order.payments[0].expiresAt <= now;
+              const displayStatus = paymentExpired ? 'EXPIRED' : order.status;
 
-                <div className="flex items-center gap-4 sm:flex-col sm:items-end">
-                  <p className="font-semibold text-gray-900 dark:text-white">
-                    {rupiah(order.amount)}
-                  </p>
-                  <span
-                    className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-                      STATUS_STYLES[displayStatus] ?? STATUS_STYLES.EXPIRED
-                    }`}
-                  >
-                    {t(`status.${displayStatus}`)}
-                  </span>
-                </div>
+              return (
+                <li
+                  key={order.id}
+                  className="grid grid-cols-1 items-center gap-4 border-t border-sy-hairline py-5 transition-colors hover:bg-sy-wash/40 md:grid-cols-[1fr_auto_auto]"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-title text-sy-ink">
+                      {orderLineSummary(order)}
+                    </p>
+                    <p className="mt-1 font-mono text-mono-data text-sy-muted">
+                      {order.orderId} ·{' '}
+                      {order.createdAt.toLocaleString('id-ID', {
+                        timeZone: 'Asia/Jakarta',
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}{' '}
+                      WIB
+                    </p>
+                  </div>
 
-                {order.status === 'PENDING' && !paymentExpired && (
-                  <Link
-                    href={`/${locale}/checkout/${order.orderId}`}
-                    className="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 whitespace-nowrap"
-                  >
-                    {t('continuePayment')}
-                  </Link>
-                )}
-              </div>
-                );
-              })()
-            ))}
-          </div>
+                  <div className="flex items-center gap-4 md:justify-end">
+                    <span className="font-mono text-mono-label text-sy-ink">
+                      {formatRupiah(order.amount)}
+                    </span>
+                    <Badge
+                      variant={STATUS_BADGE[displayStatus] ?? 'blocked'}
+                      className={
+                        displayStatus === 'REFUNDED'
+                          ? 'border border-sy-hairline'
+                          : undefined
+                      }
+                    >
+                      {t(`status.${displayStatus}`)}
+                    </Badge>
+                  </div>
+
+                  {order.status === 'PENDING' && !paymentExpired && (
+                    <div className="md:justify-self-end">
+                      <Link
+                        href={`/${locale}/checkout/${order.orderId}`}
+                        className={cn(
+                          'group inline-flex min-h-11 items-center gap-2 text-button text-sy-accent-text hover:underline underline-offset-4',
+                          linkFocus
+                        )}
+                      >
+                        {t('continuePayment')}
+                        <ArrowRight
+                          aria-hidden
+                          className="size-4 text-sy-accent transition-transform group-hover:translate-x-1"
+                        />
+                      </Link>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         )}
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

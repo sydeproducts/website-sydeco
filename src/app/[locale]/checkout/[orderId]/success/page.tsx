@@ -1,10 +1,17 @@
-import { auth } from '@/auth';
-import { redirect } from 'next/navigation';
-import { prisma } from '@/lib/prisma';
-import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { CheckCircle2, Mail, ArrowRight } from 'lucide-react';
+import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+import { ArrowRight, Mail } from 'lucide-react';
+import { auth } from '@/auth';
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { formatRupiah } from '@/lib/format';
 import { orderLineSummary } from '@/lib/order-lines';
+import { prisma } from '@/lib/prisma';
+import { linkFocus } from '@/lib/ui';
+import { cn } from '@/lib/utils';
 
 interface SuccessPageProps {
   params: Promise<{ locale: string; orderId: string }>;
@@ -36,82 +43,97 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
   }
 
   const t = await getTranslations('checkout');
-
-  const amount = new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
-  }).format(order.amount);
+  const emailStatus = order.emails[0]?.status;
+  const emailFailed = emailStatus === 'FAILED' || emailStatus === 'SKIPPED';
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 px-6">
-      <div className="max-w-lg mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8 text-center">
-        <div className="flex justify-center mb-6">
-          <div className="h-16 w-16 rounded-full bg-green-50 dark:bg-green-900/30 flex items-center justify-center">
-            <CheckCircle2 className="h-9 w-9 text-green-600 dark:text-green-400" />
-          </div>
-        </div>
+    <div className="min-h-screen bg-sy-bg font-sans">
+      <Navbar />
+      <main id="main" tabIndex={-1} className="wrap-pad mx-auto max-w-[1440px] py-16">
+        <div className="max-w-[680px]">
+          <Badge variant="tls">{t('statusPaid')}</Badge>
+          <h1 className="mt-4 text-h2 text-sy-ink">{t('successTitle')}</h1>
+          <p className="mt-3 text-lead-s text-sy-muted">{t('successSubtitle')}</p>
 
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-          {t('successTitle')}
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 text-sm mb-8">
-          {t('successSubtitle')}
-        </p>
-
-        <div className="rounded-xl bg-gray-50 dark:bg-gray-900/50 p-5 text-left space-y-3 mb-8">
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">{t('orderIdLabel')}</span>
-            <span className="font-mono font-medium text-gray-900 dark:text-white">
-              {order.orderId}
-            </span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">{t('productLabel')}</span>
-            <span className="font-medium text-gray-900 dark:text-white text-right">
-              {orderLineSummary(order)}
-            </span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500 dark:text-gray-400">{t('amountLabel')}</span>
-            <span className="font-semibold text-gray-900 dark:text-white">{amount}</span>
-          </div>
-          {order.paidAt && (
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500 dark:text-gray-400">{t('paidAtLabel')}</span>
-              <span className="font-medium text-gray-900 dark:text-white">
-                {order.paidAt.toLocaleString('id-ID', {
-                  timeZone: 'Asia/Jakarta',
-                  dateStyle: 'medium',
-                  timeStyle: 'short',
-                })}{' '}
-                WIB
-              </span>
+          <dl className="mt-8 border border-sy-hairline bg-sy-paper px-6 font-mono">
+            <div className="flex items-baseline justify-between gap-6 border-b border-sy-hairline py-4">
+              <dt className="text-mono-data uppercase text-sy-muted">{t('orderIdLabel')}</dt>
+              <dd className="text-right text-mono-label text-sy-ink">{order.orderId}</dd>
             </div>
-          )}
-        </div>
+            <div className="flex items-baseline justify-between gap-6 border-b border-sy-hairline py-4">
+              <dt className="text-mono-data uppercase text-sy-muted">{t('productLabel')}</dt>
+              <dd className="text-right font-sans text-body-s text-sy-ink">
+                {orderLineSummary(order)}
+              </dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 border-b border-sy-hairline py-4">
+              <dt className="text-mono-data uppercase text-sy-muted">{t('amountLabel')}</dt>
+              <dd className="text-right text-mono-label text-sy-ink">
+                {formatRupiah(order.amount)}
+              </dd>
+            </div>
+            {order.paidAt && (
+              <div className="flex items-baseline justify-between gap-6 py-4">
+                <dt className="text-mono-data uppercase text-sy-muted">{t('paidAtLabel')}</dt>
+                <dd className="text-right text-mono-data text-sy-ink">
+                  {order.paidAt.toLocaleString('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })}{' '}
+                  WIB
+                </dd>
+              </div>
+            )}
+          </dl>
 
-        <div className="flex items-start gap-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 px-4 py-3 text-left mb-8">
-          <Mail className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-blue-800 dark:text-blue-200">
-            {order.emails[0]?.status === 'SENT'
-              ? t('emailSentTo', { email: order.user.email })
-              : order.emails[0]?.status === 'PENDING'
-                ? t('emailPending', { email: order.user.email })
-                : order.emails[0]?.status === 'FAILED' || order.emails[0]?.status === 'SKIPPED'
-                  ? t('emailFailed', { email: order.user.email })
-                  : t('emailUnknown', { email: order.user.email })}
-          </p>
-        </div>
+          <div
+            className={cn(
+              'mt-6 flex items-start gap-3 border border-sy-hairline border-l-2 p-4 text-body-s',
+              emailFailed
+                ? 'border-l-sy-danger bg-sy-paper text-sy-danger'
+                : 'border-l-sy-accent bg-sy-wash text-sy-ink'
+            )}
+          >
+            <Mail
+              aria-hidden
+              className={cn(
+                'mt-0.5 size-4 shrink-0',
+                emailFailed ? 'text-sy-danger' : 'text-sy-accent-text'
+              )}
+            />
+            <p>
+              {emailStatus === 'SENT'
+                ? t('emailSentTo', { email: order.user.email })
+                : emailStatus === 'PENDING'
+                  ? t('emailPending', { email: order.user.email })
+                  : emailFailed
+                    ? t('emailFailed', { email: order.user.email })
+                    : t('emailUnknown', { email: order.user.email })}
+            </p>
+          </div>
 
-        <Link
-          href={`/${locale}/products`}
-          className="inline-flex items-center justify-center gap-2 w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
-        >
-          {t('backToProducts')}
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Button asChild>
+              <Link href={`/${locale}/orders`}>{t('viewOrders')}</Link>
+            </Button>
+            <Link
+              href={`/${locale}/products`}
+              className={cn(
+                'group inline-flex min-h-11 items-center gap-2 text-button text-sy-ink hover:underline underline-offset-4',
+                linkFocus
+              )}
+            >
+              {t('backToProducts')}
+              <ArrowRight
+                aria-hidden
+                className="size-4 text-sy-accent transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }

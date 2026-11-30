@@ -1,8 +1,13 @@
-import { getCurrentUserAccess } from '@/lib/user-access';
 import { getTranslations } from 'next-intl/server';
-import { prisma } from '@/lib/prisma';
-import Link from 'next/link';
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
+import { formatRupiah } from '@/lib/format';
 import { orderLineSummary } from '@/lib/order-lines';
+import { prisma } from '@/lib/prisma';
+import { getCurrentUserAccess } from '@/lib/user-access';
 import RefundAction from './refund-action';
 
 export default async function AdminHomePage() {
@@ -14,60 +19,95 @@ export default async function AdminHomePage() {
   const canManagePayments = access.role === 'ADMIN' || access.role === 'FINANCE';
   const orders = canManagePayments
     ? await prisma.order.findMany({
-      where: { status: { in: ['PAID', 'REFUNDED'] } },
-      orderBy: { createdAt: 'desc' },
-      take: 50,
-      include: {
-        user: { select: { email: true } },
-        product: { select: { name: true } },
-        items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
-      },
-    })
+        where: { status: { in: ['PAID', 'REFUNDED'] } },
+        orderBy: { createdAt: 'desc' },
+        take: 50,
+        include: {
+          user: { select: { email: true } },
+          product: { select: { name: true } },
+          items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
+        },
+      })
     : [];
 
   return (
-    <main className="min-h-screen bg-gray-50 px-6 py-16 dark:bg-gray-900">
-      <section className="mx-auto max-w-3xl rounded-2xl border border-gray-100 bg-white p-8 shadow-xl dark:border-gray-700 dark:bg-gray-800">
-        <p className="text-sm font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">
-          {t('roleLabel')}: {access.role}
-        </p>
-        <h1 className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">{t('title')}</h1>
-        <p className="mt-4 text-gray-600 dark:text-gray-300">{t('description')}</p>
-        <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">{t('dashboardStatus')}</p>
-        <Link
-          href="/orders"
-          className="mt-8 inline-flex rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
-        >
-          {t('viewOrders')}
-        </Link>
-      </section>
+    <div className="min-h-screen bg-sy-bg font-sans">
+      <Navbar />
+      <main id="main" tabIndex={-1} className="wrap-pad mx-auto max-w-[1440px] py-16">
+        <section className="border-b border-sy-hairline pb-10">
+          <Badge variant="tls">
+            {t('roleLabel')}: {access.role}
+          </Badge>
+          <h1 className="mt-4 text-h2 text-sy-ink">{t('title')}</h1>
+          <p className="mt-3 max-w-[60ch] text-lead-s text-sy-muted">{t('description')}</p>
+          <p className="mt-2 text-body-s text-sy-muted">{t('dashboardStatus')}</p>
+          <div className="mt-6">
+            <Button variant="outline" asChild>
+              <Link href="/orders">{t('viewOrders')}</Link>
+            </Button>
+          </div>
+        </section>
 
-      <section className="mx-auto mt-8 max-w-5xl rounded-2xl border border-gray-100 bg-white p-6 shadow-xl dark:border-gray-700 dark:bg-gray-800">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('orders')}</h2>
-        <div className="mt-4 divide-y divide-gray-100 dark:divide-gray-700">
-          {orders.map((order) => (
-            <div key={order.id} className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
-              <div className="min-w-0">
-                <p className="font-semibold text-gray-900 dark:text-white">
-                  {orderLineSummary(order)}{' '}
-                  · {order.orderId}
-                </p>
-                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{order.user.email} · {order.status} · Rp {order.amount.toLocaleString('id-ID')}</p>
-                {order.refundStatus && <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('refundStatus')}: {order.refundStatus}{order.refundFailureCode ? ` (${order.refundFailureCode})` : ''}</p>}
-                {order.refundReason && <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('reason')}: {order.refundReason}</p>}
-              </div>
-              {canManagePayments && (
-                <RefundAction
-                  orderId={order.orderId}
-                  disabled={order.status !== 'PAID' || (order.refundStatus !== null && order.refundStatus !== 'FAILED')}
-                  labels={{ refund: t('refund'), reason: t('reason'), requested: t('requested'), pending: t('pending'), failed: t('failed') }}
-                />
-              )}
-            </div>
-          ))}
-          {orders.length === 0 && <p className="py-6 text-sm text-gray-500">{t('noOrders')}</p>}
-        </div>
-      </section>
-    </main>
+        <section className="mt-10">
+          <div className="flex items-baseline justify-between gap-4 border-b border-sy-hairline pb-3">
+            <h2 className="text-h3 text-sy-ink">{t('orders')}</h2>
+            <span className="font-mono text-mono-caps uppercase text-sy-muted">
+              {String(orders.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          {orders.length === 0 ? (
+            <p className="py-8 text-body-s text-sy-muted">{t('noOrders')}</p>
+          ) : (
+            <ul className="border-b border-sy-hairline">
+              {orders.map((order) => (
+                <li
+                  key={order.id}
+                  className="flex flex-col gap-4 border-t border-sy-hairline py-5 first:border-t-0 md:flex-row md:items-center md:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="text-title text-sy-ink">
+                      {orderLineSummary(order)}
+                    </p>
+                    <p className="mt-1 font-mono text-mono-data text-sy-muted">
+                      {order.orderId} · {order.user.email} · {order.status} ·{' '}
+                      {formatRupiah(order.amount)}
+                    </p>
+                    {order.refundStatus && (
+                      <p className="mt-1 font-mono text-mono-data text-sy-muted">
+                        {t('refundStatus')}: {order.refundStatus}
+                        {order.refundFailureCode ? ` (${order.refundFailureCode})` : ''}
+                      </p>
+                    )}
+                    {order.refundReason && (
+                      <p className="mt-1 font-mono text-mono-data text-sy-muted">
+                        {t('reason')}: {order.refundReason}
+                      </p>
+                    )}
+                  </div>
+                  {canManagePayments && (
+                    <RefundAction
+                      orderId={order.orderId}
+                      disabled={
+                        order.status !== 'PAID' ||
+                        (order.refundStatus !== null && order.refundStatus !== 'FAILED')
+                      }
+                      labels={{
+                        refund: t('refund'),
+                        reason: t('reason'),
+                        requested: t('requested'),
+                        pending: t('pending'),
+                        failed: t('failed'),
+                      }}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
 }

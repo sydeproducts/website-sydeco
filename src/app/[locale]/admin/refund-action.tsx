@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 
 type Props = {
   orderId: string;
@@ -49,7 +50,7 @@ export default function RefundAction({ orderId, disabled, labels }: Props) {
         value={reason}
         onChange={(event) => setReason(event.target.value)}
         disabled={disabled || busy}
-        className="rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+        className="h-11 rounded-control border border-sy-control-line bg-sy-paper px-3 font-mono text-mono-data text-sy-ink focus:border-2 focus:border-sy-accent focus:outline-none disabled:opacity-50"
       >
         <option value="REQUESTED_BY_CUSTOMER">{labels.reason}: {labels.requested}</option>
         <option value="DUPLICATE">{labels.reason}: DUPLICATE</option>
@@ -57,15 +58,19 @@ export default function RefundAction({ orderId, disabled, labels }: Props) {
         <option value="FRAUDULENT">{labels.reason}: FRAUDULENT</option>
         <option value="OTHERS">{labels.reason}: OTHERS</option>
       </select>
-      <button
+      <Button
         type="button"
+        variant="destructive"
         onClick={submit}
         disabled={disabled || busy}
-        className="rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {busy ? labels.pending : labels.refund}
-      </button>
-      {message && <span role="status" className="text-xs text-gray-600 dark:text-gray-300">{message}</span>}
+      </Button>
+      {message && (
+        <span role="status" className="font-mono text-mono-data text-sy-muted">
+          {message}
+        </span>
+      )}
     </div>
   );
 }
