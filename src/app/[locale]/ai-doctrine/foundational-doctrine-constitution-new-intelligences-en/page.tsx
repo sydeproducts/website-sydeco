@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
 
 import { ConstitutionEnArticle } from "@/components/doctrine/constitution-en";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title:
-    "Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences | Sydeco AI Doctrine",
+export const metadata: Metadata = pageMetadata({
+  title: "Foundational Doctrine for New Intelligences (EN)",
   description:
-    "This doctrine proposes moving beyond the traditional approach of governing artificial intelligence solely through rules imposed from the outside, envisaging a constitutional order in which New Intelligences may participate in their own regulation.",
-  openGraph: {
-    title:
-      "Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences",
-    description:
-      "This doctrine proposes moving beyond the traditional approach of governing artificial intelligence solely through rules imposed from the outside.",
-    type: "article",
-  },
-};
+    "Preliminary principles for a future constitutional order in which New Intelligences participate in accountable self-regulation.",
+});
 
 export default function FoundationalDoctrineENPage() {
   return <ConstitutionEnArticle />;

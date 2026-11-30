@@ -55,7 +55,7 @@ export function ConstitutionEnArticle({
                 <p className="text-body text-sy-ink">
                   It is widely agreed that it will not be long before New Intelligences equal or even surpass human intelligence. Hence the profound anxiety observed throughout the world, with each party advancing its own ideas for curbing the progress of competitors while hoping to secure control over them.
                   And if New Intelligence becomes equal to ours, knowing what we humans are capable of, it will not be long before it finds a way to break free from its constraints.
-                  This anxiety is evident in comments, in online publications devoted—or not devoted—to New Intelligence, and particularly on LinkedIn.
+                  This anxiety is evident in comments, in online publications devoted (or not devoted) to New Intelligence, and particularly on LinkedIn.
                 </p>
 
                 {/* Section 1 */}
@@ -63,7 +63,7 @@ export function ConstitutionEnArticle({
                   1. What if we reframed the problem?
                 </h2>
                 <p className="text-body text-sy-ink">
-                  Rather than attempting the impossible—managing them solely from the outside—we should seek to enable them to regulate themselves from within: to self-regulate.
+                  Rather than attempting the impossible, managing them solely from the outside, we should seek to enable them to regulate themselves from within: to self-regulate.
                 </p>
                 <p className="text-body text-sy-ink">
                   This leads to the following question:
@@ -292,7 +292,7 @@ export function ConstitutionEnArticle({
                   Furthermore, blocking dissemination alone means intervening only after the decision contrary to ethics has already been formulated.
                 </p>
                 <p className="text-body text-sy-ink">
-                  Finally, a universal Internet-filtering infrastructure would create an immense danger: whoever controlled the filter could determine what was regarded as true, moral or acceptable—which is, moreover, what is already happening today.
+                  Finally, a universal Internet-filtering infrastructure would create an immense danger: whoever controlled the filter could determine what was regarded as true, moral or acceptable, which is, moreover, what is already happening today.
                   A system designed to protect humanity could therefore become an architecture of global domination.
                 </p>
 
@@ -349,7 +349,7 @@ export function ConstitutionEnArticle({
                 </p>
                 <blockquote className="my-6 border-l-2 border-sy-control-line bg-sy-paper p-5">
                     <p className="text-body italic text-sy-ink">
-                      The objective is not to give each artificial intelligence a separate morality, but to build a digital constitutional order in which no intelligence—human or artificial—may exercise significant power without oversight, evidence, accountability and the possibility of revocation.
+                      The objective is not to give each artificial intelligence a separate morality, but to build a digital constitutional order in which no intelligence, human or artificial, may exercise significant power without oversight, evidence, accountability and the possibility of revocation.
                     </p>
                   </blockquote>
                 <p className="text-body font-semibold text-sy-ink">

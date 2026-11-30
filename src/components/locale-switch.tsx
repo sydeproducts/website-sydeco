@@ -25,7 +25,7 @@ export default function LocaleSwitch() {
             locale={code}
             aria-current={locale === code ? "true" : undefined}
             className={cn(
-              "inline-flex h-11 min-w-11 items-center justify-center px-2.5 transition-colors hover:text-sy-ink",
+              "sy-nav-rule inline-flex h-11 min-w-11 items-center justify-center px-2.5 transition-colors hover:bg-sy-wash hover:text-sy-ink",
               linkFocus,
               locale === code ? "text-sy-ink" : "text-sy-muted"
             )}

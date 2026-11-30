@@ -52,12 +52,12 @@ export function ConsoleWindow({
 
       <div className="flex items-center justify-between gap-4 px-3 pb-2 pt-4 text-mono-data text-sy-muted lg:pl-5 lg:pr-12">
         <span>{flowsLabel}</span>
-        <span className="sy-dpi sy-loop shrink-0 text-mono-label uppercase text-sy-accent-text">
+        <span className="sy-dpi shrink-0 text-mono-label uppercase text-sy-accent-text">
           {dpiLabel}
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 px-3 pt-3 text-mono-chip uppercase text-sy-muted lg:grid-cols-[minmax(0,1fr)_117px] lg:px-5">
+      <div className="grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-2 px-3 pt-3 text-mono-chip uppercase text-sy-muted lg:grid-cols-[minmax(0,1fr)_117px] lg:px-5">
         <span>{colHeads[0]}</span>
         <span>{colHeads[1]}</span>
       </div>
@@ -70,16 +70,16 @@ export function ConsoleWindow({
             <div
               key={row.flow}
               className={cn(
-                "relative grid h-11 grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 px-3 text-mono-data lg:grid-cols-[minmax(0,1fr)_117px] lg:px-5",
+                "relative grid h-11 grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-2 px-3 text-[11px] sm:text-mono-data lg:grid-cols-[minmax(0,1fr)_117px] lg:px-5",
                 index > 0 && "border-t border-sy-surface",
                 threat === 0 && "sy-threat sy-f1",
                 threat === 1 && "sy-threat sy-f2",
                 row.flagged && "sy-flagged"
               )}
             >
-              {threat >= 0 && <span aria-hidden className="sy-wash sy-loop" />}
+              {threat >= 0 && <span aria-hidden className="sy-wash" />}
               <span className="relative truncate">{row.flow}</span>
-              <span className={cn("relative", threat >= 0 && "sy-chip sy-loop")}>
+              <span className={cn("relative", threat >= 0 && "sy-chip inline-flex")}>
                 <Badge variant={verdictVariant[row.verdict] ?? "default"}>{row.verdict}</Badge>
               </span>
             </div>

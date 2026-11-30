@@ -362,18 +362,21 @@
         "products": [
           {
             "slug": "sydeco-deep-learning-machine",
-            "spec": "on-prem",
-            "price": "contact sales"
+            "spec": "sur site",
+            "price": "contacter les ventes",
+            "description": "Plateforme IA sur site pour l'analyse documentaire et la cyberdéfense."
           },
           {
             "slug": "sydeco-light-machine-learning-engine",
-            "spec": "CPU-only",
-            "price": "contact sales"
+            "spec": "CPU seul",
+            "price": "contacter les ventes",
+            "description": "Moteur ML hors ligne conçu pour l'exécution locale sur processeur standard."
           },
           {
             "slug": "legal-doc-verifier",
-            "spec": "PDF report",
-            "price": "contact sales"
+            "spec": "rapport PDF",
+            "price": "Rp250.000 - Rp500.000",
+            "description": "Vérification de clauses juridiques et conformité documentaire hors ligne."
           },
           {
             "slug": "contract-risk-analyzer",
@@ -389,7 +392,8 @@
           {
             "slug": "sydecloud",
             "spec": "AES-256",
-            "price": "$199/mo"
+            "price": "$199/mois",
+            "description": "Stockage cloud privé avec chiffrement AES-256 et souveraineté des données."
           }
         ],
         "id": "cloud"
@@ -400,12 +404,14 @@
           {
             "slug": "ritapi",
             "spec": "<1 ms",
-            "price": "$399/mo"
+            "price": "$399/mois",
+            "description": "Pare-feu applicatif web avec inspection sous la milliseconde et règles comportementales."
           },
           {
             "slug": "ritapi-v-sentinel",
             "spec": "1M req/s",
-            "price": "contact sales"
+            "price": "contacter les ventes",
+            "description": "Sentinelle API en ligne pour défense anti-bot, anomalies et limitation de débit."
           }
         ],
         "id": "application-security"
@@ -416,7 +422,8 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "in preparation"
+            "price": "en préparation",
+            "description": "Réponse de sécurité guidée par règles avec double validation humaine."
           }
         ],
         "id": "governance"
@@ -426,8 +433,9 @@
         "products": [
           {
             "slug": "all-in-one",
-            "spec": "four products",
-            "price": "$799/mo"
+            "spec": "4 produits",
+            "price": "$799/mois",
+            "description": "Suite en 4 volets : Archangel + MiniFW-AI, Sydecloud, SP One et SST."
           }
         ],
         "id": "bundles"
@@ -844,7 +852,7 @@
     },
     "statement": {
       "h1": "Cybersécurité\npour l'Indonésie.",
-      "lead": "Un guide national de sécurité numérique — par la maison de sécurité du pays.",
+      "lead": "Un guide national de sécurité numérique, par la maison de sécurité du pays.",
       "readGuide": "Lire le guide",
       "requestDemo": "Demander une démo",
       "proofLine": "PT SYDECO · PDF GRATUIT · CONÇU EN INDONÉSIE",
@@ -854,7 +862,7 @@
   "home": {
     "hero": {
       "h1": "Cyberdéfense souveraine\net IA au service\ndes institutions",
-      "lead": "Pare-feu, cloud privé et IA documentaire qui s'exécutent dans votre infrastructure — en ligne, hors ligne ou en réseau isolé.",
+      "lead": "Pare-feu, cloud privé et IA documentaire qui s'exécutent dans votre infrastructure : en ligne, hors ligne ou en réseau isolé.",
       "primaryButton": "Demander une démo",
       "linkButton": "Explorer la gamme →",
       "proofLine": "SOC 24/7 · ON-PREM OU CLOUD PRIVÉ · AES-256",
@@ -908,44 +916,44 @@
       "rows": [
         {
           "name": "Archangel",
-          "role": "Pare-feu de nouvelle génération",
+          "role": "Pare-feu d'inspection approfondie",
           "spec": "10 GBPS · 1M SESSIONS",
-          "price": "$299/MO",
+          "price": "$299/MOIS",
           "href": "/products/archangel"
         },
         {
           "name": "Sydecloud",
           "role": "Stockage cloud privé",
-          "spec": "AES-256 · 99.99% UPTIME",
-          "price": "$199/MO",
+          "spec": "AES-256 · 99.99% DISPO",
+          "price": "$199/MOIS",
           "href": "/products/sydecloud"
         },
         {
           "name": "RitAPI",
           "role": "Pare-feu applicatif web",
-          "spec": "<1 MS · 99.9% DETECTION",
-          "price": "$399/MO",
+          "spec": "<1 MS · 99.9% DÉTECTION",
+          "price": "$399/MOIS",
           "href": "/products/ritapi"
         },
         {
           "name": "MiniFW-AI",
           "role": "Pare-feu adaptés au secteur",
-          "spec": "6 EDITIONS · 5 GBPS",
-          "price": "BY SECTOR",
+          "spec": "6 ÉDITIONS · 5 GBPS",
+          "price": "PAR SECTEUR",
           "href": "/products/mini-fw-ai"
         },
         {
           "name": "Legal Doc Verifier",
           "role": "Analyse des risques contractuels",
-          "spec": "PDF REPORT · OFFLINE",
-          "price": "RP 250–500K",
+          "spec": "RAPPORT PDF · HORS LIGNE",
+          "price": "RP 250-500K",
           "href": "/products/legal-doc-verifier"
         },
         {
           "name": "Deep Learning Machine",
           "role": "Plateforme IA sur site",
-          "spec": "OFFLINE · GPU/CPU HYBRID",
-          "price": "BY CONFIG",
+          "spec": "HORS LIGNE · GPU/CPU HYBRIDE",
+          "price": "SUR CONFIG",
           "href": "/products/sydeco-deep-learning-machine"
         }
       ],
@@ -956,39 +964,39 @@
       "lead": "Six éditions avec des politiques prédéfinies, déployées sans équipe spécialisée.",
       "tiles": [
         {
-          "title": "Government",
+          "title": "Gouvernement",
           "body": "Segmentation zéro confiance pour les bureaux et les services publics.",
-          "label": "GOVERNMENT EDITION",
+          "label": "ÉDITION GOUVERNEMENT",
           "href": "/products/mini-fw-ai-government"
         },
         {
-          "title": "Financial",
+          "title": "Finance",
           "body": "Modèles pour agences, distributeurs automatiques et back-office.",
-          "label": "FINANCIAL EDITION",
+          "label": "ÉDITION FINANCE",
           "href": "/products/mini-fw-ai-financial"
         },
         {
-          "title": "Hospital",
+          "title": "Hôpital",
           "body": "Réseaux cliniques et dispositifs connectés.",
-          "label": "HOSPITAL EDITION",
+          "label": "ÉDITION HÔPITAL",
           "href": "/products/mini-fw-ai-hospital"
         },
         {
-          "title": "School",
+          "title": "École",
           "body": "Laboratoires, salles de classe et Wi-Fi invité.",
-          "label": "SCHOOL EDITION",
+          "label": "ÉDITION ÉCOLE",
           "href": "/products/mini-fw-ai-school"
         },
         {
-          "title": "Legal",
+          "title": "Juridique",
           "body": "Dossiers confidentiels et flux de e-discovery.",
-          "label": "LEGAL EDITION",
+          "label": "ÉDITION JURIDIQUE",
           "href": "/products/mini-fw-ai-legal"
         },
         {
-          "title": "Establishments",
+          "title": "Établissements",
           "body": "Magasins, hôtels et campus.",
-          "label": "ESTABLISHMENTS EDITION",
+          "label": "ÉDITION ÉTABLISSEMENTS",
           "href": "/products/mini-fw-ai-establishments"
         }
       ]
@@ -999,22 +1007,22 @@
       "items": [
         {
           "figure": "99.9%",
-          "caption": "WEB ATTACKS BLOCKED",
+          "caption": "ATTAQUES WEB BLOQUÉES",
           "source": "RITAPI"
         },
         {
           "figure": "10 Gbps",
-          "caption": "INSPECTED THROUGHPUT",
+          "caption": "DÉBIT INSPECTÉ",
           "source": "ARCHANGEL"
         },
         {
           "figure": "<1 ms",
-          "caption": "ADDED LATENCY",
+          "caption": "LATENCE AJOUTÉE",
           "source": "RITAPI"
         },
         {
           "figure": "24/7",
-          "caption": "SOC COVERAGE",
+          "caption": "COUVERTURE SOC",
           "source": "SYDECO"
         }
       ]

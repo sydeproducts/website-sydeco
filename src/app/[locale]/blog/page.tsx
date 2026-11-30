@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -65,17 +64,13 @@ export default function BlogPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Screen>
           <div className="pt-10 pb-24">
-            <h1 className="text-h2 text-sy-ink" data-reveal="">
+            <h1 className="text-h2 text-sy-ink" data-enter="1">
               {t("h2")}
             </h1>
-            <p
-              className="mt-4 text-lead-s text-sy-muted"
-              data-reveal=""
-              style={{ "--sd": "80ms" } as CSSProperties}
-            >
+            <p className="mt-4 text-lead-s text-sy-muted" data-enter="2">
               {t("lead")}
             </p>
 
@@ -142,7 +137,7 @@ export default function BlogPage() {
                         {t("readEntry")}
                         <ArrowRight
                           aria-hidden
-                          className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                          className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                         />
                       </Link>
                     </div>
@@ -213,7 +208,7 @@ export default function BlogPage() {
                               <span className="col-start-2 row-span-2 row-start-1 flex size-6 items-center justify-center min-[768px]:col-start-4 min-[768px]:row-span-1">
                                 <ArrowRight
                                   aria-hidden
-                                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                                 />
                               </span>
                             </Link>

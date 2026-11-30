@@ -70,7 +70,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
         {
           num: "02",
           title: "AI-Assisted Analysis",
-          desc: "Local machine learning contextualizes the threat and suggests options—never acts alone.",
+          desc: "Local machine learning contextualizes the threat and suggests options, never acting alone.",
           tag: "Reasoning",
         },
         {
@@ -100,7 +100,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
         {
           title: "Clearer Review of Security Events",
           subtitle: "Structured event context",
-          desc: "Helps operators review structured event information and contextual security telemetry with local AI assistance—without sending sensitive log data outside your infrastructure.",
+          desc: "Helps operators review structured event information and contextual security telemetry with local AI assistance, without sending sensitive log data outside your infrastructure.",
         },
         {
           title: "Control Over Every Response",
@@ -200,7 +200,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
         {
           title: "Examen Plus Clair des Événements",
           subtitle: "Contexte d'événement structuré",
-          desc: "Aide les opérateurs à examiner les informations d'événements et la télémétrie de sécurité avec l'assistance d'une IA locale—sans transférer de données sensibles hors de votre infrastructure.",
+          desc: "Aide les opérateurs à examiner les informations d'événements et la télémétrie de sécurité avec l'assistance d'une IA locale, sans transférer de données sensibles hors de votre infrastructure.",
         },
         {
           title: "Contrôle Total sur les Réponses",
@@ -300,7 +300,7 @@ export const riskipsoCopy: Record<RiskipsoLocale, RiskipsoCopy> = {
         {
           title: "Peninjauan Peristiwa Keamanan Lebih Jelas",
           subtitle: "Konteks peristiwa terstruktur",
-          desc: "Membantu operator meninjau informasi peristiwa dan telemetri keamanan terstruktur dengan bantuan AI lokal—tanpa mengirim data log sensitif ke luar infrastruktur Anda.",
+          desc: "Membantu operator meninjau informasi peristiwa dan telemetri keamanan terstruktur dengan bantuan AI lokal, tanpa mengirim data log sensitif ke luar infrastruktur Anda.",
         },
         {
           title: "Kendali Penuh Atas Setiap Tindakan",

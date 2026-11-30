@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sydeco.co.id";
+
+export const SITE_NAME = "PT Sydeco";
+
+export const DEFAULT_DESCRIPTION =
+  "Sovereign firewalls, private cloud storage, and on-premise document AI built in Indonesia for institutions, banks, hospitals, and governments.";
+
+export function pageMetadata({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}): Metadata {
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      type: "website",
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: "/og.png",
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} Sovereign Cyber Defense and AI`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: ["/og.png"],
+    },
+  };
+}

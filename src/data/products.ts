@@ -72,7 +72,7 @@ export const featuredProducts: Product[] = [
       "Improve network performance with intelligent traffic management",
       "Lower operational costs with automated threat response",
       "Support compliance efforts",
-      "Scale seamlessly as your business grows"
+      "Scale reliably as your business grows"
     ],
     icon: Shield,
     badge: "Most Popular",
@@ -193,13 +193,13 @@ export const featuredProducts: Product[] = [
     slug: "all-in-one",
     name: "All In One",
     category: "Security Suite Bundle",
-    description: "Complete cybersecurity solution bundle including Archangel 2.0 MiniFW-AI_Sectors, Sydecloud, SP One, and SST for comprehensive enterprise protection.",
+    description: "Complete cybersecurity solution bundle including Archangel 2.0 MiniFW-AI Sectors, Sydecloud, SP One, and SST for comprehensive enterprise protection.",
     longDescription: "The All In One bundle provides the ultimate cybersecurity solution by combining our most powerful products: Archangel firewall protection, Sydecloud secure storage, SP One system protection, and SST (Secure System of Transmission) for complete data transmission security. This comprehensive suite offers enterprise-grade protection across all critical security domains, ensuring your organization has layered defense against modern cyber threats.",
     price: "$799/month",
     rating: 5.0,
     reviews: 450,
     features: [
-      "Complete Firewall Protection (Archangel 2.0 MiniFW-AI_Sectors)",
+      "Complete Firewall Protection (Archangel 2.0 MiniFW-AI Sectors)",
       "Secure Cloud Storage (Sydecloud)",
       "System Protection (SP One)",
       "Secure Transmission (SST)",
@@ -249,7 +249,7 @@ export const featuredProducts: Product[] = [
     demoUrl: "#",
     bundledProducts: [
       {
-        name: "Archangel 2.0 MiniFW-AI_Sectors",
+        name: "Archangel 2.0 MiniFW-AI Sectors",
         description: "Next Generation Firewall with AI-driven threat detection and real-time network monitoring for comprehensive perimeter protection.",
         keyFeatures: [
           "AI-Powered Threat Detection & Protection",
@@ -347,7 +347,7 @@ export const featuredProducts: Product[] = [
     slug: "sydeco-deep-learning-machine",
     name: "Sydeco Deep Learning Machine",
     category: "Artificial Intelligence",
-    description: "SYDECO Deep Learning Machine — the intelligent engine behind AI innovation for document analysis, cybersecurity, education, and decision support.",
+    description: "SYDECO Deep Learning Machine: the intelligent engine behind AI innovation for document analysis, cybersecurity, education, and decision support.",
     longDescription: "The SYDECO Deep Learning Machine is a modular AI system built to reliably and securely handle complex tasks. Combining high performance with a modular architecture, it enables legal document analysis, cybersecurity event correlation, teaching and learning support, and decision-making across sectors. Proudly built in Indonesia, it can operate fully offline or integrate with existing systems, and is easy to deploy in on‑premises or private cloud environments.",
     price: "Contact Sales",
     rating: 4.9,
@@ -404,7 +404,7 @@ export const featuredProducts: Product[] = [
     slug: "sydeco-light-machine-learning-engine",
     name: "Sydeco Light Machine Learning Engine",
     category: "Artificial Intelligence",
-    description: "Modular, efficient, and multi-purpose ML engine designed for local CPU execution on modest hardware—fast, cloud-independent, and easy to integrate.",
+    description: "Modular, efficient, and multi-purpose ML engine designed for local CPU execution on modest hardware: fast, cloud-independent, and easy to integrate.",
     longDescription: "Sydeco LightML Engine is a modular machine learning platform engineered for local execution without cloud dependency. Optimized for low-resource environments, it supports multiple input types and produces interpretable outputs. The engine powers real-time use cases across cybersecurity, legal tech, document verification, and education, and can be embedded on desktops or scaled to servers as needs evolve.",
     price: "Contact Sales",
     rating: 4.8,
@@ -418,12 +418,12 @@ export const featuredProducts: Product[] = [
       "Offline operation with optional intermittent connectivity",
       "Model quantization and pruning for efficiency",
       "Secure, signed update mechanism",
-      "Traffic Behavior Classifier (e.g., MiniFW-AI) — real-time on school firewalls",
-      "YouTube Shorts vs Long Classifier — metadata-based, production-proven",
-      "Legal Document Verifier — clauses, jurisdiction, risk checks (CPU-compatible)",
-      "AI Text / Plagiarism Detection — DistilBERT/TF-IDF class of models",
-      "Document Sorter for Schools — topic grouping & plagiarism checks",
-      "Offensive Content Detector — fast keyword/ML-based filtering"
+      "Traffic Behavior Classifier (e.g., MiniFW-AI): real-time on school firewalls",
+      "YouTube Shorts vs Long Classifier: metadata-based, production-proven",
+      "Legal Document Verifier: clauses, jurisdiction, risk checks (CPU-compatible)",
+      "AI Text / Plagiarism Detection: DistilBERT/TF-IDF class of models",
+      "Document Sorter for Schools: topic grouping & plagiarism checks",
+      "Offensive Content Detector: fast keyword/ML-based filtering"
     ],
     specifications: {
       "Runtime": "CPU-only (optimized for desktops and industrial PCs)",
@@ -844,7 +844,7 @@ export const featuredProducts: Product[] = [
       "Identifikasi risiko sebelum penandatanganan",
       "Laporan profesional siap untuk audit",
       "Mendukung tim hukum, pengadaan, dan manajemen",
-      "Aman untuk data sensitif — bisa beroperasi offline"
+      "Aman untuk data sensitif dan bisa beroperasi offline"
     ],
     icon: Package,
     badge: "Legal AI",

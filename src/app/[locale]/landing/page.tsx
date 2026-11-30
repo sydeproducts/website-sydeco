@@ -11,13 +11,14 @@ import { Button } from "@/components/ui/button";
 import { DEMO_HREF } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
+import { pageMetadata } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Cybersecurity for Indonesia - National Guide to Digital Safety",
+export const metadata: Metadata = pageMetadata({
+  title: "Cybersecurity for Indonesia",
   description:
-    "A national guide to digital safety for individuals, SMEs, companies, schools and government in Indonesia. Free PDF in English and Bahasa Indonesia, authored by Patrick Houyoux, PT SYDECO.",
-};
+    "A national guide to digital safety for individuals, SMEs, schools, and government in Indonesia. Free PDF authored by PT Sydeco.",
+});
 
 const ENGLISH_PDF_URL = "/products/CYBER%20SECURITY%20FOR%20INDONESIA%20EN.pdf";
 
@@ -82,7 +83,7 @@ export default function LandingPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* 1. Statement hero — word-is-the-layout, single entrance, no loop */}
         <Screen>
           <div className="flex flex-col justify-center pt-16 pb-24 min-[1024px]:min-h-[820px]">
@@ -115,7 +116,7 @@ export default function LandingPage() {
                 {t("statement.requestDemo")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                 />
               </Link>
             </div>
@@ -164,7 +165,7 @@ export default function LandingPage() {
                 {t("audiences.footer")}
               </p>
               <Button asChild>
-                <a href={ENGLISH_PDF_URL} target="_blank" rel="noreferrer">
+                <a href={ENGLISH_PDF_URL} target="_blank" rel="noopener noreferrer">
                   {t("statement.downloadPdf")}
                 </a>
               </Button>
@@ -300,7 +301,7 @@ export default function LandingPage() {
                 </p>
                 <div className="pt-2">
                   <Button asChild>
-                    <a href={ENGLISH_PDF_URL} target="_blank" rel="noreferrer">
+                    <a href={ENGLISH_PDF_URL} target="_blank" rel="noopener noreferrer">
                       {t("statement.downloadPdf")}
                     </a>
                   </Button>

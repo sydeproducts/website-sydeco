@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -12,6 +13,13 @@ import {
   partners,
   timelineMilestones,
 } from "@/data/about";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About PT Sydeco",
+  description:
+    "Founded in Yogyakarta in 2013, PT Sydeco builds sovereign firewalls, private cloud storage, and on-premise AI for regulated institutions.",
+});
 
 type LocaleKey = "en" | "fr" | "id";
 
@@ -43,7 +51,7 @@ export default function AboutPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* 1. Hero & Mission / Vision */}
         <Screen className="min-[1024px]:min-h-0">
           <div className="pt-10 pb-20">
@@ -153,7 +161,7 @@ export default function AboutPage() {
               data-reveal=""
               style={{ "--sd": "80ms" } as CSSProperties}
             >
-              2013 — 2025 · PT SYDECO
+              2013 to 2025 · PT SYDECO
             </p>
 
             <ol className="mt-10 border-t border-sy-inv-surface">

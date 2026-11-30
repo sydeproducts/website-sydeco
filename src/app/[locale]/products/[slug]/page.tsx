@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -15,8 +16,29 @@ import { getProductBySlug } from "@/data/products";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { productPlateAsset } from "@/lib/product-plate";
+import { pageMetadata } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) {
+    return pageMetadata({
+      title: "Product Not Found",
+      description: "The requested PT Sydeco product record could not be found.",
+    });
+  }
+  const desc = (product.longDescription || product.description).slice(0, 155);
+  return pageMetadata({
+    title: product.name,
+    description: desc,
+  });
+}
 
 // Datasheets & presentations that exist in public/products/ — every other slug hides them.
 const datasheets: Record<string, string> = {
@@ -80,7 +102,7 @@ export default async function ProductDetailPage({
   return (
     <div className="font-sans">
       <Navbar />
-      <main data-product={zoneKey(slug)}>
+      <main id="main" tabIndex={-1} data-product={zoneKey(slug)}>
         <ProductBreadcrumb
           homeLabel={t("breadcrumb.home")}
           productsLabel={t("breadcrumb.products")}
@@ -124,7 +146,7 @@ export default async function ProductDetailPage({
                   <a
                     href={datasheet}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={cn(
                       "group inline-flex h-11 items-center gap-2 text-button text-sy-ink hover:underline underline-offset-4",
                       linkFocus
@@ -133,7 +155,7 @@ export default async function ProductDetailPage({
                     {datasheetLabel}
                     <ArrowRight
                       aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                     />
                   </a>
                 )}
@@ -196,7 +218,7 @@ export default async function ProductDetailPage({
                 <a
                   href={datasheet}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className={cn(
                     "group inline-flex h-11 items-center gap-2 text-button text-sy-accent-text hover:underline underline-offset-4",
                     linkFocus
@@ -205,7 +227,7 @@ export default async function ProductDetailPage({
                   {datasheetLabel}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                   />
                 </a>
               </div>
@@ -374,7 +396,7 @@ export default async function ProductDetailPage({
                 {t("allProducts")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                 />
               </Link>
             </div>

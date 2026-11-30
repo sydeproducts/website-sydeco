@@ -24,7 +24,7 @@ export const mainServices: CoreService[] = [
     description:
       "Comprehensive network protection with advanced firewall solutions, intrusion detection systems, and network monitoring to safeguard your infrastructure.",
     features: [
-      "Next-Generation Firewall (NGFW)",
+      "Deep-Inspection Firewall (NGFW)",
       "Intrusion Detection & Prevention",
       "Network Segmentation",
       "VPN Solutions",

@@ -27,7 +27,7 @@ export default function Hero() {
 
   return (
     <Screen>
-      <div className="grid grid-cols-1 items-start pt-10 lg:grid-cols-[51%_49%]">
+      <div className="grid grid-cols-1 items-start pt-6 lg:grid-cols-[51%_49%] lg:pt-10">
         <div className="max-w-[588px]" data-parallax="text">
           <h1 className="whitespace-pre-line text-display text-sy-ink" data-enter="1">
             {t("h1")}
@@ -51,7 +51,7 @@ export default function Hero() {
             >
               {/* copy keeps the arrow glyph for byte-parity; the drawn arrow is the lucide icon */}
               {t("linkButton").replace(/\s*→\s*$/, "")}
-              <ArrowRight className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1" />
             </a>
           </div>
           <p
@@ -62,7 +62,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="relative mt-10 lg:mt-0" data-parallax="stage">
+        <div className="relative mt-7 lg:mt-0" data-parallax="stage">
           <div
             className="relative overflow-hidden rounded-stage p-4 lg:-mr-10 lg:h-[716px] lg:p-0"
             style={stageArt}

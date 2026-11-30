@@ -87,7 +87,7 @@
         "title": "Protecting",
         "subtitle": "Assets",
         "tagline": "Enterprise Security Framework",
-        "description": "Robust security infrastructure with cutting-edge technology and expert threat intelligence.",
+        "description": "Robust security infrastructure with dedicated on-premise technology and expert threat intelligence.",
         "features": "Multi-layered defense systems for complete protection",
         "stepTitle": "Security Implementation"
       },
@@ -235,7 +235,7 @@
     "hero": {
       "badge": "About PT. Sydeco",
       "title": "Trusted Cybersecurity Partner\nSince 2013",
-      "description": "We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and cutting-edge technology."
+      "description": "We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and sovereign on-premise technology."
     },
     "mission": {
       "badge": "Our Purpose",
@@ -363,17 +363,20 @@
           {
             "slug": "sydeco-deep-learning-machine",
             "spec": "on-prem",
-            "price": "contact sales"
+            "price": "contact sales",
+            "description": "On-premise AI training and inference platform for documents and defense."
           },
           {
             "slug": "sydeco-light-machine-learning-engine",
             "spec": "CPU-only",
-            "price": "contact sales"
+            "price": "contact sales",
+            "description": "Offline CPU machine learning engine for modest hardware and edge routers."
           },
           {
             "slug": "legal-doc-verifier",
             "spec": "PDF report",
-            "price": "contact sales"
+            "price": "Rp250.000 - Rp500.000",
+            "description": "Offline clause verification and risk inspection for legal and procurement files."
           },
           {
             "slug": "contract-risk-analyzer",
@@ -389,7 +392,8 @@
           {
             "slug": "sydecloud",
             "spec": "AES-256",
-            "price": "$199/mo"
+            "price": "$199/mo",
+            "description": "Private cloud storage with AES-256 encryption and full data sovereignty."
           }
         ],
         "id": "cloud"
@@ -400,12 +404,14 @@
           {
             "slug": "ritapi",
             "spec": "<1 ms",
-            "price": "$399/mo"
+            "price": "$399/mo",
+            "description": "Web application firewall with sub-millisecond inspection and behavioral rules."
           },
           {
             "slug": "ritapi-v-sentinel",
             "spec": "1M req/s",
-            "price": "contact sales"
+            "price": "contact sales",
+            "description": "Inline API sentinel for bot defense, anomaly detection, and rate control."
           }
         ],
         "id": "application-security"
@@ -416,7 +422,8 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "in preparation"
+            "price": "in preparation",
+            "description": "Policy-guided security response with dual human approval and audit seals."
           }
         ],
         "id": "governance"
@@ -426,8 +433,9 @@
         "products": [
           {
             "slug": "all-in-one",
-            "spec": "four products",
-            "price": "$799/mo"
+            "spec": "4 products",
+            "price": "$799/mo",
+            "description": "Four-product suite: Archangel + MiniFW-AI, Sydecloud, SP One, and SST."
           }
         ],
         "id": "bundles"
@@ -789,7 +797,7 @@
     },
     "statement": {
       "h1": "Cybersecurity\nfor Indonesia.",
-      "lead": "A national guide to digital safety — from the country's own security house.",
+      "lead": "A national guide to digital safety, from Indonesia's own security house.",
       "readGuide": "Read the guide",
       "requestDemo": "Request a demo",
       "proofLine": "PT SYDECO · FREE PDF · MADE IN INDONESIA",
@@ -799,7 +807,7 @@
   "home": {
     "hero": {
       "h1": "Sovereign cyber\ndefense and AI\nfor institutions",
-      "lead": "Firewalls, private cloud, and document AI that run inside your infrastructure — online, offline, or air-gapped.",
+      "lead": "Firewalls, private cloud, and document AI that run inside your infrastructure: online, offline, or air-gapped.",
       "primaryButton": "Request a demo",
       "linkButton": "Explore the stack →",
       "proofLine": "24/7 SOC · ON-PREM OR PRIVATE CLOUD · AES-256",
@@ -853,7 +861,7 @@
       "rows": [
         {
           "name": "Archangel",
-          "role": "Next-generation firewall",
+          "role": "Deep-inspection enterprise firewall",
           "spec": "10 GBPS · 1M SESSIONS",
           "price": "$299/MO",
           "href": "/products/archangel"
@@ -883,7 +891,7 @@
           "name": "Legal Doc Verifier",
           "role": "Contract risk analysis",
           "spec": "PDF REPORT · OFFLINE",
-          "price": "RP 250–500K",
+          "price": "RP 250-500K",
           "href": "/products/legal-doc-verifier"
         },
         {

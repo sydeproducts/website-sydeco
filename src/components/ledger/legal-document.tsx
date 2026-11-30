@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 import Footer from "@/components/footer";
 import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
@@ -41,17 +39,14 @@ export function LegalDocument({
   return (
     <div className="font-sans">
       <Navbar />
-      <main>
+      <Navbar />
+      <main id="main" tabIndex={-1}>
         <Screen>
           <div className="pt-10 pb-24">
-            <h1 className="text-h2 text-sy-ink" data-reveal="">
+            <h1 className="text-h2 text-sy-ink" data-enter="1">
               {title}
             </h1>
-            <p
-              className="mt-4 max-w-[68ch] text-lead-s text-sy-muted"
-              data-reveal=""
-              style={{ "--sd": "80ms" } as CSSProperties}
-            >
+            <p className="mt-4 max-w-[68ch] text-lead-s text-sy-muted" data-enter="2">
               {lead}
             </p>
             <p className="mt-4 font-mono text-mono-data uppercase text-sy-muted">

@@ -45,7 +45,7 @@ export const miniFwSpecs = [
 
 const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
   en: {
-    badge: "Next-Gen Firewall",
+    badge: "Sector AI Firewall",
     bySydeco: "by Sydeco",
     heroLead:
       "AI-powered firewalls built for regulated sectors. From hospitals to schools, MiniFW-AI ships with preconfigured security policies, real-time behavioral inspection, and sovereign on-premise protection.",

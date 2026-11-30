@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
 
 import { ConstitutionFrArticle } from "@/components/doctrine/constitution-fr";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title:
-    "Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences | Sydeco AI Doctrine",
+export const metadata: Metadata = pageMetadata({
+  title: "Doctrine fondatrice des Nouvelles Intelligences (FR)",
   description:
-    "Cette doctrine propose de dépasser l'approche traditionnelle consistant à encadrer les intelligences artificielles uniquement par des règles imposées de l'extérieur, envisageant la création d'un ordre constitutionnel permettant aux Nouvelles Intelligences de participer à leur propre régulation.",
-  openGraph: {
-    title:
-      "Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences",
-    description:
-      "Cette doctrine propose de dépasser l'approche traditionnelle consistant à encadrer les intelligences artificielles uniquement par des règles imposées de l'extérieur.",
-    type: "article",
-  },
-};
+    "Principes préalables pour un ordre constitutionnel permettant aux Nouvelles Intelligences de participer à leur régulation.",
+});
 
 export default function ConstitutionNouvellesIntelligencesFRPage() {
   return <ConstitutionFrArticle />;

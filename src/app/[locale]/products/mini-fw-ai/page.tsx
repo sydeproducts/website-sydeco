@@ -32,7 +32,7 @@ export default function MiniFWAIPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      <main data-product="minifw">
+      <main id="main" tabIndex={-1} data-product="minifw">
         <ProductBreadcrumb
           homeLabel={t("productDetail.breadcrumb.home")}
           productsLabel={t("productDetail.breadcrumb.products")}
@@ -74,7 +74,7 @@ export default function MiniFWAIPage() {
                   {copy.secondaryCta}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                   />
                 </Link>
               </div>
@@ -209,7 +209,7 @@ export default function MiniFWAIPage() {
                     {copy.productDetailLink}
                     <ArrowRight
                       aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                     />
                   </Link>
                 </div>
@@ -230,7 +230,7 @@ export default function MiniFWAIPage() {
                     {copy.downloadPresentationPrefix} {currentSector.name}
                     <ArrowRight
                       aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                     />
                   </a>
                 </div>

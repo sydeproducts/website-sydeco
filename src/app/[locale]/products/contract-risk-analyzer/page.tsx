@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -17,8 +18,15 @@ import {
 } from "@/data/contract-risk-analyzer";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Contract Risk Analyzer",
+  description:
+    "On-premise AI contract review by PT Sydeco: risk scores, compliance clauses, and audit-ready PDF reports without external cloud upload.",
+});
 
 export default function ContractRiskAnalyzerPage() {
   const t = useTranslations("contractRiskAnalyzer");
@@ -31,7 +39,7 @@ export default function ContractRiskAnalyzerPage() {
     <div className="font-sans">
       <Navbar />
       {/* Neutral Logo Rule: Contract Risk Analyzer has no product logo, so it uses the house teal. */}
-      <main data-product="contract-risk-analyzer">
+      <main id="main" tabIndex={-1} data-product="contract-risk-analyzer">
         <ProductBreadcrumb
           homeLabel={detail("breadcrumb.home")}
           productsLabel={detail("breadcrumb.products")}
@@ -94,7 +102,7 @@ export default function ContractRiskAnalyzerPage() {
                   {t("pricing.view")}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                   />
                 </a>
               </div>
@@ -345,7 +353,7 @@ export default function ContractRiskAnalyzerPage() {
                 {detail("allProducts")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                 />
               </Link>
             </div>

@@ -34,7 +34,7 @@ export default function RiskipsoProductPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      <main data-product="riskipso">
+      <main id="main" tabIndex={-1} data-product="riskipso">
         <ProductBreadcrumb
           homeLabel={copy.breadcrumb.home}
           productsLabel={copy.breadcrumb.products}
@@ -77,7 +77,7 @@ export default function RiskipsoProductPage() {
                   {copy.hero.secondaryCta}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                   />
                 </a>
               </div>

@@ -127,8 +127,13 @@ export default function Navbar() {
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
-        <Link href="/" className={cn("inline-flex min-h-11 items-center justify-self-start", linkFocus)}>
+      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
+        <div
+          aria-hidden="true"
+          data-scroll-rule
+          className="pointer-events-none absolute inset-x-5 -bottom-px h-px origin-left scale-x-0 bg-sy-accent md:inset-x-10 lg:inset-x-16 min-[1440px]:inset-x-[120px]"
+        />
+        <Link href="/" className={cn("sy-logo-link inline-flex min-h-11 items-center justify-self-start", linkFocus)}>
           <Image
             src="/logo-sydeco-horizontal-2x.png"
             alt="Sydeco"
@@ -155,7 +160,7 @@ export default function Navbar() {
               aria-controls="navbar-products"
               onClick={() => setOpenMenu(openMenu === "products" ? null : "products")}
               className={cn(
-                "flex h-11 items-center gap-1 text-nav transition-colors",
+                "sy-nav-rule flex h-11 items-center gap-1 text-nav",
                 linkFocus,
                 productsActive || productsOpen
                   ? "text-sy-ink"
@@ -191,8 +196,9 @@ export default function Navbar() {
 
           <Link
             href="/products/mini-fw-ai"
+            aria-current={sectorsActive ? "page" : undefined}
             className={cn(
-              "flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors",
+              "sy-nav-rule flex h-11 min-w-11 items-center justify-center px-1.5 text-nav",
               linkFocus,
               sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
             )}
@@ -211,9 +217,10 @@ export default function Navbar() {
           >
             <Link
               href="/ai-doctrine"
+              aria-current={doctrineActive ? "page" : undefined}
               onFocus={() => setOpenMenu("doctrine")}
               className={cn(
-                "flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors",
+                "sy-nav-rule flex h-11 min-w-11 items-center justify-center px-1.5 text-nav",
                 linkFocus,
                 doctrineActive || openMenu === "doctrine"
                   ? "text-sy-ink"
@@ -240,8 +247,9 @@ export default function Navbar() {
 
           <Link
             href="/about"
+            aria-current={aboutActive ? "page" : undefined}
             className={cn(
-              "flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors",
+              "sy-nav-rule flex h-11 min-w-11 items-center justify-center px-1.5 text-nav",
               linkFocus,
               aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
             )}

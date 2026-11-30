@@ -9,4 +9,4 @@ export const craPricingPlans = [
   { id: "professional", name: "Professional", price: "Rp500.000", highlight: true },
 ] as const;
 
-export const craPriceRange = craPricingPlans.map(({ price }) => price).join(" – ");
+export const craPriceRange = craPricingPlans.map(({ price }) => price).join(" - ");

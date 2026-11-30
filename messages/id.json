@@ -363,17 +363,20 @@
           {
             "slug": "sydeco-deep-learning-machine",
             "spec": "on-prem",
-            "price": "contact sales"
+            "price": "hubungi penjualan",
+            "description": "Platform AI on-premise untuk analisis dokumen, pertahanan siber, dan dukungan keputusan."
           },
           {
             "slug": "sydeco-light-machine-learning-engine",
-            "spec": "CPU-only",
-            "price": "contact sales"
+            "spec": "CPU saja",
+            "price": "hubungi penjualan",
+            "description": "Mesin ML offline yang dirancang untuk eksekusi lokal pada perangkat keras CPU standar."
           },
           {
             "slug": "legal-doc-verifier",
-            "spec": "PDF report",
-            "price": "contact sales"
+            "spec": "laporan PDF",
+            "price": "Rp250.000 - Rp500.000",
+            "description": "Verifikasi klausul hukum dan inspeksi risiko dokumen secara offline."
           },
           {
             "slug": "contract-risk-analyzer",
@@ -389,7 +392,8 @@
           {
             "slug": "sydecloud",
             "spec": "AES-256",
-            "price": "$199/mo"
+            "price": "$199/bulan",
+            "description": "Penyimpanan cloud privat dengan enkripsi AES-256 dan kedaulatan data penuh."
           }
         ],
         "id": "cloud"
@@ -400,12 +404,14 @@
           {
             "slug": "ritapi",
             "spec": "<1 ms",
-            "price": "$399/mo"
+            "price": "$399/bulan",
+            "description": "Firewall aplikasi web dengan inspeksi sub-milidetik dan pemantauan perilaku."
           },
           {
             "slug": "ritapi-v-sentinel",
             "spec": "1M req/s",
-            "price": "contact sales"
+            "price": "hubungi penjualan",
+            "description": "Sentinel API inline untuk pertahanan bot, deteksi anomali, dan kontrol laju."
           }
         ],
         "id": "application-security"
@@ -416,7 +422,8 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "in preparation"
+            "price": "dalam persiapan",
+            "description": "Respons keamanan terpandu kebijakan dengan persetujuan ganda manusia."
           }
         ],
         "id": "governance"
@@ -426,8 +433,9 @@
         "products": [
           {
             "slug": "all-in-one",
-            "spec": "four products",
-            "price": "$799/mo"
+            "spec": "4 produk",
+            "price": "$799/bulan",
+            "description": "Paket 4 komponen: Archangel + MiniFW-AI, Sydecloud, SP One, dan SST."
           }
         ],
         "id": "bundles"
@@ -967,7 +975,7 @@
     },
     "statement": {
       "h1": "Keamanan siber\nuntuk Indonesia.",
-      "lead": "Panduan nasional keselamatan digital — dari rumah keamanan dalam negeri.",
+      "lead": "Panduan nasional keselamatan digital dari rumah keamanan dalam negeri.",
       "readGuide": "Baca panduan",
       "requestDemo": "Minta demo",
       "proofLine": "PT SYDECO · PDF GRATIS · DIBANGUN DI INDONESIA",
@@ -977,7 +985,7 @@
   "home": {
     "hero": {
       "h1": "Pertahanan siber\nberdaulat dan AI\nuntuk institusi",
-      "lead": "Firewall, cloud privat, dan AI dokumen yang berjalan di dalam infrastruktur Anda — online, offline, atau terisolasi.",
+      "lead": "Firewall, cloud privat, dan AI dokumen yang berjalan di dalam infrastruktur Anda: online, offline, atau terisolasi.",
       "primaryButton": "Minta demo",
       "linkButton": "Jelajahi stack →",
       "proofLine": "SOC 24/7 · ON-PREM ATAU CLOUD PRIVAT · AES-256",
@@ -1031,44 +1039,44 @@
       "rows": [
         {
           "name": "Archangel",
-          "role": "Firewall generasi baru",
-          "spec": "10 GBPS · 1M SESSIONS",
-          "price": "$299/MO",
+          "role": "Firewall inspeksi mendalam",
+          "spec": "10 GBPS · 1M SESI",
+          "price": "$299/BULAN",
           "href": "/products/archangel"
         },
         {
           "name": "Sydecloud",
           "role": "Penyimpanan cloud privat",
           "spec": "AES-256 · 99.99% UPTIME",
-          "price": "$199/MO",
+          "price": "$199/BULAN",
           "href": "/products/sydecloud"
         },
         {
           "name": "RitAPI",
           "role": "Firewall aplikasi web",
-          "spec": "<1 MS · 99.9% DETECTION",
-          "price": "$399/MO",
+          "spec": "<1 MS · 99.9% DETEKSI",
+          "price": "$399/BULAN",
           "href": "/products/ritapi"
         },
         {
           "name": "MiniFW-AI",
           "role": "Firewall yang disesuaikan per sektor",
-          "spec": "6 EDITIONS · 5 GBPS",
-          "price": "BY SECTOR",
+          "spec": "6 EDISI · 5 GBPS",
+          "price": "PER SEKTOR",
           "href": "/products/mini-fw-ai"
         },
         {
           "name": "Legal Doc Verifier",
           "role": "Analisis risiko kontrak",
-          "spec": "PDF REPORT · OFFLINE",
-          "price": "RP 250–500K",
+          "spec": "LAPORAN PDF · OFFLINE",
+          "price": "RP 250-500K",
           "href": "/products/legal-doc-verifier"
         },
         {
           "name": "Deep Learning Machine",
           "role": "Platform AI on-premise",
-          "spec": "OFFLINE · GPU/CPU HYBRID",
-          "price": "BY CONFIG",
+          "spec": "OFFLINE · GPU/CPU HIBRID",
+          "price": "SESUAI KONFIG",
           "href": "/products/sydeco-deep-learning-machine"
         }
       ],
@@ -1079,39 +1087,39 @@
       "lead": "Enam edisi dengan kebijakan prabawaan, diterapkan tanpa tim spesialis.",
       "tiles": [
         {
-          "title": "Government",
+          "title": "Pemerintahan",
           "body": "Segmentasi zero-trust untuk kantor dan layanan publik.",
-          "label": "GOVERNMENT EDITION",
+          "label": "EDISI PEMERINTAHAN",
           "href": "/products/mini-fw-ai-government"
         },
         {
-          "title": "Financial",
+          "title": "Keuangan",
           "body": "Templat cabang, ATM, dan back-office.",
-          "label": "FINANCIAL EDITION",
+          "label": "EDISI KEUANGAN",
           "href": "/products/mini-fw-ai-financial"
         },
         {
-          "title": "Hospital",
+          "title": "Rumah Sakit",
           "body": "Jaringan klinis dan perangkat terhubung.",
-          "label": "HOSPITAL EDITION",
+          "label": "EDISI RUMAH SAKIT",
           "href": "/products/mini-fw-ai-hospital"
         },
         {
-          "title": "School",
+          "title": "Sekolah",
           "body": "Laboratorium, ruang kelas, dan Wi-Fi tamu.",
-          "label": "SCHOOL EDITION",
+          "label": "EDISI SEKOLAH",
           "href": "/products/mini-fw-ai-school"
         },
         {
-          "title": "Legal",
+          "title": "Hukum",
           "body": "Perkara rahasia dan alur kerja e-discovery.",
-          "label": "LEGAL EDITION",
+          "label": "EDISI HUKUM",
           "href": "/products/mini-fw-ai-legal"
         },
         {
-          "title": "Establishments",
+          "title": "Institusi",
           "body": "Toko, hotel, dan kampus.",
-          "label": "ESTABLISHMENTS EDITION",
+          "label": "EDISI INSTITUSI",
           "href": "/products/mini-fw-ai-establishments"
         }
       ]
@@ -1122,22 +1130,22 @@
       "items": [
         {
           "figure": "99.9%",
-          "caption": "WEB ATTACKS BLOCKED",
+          "caption": "SERANGAN WEB DIBLOKIR",
           "source": "RITAPI"
         },
         {
           "figure": "10 Gbps",
-          "caption": "INSPECTED THROUGHPUT",
+          "caption": "THROUGHPUT DIINSPEKSI",
           "source": "ARCHANGEL"
         },
         {
           "figure": "<1 ms",
-          "caption": "ADDED LATENCY",
+          "caption": "LATENSI TAMBAHAN",
           "source": "RITAPI"
         },
         {
           "figure": "24/7",
-          "caption": "SOC COVERAGE",
+          "caption": "CAKUPAN SOC",
           "source": "SYDECO"
         }
       ]

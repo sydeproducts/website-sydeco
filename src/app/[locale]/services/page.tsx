@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -10,8 +11,15 @@ import { Button } from "@/components/ui/button";
 import { additionalServices, mainServices, processSteps } from "@/data/services";
 import { DEMO_HREF, TAPLINK_HREF } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Security Services",
+  description:
+    "24/7 SOC monitoring, penetration testing, incident response, compliance audits, and on-premise deployment services by PT Sydeco.",
+});
 
 export default function ServicesPage() {
   const t = useTranslations("servicesPage");
@@ -20,7 +28,7 @@ export default function ServicesPage() {
   return (
     <div className="font-sans">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* 1. Statement Hero */}
         <Screen className="min-[1024px]:min-h-0">
           <div className="pt-10 pb-20">
@@ -49,7 +57,7 @@ export default function ServicesPage() {
                 {t("cta.contactSales")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                 />
               </a>
             </div>
@@ -109,7 +117,7 @@ export default function ServicesPage() {
                           <span>{feature}</span>
                           <ArrowRight
                             aria-hidden
-                            className="size-[18px] shrink-0 text-sy-accent transition-transform group-hover:translate-x-0.5"
+                            className="size-[18px] shrink-0 text-sy-accent transition-transform group-hover:translate-x-1"
                           />
                         </Link>
                       </li>
@@ -205,7 +213,7 @@ export default function ServicesPage() {
                 {t("cta.contactSales")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                 />
               </a>
             </div>

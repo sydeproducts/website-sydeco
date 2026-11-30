@@ -496,3 +496,15 @@ One moment per screen, and nothing moves that isn't reporting something. The tim
 - **Don't** put kickers, eyebrows or section numbers above headings.
 - **Don't** put shadows on controls, rows, tiles or sections.
 - **Don't** put captions under images or phone numbers in a real format in mockups.
+
+## Concept Card & Motion Engine (Awwwards Architecture)
+
+- **Idea:** Sydeco's site is an institutional security ledger where every product is a line item, every figure cites its datasheet, and the live Archangel instrument inspects network flows on a single calibrated clock.
+- **Metaphor:** An in-house sovereign ledger and telemetry register, written on cool paper in charcoal ink and ruled with 1px hairlines.
+- **Signature:** Live Archangel Threat Monitor (GSAP-driven inspection sweep, non-blanking verdict lock, EventCard readout, and pointer stage spotlight) paired with a ledger-sheet route curtain (`#curtain`) and odometer datasheet band.
+- **Emotion:** Authoritative, unhurried, and verifiable within the first three seconds: nothing phones home, nothing is decorative.
+- **Motion verb:** Rule, register, and lock (`scaleX` hairline draws, `expo.out` vertical settle, edge-to-edge ink sheet fills on primary controls, and calibrated odometer rolls).
+- **Screenshot:** Desktop hero (`1440×900`): left column display typography and square teal CTA aligned to the grid; right column lit ruled stage holding the live Archangel Threat Monitor console and overlapping Threat Contained card.
+- **Theatre scaling:** No blocking fullscreen `#loader` on initial visit (`loaderMs: null`). Enterprise buyers orient immediately under 1s LCP while `data-intro` choreography plays on arrival. Continuous motion lives in the live console instrument (`idleMotion: true`) and the `#curtain` route transitions between pages.
+- **One-clock engine:** `src/engine/` drives Lenis smooth scroll, GSAP `SplitText` (`data-split`), block/rule reveals (`data-reveal`, `data-rule`, `.sy-rule`), scroll parallax (`data-parallax`), header scroll-register hairline (`[data-scroll-rule]`), dark-band odometers (`[data-odometer]`), and the Archangel console cycle on `gsap.ticker`, reverting cleanly on every route navigation via `src/engine/next.tsx`.
+- **Genericness check:** Rejected floating 3D blobs, generic card grids, color-only nav/button hovers, and blocking 2.5s loaders; replaced button and nav hovers with ledger-sheet ink wipes and hairline rule draws in the concept's own verb.

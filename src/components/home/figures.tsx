@@ -16,8 +16,8 @@ export default function Figures() {
   const items = t.raw("items") as Figure[];
 
   return (
-    <Screen className="bg-sy-inv-bg">
-      <div className="pt-24 pb-24">
+    <Screen className="bg-sy-inv-bg min-[1024px]:min-h-0">
+      <div className="pt-24 pb-28">
         <h2 className="text-h2 text-sy-inv-ink" data-reveal>
           {t("h2")}
         </h2>

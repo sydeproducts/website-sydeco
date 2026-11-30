@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LegalDocument, type LegalSection } from "@/components/ledger/legal-document";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Use",
+  description:
+    "Terms and conditions governing access to PT Sydeco websites, documentation, and product specifications.",
+});
 
 const sections: LegalSection[] = [
   {

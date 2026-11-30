@@ -3,15 +3,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getProductBySlug } from "@/data/products";
-import { Link } from "@/i18n/navigation";
-import { linkFocus } from "@/lib/ui";
-import { cn } from "@/lib/utils";
 
 type FieldName = "name" | "email" | "organisation" | "message";
 type FormValues = Record<FieldName, string>;
@@ -149,59 +145,8 @@ export function DemoForm() {
   };
 
   return (
-    <div className="grid grid-cols-1 items-start gap-12 pt-10 pb-24 lg:grid-cols-[44%_56%]">
-      <div className="max-w-[460px]">
-        <h1 className="text-h2 text-sy-ink" data-enter="1">
-          {t("h2")}
-        </h1>
-        <p className="mt-4 text-lead-s text-sy-muted" data-enter="2">
-          {t("lead")}
-        </p>
-        <section className="mt-10" data-enter="3" aria-labelledby="demo-next">
-          <h2 id="demo-next" className="text-h3 text-sy-ink">
-            {t("next.title")}
-          </h2>
-          <ol className="mt-4 border-t border-sy-hairline">
-            {(["1", "2", "3"] as const).map((n) => (
-              <li
-                key={n}
-                className="grid grid-cols-[2rem_1fr] gap-3 border-b border-sy-hairline py-4"
-              >
-                <span className="font-mono text-mono-data text-sy-muted">{n}</span>
-                <span className="text-body-s text-sy-ink">{t(`next.step${n}`)}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-body-xs text-sy-muted">
-            {t("privacy.text")}{" "}
-            <Link
-              href="/privacy-policy"
-              className={cn("text-sy-accent-text underline underline-offset-4", linkFocus)}
-            >
-              {t("privacy.link")}
-            </Link>
-          </p>
-        </section>
-        <p className="mt-8 text-body-s text-sy-muted" data-enter="3">
-          {t("preferEmail")}{" "}
-          <a
-            href="mailto:support@sydeco.co.id"
-            className={cn(
-              "group inline-flex items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
-              linkFocus
-            )}
-          >
-            support@sydeco.co.id
-            <ArrowRight
-              aria-hidden
-              className="size-4 text-sy-accent transition-transform group-hover:translate-x-0.5"
-            />
-          </a>
-        </p>
-      </div>
-
-      <div className="max-w-[588px]">
-        {selectedProduct && !submitted && (
+    <div className="max-w-[588px]">
+      {selectedProduct && !submitted && (
           <p className="mb-6 flex items-center gap-3 border border-sy-hairline px-3 py-2 text-body-s text-sy-ink">
             <span className="font-mono text-mono-caps uppercase text-sy-muted">
               {t("productLabel")}
@@ -313,7 +258,6 @@ export function DemoForm() {
             </div>
           </form>
         )}
-      </div>
     </div>
   );
 }

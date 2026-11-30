@@ -41,7 +41,7 @@ export function DoctrineArticleShell({
   return (
     <div className="font-sans">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <article className="mx-auto max-w-[1440px] pt-10 pb-24 wrap-pad">
           <div className="max-w-[68ch]">
             <Link
@@ -95,7 +95,7 @@ export function DoctrineArticleShell({
                 {pdfLabel}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
                 />
               </a>
             </div>

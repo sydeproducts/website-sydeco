@@ -355,7 +355,7 @@ export function ConstitutionFrArticle({
                 </p>
                 <blockquote className="my-6 border-l-2 border-sy-control-line bg-sy-paper p-5">
                     <p className="text-body italic text-sy-ink">
-                      L&apos;objectif n&apos;est pas de donner une morale à chaque intelligence artificielle séparément, mais de construire un ordre constitutionnel numérique dans lequel aucune intelligence — humaine ou artificielle — ne puisse exercer un pouvoir important sans contrôle, preuve, responsabilité et possibilité de révocation.
+                      L&apos;objectif n&apos;est pas de donner une morale à chaque intelligence artificielle séparément, mais de construire un ordre constitutionnel numérique dans lequel aucune intelligence (humaine ou artificielle) ne puisse exercer un pouvoir important sans contrôle, preuve, responsabilité et possibilité de révocation.
                     </p>
                   </blockquote>
                 <p className="text-body font-semibold text-sy-ink">
@@ -410,7 +410,7 @@ export function ConstitutionFrArticle({
                 {/* Author signature */}
                 <div className="border-t border-sy-hairline pt-8">
                   <p className="text-title-s text-sy-ink">Patrick Houyoux LL.M.</p>
-                  <p className="mt-1 font-mono text-mono-data text-sy-muted">« Doctrine fondatrice – Version 1.0 - Juillet 2026 »</p>
+                  <p className="mt-1 font-mono text-mono-data text-sy-muted">« Doctrine fondatrice · Version 1.0 · Juillet 2026 »</p>
                 </div>
 
 
