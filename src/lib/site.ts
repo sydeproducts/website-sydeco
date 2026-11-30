@@ -5,6 +5,10 @@ export const SITE_URL =
 
 export const SITE_NAME = "PT Sydeco";
 
+/** Boot-time DOM classes so GSAP reveals stay progressive without blocking first paint. */
+export const FLAGS_SCRIPT =
+  "document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');";
+
 export const DEFAULT_DESCRIPTION =
   "Sovereign firewalls, private cloud storage, and on-premise document AI built in Indonesia for institutions, banks, hospitals, and governments.";
 

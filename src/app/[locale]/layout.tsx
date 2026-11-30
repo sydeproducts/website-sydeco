@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Instrument_Sans, DM_Mono } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { MotionRoot } from "@/components/motion-root";
-import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { EngineLayers } from "@/components/engine-layers";
+import { DEFAULT_DESCRIPTION, FLAGS_SCRIPT, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const localeMeta: Record<string, { title: string; description: string; skip: string }> = {
@@ -92,8 +93,6 @@ const fontMono = DM_Mono({
   display: "swap",
 });
 
-const flagsScript = `document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');`;
-
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -132,24 +131,13 @@ export default async function RootLayout({
       className={`${font.variable} ${fontMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: flagsScript }} />
+        <script dangerouslySetInnerHTML={{ __html: FLAGS_SCRIPT }} />
       </head>
       <body className="antialiased">
         <a href="#main" className="skip-link">
           {skipLabel}
         </a>
-        <div id="gl" aria-hidden="true" />
-        <div id="curtain" aria-hidden="true">
-          <div className="curtain__panel">
-            <div className="curtain__rule" />
-            <span className="font-mono text-mono-caps uppercase text-sy-inv-muted">
-              PT SYDECO · SOVEREIGN LEDGER
-            </span>
-            <span className="font-mono text-mono-caps uppercase text-sy-inv-accent">
-              ON-PREM · AIR-GAPPED
-            </span>
-          </div>
-        </div>
+        <EngineLayers />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

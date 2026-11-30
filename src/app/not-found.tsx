@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Instrument_Sans, DM_Mono } from "next/font/google";
 
+import { EngineLayers } from "@/components/engine-layers";
 import { Button } from "@/components/ui/button";
 import { MotionRoot } from "@/components/motion-root";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { FLAGS_SCRIPT, SITE_NAME, SITE_URL } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import "./[locale]/globals.css";
@@ -38,8 +39,6 @@ export const metadata: Metadata = {
   },
 };
 
-const flagsScript = `document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');`;
-
 export default function GlobalNotFound() {
   return (
     <html
@@ -48,24 +47,13 @@ export default function GlobalNotFound() {
       className={`${font.variable} ${fontMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: flagsScript }} />
+        <script dangerouslySetInnerHTML={{ __html: FLAGS_SCRIPT }} />
       </head>
       <body className="antialiased font-sans">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div id="gl" aria-hidden="true" />
-        <div id="curtain" aria-hidden="true">
-          <div className="curtain__panel">
-            <div className="curtain__rule" />
-            <span className="font-mono text-mono-caps uppercase text-sy-inv-muted">
-              PT SYDECO · SOVEREIGN LEDGER
-            </span>
-            <span className="font-mono text-mono-caps uppercase text-sy-inv-accent">
-              ON-PREM · AIR-GAPPED
-            </span>
-          </div>
-        </div>
+        <EngineLayers />
 
         <header className="relative bg-sy-bg">
           <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 border-b border-sy-hairline wrap-pad">
