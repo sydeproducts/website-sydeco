@@ -80,12 +80,21 @@ export function resetScroll() {
   listeners.forEach((fn) => fn(state));
 }
 
-export function scrollToTarget(target: string | HTMLElement | number) {
+export function scrollToTarget(
+  target: string | HTMLElement | number,
+  { immediate = false, force = false }: { immediate?: boolean; force?: boolean } = {}
+) {
   if (lenis) {
-    lenis.scrollTo(target, {
-      duration: 1.2,
-      easing: (t) => 1 - Math.pow(1 - t, 4),
-    });
+    lenis.scrollTo(
+      target,
+      immediate
+        ? { immediate: true, force }
+        : {
+            duration: 1.2,
+            easing: (t) => 1 - Math.pow(1 - t, 4),
+            force,
+          }
+    );
   } else if (typeof target === "number") {
     window.scrollTo({ top: target });
   } else {

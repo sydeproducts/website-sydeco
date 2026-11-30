@@ -3,7 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "./env";
-import { initScroll, resetScroll, startScroll, stopScroll } from "./scroll";
+import { initScroll, resetScroll, scrollToTarget, startScroll, stopScroll } from "./scroll";
 import { initReveals } from "./reveal";
 import { playEnter, playLeave } from "./transition";
 import { initGL, ensureGLHost, mountGL, unmountGL } from "./gl";
@@ -109,13 +109,28 @@ export function cleanup() {
   unmountGL();
 }
 
+function resolveHashTarget(): HTMLElement | null {
+  if (typeof window === "undefined" || !window.location.hash) return null;
+  const raw = window.location.hash.slice(1);
+  if (!raw) return null;
+  try {
+    return document.getElementById(decodeURIComponent(raw));
+  } catch {
+    return document.getElementById(raw);
+  }
+}
+
 export async function enter({
   transition = true,
   scrollTop = true,
 } = {}) {
   if (!booted) return;
   cleanup();
-  if (scrollTop) resetScroll();
+  if (scrollTop) {
+    const target = resolveHashTarget();
+    if (target) scrollToTarget(target, { immediate: true, force: true });
+    else resetScroll();
+  }
   initPage();
   // Start page intro as the curtain lifts so destination elements are settled on reveal.
   intro?.play();

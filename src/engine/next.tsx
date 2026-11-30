@@ -18,9 +18,18 @@ export function Engine({ setup }: { setup?: () => void }) {
   const pathname = usePathname();
   const mode = useRef<"idle" | "push" | "pop">("idle");
   const first = useRef(true);
+  const recoveryTimer = useRef<number | null>(null);
+
+  const clearRecovery = () => {
+    if (recoveryTimer.current !== null) {
+      window.clearTimeout(recoveryTimer.current);
+      recoveryTimer.current = null;
+    }
+  };
 
   useEffect(() => {
     boot(setup);
+    return clearRecovery;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -54,7 +63,9 @@ export function Engine({ setup }: { setup?: () => void }) {
         if (url.hash) {
           e.preventDefault();
           scrollToTarget(url.hash);
-          history.pushState(null, "", url.hash);
+          if (window.location.hash !== url.hash) {
+            history.pushState(null, "", url.hash);
+          }
         }
         return;
       }
@@ -66,10 +77,18 @@ export function Engine({ setup }: { setup?: () => void }) {
       router.prefetch(href);
       await leave();
       cleanup();
+      clearRecovery();
+      // Lift the curtain if Next redirects back to the same pathname without firing the effect.
+      recoveryTimer.current = window.setTimeout(() => {
+        if (mode.current !== "push") return;
+        mode.current = "idle";
+        enter({ transition: true, scrollTop: false });
+      }, 4000);
       router.push(href, { scroll: false });
     };
 
     const onPop = () => {
+      clearRecovery();
       mode.current = "pop";
       cleanup();
     };
@@ -87,6 +106,7 @@ export function Engine({ setup }: { setup?: () => void }) {
       first.current = false;
       return;
     }
+    clearRecovery();
     const pop = mode.current === "pop";
     mode.current = "idle";
     enter({ transition: !pop, scrollTop: !pop });

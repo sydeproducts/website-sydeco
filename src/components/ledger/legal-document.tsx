@@ -39,7 +39,6 @@ export function LegalDocument({
   return (
     <div className="font-sans">
       <Navbar />
-      <Navbar />
       <main id="main" tabIndex={-1}>
         <Screen>
           <div className="pt-10 pb-24">

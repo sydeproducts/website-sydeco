@@ -68,7 +68,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <div className="font-sans">
       <Navbar />
-      <Navbar />
       <main id="main" tabIndex={-1}>
         <article className="mx-auto max-w-[1440px] pt-10 pb-24 wrap-pad">
           <div className="max-w-[68ch]">

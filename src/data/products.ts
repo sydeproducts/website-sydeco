@@ -680,7 +680,7 @@ export const featuredProducts: Product[] = [
       "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
-    downloadUrl: "/products/MiniFW-AI_Hospital.pdf",
+    downloadUrl: "/products/MiniFW-AI_Hospitals.pdf",
     demoUrl: "#"
   }
   ,
@@ -764,7 +764,7 @@ export const featuredProducts: Product[] = [
       "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
-    downloadUrl: "/products/MiniFW-AI_School.pdf",
+    downloadUrl: "/products/MiniFW-AI_Schools.pdf",
     demoUrl: "#"
   }
   ,
