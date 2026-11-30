@@ -7,7 +7,9 @@ webhook.
 ## Cara kerja alurnya
 
 1. Pelanggan menambahkan produk ke cart (`/[locale]/cart`). Cart hanya menyimpan
-   `productSlug`, `planCode` dan `quantity` — tidak pernah harga.
+   `productSlug`, `planCode` dan `quantity` — tidak pernah harga. Satu baris selalu
+   berjumlah satu periode prabayar: `quantity` dikunci di `1` supaya satu order tidak
+   pernah menghasilkan dua tagihan QRIS sekaligus.
 2. `POST /api/checkout` mengambil ulang setiap baris dari tabel `ProductPlan`, membuat
    `Order` berstatus `PENDING` dengan satu `OrderItem` per baris, dan satu `Payment`
    `PENDING`. **Tidak ada panggilan ke provider di sini**, jadi cart yang ditinggalkan
@@ -17,6 +19,9 @@ webhook.
 4. Memilih QRIS memanggil `POST /api/orders/[orderId]/payments`, yang membuat payment
    request Xendit dan mengembalikan payload QR EMVCo. Memanggil ulang mengembalikan QR
    yang sama selama masih hidup (`reused: true`) alih-alih membuat tagihan kedua.
+   Pembuatan tagihan berjalan di dalam transaksi yang mengunci baris `Order`
+   (`SELECT ... FOR UPDATE`), dan id baris `Payment` dipakai sebagai `Idempotency-Key`
+   ke Xendit, sehingga klik ganda atau retry tidak bisa menghasilkan dua tagihan.
 5. Xendit memanggil `POST /api/payments/webhook` saat QR dibayar. Webhook menandai order
    `PAID`, mengaktifkan satu subscription dan satu entitlement per item order, lalu
    memasukkan email kuitansi ke antrean.
@@ -72,6 +77,11 @@ pernah keluar dari `PENDING`.
 | Path | Jadwal | Fungsi |
 | --- | --- | --- |
 | `/api/cron/expire-orders` | tiap 5 menit | mengedaluwarsakan order dan subscription `INCOMPLETE`-nya |
+
+Cron ini satu-satunya penulis status kedaluwarsa. Halaman checkout hanya membaca, jadi
+membuka halaman tidak pernah mengubah data. Saat QR sudah lewat waktu tetapi order masih
+`PENDING`, halaman menawarkan tombol **Buat kode QR baru** yang memanggil endpoint
+pembayaran lagi untuk order yang sama.
 | `/api/cron/reconcile-orders` | tiap 5 menit | memeriksa ulang pembayaran pending ke Xendit |
 | `/api/cron/retry-emails` | tiap 5 menit | mengulang kuitansi dan notifikasi refund yang masuk antrean |
 | `/api/cron/prune-webhooks` | harian 03:30 | membersihkan event webhook yang sudah diproses |
@@ -97,6 +107,12 @@ batas ini di UI cart dan sekali lagi di `POST /api/checkout`, yang mengembalikan
 untuk cart di atas batas. Naikkan batas hanya bila Xendit mengonfirmasi batas lebih
 tinggi untuk akun tersebut.
 
+Satu baris cart selalu berjumlah satu periode prabayar (`MAX_LINE_QUANTITY = 1`), jadi
+pelanggan tidak bisa membeli 2× atau 3× plan yang sama dalam satu order. Ini disengaja:
+beberapa tagihan QRIS untuk order yang sama akan membuat pembayaran ganda pada saat yang
+bersamaan. Untuk memperpanjang langganan, pelanggan membuat order baru setelah order
+sebelumnya selesai.
+
 ## 5. Refund
 
 Refund hanya untuk admin: `POST /api/admin/orders/[orderId]/refund` dengan
@@ -116,6 +132,7 @@ Xendit sebelum dicoba lagi.
 | Order tetap `PENDING` setelah pembayaran | Webhook belum didaftarkan, atau URL tunnel berubah |
 | Checkout mengembalikan `404` | Plan tidak ada di `commercePlans` atau di tabel `ProductPlan` |
 | Checkout mengembalikan `422` | Total cart di atas batas QRIS Rp10 juta |
+| Checkout mengembalikan `400` padahal cart terlihat benar | `quantity` bukan `1`; satu baris hanya boleh satu periode |
 
 ## Catatan keamanan
 

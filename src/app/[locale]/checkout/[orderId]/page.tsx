@@ -6,6 +6,7 @@ import QRCode from 'qrcode';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { orderLines } from '@/lib/order-lines';
+import { isLivePayment } from '@/lib/payments';
 import CheckoutClient from './checkout-client';
 
 interface CheckoutPageProps {
@@ -51,30 +52,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   }
 
   const now = new Date();
-  const livePayment = order.payments.find(
-    (payment) =>
-      payment.status === 'PENDING' &&
-      payment.qrString &&
-      payment.expiresAt &&
-      payment.expiresAt > now
-  );
-
-  // A pending order whose only attempts have lapsed is expired, not payable.
-  if (order.status === 'PENDING' && !livePayment) {
-    const lapsed = order.payments.filter(
-      (payment) => payment.status === 'PENDING' && payment.expiresAt && payment.expiresAt <= now
-    );
-    if (lapsed.length > 0) {
-      await prisma.$transaction(async (tx) => {
-        await tx.payment.updateMany({
-          where: { id: { in: lapsed.map((payment) => payment.id) }, status: 'PENDING' },
-          data: { status: 'EXPIRED' },
-        });
-        await tx.order.updateMany({ where: { id: order.id, status: 'PENDING' }, data: { status: 'EXPIRED' } });
-      });
-      redirect(`/${locale}/orders`);
-    }
-  }
+  const livePayment = order.payments.find((payment) => isLivePayment(payment, now));
 
   const t = await getTranslations('checkout');
   let qrDataUrl: string | null = null;

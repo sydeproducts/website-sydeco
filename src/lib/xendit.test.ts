@@ -29,16 +29,17 @@ describe('createQrisPaymentRequest', () => {
   it('sends a QRIS request with the server amount and provider headers', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(payment()), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
-    await createQrisPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A' });
+    await createQrisPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id' });
     expect(fetchMock).toHaveBeenCalledOnce();
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(JSON.parse(String(init.body)).request_amount).toBe(10000);
     expect(new Headers(init.headers).get('api-version')).toBe('2024-11-11');
+    expect(new Headers(init.headers).get('idempotency-key')).toBe('payment-db-id');
   });
 
   it('throws with provider status for an Xendit error', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('invalid request', { status: 422 })));
-    await expect(createQrisPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A' })).rejects.toThrow('failed (422)');
+    await expect(createQrisPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id' })).rejects.toThrow('failed (422)');
   });
 
   it('creates a refund with the original payment ID and unique merchant reference', async () => {

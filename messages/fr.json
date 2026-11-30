@@ -961,9 +961,10 @@
     "creatingQr": "Création de votre code QR…",
     "qrFailed": "Le code QR n'a pas pu être créé. Votre commande n'est pas payée ; réessayez.",
     "orderTotal": "Total",
-    "quantityLabel": "Qté",
     "backToCart": "Retour au panier",
     "orderExpired": "Cette commande a expiré. Recommencez depuis votre panier.",
+    "qrLapsed": "Ce code QR a expiré. Créez-en un nouveau pour continuer à payer cette commande.",
+    "newQr": "Créer un nouveau code QR",
     "startNewOrder": "Nouvelle commande"
   },
   "cart": {
@@ -977,7 +978,6 @@
     "empty": "Votre panier est vide.",
     "emptyHint": "Ajoutez une offre produit pour commencer un paiement.",
     "browseProducts": "Voir les produits",
-    "quantity": "Quantité",
     "unitPrice": "Prix unitaire",
     "remove": "Retirer",
     "total": "Total",

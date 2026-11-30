@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   prisma: {
     order: { findUnique: vi.fn() },
     payment: { create: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
+    $queryRaw: vi.fn(),
+    $transaction: vi.fn(),
   },
   rateLimit: vi.fn(),
   createQris: vi.fn(),
@@ -62,6 +64,12 @@ beforeEach(() => {
   mocks.prisma.payment.create.mockResolvedValue({ id: 'payment-db-id' });
   mocks.prisma.payment.update.mockResolvedValue({});
   mocks.prisma.payment.updateMany.mockResolvedValue({ count: 0 });
+  mocks.prisma.$queryRaw.mockResolvedValue([{ id: 'order-db-id' }]);
+  mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
+    $queryRaw: mocks.prisma.$queryRaw,
+    order: mocks.prisma.order,
+    payment: mocks.prisma.payment,
+  }));
   mocks.createQris.mockResolvedValue(providerResult());
 });
 
@@ -98,6 +106,12 @@ describe('POST /api/orders/:orderId/payments', () => {
     expect(mocks.createQris).not.toHaveBeenCalled();
   });
 
+  it('locks the order row before deciding whether to create a charge', async () => {
+    await post();
+    expect(mocks.prisma.$transaction).toHaveBeenCalledOnce();
+    expect(mocks.prisma.$queryRaw).toHaveBeenCalledOnce();
+  });
+
   it('creates the QRIS request on demand and stores the QR', async () => {
     const response = await post();
     expect(response.status).toBe(200);
@@ -111,6 +125,11 @@ describe('POST /api/orders/:orderId/payments', () => {
     expect(await response.json()).toMatchObject({
       orderId: 'SYD-test', amount: 4_700_000, qrString: '000201-test-qr', reused: false,
     });
+  });
+
+  it('uses the claimed payment id as the provider idempotency key', async () => {
+    await post();
+    expect(mocks.createQris).toHaveBeenCalledWith(expect.objectContaining({ idempotencyKey: 'payment-db-id' }));
   });
 
   it('reuses a live QR instead of creating a second charge', async () => {
@@ -159,8 +178,10 @@ describe('POST /api/orders/:orderId/payments', () => {
     const response = await post();
     expect(response.status).toBe(502);
     expect(await response.json()).toMatchObject({ error: expect.stringContaining('belum dibayar') });
-    expect(mocks.prisma.payment.update).toHaveBeenCalledWith({ where: { id: 'payment-db-id' }, data: { status: 'FAILED' } });
-    expect(mocks.prisma.order.findUnique).toHaveBeenCalledOnce();
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith({
+      where: { id: 'payment-db-id', status: 'PENDING', providerRequestId: null },
+      data: { status: 'FAILED' },
+    });
   });
 
   it.each([
@@ -175,6 +196,9 @@ describe('POST /api/orders/:orderId/payments', () => {
     mocks.createQris.mockResolvedValue(providerResult(overrides));
     const response = await post();
     expect(response.status).toBe(502);
-    expect(mocks.prisma.payment.update).toHaveBeenCalledWith({ where: { id: 'payment-db-id' }, data: { status: 'FAILED' } });
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith({
+      where: { id: 'payment-db-id', status: 'PENDING', providerRequestId: null },
+      data: { status: 'FAILED' },
+    });
   });
 });

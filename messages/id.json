@@ -1084,9 +1084,10 @@
     "creatingQr": "Membuat kode QR Anda…",
     "qrFailed": "Kode QR tidak berhasil dibuat. Pesanan belum dibayar; silakan coba lagi.",
     "orderTotal": "Total",
-    "quantityLabel": "Jml",
     "backToCart": "Kembali ke keranjang",
     "orderExpired": "Pesanan ini sudah kedaluwarsa. Mulai checkout baru dari keranjang Anda.",
+    "qrLapsed": "Kode QR ini sudah kedaluwarsa. Buat kode QR baru untuk tetap membayar pesanan yang sama.",
+    "newQr": "Buat kode QR baru",
     "startNewOrder": "Buat pesanan baru"
   },
   "cart": {
@@ -1100,7 +1101,6 @@
     "empty": "Keranjang Anda masih kosong.",
     "emptyHint": "Tambahkan paket produk untuk memulai checkout.",
     "browseProducts": "Lihat produk",
-    "quantity": "Jumlah",
     "unitPrice": "Harga satuan",
     "remove": "Hapus",
     "total": "Total",

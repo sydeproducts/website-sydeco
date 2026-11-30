@@ -10,7 +10,11 @@ import { getCheckoutPlan, type CommercePlanDefinition } from '@/data/commerce-pl
 
 export const CART_STORAGE_KEY = 'sydeco.cart.v1';
 export const MAX_CART_LINES = 10;
-export const MAX_LINE_QUANTITY = 10;
+/**
+ * One line is one prepaid period. Buying two of the same plan would create two
+ * QRIS charges for the same order, so the quantity is fixed at one.
+ */
+export const MAX_LINE_QUANTITY = 1;
 
 export interface CartItem {
   productSlug: string;
@@ -90,12 +94,6 @@ export function addCartItem(items: CartItem[], next: CartItem): CartItem[] {
 
 export function removeCartItem(items: CartItem[], key: string): CartItem[] {
   return items.filter((item) => cartKey(item) !== key);
-}
-
-export function setCartQuantity(items: CartItem[], key: string, quantity: number): CartItem[] {
-  return items.map((item) =>
-    cartKey(item) === key ? { ...item, quantity: clampQuantity(quantity) } : item
-  );
 }
 
 /** Resolves every line against the catalog. Unknown plans are skipped. */

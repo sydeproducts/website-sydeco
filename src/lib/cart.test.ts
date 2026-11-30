@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_CART_LINES, MAX_LINE_QUANTITY, addCartItem, cartCount, cartKey, cartTotal,
-  parseCart, removeCartItem, resolveCartLines, serializeCart, setCartQuantity,
+  parseCart, removeCartItem, resolveCartLines, serializeCart,
 } from '@/lib/cart';
 
 const archangel = { productSlug: 'archangel', planCode: 'monthly', quantity: 1 };
-const analyzer = { productSlug: 'contract-risk-analyzer', planCode: 'starter-monthly', quantity: 2 };
+const analyzer = { productSlug: 'contract-risk-analyzer', planCode: 'starter-monthly', quantity: 1 };
 
 describe('cart model', () => {
+  it('fixes the line quantity at one', () => {
+    expect(MAX_LINE_QUANTITY).toBe(1);
+  });
+
   it('round-trips a serialized cart', () => {
     expect(parseCart(serializeCart([archangel, analyzer]))).toEqual([archangel, analyzer]);
   });
@@ -21,23 +25,19 @@ describe('cart model', () => {
     expect(parseCart(raw)).toEqual([archangel]);
   });
 
-  it('drops duplicate lines and clamps quantities', () => {
+  it('drops duplicate lines and clamps every quantity to one', () => {
     const raw = JSON.stringify([
       { ...archangel, quantity: 99 },
       { ...archangel, quantity: 1 },
       { ...analyzer, quantity: 0 },
     ]);
-    expect(parseCart(raw)).toEqual([
-      { ...archangel, quantity: MAX_LINE_QUANTITY },
-      { ...analyzer, quantity: 1 },
-    ]);
+    expect(parseCart(raw)).toEqual([archangel, analyzer]);
   });
 
-  it('merges a repeated line and clamps the merged quantity', () => {
-    const once = addCartItem([], { ...archangel, quantity: 4 });
-    const twice = addCartItem(once, { ...archangel, quantity: 4 });
-    expect(twice).toEqual([{ ...archangel, quantity: 8 }]);
-    expect(addCartItem(twice, { ...archangel, quantity: 4 })).toEqual([{ ...archangel, quantity: MAX_LINE_QUANTITY }]);
+  it('merges a repeated line without ever exceeding one', () => {
+    const once = addCartItem([], { ...archangel, quantity: 3 });
+    expect(once).toEqual([archangel]);
+    expect(addCartItem(once, { ...archangel, quantity: 3 })).toEqual([archangel]);
   });
 
   it('refuses a new line once the cart is full', () => {
@@ -47,20 +47,18 @@ describe('cart model', () => {
     expect(addCartItem(full, analyzer)).toBe(full);
   });
 
-  it('removes and updates a line by key', () => {
+  it('removes a line by key', () => {
     const items = [archangel, analyzer];
     expect(removeCartItem(items, cartKey(archangel))).toEqual([analyzer]);
-    expect(setCartQuantity(items, cartKey(analyzer), 5)).toEqual([archangel, { ...analyzer, quantity: 5 }]);
-    expect(setCartQuantity(items, cartKey(analyzer), 0)).toEqual([archangel, { ...analyzer, quantity: 1 }]);
   });
 
   it('resolves prices from the catalog, not from the stored cart', () => {
-    const lines = resolveCartLines([{ ...archangel, quantity: 2 }]);
+    const lines = resolveCartLines([archangel]);
     expect(lines).toEqual([{
-      item: { ...archangel, quantity: 2 },
+      item: archangel,
       plan: expect.objectContaining({ productSlug: 'archangel', priceIdr: 4_700_000 }),
       unitAmount: 4_700_000,
-      lineAmount: 9_400_000,
+      lineAmount: 4_700_000,
     }]);
   });
 
@@ -68,9 +66,9 @@ describe('cart model', () => {
     expect(resolveCartLines([{ productSlug: 'riskipso', planCode: 'monthly', quantity: 1 }])).toEqual([]);
   });
 
-  it('totals lines and counts quantities', () => {
+  it('totals lines and counts one per line', () => {
     const lines = resolveCartLines([archangel, analyzer]);
-    expect(cartTotal(lines)).toBe(4_700_000 + 500_000);
-    expect(cartCount([archangel, analyzer])).toBe(3);
+    expect(cartTotal(lines)).toBe(4_700_000 + 250_000);
+    expect(cartCount([archangel, analyzer])).toBe(2);
   });
 });

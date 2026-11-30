@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { env } from '@/lib/env';
 import { secureCompare } from '@/lib/security';
 import { publishOrderUpdate } from '@/lib/order-events';
+import { orderSubscriptionIds } from '@/lib/order-subscriptions';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -24,7 +25,11 @@ export async function GET(request: NextRequest) {
       expiresAt: { lt: now },
       order: { status: 'PENDING' },
     },
-    select: { id: true, orderId: true, order: { select: { orderId: true, subscriptionId: true } } },
+    select: {
+      id: true,
+      orderId: true,
+      order: { select: { orderId: true, subscriptionId: true, items: { select: { subscriptionId: true } } } },
+    },
     orderBy: { expiresAt: 'asc' },
     take: BATCH_SIZE,
   });
@@ -46,20 +51,10 @@ export async function GET(request: NextRequest) {
         });
         if (paymentResult.count !== 1) throw new Error('ORDER_EXPIRY_RACE');
 
-        if (payment.order.subscriptionId) {
+        const subscriptionIds = orderSubscriptionIds(payment.order);
+        if (subscriptionIds.length > 0) {
           await tx.subscription.updateMany({
-            where: { id: payment.order.subscriptionId, status: 'INCOMPLETE' },
-            data: { status: 'EXPIRED' },
-          });
-        }
-        const itemSubscriptions = await tx.orderItem.findMany({
-          where: { orderId: payment.orderId, subscriptionId: { not: null } },
-          select: { subscriptionId: true },
-        });
-        const itemSubscriptionIds = itemSubscriptions.flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : []));
-        if (itemSubscriptionIds.length > 0) {
-          await tx.subscription.updateMany({
-            where: { id: { in: itemSubscriptionIds }, status: 'INCOMPLETE' },
+            where: { id: { in: subscriptionIds }, status: 'INCOMPLETE' },
             data: { status: 'EXPIRED' },
           });
         }

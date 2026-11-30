@@ -78,6 +78,11 @@ export interface CreateQrisInput {
   amount: number;
   email: string;
   name: string;
+  /**
+   * Stable per payment attempt. Xendit replays the original response for a
+   * repeated key, so a retried request cannot create a second charge.
+   */
+  idempotencyKey: string;
   /** Expiry in minutes. Default 15. */
   expiryMinutes?: number;
 }
@@ -210,6 +215,7 @@ export async function createQrisPaymentRequest(
       Accept: 'application/json',
       Authorization: authHeader(),
       'api-version': API_VERSION,
+      'Idempotency-Key': input.idempotencyKey,
     },
     body: JSON.stringify(payload),
     cache: 'no-store',

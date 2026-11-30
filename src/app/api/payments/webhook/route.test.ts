@@ -165,7 +165,7 @@ describe('Xendit payment webhook', () => {
   it('marks a verified successful refund final and notifies the customer', async () => {
     const refundOrder = {
       id: 'order-db-id', orderId: 'SYD-test', status: 'PAID', refundStatus: 'PENDING',
-      refundReference: 'refund-SYD-test', refundAmount: 12000, refundReason: 'OTHERS', subscriptionId: null,
+      refundReference: 'refund-SYD-test', refundAmount: 12000, refundReason: 'OTHERS', subscriptionId: null, items: [],
       user: { email: 'user@example.test', name: 'User' }, product: { name: 'Product' }, planNameSnapshot: null,
       payments: [{ id: 'payment-db-id', providerPaymentId: 'py-test' }],
     };
