@@ -32,6 +32,7 @@ function initThreatMonitor(): (() => void) | void {
   const threats = [...stage.querySelectorAll<HTMLElement>(".sy-threat")];
   const dpi = stage.querySelector<HTMLElement>(".sy-dpi");
   const eventLines = [...stage.querySelectorAll<HTMLElement>(".sy-l1, .sy-l2, .sy-l3")];
+  const eventRule = stage.querySelector<HTMLElement>(".sy-event-rule");
   const spotlight = stage.querySelector<HTMLElement>(".sy-spotlight");
 
   // Reduced motion: show static flagged row and hide spotlight.
@@ -45,6 +46,7 @@ function initThreatMonitor(): (() => void) | void {
         });
       }
     });
+    if (eventRule) gsap.set(eventRule, { scaleX: 1 });
     return;
   }
 
@@ -88,10 +90,19 @@ function initThreatMonitor(): (() => void) | void {
     );
   }
 
+  if (eventRule) {
+    tl.fromTo(
+      eventRule,
+      { scaleX: 0.12 },
+      { scaleX: 1, duration: 2.0, ease: "none" },
+      0
+    );
+  }
+
   if (eventLines.length > 0) {
     tl.fromTo(
       eventLines,
-      { opacity: 0.5 },
+      { opacity: 0.85 },
       {
         opacity: 1,
         duration: 0.3,
@@ -102,21 +113,36 @@ function initThreatMonitor(): (() => void) | void {
     );
   }
 
+  const canResume = () => !stage.hasAttribute("data-stage-paused");
+
   // Pause cycle while off-screen so idle GPU/CPU work stays zero elsewhere.
   ScrollTrigger.create({
     trigger: stage,
     start: "top bottom",
     end: "bottom top",
-    onEnter: () => tl.resume(),
+    onEnter: () => {
+      if (canResume()) tl.resume();
+    },
     onLeave: () => tl.pause(),
-    onEnterBack: () => tl.resume(),
+    onEnterBack: () => {
+      if (canResume()) tl.resume();
+    },
     onLeaveBack: () => tl.pause(),
   });
 
   const onEnterStage = () => tl.pause();
-  const onLeaveStage = () => tl.resume();
+  const onLeaveStage = () => {
+    if (canResume()) tl.resume();
+  };
+  const onClickStage = () => {
+    requestAnimationFrame(() => {
+      if (canResume()) tl.resume();
+      else tl.pause();
+    });
+  };
   stage.addEventListener("pointerenter", onEnterStage);
   stage.addEventListener("pointerleave", onLeaveStage);
+  stage.addEventListener("click", onClickStage);
 
   let onMove: ((e: PointerEvent) => void) | null = null;
   if (spotlight && !isTouch()) {
@@ -133,6 +159,7 @@ function initThreatMonitor(): (() => void) | void {
   return () => {
     stage.removeEventListener("pointerenter", onEnterStage);
     stage.removeEventListener("pointerleave", onLeaveStage);
+    stage.removeEventListener("click", onClickStage);
     if (onMove) stage.removeEventListener("pointermove", onMove);
   };
 }

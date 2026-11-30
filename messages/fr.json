@@ -867,37 +867,62 @@
       "linkButton": "Explorer la gamme →",
       "proofLine": "SOC 24/7 · ON-PREM OU CLOUD PRIVÉ · AES-256",
       "console": {
-        "title": "ARCHANGEL · THREAT MONITOR",
-        "dpiLabel": "DPI ON",
+        "title": "ARCHANGEL · MONITEUR MENACES",
+        "stageTag": "REGISTRE PAQUETS ACTIF",
+        "inspectHint": "SÉLECTIONNER UN FLUX",
+        "dpiLabel": "DPI ACTIF",
         "colHeads": [
           "Source → destination",
           "Verdict"
         ],
+        "verdictLabels": {
+          "PASS": "AUTORISÉ",
+          "TLS": "TLS",
+          "BLOCKED": "BLOQUÉ"
+        },
         "rows": [
           {
             "flow": "10.42.1.8 → 157.240.16.35 : 443",
-            "verdict": "TLS"
+            "verdict": "TLS",
+            "eventTitle": "Flux chiffré vérifié",
+            "eventMeta": "TLS 1.3 · SORTANT · POSTE-18",
+            "eventBody": "Certificat validé et SNI vérifié ; session poursuivie sous inspection continue."
           },
           {
             "flow": "10.42.7.14 → 91.214.6.38 : 8443",
             "verdict": "BLOCKED",
-            "flagged": true
+            "flagged": true,
+            "eventTitle": "Menace neutralisée",
+            "eventMeta": "DPI · C2 BEACON · FINANCE-PC-04",
+            "eventBody": "L'inspection approfondie a stoppé un appel sortant vers un hôte de commande et contrôle connu."
           },
           {
             "flow": "10.42.2.31 → 10.42.0.9 : 445",
-            "verdict": "PASS"
+            "verdict": "PASS",
+            "eventTitle": "Partage interne autorisé",
+            "eventMeta": "SMB · VLAN INTERNE · COFFRE-09",
+            "eventBody": "Transfert latéral autorisé entre hôtes locaux authentifiés sur le réseau."
           },
           {
             "flow": "10.42.9.5 → 45.60.11.90 : 8443",
-            "verdict": "BLOCKED"
+            "verdict": "BLOCKED",
+            "eventTitle": "Exfiltration bloquée",
+            "eventMeta": "DPI · RÈGLE ANOMALIE · REGISTRE-05",
+            "eventBody": "Archangel a bloqué des balises TLS non standard quittant le sous-réseau critique."
           },
           {
             "flow": "10.42.3.77 → 172.64.14.9 : 443",
-            "verdict": "TLS"
+            "verdict": "TLS",
+            "eventTitle": "Session inspectée en ligne",
+            "eventMeta": "TLS 1.3 · PASSERELLE · HÔTE-77",
+            "eventBody": "L'inspection sans copie valide la poignée de main avec une latence minimale."
           },
           {
             "flow": "10.42.4.12 → 10.42.0.2 : 53",
-            "verdict": "PASS"
+            "verdict": "PASS",
+            "eventTitle": "Résolution DNS locale",
+            "eventMeta": "DNS · RÉSOLVEUR LOCAL · CORE-02",
+            "eventBody": "Requête résolue dans votre réseau souverain sans relais externe."
           }
         ],
         "sampleChip": "Exemple illustratif",

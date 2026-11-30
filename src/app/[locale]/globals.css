@@ -233,10 +233,15 @@
     @apply border-border outline-ring/50;
   }
   html {
-    background: var(--color-sy-bg);
+    background-color: var(--color-sy-bg);
+    background-image:
+      linear-gradient(to right, rgba(217, 222, 222, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 222, 222, 0.45) 1px, transparent 1px);
+    background-size: 240px 160px;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: transparent;
     overflow-x: clip;
   }
   ::selection {
@@ -270,11 +275,8 @@ footer {
   position: relative;
   z-index: 1;
 }
-html.gl-on body {
-  background: transparent;
-}
-html.gl-on #main > section.bg-sy-bg,
-html.gl-on main > section.bg-sy-bg {
+#main > section.bg-sy-bg,
+main > section.bg-sy-bg {
   background-color: transparent;
 }
 
@@ -591,6 +593,7 @@ html.lenis body {
   }
   .sy-threat .sy-wash { opacity: 0; }
   .sy-flagged .sy-wash { opacity: 1; transform: none; }
+  .sy-event-rule { transform: scaleX(1) !important; }
   .sy-spotlight { display: none; }
   .js [data-reveal],
   .js.motion [data-reveal] {

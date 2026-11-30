@@ -813,36 +813,61 @@
       "proofLine": "24/7 SOC · ON-PREM OR PRIVATE CLOUD · AES-256",
       "console": {
         "title": "ARCHANGEL · THREAT MONITOR",
+        "stageTag": "LIVE PACKET REGISTER",
+        "inspectHint": "SELECT FLOW TO INSPECT",
         "dpiLabel": "DPI ON",
         "colHeads": [
           "Source → destination",
           "Verdict"
         ],
+        "verdictLabels": {
+          "PASS": "PASS",
+          "TLS": "TLS",
+          "BLOCKED": "BLOCKED"
+        },
         "rows": [
           {
             "flow": "10.42.1.8 → 157.240.16.35 : 443",
-            "verdict": "TLS"
+            "verdict": "TLS",
+            "eventTitle": "Encrypted egress verified",
+            "eventMeta": "TLS 1.3 · EGRESS · WORKSTATION-18",
+            "eventBody": "Certificate pinned and SNI verified; session continues under inline inspection."
           },
           {
             "flow": "10.42.7.14 → 91.214.6.38 : 8443",
             "verdict": "BLOCKED",
-            "flagged": true
+            "flagged": true,
+            "eventTitle": "Threat contained",
+            "eventMeta": "DPI · C2 BEACON · FINANCE-PC-04",
+            "eventBody": "Deep inspection stopped an outbound call to a known command-and-control host."
           },
           {
             "flow": "10.42.2.31 → 10.42.0.9 : 445",
-            "verdict": "PASS"
+            "verdict": "PASS",
+            "eventTitle": "Authorized internal share",
+            "eventMeta": "SMB · INTERNAL VLAN · VAULT-NODE-09",
+            "eventBody": "Lateral file transfer permitted between mutually authenticated LAN hosts."
           },
           {
             "flow": "10.42.9.5 → 45.60.11.90 : 8443",
-            "verdict": "BLOCKED"
+            "verdict": "BLOCKED",
+            "eventTitle": "Payload exfiltration dropped",
+            "eventMeta": "DPI · ANOMALY RULE · REGISTRY-05",
+            "eventBody": "Archangel blocked repeated non-standard TLS beacons leaving the core subnet."
           },
           {
             "flow": "10.42.3.77 → 172.64.14.9 : 443",
-            "verdict": "TLS"
+            "verdict": "TLS",
+            "eventTitle": "Session inspected inline",
+            "eventMeta": "TLS 1.3 · CLOUD GATEWAY · HOST-77",
+            "eventBody": "Zero-copy inspection verified handshake integrity with sub-millisecond overhead."
           },
           {
             "flow": "10.42.4.12 → 10.42.0.2 : 53",
-            "verdict": "PASS"
+            "verdict": "PASS",
+            "eventTitle": "Local DNS query resolved",
+            "eventMeta": "DNS · ON-PREM RESOLVER · CORE-02",
+            "eventBody": "Lookup answered inside your sovereign network without external forwarding."
           }
         ],
         "sampleChip": "Illustrative example",

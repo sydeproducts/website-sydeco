@@ -990,37 +990,62 @@
       "linkButton": "Jelajahi stack →",
       "proofLine": "SOC 24/7 · ON-PREM ATAU CLOUD PRIVAT · AES-256",
       "console": {
-        "title": "ARCHANGEL · THREAT MONITOR",
-        "dpiLabel": "DPI ON",
+        "title": "ARCHANGEL · MONITOR ANCAMAN",
+        "stageTag": "REGISTER PAKET AKTIF",
+        "inspectHint": "PILIH ALIRAN UNTUK INSPEKSI",
+        "dpiLabel": "DPI AKTIF",
         "colHeads": [
           "Sumber → tujuan",
           "Putusan"
         ],
+        "verdictLabels": {
+          "PASS": "LOLOS",
+          "TLS": "TLS",
+          "BLOCKED": "DIBLOKIR"
+        },
         "rows": [
           {
             "flow": "10.42.1.8 → 157.240.16.35 : 443",
-            "verdict": "TLS"
+            "verdict": "TLS",
+            "eventTitle": "Koneksi terenkripsi terverifikasi",
+            "eventMeta": "TLS 1.3 · KELUAR · KLIEN-18",
+            "eventBody": "Sertifikat tervalidasi dan SNI diperiksa; sesi berjalan dengan inspeksi inline."
           },
           {
             "flow": "10.42.7.14 → 91.214.6.38 : 8443",
             "verdict": "BLOCKED",
-            "flagged": true
+            "flagged": true,
+            "eventTitle": "Ancaman ditahan",
+            "eventMeta": "DPI · C2 BEACON · FINANCE-PC-04",
+            "eventBody": "Inspeksi mendalam menghentikan panggilan keluar ke host command-and-control yang diketahui."
           },
           {
             "flow": "10.42.2.31 → 10.42.0.9 : 445",
-            "verdict": "PASS"
+            "verdict": "PASS",
+            "eventTitle": "Akses internal diizinkan",
+            "eventMeta": "SMB · VLAN INTERNAL · VAULT-09",
+            "eventBody": "Pertukaran berkas diizinkan antar-host terautentikasi di jaringan lokal Anda."
           },
           {
             "flow": "10.42.9.5 → 45.60.11.90 : 8443",
-            "verdict": "BLOCKED"
+            "verdict": "BLOCKED",
+            "eventTitle": "Upaya eksfiltrasi ditolak",
+            "eventMeta": "DPI · ATURAN ANOMALI · REGISTRY-05",
+            "eventBody": "Archangel memutus sinyal TLS tidak lazim yang mencoba keluar dari subnet inti."
           },
           {
             "flow": "10.42.3.77 → 172.64.14.9 : 443",
-            "verdict": "TLS"
+            "verdict": "TLS",
+            "eventTitle": "Sesi diperiksa inline",
+            "eventMeta": "TLS 1.3 · GERBANG CLOUD · HOST-77",
+            "eventBody": "Inspeksi zero-copy memverifikasi keutuhan handshake dengan latensi minimal."
           },
           {
             "flow": "10.42.4.12 → 10.42.0.2 : 53",
-            "verdict": "PASS"
+            "verdict": "PASS",
+            "eventTitle": "Kueri DNS diselesaikan lokal",
+            "eventMeta": "DNS · RESOLVER ON-PREM · CORE-02",
+            "eventBody": "Permintaan DNS dijawab di dalam jaringan berdaulat tanpa penerusan eksternal."
           }
         ],
         "sampleChip": "Contoh ilustratif",
