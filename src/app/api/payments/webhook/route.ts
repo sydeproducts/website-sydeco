@@ -6,6 +6,7 @@ import { queuePaymentReceipt, retryEmailLog, sendRefundNotice } from '@/lib/mail
 import { publishOrderUpdate } from '@/lib/order-events';
 import { env } from '@/lib/env';
 import { securityAlertTracker } from '@/lib/security';
+import { orderLineSummary } from '@/lib/order-lines';
 
 type XenditWebhook = {
   event?: unknown;
@@ -118,9 +119,16 @@ async function processRefundWebhook(body: XenditWebhook, event: string) {
           where: { orderId: current.id, status: 'ACTIVE' },
           data: { status: 'REVOKED', revokedAt: new Date() },
         });
-        if (current.subscriptionId) {
+        const refundSubscriptionIds = [
+          ...(current.subscriptionId ? [current.subscriptionId] : []),
+          ...(await tx.orderItem.findMany({
+            where: { orderId: current.id, subscriptionId: { not: null } },
+            select: { subscriptionId: true },
+          })).flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : [])),
+        ];
+        if (refundSubscriptionIds.length > 0) {
           await tx.subscription.updateMany({
-            where: { id: current.subscriptionId, status: { in: ['ACTIVE', 'PAST_DUE'] } },
+            where: { id: { in: refundSubscriptionIds }, status: { in: ['ACTIVE', 'PAST_DUE'] } },
             data: { status: 'CANCELED', canceledAt: new Date(), cancelAtPeriodEnd: false },
           });
         }
@@ -300,7 +308,12 @@ export async function POST(request: NextRequest) {
 
       const currentOrder = await tx.order.findUnique({
         where: { id: order.id },
-        include: { subscription: true, plan: true },
+        include: {
+          subscription: true,
+          plan: true,
+          product: true,
+          items: { include: { plan: true, subscription: true }, orderBy: { createdAt: 'asc' } },
+        },
       });
       const currentPayment = await tx.payment.findUnique({ where: { id: payment.id } });
       if (!currentOrder || !currentPayment) throw new Error('Order or payment disappeared during webhook processing');
@@ -332,54 +345,106 @@ export async function POST(request: NextRequest) {
           changedStatus = 'PAID';
           receiptId = await queuePaymentReceipt(tx, order.id, {
             to: order.user.email, name: order.user.name ?? 'Customer', orderId: order.orderId,
-            productName: order.product.name, amount: order.amount, paidAt,
+            productName: orderLineSummary(currentOrder),
+            amount: order.amount, paidAt,
           });
 
-          if (!currentOrder.plan || !currentOrder.planId || !currentOrder.purchaseTypeSnapshot) {
-            throw new Error('Paid order is missing its configured product plan');
-          }
+          if (currentOrder.items.length > 0) {
+            // Cart order: every line gets its own subscription period and entitlement.
+            for (const item of currentOrder.items) {
+              if (!item.plan) throw new Error('Paid order item is missing its configured product plan');
+              let itemStartsAt = paidAt;
+              let itemEndsAt: Date | null = null;
+              let itemSubscriptionId: string | null = null;
 
-          let startsAt = paidAt;
-          let endsAt: Date | null = null;
-          let subscriptionId: string | null = null;
-          if (currentOrder.purchaseTypeSnapshot === 'SUBSCRIPTION') {
-            const subscription = currentOrder.subscription;
-            if (!subscription || !currentOrder.plan.intervalUnit || !currentOrder.plan.intervalCount) {
-              throw new Error('Subscription order is missing its subscription or billing interval');
+              if (item.purchaseTypeSnapshot === 'SUBSCRIPTION') {
+                const subscription = item.subscription;
+                if (!subscription || !item.plan.intervalUnit || !item.plan.intervalCount) {
+                  throw new Error('Subscription order item is missing its subscription or billing interval');
+                }
+                itemStartsAt = subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
+                  ? subscription.currentPeriodEnd
+                  : paidAt;
+                itemEndsAt = addInterval(itemStartsAt, item.plan.intervalUnit, item.plan.intervalCount);
+                itemSubscriptionId = subscription.id;
+                await tx.subscription.update({
+                  where: { id: subscription.id },
+                  data: {
+                    status: 'ACTIVE',
+                    currentPeriodStart: itemStartsAt,
+                    currentPeriodEnd: itemEndsAt,
+                    canceledAt: null,
+                    cancelAtPeriodEnd: false,
+                  },
+                });
+              } else if (item.plan.accessDurationDays) {
+                itemEndsAt = addInterval(itemStartsAt, 'DAY', item.plan.accessDurationDays);
+              }
+
+              const existingItemEntitlement = await tx.entitlement.findUnique({ where: { orderItemId: item.id } });
+              if (!existingItemEntitlement) {
+                await tx.entitlement.create({
+                  data: {
+                    userId: currentOrder.userId,
+                    productId: item.productId,
+                    planId: item.planId,
+                    orderId: currentOrder.id,
+                    orderItemId: item.id,
+                    subscriptionId: itemSubscriptionId,
+                    startsAt: itemStartsAt,
+                    endsAt: itemEndsAt,
+                    status: 'ACTIVE',
+                  },
+                });
+              }
             }
-            startsAt = subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
-              ? subscription.currentPeriodEnd
-              : paidAt;
-            endsAt = addInterval(startsAt, currentOrder.plan.intervalUnit, currentOrder.plan.intervalCount);
-            subscriptionId = subscription.id;
-            await tx.subscription.update({
-              where: { id: subscription.id },
-              data: {
-                status: 'ACTIVE',
-                currentPeriodStart: startsAt,
-                currentPeriodEnd: endsAt,
-                canceledAt: null,
-                cancelAtPeriodEnd: false,
-              },
-            });
-          } else if (currentOrder.plan.accessDurationDays) {
-            endsAt = addInterval(startsAt, 'DAY', currentOrder.plan.accessDurationDays);
-          }
+          } else {
+            if (!currentOrder.plan || !currentOrder.planId || !currentOrder.purchaseTypeSnapshot) {
+              throw new Error('Paid order is missing its configured product plan');
+            }
 
-          const existingEntitlement = await tx.entitlement.findUnique({ where: { orderId: currentOrder.id } });
-          if (!existingEntitlement) {
-            await tx.entitlement.create({
-              data: {
-                userId: currentOrder.userId,
-                productId: currentOrder.productId,
-                planId: currentOrder.planId,
-                orderId: currentOrder.id,
-                subscriptionId,
-                startsAt,
-                endsAt,
-                status: 'ACTIVE',
-              },
-            });
+            let startsAt = paidAt;
+            let endsAt: Date | null = null;
+            let subscriptionId: string | null = null;
+            if (currentOrder.purchaseTypeSnapshot === 'SUBSCRIPTION') {
+              const subscription = currentOrder.subscription;
+              if (!subscription || !currentOrder.plan.intervalUnit || !currentOrder.plan.intervalCount) {
+                throw new Error('Subscription order is missing its subscription or billing interval');
+              }
+              startsAt = subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
+                ? subscription.currentPeriodEnd
+                : paidAt;
+              endsAt = addInterval(startsAt, currentOrder.plan.intervalUnit, currentOrder.plan.intervalCount);
+              subscriptionId = subscription.id;
+              await tx.subscription.update({
+                where: { id: subscription.id },
+                data: {
+                  status: 'ACTIVE',
+                  currentPeriodStart: startsAt,
+                  currentPeriodEnd: endsAt,
+                  canceledAt: null,
+                  cancelAtPeriodEnd: false,
+                },
+              });
+            } else if (currentOrder.plan.accessDurationDays) {
+              endsAt = addInterval(startsAt, 'DAY', currentOrder.plan.accessDurationDays);
+            }
+
+            const existingEntitlement = await tx.entitlement.findFirst({ where: { orderId: currentOrder.id } });
+            if (!existingEntitlement) {
+              await tx.entitlement.create({
+                data: {
+                  userId: currentOrder.userId,
+                  productId: currentOrder.productId,
+                  planId: currentOrder.planId,
+                  orderId: currentOrder.id,
+                  subscriptionId,
+                  startsAt,
+                  endsAt,
+                  status: 'ACTIVE',
+                },
+              });
+            }
           }
         }
       } else if (outcome === 'FAILED' || outcome === 'EXPIRED' || outcome === 'CANCELED') {
@@ -397,9 +462,13 @@ export async function POST(request: NextRequest) {
             where: { id: currentOrder.id },
             data: { status: outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED' },
           });
-          if (currentOrder.subscriptionId) {
-            await tx.subscription.update({
-              where: { id: currentOrder.subscriptionId },
+          const subscriptionIds = [
+            ...(currentOrder.subscriptionId ? [currentOrder.subscriptionId] : []),
+            ...currentOrder.items.flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : [])),
+          ];
+          if (subscriptionIds.length > 0) {
+            await tx.subscription.updateMany({
+              where: { id: { in: subscriptionIds }, status: 'INCOMPLETE' },
               data: { status: 'EXPIRED' },
             });
           }

@@ -1,18 +1,100 @@
-import { getCheckoutPlan } from '@/data/commerce-plans';
+import { getCheckoutPlan, MAX_QRIS_AMOUNT_IDR } from '@/data/commerce-plans';
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
-import {
-  createQrisPaymentRequest,
-  extractQrString,
-  extractExpiresAt,
-} from '@/lib/xendit';
 import { checkRateLimitDistributed, getClientIP, securityHeaders } from '@/lib/security';
+import { MAX_CART_LINES, MAX_LINE_QUANTITY, cartKey } from '@/lib/cart';
 
 const CHECKOUT_RATE_LIMIT = { windowMs: 60 * 1000, maxRequests: 5 };
-const MAX_QRIS_AMOUNT_IDR = 10_000_000;
 
+interface RequestedItem {
+  productSlug: string;
+  planCode: string;
+  quantity: number;
+}
+
+function parseItems(body: unknown): RequestedItem[] | null {
+  if (typeof body !== 'object' || body === null) return null;
+  const raw = (body as { items?: unknown }).items;
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_CART_LINES) return null;
+
+  const items: RequestedItem[] = [];
+  const seen = new Set<string>();
+  for (const entry of raw) {
+    if (typeof entry !== 'object' || entry === null) return null;
+    const { productSlug, planCode, quantity } = entry as Record<string, unknown>;
+    if (typeof productSlug !== 'string' || typeof planCode !== 'string') return null;
+    const slug = productSlug.trim();
+    const code = planCode.trim();
+    if (!slug || slug.length > 100 || !code || code.length > 100) return null;
+    const qty = typeof quantity === 'number' ? quantity : Number(quantity);
+    if (!Number.isSafeInteger(qty) || qty < 1 || qty > MAX_LINE_QUANTITY) return null;
+    const key = cartKey({ productSlug: slug, planCode: code });
+    if (seen.has(key)) return null;
+    seen.add(key);
+    items.push({ productSlug: slug, planCode: code, quantity: qty });
+  }
+  return items;
+}
+
+type PlanOffer = NonNullable<Awaited<ReturnType<typeof prisma.productPlan.findFirst>>> & {
+  product: { name: string };
+};
+
+interface ResolvedLine {
+  item: RequestedItem;
+  offer: PlanOffer;
+  lineAmount: number;
+}
+
+/**
+ * Resolves every requested line against the database. Returns a message when a
+ * line cannot be sold, so the caller never has to re-check for a missing offer.
+ */
+async function resolveLines(
+  requested: RequestedItem[]
+): Promise<{ lines: ResolvedLine[] } | { error: string; status: number }> {
+  const offers = await Promise.all(
+    requested.map((item) =>
+      prisma.productPlan.findFirst({
+        where: {
+          code: item.planCode,
+          active: true,
+          product: { slug: item.productSlug, active: true },
+        },
+        include: { product: true },
+      })
+    )
+  );
+
+  const lines: ResolvedLine[] = [];
+  for (const [index, item] of requested.entries()) {
+    const offer = offers[index];
+    if (!offer) {
+      return { error: 'Salah satu paket belum tersedia untuk pembayaran online.', status: 404 };
+    }
+    if (offer.currency !== 'IDR' || offer.priceIdr <= 0) {
+      console.error('[checkout] invalid plan configuration', { planId: offer.id });
+      return { error: 'Konfigurasi harga paket tidak valid.', status: 409 };
+    }
+    if (
+      offer.purchaseType === 'SUBSCRIPTION' &&
+      (!offer.intervalUnit || !offer.intervalCount || offer.intervalCount < 1)
+    ) {
+      console.error('[checkout] subscription plan has no valid billing interval', { planId: offer.id });
+      return { error: 'Jadwal penagihan paket belum dikonfigurasi.', status: 409 };
+    }
+    lines.push({ item, offer, lineAmount: offer.priceIdr * item.quantity });
+  }
+  return { lines };
+}
+
+/**
+ * Creates a PENDING order from a cart. No provider call happens here: the
+ * customer picks a payment method on the checkout page, and
+ * POST /api/orders/[orderId]/payments creates the QRIS request on demand.
+ */
 export async function POST(request: NextRequest) {
   const session = await auth();
   if (!session?.user?.id || !session.user.email) {
@@ -37,52 +119,40 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let body: { productSlug?: unknown; planCode?: unknown };
+  let body: unknown;
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: 'Body permintaan tidak valid.' }, { status: 400, headers: securityHeaders });
   }
 
-  const productSlug = typeof body.productSlug === 'string' ? body.productSlug.trim() : '';
-  const planCode = typeof body.planCode === 'string' ? body.planCode.trim() : '';
-  if (!productSlug || productSlug.length > 100 || !planCode || planCode.length > 100) {
-    return NextResponse.json({ error: 'Produk atau paket tidak valid.' }, { status: 400, headers: securityHeaders });
+  const requested = parseItems(body);
+  if (!requested) {
+    return NextResponse.json({ error: 'Daftar produk tidak valid.' }, { status: 400, headers: securityHeaders });
   }
 
-  if (!getCheckoutPlan(productSlug, planCode)) {
-    return NextResponse.json({ error: 'Paket ini belum tersedia untuk pembayaran online.' }, { status: 404, headers: securityHeaders });
-  }
-
-  try {
-    const offer = await prisma.productPlan.findFirst({
-      where: {
-        code: planCode,
-        active: true,
-        product: { slug: productSlug, active: true },
-      },
-      include: { product: true },
-    });
-
-    if (!offer) {
+  for (const item of requested) {
+    if (!getCheckoutPlan(item.productSlug, item.planCode)) {
       return NextResponse.json(
-        { error: 'Paket ini belum tersedia untuk pembayaran online.' },
+        { error: 'Salah satu paket belum tersedia untuk pembayaran online.' },
         { status: 404, headers: securityHeaders }
       );
     }
-    if (offer.currency !== 'IDR' || offer.priceIdr <= 0) {
-      console.error('[checkout] invalid plan configuration', { planId: offer.id });
-      return NextResponse.json({ error: 'Konfigurasi harga paket tidak valid.' }, { status: 409, headers: securityHeaders });
+  }
+
+  try {
+    const resolved = await resolveLines(requested);
+    if ('error' in resolved) {
+      return NextResponse.json({ error: resolved.error }, { status: resolved.status, headers: securityHeaders });
     }
-    if (offer.priceIdr > MAX_QRIS_AMOUNT_IDR) {
+    const { lines } = resolved;
+
+    const total = lines.reduce((sum, line) => sum + line.lineAmount, 0);
+    if (total > MAX_QRIS_AMOUNT_IDR) {
       return NextResponse.json(
-        { error: 'Nominal paket melebihi batas transaksi QRIS. Hubungi tim penjualan untuk metode pembayaran lain.' },
+        { error: 'Total pesanan melebihi batas transaksi QRIS. Hubungi tim penjualan untuk metode pembayaran lain.' },
         { status: 422, headers: securityHeaders }
       );
-    }
-    if (offer.purchaseType === 'SUBSCRIPTION' && (!offer.intervalUnit || !offer.intervalCount || offer.intervalCount < 1)) {
-      console.error('[checkout] subscription plan has no valid billing interval', { planId: offer.id });
-      return NextResponse.json({ error: 'Jadwal penagihan paket belum dikonfigurasi.' }, { status: 409, headers: securityHeaders });
     }
 
     const user = await prisma.user.findUnique({ where: { id: session.user.id } });
@@ -91,110 +161,79 @@ export async function POST(request: NextRequest) {
     }
 
     const orderId = `SYD-${Date.now()}-${randomUUID().slice(0, 8).toUpperCase()}`;
-    const { order, payment } = await prisma.$transaction(async (tx) => {
-      const subscription = offer.purchaseType === 'SUBSCRIPTION'
-        ? await tx.subscription.create({
-            data: {
-              userId: user.id,
-              productId: offer.productId,
-              planId: offer.id,
-              status: 'INCOMPLETE',
-            },
-          })
-        : null;
-
-      const createdOrder = await tx.order.create({
+    const order = await prisma.$transaction(async (tx) => {
+      const created = await tx.order.create({
         data: {
           orderId,
           userId: user.id,
-          productId: offer.productId,
-          planId: offer.id,
-          subscriptionId: subscription?.id,
-          planNameSnapshot: offer.name,
-          purchaseTypeSnapshot: offer.purchaseType,
-          amount: offer.priceIdr,
+          // Legacy columns keep the first line so older readers still resolve a product.
+          productId: lines[0].offer.productId,
+          planId: lines[0].offer.id,
+          planNameSnapshot: lines[0].offer.name,
+          purchaseTypeSnapshot: lines[0].offer.purchaseType,
+          amount: total,
           status: 'PENDING',
         },
       });
 
-      const createdPayment = await tx.payment.create({
+      for (const { item, offer, lineAmount } of lines) {
+        const subscription = offer.purchaseType === 'SUBSCRIPTION'
+          ? await tx.subscription.create({
+              data: {
+                userId: user.id,
+                productId: offer.productId,
+                planId: offer.id,
+                status: 'INCOMPLETE',
+              },
+            })
+          : null;
+
+        await tx.orderItem.create({
+          data: {
+            orderId: created.id,
+            productId: offer.productId,
+            planId: offer.id,
+            subscriptionId: subscription?.id ?? null,
+            productNameSnapshot: offer.product.name,
+            planNameSnapshot: offer.name,
+            purchaseTypeSnapshot: offer.purchaseType,
+            unitAmount: offer.priceIdr,
+            quantity: item.quantity,
+            lineAmount,
+          },
+        });
+      }
+
+      await tx.payment.create({
         data: {
-          orderId: createdOrder.id,
-          amount: offer.priceIdr,
-          currency: offer.currency,
+          orderId: created.id,
+          amount: total,
+          currency: 'IDR',
           provider: 'XENDIT',
           channel: 'QRIS',
           status: 'PENDING',
         },
       });
 
-      return { order: createdOrder, payment: createdPayment };
+      return created;
     });
 
-    try {
-      const providerResult = await createQrisPaymentRequest({
-        orderId,
-        amount: offer.priceIdr,
-        email: user.email,
-        name: user.name ?? 'Customer',
-      });
-
-      const qrString = extractQrString(providerResult);
-      const expiresAt = extractExpiresAt(providerResult);
-      if (
-        !qrString ||
-        !expiresAt ||
-        !providerResult.payment_request_id ||
-        providerResult.reference_id !== orderId ||
-        providerResult.channel_code !== 'QRIS' ||
-        providerResult.currency !== offer.currency ||
-        Number(providerResult.request_amount) !== offer.priceIdr
-      ) {
-        throw new Error('Xendit returned an incomplete or mismatched QRIS payment request');
-      }
-
-      await prisma.payment.update({
-        where: { id: payment.id },
-        data: {
-          providerPaymentId: providerResult.payment_id ?? null,
-          providerRequestId: providerResult.payment_request_id,
-          qrString,
-          expiresAt,
-        },
-      });
-
-      return NextResponse.json(
-        {
-          orderId,
+    return NextResponse.json(
+      {
+        orderId: order.orderId,
+        amount: total,
+        items: lines.map(({ item, offer, lineAmount }) => ({
+          productSlug: item.productSlug,
           productName: offer.product.name,
+          planCode: item.planCode,
           planName: offer.name,
-          amount: offer.priceIdr,
-          purchaseType: offer.purchaseType,
-          qrString,
-          expiresAt: expiresAt.toISOString(),
-        },
-        { headers: { ...securityHeaders, 'Cache-Control': 'no-store' } }
-      );
-    } catch (error) {
-      console.error('[checkout] Xendit QRIS creation failed', {
-        orderId,
-        paymentId: payment.id,
-        error: error instanceof Error ? error.message : String(error),
-      });
-
-      await prisma.$transaction(async (tx) => {
-        await tx.payment.update({ where: { id: payment.id }, data: { status: 'FAILED' } });
-        await tx.order.update({ where: { id: order.id }, data: { status: 'FAILED' } });
-        if (order.subscriptionId) {
-          await tx.subscription.update({ where: { id: order.subscriptionId }, data: { status: 'EXPIRED' } });
-        }
-      });
-
-      return NextResponse.json(
-        { error: 'QRIS tidak berhasil dibuat. Pesanan belum dibayar; silakan coba lagi.' },
-        { status: 502, headers: securityHeaders }
-      );
-    }
+          quantity: item.quantity,
+          unitAmount: offer.priceIdr,
+          lineAmount,
+        })),
+      },
+      { headers: { ...securityHeaders, 'Cache-Control': 'no-store' } }
+    );
   } catch (error) {
     console.error('[checkout] order processing failed', error);
     return NextResponse.json(

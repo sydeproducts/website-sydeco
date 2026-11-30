@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { CheckCircle2, Mail, ArrowRight } from 'lucide-react';
+import { orderLineSummary } from '@/lib/order-lines';
 
 interface SuccessPageProps {
   params: Promise<{ locale: string; orderId: string }>;
@@ -19,7 +20,12 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
 
   const order = await prisma.order.findUnique({
     where: { orderId },
-    include: { product: true, user: true, emails: { orderBy: { createdAt: 'desc' }, take: 1 } },
+    include: {
+      product: true,
+      user: true,
+      items: { orderBy: { createdAt: 'asc' } },
+      emails: { orderBy: { createdAt: 'desc' }, take: 1 },
+    },
   });
 
   if (!order || order.userId !== session.user.id) {
@@ -62,8 +68,8 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-gray-500 dark:text-gray-400">{t('productLabel')}</span>
-            <span className="font-medium text-gray-900 dark:text-white">
-              {order.planNameSnapshot ? `${order.product.name} — ${order.planNameSnapshot}` : order.product.name}
+            <span className="font-medium text-gray-900 dark:text-white text-right">
+              {orderLineSummary(order)}
             </span>
           </div>
           <div className="flex justify-between text-sm">

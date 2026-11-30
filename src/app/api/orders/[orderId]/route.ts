@@ -35,6 +35,14 @@ export async function GET(
         select: { expiresAt: true, status: true },
       },
       product: { select: { name: true, slug: true } },
+      items: {
+        select: {
+          productNameSnapshot: true,
+          planNameSnapshot: true,
+          quantity: true,
+          lineAmount: true,
+        },
+      },
     },
   });
 
@@ -54,6 +62,7 @@ export async function GET(
       expiresAt: order.payments[0]?.expiresAt ?? null,
       paymentStatus: order.payments[0]?.status ?? null,
       product: order.product,
+      items: order.items,
     },
     { headers: securityHeaders }
   );

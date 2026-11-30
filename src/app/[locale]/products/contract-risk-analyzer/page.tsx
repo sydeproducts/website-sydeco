@@ -25,7 +25,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import BuyButton from "@/components/buy-button";
+import AddToCartButton from "@/components/add-to-cart-button";
 import ProductCtaSection from "@/components/product-cta-section";
 
 const poppins = Poppins({
@@ -609,7 +609,7 @@ export default function ContractRiskAnalyzerPage() {
                   </div>
 
                   <div className="w-full">
-                    <BuyButton
+                    <AddToCartButton
                       slug="contract-risk-analyzer"
                       planCode={plan.code}
                       label={plan.cta}

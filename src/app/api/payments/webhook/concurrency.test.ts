@@ -89,11 +89,12 @@ describe.skipIf(!process.env.PAYMENT_TEST_DATABASE_URL)('payment webhook concurr
       const responses = await Promise.all(pending);
       expect(responses.map(response => response.status)).toEqual([200, 200]);
       const order = await prisma.order.findUniqueOrThrow({
-        where: { id }, include: { payments: true, entitlement: true, emails: true },
+        where: { id }, include: { payments: true, entitlements: true, emails: true },
       });
       expect(order.status).toBe('PAID');
       expect(order.payments.map(payment => payment.status)).toEqual(['SUCCEEDED']);
-      expect(order.entitlement?.status).toBe('ACTIVE'); // schema enforces one entitlement per order
+      expect(order.entitlements).toHaveLength(1); // legacy single-product order keeps one entitlement
+      expect(order.entitlements[0].status).toBe('ACTIVE');
       expect(order.emails).toHaveLength(1);
       expect(order.emails[0]).toMatchObject({ kind: 'PAYMENT_RECEIPT', status: 'PENDING', attempts: 0 });
       expect(order.emails[0].nextRetryAt).toBeInstanceOf(Date);

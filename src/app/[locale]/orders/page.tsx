@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Receipt, ArrowRight } from 'lucide-react';
+import { orderLineSummary } from '@/lib/order-lines';
 
 interface OrdersPageProps {
   params: Promise<{ locale: string }>;
@@ -33,6 +34,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
     take: 50,
     include: {
       product: { select: { name: true, slug: true } },
+      items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
       payments: { orderBy: { createdAt: 'desc' }, take: 1, select: { expiresAt: true } },
     },
   });
@@ -77,7 +79,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
               >
                 <div className="min-w-0">
                   <p className="font-semibold text-gray-900 dark:text-white truncate">
-                    {order.product.name}{order.planNameSnapshot ? ` — ${order.planNameSnapshot}` : ''}
+                    {orderLineSummary(order)}
                   </p>
                   <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
                     {order.orderId}

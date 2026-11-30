@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
 import type { Product } from "@/data/products";
-import BuyButton from "@/components/buy-button";
+import AddToCartButton from "@/components/add-to-cart-button";
 import { getCheckoutPlan } from "@/data/commerce-plans";
 import {
     CheckCircle,
@@ -474,7 +474,7 @@ export default function ProductDetailPage() {
                                 whileTap={{ scale: 0.95 }}
                             >
                                 {getCheckoutPlan(product.slug, 'monthly') ? (
-                                    <BuyButton
+                                    <AddToCartButton
                                         slug={product.slug}
                                         planCode="monthly"
                                         label={t('productDetail.cta.buyNow')}

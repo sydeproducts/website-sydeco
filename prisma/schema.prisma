@@ -98,6 +98,7 @@ model Product {
   active    Boolean  @default(false)
   plans     ProductPlan[]
   orders    Order[]
+  orderItems OrderItem[]
   subscriptions Subscription[]
   entitlements Entitlement[]
   createdAt DateTime @default(now())
@@ -127,6 +128,7 @@ model ProductPlan {
 
   product       Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
   orders        Order[]
+  orderItems    OrderItem[]
   subscriptions Subscription[]
   entitlements  Entitlement[]
 
@@ -212,13 +214,43 @@ model Order {
   plan    ProductPlan? @relation(fields: [planId], references: [id], onDelete: Restrict)
   subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
   payments Payment[]
-  entitlement Entitlement?
+  items   OrderItem[]
+  entitlements Entitlement[]
   emails  EmailLog[]
 
   @@index([userId, status])
   @@index([status])
   @@index([planId])
   @@index([subscriptionId, createdAt])
+}
+
+// One line of a cart checkout. An order may hold several items; each item
+// carries its own price snapshot and its own entitlement after payment.
+// Legacy single-product orders keep their productId/planId columns and have
+// no OrderItem rows, so both shapes must stay readable.
+model OrderItem {
+  id                  String       @id @default(cuid())
+  orderId             String
+  productId           String
+  planId              String
+  subscriptionId      String?
+  productNameSnapshot String
+  planNameSnapshot    String
+  purchaseTypeSnapshot PurchaseType
+  unitAmount          Int
+  quantity            Int          @default(1)
+  lineAmount          Int
+  createdAt           DateTime     @default(now())
+
+  order        Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan         ProductPlan  @relation(fields: [planId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  entitlement  Entitlement?
+
+  @@index([orderId])
+  @@index([planId])
+  @@index([subscriptionId])
 }
 
 // One order can have multiple payment attempts (for example, an expired QRIS
@@ -266,6 +298,7 @@ model Subscription {
   product     Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
   plan        ProductPlan   @relation(fields: [planId], references: [id], onDelete: Restrict)
   orders      Order[]
+  orderItems  OrderItem[]
   entitlements Entitlement[]
 
   @@index([userId, status])
@@ -274,12 +307,15 @@ model Subscription {
 
 // Records the access granted by a successfully fulfilled order. One-time
 // purchases and subscription periods both produce entitlement history rows.
+// Cart orders grant one entitlement per OrderItem; legacy single-product
+// orders keep their one entitlement keyed by orderId.
 model Entitlement {
   id             String            @id @default(cuid())
   userId         String
   productId      String
   planId         String?
-  orderId        String            @unique
+  orderId        String
+  orderItemId    String?           @unique
   subscriptionId String?
   status         EntitlementStatus @default(ACTIVE)
   startsAt       DateTime           @default(now())
@@ -292,10 +328,12 @@ model Entitlement {
   product      Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
   plan         ProductPlan?  @relation(fields: [planId], references: [id], onDelete: SetNull)
   order        Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  orderItem    OrderItem?    @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
   subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
 
   @@index([userId, status, endsAt])
   @@index([productId, status])
+  @@index([orderId])
   @@index([subscriptionId, startsAt])
 }
 

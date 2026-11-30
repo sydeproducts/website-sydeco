@@ -34,6 +34,9 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 Google OAuth redirect URI must be exactly `http://localhost:3000/api/auth/callback/google`.
 
+Payment setup (Xendit QRIS keys, webhook registration, cron jobs) is documented in
+[`XENDIT_QRIS_SETUP.md`](./XENDIT_QRIS_SETUP.md).
+
 ## Database
 
 Schema lives in `prisma/schema.prisma`. Migrations are versioned in `prisma/migrations/`

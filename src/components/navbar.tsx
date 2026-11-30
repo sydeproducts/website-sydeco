@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import LocaleSwitch from "@/components/locale-switch";
+import { CartLink } from "@/components/add-to-cart-button";
 import UserMenu from "@/components/user-menu";
 import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
 import { linkFocus } from "@/lib/ui";
@@ -298,6 +299,7 @@ export default function Navbar() {
         <div className="flex items-center justify-self-end gap-8">
           <div className="hidden items-center gap-3 lg:flex xl:gap-6">
             <LocaleSwitch />
+            <CartLink />
             <UserMenu />
             <Button asChild>
               <a href={DEMO_HREF}>{t("navigation.requestDemo")}</a>
@@ -345,6 +347,7 @@ export default function Navbar() {
             />
           </Link>
           <div className="flex items-center gap-3">
+            <CartLink />
             <UserMenu />
             <Button
               variant="outline"

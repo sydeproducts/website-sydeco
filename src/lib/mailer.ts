@@ -2,6 +2,8 @@ import nodemailer from 'nodemailer';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { env } from '@/lib/env';
+import { formatRupiah } from '@/lib/format';
+import { orderLineSummary } from '@/lib/order-lines';
 
 // PENDING jobs use nextRetryAt for both retry scheduling and a finite delivery
 // lease. A crashed worker leaves a due job once its lease expires.
@@ -23,13 +25,7 @@ const transporter = nodemailer.createTransport({
 
 export type EmailStatus = 'PENDING' | 'SENT' | 'FAILED' | 'SKIPPED';
 
-export function formatRupiah(amount: number): string {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
+export { formatRupiah } from '@/lib/format';
 
 function escapeHtml(value: string): string {
   return value
@@ -241,7 +237,15 @@ export async function sendRefundNotice(input: RefundNoticeInput): Promise<EmailS
 export async function retryEmailLog(logId: string): Promise<EmailStatus> {
   const log = await prisma.emailLog.findUnique({
     where: { id: logId },
-    include: { order: { include: { user: true, product: true } } },
+    include: {
+      order: {
+        include: {
+          user: true,
+          product: true,
+          items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
+        },
+      },
+    },
   });
   if (!log) throw new Error(`EmailLog ${logId} tidak ditemukan`);
   if (log.status !== 'PENDING') return log.status as EmailStatus;
@@ -266,7 +270,7 @@ export async function retryEmailLog(logId: string): Promise<EmailStatus> {
       })
     : buildReceiptContent({
         ...recipient,
-        productName: order.product.name,
+        productName: orderLineSummary(order),
         amount: order.amount,
         paidAt: order.paidAt ?? order.updatedAt,
       });

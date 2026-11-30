@@ -6,8 +6,9 @@ const mocks = vi.hoisted(() => ({
     order: { findUnique: vi.fn(), update: vi.fn() },
     payment: { findUnique: vi.fn(), update: vi.fn() },
     webhookEvent: { findUnique: vi.fn(), create: vi.fn(), update: vi.fn() },
-    entitlement: { findUnique: vi.fn(), create: vi.fn(), updateMany: vi.fn() },
-    subscription: { update: vi.fn() },
+    entitlement: { findUnique: vi.fn(), findFirst: vi.fn(), create: vi.fn(), updateMany: vi.fn() },
+    orderItem: { findMany: vi.fn() },
+    subscription: { update: vi.fn(), updateMany: vi.fn() },
     $transaction: vi.fn(),
   },
   receipt: vi.fn(),
@@ -49,7 +50,7 @@ beforeEach(() => {
     id: 'order-db-id', orderId: 'SYD-test', userId: 'user-1', planId: 'plan-1', purchaseTypeSnapshot: 'ONE_TIME',
     subscriptionId: null, status: 'PENDING', amount: 12000, paidAt: null,
     user: { email: 'user@example.test', name: 'User' }, product: { name: 'Product' },
-    plan: { accessDurationDays: 30 }, subscription: null,
+    plan: { accessDurationDays: 30 }, subscription: null, items: [],
     payments: [{ id: 'payment-db-id', provider: 'XENDIT', providerRequestId: 'pr-test', providerPaymentId: null, amount: 12000, currency: 'IDR', channel: 'QRIS', status: 'PENDING' }],
   });
   mocks.prisma.webhookEvent.findUnique.mockResolvedValue(null);
@@ -59,17 +60,22 @@ beforeEach(() => {
   mocks.prisma.payment.update.mockResolvedValue({});
   mocks.prisma.order.update.mockResolvedValue({});
   mocks.prisma.entitlement.findUnique.mockResolvedValue(null);
+  mocks.prisma.entitlement.findFirst.mockResolvedValue(null);
   mocks.prisma.entitlement.create.mockResolvedValue({});
   mocks.prisma.entitlement.updateMany.mockResolvedValue({ count: 1 });
+  mocks.prisma.orderItem.findMany.mockResolvedValue([]);
+  mocks.prisma.subscription.updateMany.mockResolvedValue({ count: 0 });
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
     $queryRaw: vi.fn(),
     webhookEvent: mocks.prisma.webhookEvent,
     order: { findUnique: vi.fn().mockResolvedValue({
       id: 'order-db-id', userId: 'user-1', productId: 'product-1', planId: 'plan-1',
-      purchaseTypeSnapshot: 'ONE_TIME', subscriptionId: null, status: 'PENDING', plan: { accessDurationDays: 30 }, subscription: null,
+      purchaseTypeSnapshot: 'ONE_TIME', subscriptionId: null, status: 'PENDING', plan: { accessDurationDays: 30 }, subscription: null, items: [],
+      product: { name: 'Product' }, planNameSnapshot: null, amount: 12000,
     }), update: mocks.prisma.order.update },
     payment: { findUnique: mocks.prisma.payment.findUnique, update: mocks.prisma.payment.update },
     entitlement: mocks.prisma.entitlement,
+    orderItem: mocks.prisma.orderItem,
     subscription: mocks.prisma.subscription,
   }));
   mocks.receipt.mockResolvedValue('job-id');
@@ -139,6 +145,7 @@ describe('Xendit payment webhook', () => {
       order: { findUnique: vi.fn().mockResolvedValue({ id: 'order-db-id', status: 'REFUNDED' }), update: mocks.prisma.order.update },
       payment: { findUnique: mocks.prisma.payment.findUnique, update: mocks.prisma.payment.update },
       entitlement: mocks.prisma.entitlement,
+      orderItem: mocks.prisma.orderItem,
       subscription: mocks.prisma.subscription,
     }));
     const response = await POST(request(payload()));
@@ -169,6 +176,7 @@ describe('Xendit payment webhook', () => {
       order: { findUnique: vi.fn().mockResolvedValue(refundOrder), update: mocks.prisma.order.update },
       payment: { update: mocks.prisma.payment.update },
       entitlement: mocks.prisma.entitlement,
+      orderItem: mocks.prisma.orderItem,
       subscription: mocks.prisma.subscription,
     }));
     const response = await POST(request({

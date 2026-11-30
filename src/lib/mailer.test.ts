@@ -16,7 +16,7 @@ import { backoffMs, buildReceiptContent, formatRupiah, queuePaymentReceipt, rese
 
 const now = new Date('2026-11-25T05:00:00Z');
 const input = { to: 'customer@example.test', name: 'Customer', orderId: 'SYD-1', productName: 'Product', amount: 4700000, paidAt: now };
-const order = { ...input, user: { name: input.name }, product: { name: input.productName }, updatedAt: now };
+const order = { ...input, user: { name: input.name }, product: { name: input.productName }, items: [], updatedAt: now };
 const dueLog = { id: 'log-id', to: input.to, kind: 'PAYMENT_RECEIPT', status: 'PENDING', attempts: 0, nextRetryAt: now, order };
 const { emailLog } = mocks.prisma;
 

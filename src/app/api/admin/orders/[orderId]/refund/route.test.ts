@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
     order: { findUnique: vi.fn(), updateMany: vi.fn(), update: vi.fn() },
     payment: { update: vi.fn() },
     entitlement: { updateMany: vi.fn() },
+    orderItem: { findMany: vi.fn() },
     subscription: { updateMany: vi.fn() },
     auditLog: { create: vi.fn() },
     $transaction: vi.fn(),
@@ -51,6 +52,7 @@ beforeEach(() => {
   mocks.prisma.order.update.mockResolvedValue({});
   mocks.prisma.payment.update.mockResolvedValue({});
   mocks.prisma.entitlement.updateMany.mockResolvedValue({ count: 1 });
+  mocks.prisma.orderItem.findMany.mockResolvedValue([]);
   mocks.prisma.subscription.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.auditLog.create.mockResolvedValue({});
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback(mocks.prisma));

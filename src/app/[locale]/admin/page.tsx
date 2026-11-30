@@ -2,6 +2,7 @@ import { getCurrentUserAccess } from '@/lib/user-access';
 import { getTranslations } from 'next-intl/server';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { orderLineSummary } from '@/lib/order-lines';
 import RefundAction from './refund-action';
 
 export default async function AdminHomePage() {
@@ -16,7 +17,11 @@ export default async function AdminHomePage() {
       where: { status: { in: ['PAID', 'REFUNDED'] } },
       orderBy: { createdAt: 'desc' },
       take: 50,
-      include: { user: { select: { email: true } }, product: { select: { name: true } } },
+      include: {
+        user: { select: { email: true } },
+        product: { select: { name: true } },
+        items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
+      },
     })
     : [];
 
@@ -43,7 +48,10 @@ export default async function AdminHomePage() {
           {orders.map((order) => (
             <div key={order.id} className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
               <div className="min-w-0">
-                <p className="font-semibold text-gray-900 dark:text-white">{order.planNameSnapshot ?? order.product.name} · {order.orderId}</p>
+                <p className="font-semibold text-gray-900 dark:text-white">
+                  {orderLineSummary(order)}{' '}
+                  · {order.orderId}
+                </p>
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{order.user.email} · {order.status} · Rp {order.amount.toLocaleString('id-ID')}</p>
                 {order.refundStatus && <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('refundStatus')}: {order.refundStatus}{order.refundFailureCode ? ` (${order.refundFailureCode})` : ''}</p>}
                 {order.refundReason && <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('reason')}: {order.refundReason}</p>}

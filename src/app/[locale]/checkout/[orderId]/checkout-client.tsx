@@ -1,50 +1,24 @@
 'use client';
 
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Loader2, CheckCircle2, XCircle, Clock, Wifi, WifiOff } from 'lucide-react';
+import { CheckCircle2, Clock, Loader2, QrCode, Wifi, WifiOff, XCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatRupiah } from '@/lib/format';
+import type { OrderLine } from '@/lib/order-lines';
 
 interface CheckoutClientProps {
   orderId: string;
-  productName: string;
   amount: number;
-  isSubscription: boolean;
-  qrDataUrl: string;
-  expiresAt: string | null;
+  items: OrderLine[];
   initialStatus: string;
-  labels: {
-    title: string;
-    subtitle: string;
-    amountLabel: string;
-    expiresIn: string;
-    expired: string;
-    statusLabel: string;
-    statusPending: string;
-    statusPaid: string;
-    statusExpired: string;
-    statusFailed: string;
-    waiting: string;
-    scanHint: string;
-    retry: string;
-    liveConnected: string;
-    liveReconnecting: string;
-    statusCheckFailed: string;
-    manualRenewalNote: string;
-  };
+  initialQr: { qrDataUrl: string; expiresAt: string } | null;
 }
 
-/** Fallback polling interval when SSE is unavailable. */
 const FALLBACK_POLL_MS = 5000;
-
-function formatRupiah(amount: number) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
+const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
 
 function formatCountdown(ms: number) {
   if (ms <= 0) return '00:00';
@@ -54,26 +28,25 @@ function formatCountdown(ms: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
-
 export default function CheckoutClient({
   orderId,
-  productName,
   amount,
-  isSubscription,
-  qrDataUrl,
-  expiresAt,
+  items,
   initialStatus,
-  labels,
+  initialQr,
 }: CheckoutClientProps) {
+  const t = useTranslations('checkout');
   const router = useRouter();
   const locale = useLocale();
 
   const [status, setStatus] = useState(initialStatus);
+  const [qr, setQr] = useState(initialQr);
+  const [creating, setCreating] = useState(false);
+  const [qrError, setQrError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
   const [syncError, setSyncError] = useState(false);
   const [remainingMs, setRemainingMs] = useState<number>(() =>
-    expiresAt ? new Date(expiresAt).getTime() - Date.now() : 0
+    initialQr ? new Date(initialQr.expiresAt).getTime() - Date.now() : 0
   );
 
   const esRef = useRef<EventSource | null>(null);
@@ -144,7 +117,6 @@ export default function CheckoutClient({
     es.addEventListener('error', () => {
       if (cancelled) return;
       setLive(false);
-      // EventSource auto-reconnects; add polling as a safety net meanwhile.
       startPolling();
     });
 
@@ -161,128 +133,200 @@ export default function CheckoutClient({
 
   // ---- Countdown ----
   useEffect(() => {
-    if (!expiresAt) return;
+    if (!qr) return;
     const id = setInterval(() => {
-      setRemainingMs(new Date(expiresAt).getTime() - Date.now());
+      setRemainingMs(new Date(qr.expiresAt).getTime() - Date.now());
     }, 1000);
     return () => clearInterval(id);
-  }, [expiresAt]);
+  }, [qr]);
 
-  const isExpired = remainingMs <= 0 && status === 'PENDING';
+  async function createQris() {
+    setCreating(true);
+    setQrError(null);
+    try {
+      const res = await fetch(`/api/orders/${orderId}/payments`, { method: 'POST' });
+      const data = (await res.json()) as {
+        qrString?: string;
+        expiresAt?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.qrString || !data.expiresAt) {
+        setQrError(data.error ?? t('qrFailed'));
+        setCreating(false);
+        return;
+      }
+      // The QR is rendered client-side from the EMVCo payload.
+      const QRCode = (await import('qrcode')).default;
+      const dataUrl = await QRCode.toDataURL(data.qrString, {
+        errorCorrectionLevel: 'M',
+        margin: 1,
+        width: 560,
+        color: { dark: '#000000', light: '#FFFFFF' },
+      });
+      setQr({ qrDataUrl: dataUrl, expiresAt: data.expiresAt });
+      setRemainingMs(new Date(data.expiresAt).getTime() - Date.now());
+      setCreating(false);
+    } catch {
+      setQrError(t('qrFailed'));
+      setCreating(false);
+    }
+  }
+
+  const isExpired = status === 'PENDING' && qr !== null && remainingMs <= 0;
+  const isInactive = status === 'EXPIRED' || status === 'FAILED' || isExpired;
 
   const statusLabel =
     status === 'PAID'
-      ? labels.statusPaid
-      : status === 'EXPIRED' || isExpired
-        ? labels.statusExpired
-        : status === 'FAILED'
-          ? labels.statusFailed
-          : labels.statusPending;
+      ? t('statusPaid')
+      : isInactive
+        ? t('statusExpired')
+        : t('statusPending');
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8">
-      <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-1">
-        {labels.title}
-      </h1>
-      <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-6">
-        {productName}
-      </p>
+    <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_420px]">
+      {/* Order summary */}
+      <section aria-label={t('summaryTitle')}>
+        <h1 className="text-h2 text-sy-ink">{t('summaryTitle')}</h1>
+        <p className="mt-2 font-mono text-mono-data text-sy-muted">{orderId}</p>
 
-      <div className="text-center mb-6">
-        <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">
-          {labels.amountLabel}
-        </p>
-        <p className="text-3xl font-bold text-gray-900 dark:text-white">
-          {formatRupiah(amount)}
-        </p>
-      </div>
-
-      {isSubscription && (
-        <p className="mb-5 rounded-lg bg-blue-50 px-4 py-3 text-center text-xs text-blue-800 dark:bg-blue-900/20 dark:text-blue-200">
-          {labels.manualRenewalNote}
-        </p>
-      )}
-
-      {/* QR */}
-      <div className="flex justify-center mb-6">
-        <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-3 bg-white">
-          <Image
-            src={qrDataUrl}
-            alt="QRIS"
-            width={280}
-            height={280}
-            className="block"
-            unoptimized
-            priority
-          />
+        <div className="mt-8 border-t border-sy-hairline">
+          {items.map((item, index) => (
+            <div
+              key={`${item.productName}-${item.planName}-${index}`}
+              className="flex items-start justify-between gap-4 border-b border-sy-hairline py-4"
+            >
+              <div className="min-w-0">
+                <p className="text-title text-sy-ink">{item.productName}</p>
+                <p className="mt-1 text-body-s text-sy-muted">
+                  {item.planName}
+                  {item.quantity > 1 ? ` · ${t('quantityLabel')} ${item.quantity}` : ''}
+                </p>
+              </div>
+              <p className="shrink-0 font-mono text-mono-label uppercase text-sy-ink">
+                {formatRupiah(item.lineAmount)}
+              </p>
+            </div>
+          ))}
         </div>
-      </div>
 
-      <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-6">
-        {labels.scanHint}
-      </p>
-
-      {/* Countdown */}
-      {expiresAt && status === 'PENDING' && (
-        <div className="flex items-center justify-center gap-2 text-sm mb-4">
-          <Clock className="h-4 w-4 text-gray-400" />
-          <span className="text-gray-500 dark:text-gray-400">{labels.expiresIn}</span>
-          <span
-            className={`font-mono font-semibold ${
-              isExpired ? 'text-red-600' : 'text-gray-900 dark:text-white'
-            }`}
-          >
-            {isExpired ? labels.expired : formatCountdown(remainingMs)}
-          </span>
+        <div className="mt-6 flex items-baseline justify-between">
+          <span className="text-label text-sy-muted">{t('orderTotal')}</span>
+          <span className="font-mono text-figure text-sy-ink">{formatRupiah(amount)}</span>
         </div>
-      )}
+      </section>
 
-      {/* Status */}
-      <div className="flex items-center justify-center gap-2 rounded-lg bg-gray-50 dark:bg-gray-900/50 px-4 py-3">
-        {status === 'PAID' ? (
-          <CheckCircle2 className="h-5 w-5 text-green-600" />
-        ) : status === 'EXPIRED' || status === 'FAILED' || isExpired ? (
-          <XCircle className="h-5 w-5 text-red-600" />
-        ) : (
-          <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+      {/* Payment */}
+      <section aria-label={t('methodTitle')} className="h-fit border border-sy-hairline bg-sy-paper p-6">
+        {!qr && !isInactive && (
+          <>
+            <h2 className="text-title text-sy-ink">{t('methodTitle')}</h2>
+            <div className="mt-5 border border-sy-accent bg-sy-wash p-4">
+              <div className="flex items-center gap-2">
+                <QrCode aria-hidden className="size-4 text-sy-accent-text" />
+                <span className="text-title-s text-sy-ink">{t('methodQris')}</span>
+              </div>
+              <p className="mt-2 text-body-s text-sy-muted">{t('methodQrisHint')}</p>
+            </div>
+            <p className="mt-3 text-body-xs text-sy-muted">{t('methodUnavailable')}</p>
+
+            {qrError && (
+              <p role="alert" className="mt-4 text-body-s text-sy-danger">
+                {qrError}
+              </p>
+            )}
+
+            <Button className="mt-6 w-full" onClick={createQris} disabled={creating}>
+              {creating ? (
+                <>
+                  <Loader2 aria-hidden className="size-4 animate-spin" />
+                  {t('creatingQr')}
+                </>
+              ) : (
+                t('payWithQris')
+              )}
+            </Button>
+          </>
         )}
-        <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
-          {labels.statusLabel}: {statusLabel}
-        </span>
-      </div>
 
-      {/* Live connection indicator */}
-      {status === 'PENDING' && !isExpired && (
-        <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-gray-400">
-          {live ? (
-            <>
-              <Wifi className="h-3.5 w-3.5 text-green-500" />
-              <span>{labels.liveConnected}</span>
-            </>
-          ) : (
-            <>
-              <WifiOff className="h-3.5 w-3.5 text-amber-500" />
-              <span>{labels.liveReconnecting}</span>
-            </>
-          )}
-        </div>
-      )}
+        {qr && !isInactive && (
+          <>
+            <h2 className="text-title text-sy-ink">{t('title')}</h2>
+            <div className="mt-5 flex justify-center">
+              <div className="border border-sy-hairline bg-sy-paper p-3">
+                <Image
+                  src={qr.qrDataUrl}
+                  alt={t('methodQris')}
+                  width={280}
+                  height={280}
+                  className="block"
+                  unoptimized
+                  priority
+                />
+              </div>
+            </div>
+            <p className="mt-4 text-center text-body-s text-sy-muted">{t('scanHint')}</p>
 
-      {syncError && status === 'PENDING' && (
-        <p role="alert" className="mt-3 text-center text-sm text-red-600 dark:text-red-400">
-          {labels.statusCheckFailed}
-        </p>
-      )}
+            <div className="mt-4 flex items-center justify-center gap-2 text-body-s">
+              <Clock aria-hidden className="size-4 text-sy-muted" />
+              <span className="text-sy-muted">{t('expiresIn')}</span>
+              <span className="font-mono font-medium text-sy-ink">
+                {isExpired ? t('expired') : formatCountdown(remainingMs)}
+              </span>
+            </div>
 
-      {(status === 'EXPIRED' || status === 'FAILED' || isExpired) && (
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
-        >
-          {labels.retry}
-        </button>
-      )}
+            <div className="mt-5 flex items-center justify-center gap-2 border border-sy-hairline bg-sy-bg px-4 py-3">
+              <Loader2 aria-hidden className="size-4 animate-spin text-sy-accent" />
+              <span className="text-body-s text-sy-ink">
+                {t('statusLabel')}: {statusLabel}
+              </span>
+            </div>
+
+            <div className="mt-3 flex items-center justify-center gap-1.5 text-body-xs text-sy-muted">
+              {live ? (
+                <>
+                  <Wifi aria-hidden className="size-3.5 text-sy-accent" />
+                  <span>{t('liveConnected')}</span>
+                </>
+              ) : (
+                <>
+                  <WifiOff aria-hidden className="size-3.5 text-sy-muted" />
+                  <span>{t('liveReconnecting')}</span>
+                </>
+              )}
+            </div>
+
+            {syncError && (
+              <p role="alert" className="mt-3 text-center text-body-s text-sy-danger">
+                {t('statusCheckFailed')}
+              </p>
+            )}
+          </>
+        )}
+
+        {isInactive && (
+          <>
+            <div className="flex items-center gap-2">
+              <XCircle aria-hidden className="size-5 text-sy-danger" />
+              <span className="text-title-s text-sy-ink">
+                {t('statusLabel')}: {statusLabel}
+              </span>
+            </div>
+            <p className="mt-3 text-body-s text-sy-muted">{t('orderExpired')}</p>
+            <Button className="mt-6 w-full" onClick={() => router.push(`/${locale}/cart`)}>
+              {t('startNewOrder')}
+            </Button>
+          </>
+        )}
+
+        {status === 'PAID' && (
+          <div className="flex items-center gap-2">
+            <CheckCircle2 aria-hidden className="size-5 text-sy-accent" />
+            <span className="text-title-s text-sy-ink">
+              {t('statusLabel')}: {t('statusPaid')}
+            </span>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

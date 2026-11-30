@@ -155,9 +155,16 @@ export async function POST(
           where: { orderId: order.id, status: 'ACTIVE' },
           data: { status: 'REVOKED', revokedAt: new Date() },
         });
-        if (order.subscriptionId) {
+        const refundSubscriptionIds = [
+          ...(order.subscriptionId ? [order.subscriptionId] : []),
+          ...(await tx.orderItem.findMany({
+            where: { orderId: order.id, subscriptionId: { not: null } },
+            select: { subscriptionId: true },
+          })).flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : [])),
+        ];
+        if (refundSubscriptionIds.length > 0) {
           await tx.subscription.updateMany({
-            where: { id: order.subscriptionId, status: { in: ['ACTIVE', 'PAST_DUE'] } },
+            where: { id: { in: refundSubscriptionIds }, status: { in: ['ACTIVE', 'PAST_DUE'] } },
             data: { status: 'CANCELED', canceledAt: new Date(), cancelAtPeriodEnd: false },
           });
         }

@@ -4,7 +4,7 @@ import { Poppins } from "next/font/google";
 import { motion } from "framer-motion";
 import { ShoppingCart, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import BuyButton from "@/components/buy-button";
+import AddToCartButton from "@/components/add-to-cart-button";
 import { getCheckoutPlan } from "@/data/commerce-plans";
 
 const poppins = Poppins({
@@ -99,10 +99,10 @@ export default function ProductCtaSection({
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               {plan ? (
-                <BuyButton
+                <AddToCartButton
                   slug={slug}
                   planCode={plan.code}
-                  label={buyLabel ?? "Buy Now"}
+                  label={buyLabel ?? "Add to cart"}
                 />
               ) : (
                 <Button

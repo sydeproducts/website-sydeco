@@ -52,6 +52,17 @@ export async function GET(request: NextRequest) {
             data: { status: 'EXPIRED' },
           });
         }
+        const itemSubscriptions = await tx.orderItem.findMany({
+          where: { orderId: payment.orderId, subscriptionId: { not: null } },
+          select: { subscriptionId: true },
+        });
+        const itemSubscriptionIds = itemSubscriptions.flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : []));
+        if (itemSubscriptionIds.length > 0) {
+          await tx.subscription.updateMany({
+            where: { id: { in: itemSubscriptionIds }, status: 'INCOMPLETE' },
+            data: { status: 'EXPIRED' },
+          });
+        }
         return true;
       });
     } catch (error) {
