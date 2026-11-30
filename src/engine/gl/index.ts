@@ -95,6 +95,20 @@ export function initGL(): void {
   gsap.ticker.add(render);
 }
 
+/** Re-attach the persistent GL canvas after a soft Next.js root-layout swap (e.g. 404 -> locale). */
+export function ensureGLHost(): void {
+  if (!renderer) {
+    initGL();
+    return;
+  }
+  const host = document.getElementById("gl") || document.body;
+  if (!renderer.gl.canvas.isConnected || renderer.gl.canvas.parentElement !== host) {
+    host.appendChild(renderer.gl.canvas);
+  }
+  document.documentElement.classList.add("gl-on");
+  resize();
+}
+
 /**
  * Fullscreen shader layer drawn under DOM content (cool paper fields, grids, light).
  * Built-in uniforms: uTime (s), uResolution (px), uScroll (0..1), uScrollY (px),

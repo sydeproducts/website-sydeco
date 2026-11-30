@@ -269,7 +269,10 @@
   width: 100%;
   height: 100%;
 }
-header,
+header {
+  position: relative;
+  z-index: 20;
+}
 #main,
 footer {
   position: relative;
@@ -539,6 +542,10 @@ html.lenis body {
   background: var(--color-sy-wash);
   opacity: 0;
   pointer-events: none;
+}
+[data-stage-paused="true"] .sy-threat .sy-wash {
+  opacity: 0 !important;
+  transition: opacity 150ms var(--ease-house);
 }
 
 .sy-spotlight {

@@ -196,7 +196,9 @@ export default function Footer() {
         <div className="border-t border-sy-hairline py-6">
           <div className="flex flex-col gap-4 font-mono text-mono-data text-sy-muted sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-3">
-              <span>{t("footer.legalLine", { year: new Date().getFullYear() })}</span>
+              <span suppressHydrationWarning>
+                {t("footer.legalLine", { year: new Date().getFullYear() })}
+              </span>
               {legalLinks.map((link) => (
                 <span key={link.href} className="flex items-center gap-3">
                   <span aria-hidden className="hidden text-sy-hairline sm:inline">

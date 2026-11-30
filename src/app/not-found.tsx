@@ -182,7 +182,7 @@ export default function GlobalNotFound() {
         <footer className="border-t border-sy-hairline bg-sy-bg text-sy-ink">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 py-8 font-mono text-mono-data text-sy-muted wrap-pad">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>© {new Date().getFullYear()} PT SYDECO</span>
+              <span suppressHydrationWarning>© {new Date().getFullYear()} PT SYDECO</span>
               <span aria-hidden className="hidden text-sy-hairline sm:inline">
                 ·
               </span>

@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "./env";
 import { initScroll, resetScroll, startScroll, stopScroll } from "./scroll";
 import { initReveals } from "./reveal";
 import { playEnter, playLeave } from "./transition";
-import { initGL, mountGL, unmountGL } from "./gl";
+import { initGL, ensureGLHost, mountGL, unmountGL } from "./gl";
 
 export {
   onScroll,
@@ -72,7 +72,20 @@ function initPage() {
 }
 
 export async function boot(setup?: () => void) {
-  if (booted) return;
+  if (booted) {
+    // Next.js soft swaps across root layouts (not-found <-> [locale]) replace <html>
+    // while keeping module singletons alive; re-attach GL and page drivers cleanly.
+    if (!document.documentElement.classList.contains("is-booted")) {
+      cleanup();
+      syncFlags();
+      ensureGLHost();
+      resetScroll();
+      initPage();
+      intro?.play();
+      startScroll();
+    }
+    return;
+  }
   booted = true;
   syncFlags();
   initScroll();
