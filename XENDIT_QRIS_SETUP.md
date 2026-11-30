@@ -1,124 +1,127 @@
-# Xendit QRIS Setup
+# Setup Xendit QRIS
 
-How the checkout takes payment, and what to configure before a real QR code can be
-generated. The code is complete; only credentials and the webhook registration are
-missing.
+Bagaimana checkout menerima pembayaran, dan apa yang harus dikonfigurasi sebelum QR code
+sungguhan bisa dibuat. Kodenya sudah lengkap; yang belum hanya kredensial dan pendaftaran
+webhook.
 
-## How the flow works
+## Cara kerja alurnya
 
-1. A customer adds products to the cart (`/[locale]/cart`). The cart stores only
-   `productSlug`, `planCode` and `quantity` — never a price.
-2. `POST /api/checkout` re-resolves every line from the `ProductPlan` table, creates a
-   `PENDING` `Order` with one `OrderItem` per line, and a `PENDING` `Payment`. **No
-   provider call happens here**, so an abandoned cart never creates a Xendit charge.
-3. The checkout page (`/[locale]/checkout/[orderId]`) shows the order summary and the
-   available payment methods. QRIS is the only method today.
-4. Choosing QRIS calls `POST /api/orders/[orderId]/payments`, which creates the Xendit
-   payment request and returns the EMVCo QR payload. Repeating the call returns the same
-   live QR (`reused: true`) instead of creating a second charge.
-5. Xendit calls `POST /api/payments/webhook` when the QR is paid. The webhook marks the
-   order `PAID`, activates one subscription and one entitlement per order item, and
-   queues the receipt email.
+1. Pelanggan menambahkan produk ke cart (`/[locale]/cart`). Cart hanya menyimpan
+   `productSlug`, `planCode` dan `quantity` — tidak pernah harga.
+2. `POST /api/checkout` mengambil ulang setiap baris dari tabel `ProductPlan`, membuat
+   `Order` berstatus `PENDING` dengan satu `OrderItem` per baris, dan satu `Payment`
+   `PENDING`. **Tidak ada panggilan ke provider di sini**, jadi cart yang ditinggalkan
+   tidak pernah membuat tagihan Xendit.
+3. Halaman checkout (`/[locale]/checkout/[orderId]`) menampilkan ringkasan order dan
+   metode pembayaran yang tersedia. QRIS satu-satunya metode saat ini.
+4. Memilih QRIS memanggil `POST /api/orders/[orderId]/payments`, yang membuat payment
+   request Xendit dan mengembalikan payload QR EMVCo. Memanggil ulang mengembalikan QR
+   yang sama selama masih hidup (`reused: true`) alih-alih membuat tagihan kedua.
+5. Xendit memanggil `POST /api/payments/webhook` saat QR dibayar. Webhook menandai order
+   `PAID`, mengaktifkan satu subscription dan satu entitlement per item order, lalu
+   memasukkan email kuitansi ke antrean.
 
-## 1. Environment variables
+## 1. Environment variable
 
-Add these to `.env` (local) and to the hosting platform (production):
+Tambahkan ke `.env` (lokal) dan ke platform hosting (produksi):
 
 ```env
 XENDIT_SECRET_KEY="xnd_development_..."
 XENDIT_CALLBACK_TOKEN="..."
 ```
 
-| Variable | Where to find it |
+| Variable | Di mana mencarinya |
 | --- | --- |
-| `XENDIT_SECRET_KEY` | Xendit Dashboard → Settings → Developers → API Keys. Test keys start with `xnd_development_`, live keys with `xnd_production_`. |
+| `XENDIT_SECRET_KEY` | Xendit Dashboard → Settings → Developers → API Keys. Test key diawali `xnd_development_`, live key diawali `xnd_production_`. |
 | `XENDIT_CALLBACK_TOKEN` | Xendit Dashboard → Settings → Developers → Webhooks → Verification token. |
 
-Both are validated at startup by `src/lib/env-schema.ts`. The placeholder values in
-`.env.example` are not real credentials: with them in place, QR creation fails with
-`401` and the checkout page shows "QRIS tidak berhasil dibuat".
+Keduanya divalidasi saat startup oleh `src/lib/env-schema.ts`. Nilai placeholder di
+`.env.example` bukan kredensial asli: dengan nilai itu, pembuatan QR gagal dengan `401`
+dan halaman checkout menampilkan "QRIS tidak berhasil dibuat".
 
-Use the **test** key first. Test-mode QR codes can be paid from the Xendit dashboard's
-simulator, so the whole flow can be exercised without moving money.
+Pakai **test** key lebih dulu. QR mode test bisa dibayar dari simulator di dashboard
+Xendit, jadi seluruh alur bisa diuji tanpa memindahkan uang.
 
-## 2. Register the webhook
+## 2. Daftarkan webhook
 
-In Xendit Dashboard → Settings → Developers → Webhooks, add:
+Di Xendit Dashboard → Settings → Developers → Webhooks, tambahkan:
 
 ```
-https://<your-domain>/api/payments/webhook
+https://<domain-anda>/api/payments/webhook
 ```
 
-Subscribe to these events:
+Berlangganan ke event berikut:
 
-- `payment.capture` — the QR was paid
-- `payment.failure` — the payment failed
-- `payment.expiry` / `payment_request.expiry` — the QR lapsed
-- `refund.succeeded` / `refund.failed` — an admin refund settled
+- `payment.capture` — QR sudah dibayar
+- `payment.failure` — pembayaran gagal
+- `payment.expiry` / `payment_request.expiry` — QR kedaluwarsa
+- `refund.succeeded` / `refund.failed` — refund dari admin selesai
 
-The route rejects any request whose `x-callback-token` header does not match
-`XENDIT_CALLBACK_TOKEN`, and returns `500` when the variable is empty, so an
-unconfigured deployment cannot silently accept callbacks.
+Route menolak setiap request yang header `x-callback-token`-nya tidak cocok dengan
+`XENDIT_CALLBACK_TOKEN`, dan mengembalikan `500` bila variabel itu kosong, sehingga
+deployment yang belum dikonfigurasi tidak bisa diam-diam menerima callback.
 
-Locally, expose the dev server with a tunnel (for example `ngrok http 3000`) and
-register the tunnel URL. Without a webhook the QR can still be created and scanned, but
-the order never leaves `PENDING`.
+Untuk lokal, ekspos dev server lewat tunnel (misalnya `ngrok http 3000`) dan daftarkan
+URL tunnel-nya. Tanpa webhook, QR tetap bisa dibuat dan dipindai, tetapi order tidak
+pernah keluar dari `PENDING`.
 
-## 3. Cron jobs
+## 3. Cron job
 
-`vercel.json` schedules the jobs the payment flow depends on:
+`vercel.json` menjadwalkan job yang dibutuhkan alur pembayaran:
 
-| Path | Schedule | Purpose |
+| Path | Jadwal | Fungsi |
 | --- | --- | --- |
-| `/api/cron/expire-orders` | every 5 min | expires orders and their `INCOMPLETE` subscriptions |
-| `/api/cron/reconcile-orders` | every 5 min | re-checks pending payments against Xendit |
-| `/api/cron/retry-emails` | every 5 min | retries queued receipts and refund notices |
-| `/api/cron/prune-webhooks` | daily 03:30 | prunes processed webhook events |
+| `/api/cron/expire-orders` | tiap 5 menit | mengedaluwarsakan order dan subscription `INCOMPLETE`-nya |
+| `/api/cron/reconcile-orders` | tiap 5 menit | memeriksa ulang pembayaran pending ke Xendit |
+| `/api/cron/retry-emails` | tiap 5 menit | mengulang kuitansi dan notifikasi refund yang masuk antrean |
+| `/api/cron/prune-webhooks` | harian 03:30 | membersihkan event webhook yang sudah diproses |
 
-They authenticate with `Authorization: Bearer $CRON_SECRET`. On a host other than
-Vercel, call them from your own scheduler with that header.
+Semuanya mengautentikasi dengan `Authorization: Bearer $CRON_SECRET`. Di host selain
+Vercel, panggil dari scheduler Anda sendiri dengan header tersebut.
 
-## 4. What can be bought online
+## 4. Apa yang bisa dibeli online
 
-The checkout catalog is `commercePlans` in `src/data/commerce-plans.ts`. A product is
-only purchasable when it has an entry there **and** a matching active `ProductPlan` row
-in the database. Adding a plan to one without the other returns `404` at checkout.
+Katalog checkout adalah `commercePlans` di `src/data/commerce-plans.ts`. Sebuah produk
+hanya bisa dibeli bila punya entri di sana **dan** baris `ProductPlan` aktif yang cocok
+di database. Menambahkan plan di salah satu tempat saja akan menghasilkan `404` saat
+checkout.
 
-Two deliberate exclusions:
+Dua pengecualian yang disengaja:
 
-- **All In One** is omitted because its Rp12.5m price is above the QRIS ceiling.
-- **Riskipso** and the `mini-fw-ai-*` products are omitted because their commercial
-  terms are not confirmed for online payment.
+- **All In One** dihilangkan karena harganya Rp12,5 juta, di atas batas QRIS.
+- **Riskipso** dan produk `mini-fw-ai-*` dihilangkan karena syarat komersialnya belum
+  dikonfirmasi untuk pembayaran online.
 
-QRIS rejects a single transaction above **Rp10,000,000**. `MAX_QRIS_AMOUNT_IDR` enforces
-this in the cart UI and again in `POST /api/checkout`, which returns `422` for a cart
-above the ceiling. Raise the limit only if Xendit confirms a higher ceiling for the
-account.
+QRIS menolak satu transaksi di atas **Rp10.000.000**. `MAX_QRIS_AMOUNT_IDR` menegakkan
+batas ini di UI cart dan sekali lagi di `POST /api/checkout`, yang mengembalikan `422`
+untuk cart di atas batas. Naikkan batas hanya bila Xendit mengonfirmasi batas lebih
+tinggi untuk akun tersebut.
 
-## 5. Refunds
+## 5. Refund
 
-Refunds are admin-only: `POST /api/admin/orders/[orderId]/refund` with
-`{ "reason": "REQUESTED_BY_CUSTOMER" }`. The route requires the `ADMIN` or `FINANCE`
-role, claims the order before calling Xendit, and revokes entitlements and cancels the
-order's subscriptions when the refund settles. A refund whose result is unknown returns
-`502 REFUND_RESULT_UNKNOWN` and must be reconciled in the Xendit dashboard before
-retrying.
+Refund hanya untuk admin: `POST /api/admin/orders/[orderId]/refund` dengan
+`{ "reason": "REQUESTED_BY_CUSTOMER" }`. Route ini memerlukan role `ADMIN` atau
+`FINANCE`, mengklaim order sebelum memanggil Xendit, lalu mencabut entitlement dan
+membatalkan subscription order tersebut saat refund selesai. Refund yang hasilnya tidak
+diketahui mengembalikan `502 REFUND_RESULT_UNKNOWN` dan harus direkonsiliasi di dashboard
+Xendit sebelum dicoba lagi.
 
 ## Troubleshooting
 
-| Symptom | Cause |
+| Gejala | Penyebab |
 | --- | --- |
-| `QRIS tidak berhasil dibuat` and `401` in the server log | `XENDIT_SECRET_KEY` is a placeholder or a live key was used against the test API |
-| Webhook returns `401` | `XENDIT_CALLBACK_TOKEN` does not match the dashboard verification token |
-| Webhook returns `500` | `XENDIT_CALLBACK_TOKEN` is empty |
-| Order stays `PENDING` after payment | The webhook is not registered, or the tunnel URL changed |
-| Checkout returns `404` | The plan is missing from `commercePlans` or from the `ProductPlan` table |
-| Checkout returns `422` | The cart total is above the Rp10m QRIS ceiling |
+| `QRIS tidak berhasil dibuat` dan `401` di log server | `XENDIT_SECRET_KEY` masih placeholder, atau live key dipakai ke API test |
+| Webhook mengembalikan `401` | `XENDIT_CALLBACK_TOKEN` tidak cocok dengan verification token di dashboard |
+| Webhook mengembalikan `500` | `XENDIT_CALLBACK_TOKEN` kosong |
+| Order tetap `PENDING` setelah pembayaran | Webhook belum didaftarkan, atau URL tunnel berubah |
+| Checkout mengembalikan `404` | Plan tidak ada di `commercePlans` atau di tabel `ProductPlan` |
+| Checkout mengembalikan `422` | Total cart di atas batas QRIS Rp10 juta |
 
-## Security notes
+## Catatan keamanan
 
-- Never commit real Xendit keys. `.env` is git-ignored; `.env.example` holds placeholders.
-- The webhook verifies the callback token before touching any order state, and every
-  amount, currency and channel is compared against the stored payment before an order is
-  marked paid.
-- The QR amount is embedded in the EMVCo payload, so the payer cannot change it.
+- Jangan pernah commit key Xendit asli. `.env` di-git-ignore; `.env.example` berisi
+  placeholder.
+- Webhook memverifikasi callback token sebelum menyentuh state order apa pun, dan setiap
+  amount, currency dan channel dibandingkan dengan payment tersimpan sebelum order
+  ditandai lunas.
+- Nominal QR tertanam di payload EMVCo, jadi pembayar tidak bisa mengubahnya.
