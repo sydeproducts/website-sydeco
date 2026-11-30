@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/admin';
 import { createRefund, XenditRefundRejectedError, type XenditRefund, type XenditRefundReason } from '@/lib/xendit';
 import { sendRefundNotice } from '@/lib/mailer';
+import { orderSubscriptionIds } from '@/lib/order-subscriptions';
 
 const REASONS = new Set<XenditRefundReason>([
   'FRAUDULENT',
@@ -59,7 +60,12 @@ export async function POST(
   const { orderId } = await params;
   const order = await prisma.order.findUnique({
     where: { orderId },
-    include: { user: true, product: true, payments: { where: { status: 'SUCCEEDED' }, orderBy: { paidAt: 'desc' }, take: 1 } },
+    include: {
+      user: true,
+      product: true,
+      items: { select: { subscriptionId: true } },
+      payments: { where: { status: 'SUCCEEDED' }, orderBy: { paidAt: 'desc' }, take: 1 },
+    },
   });
   if (!order) return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
   if (order.status !== 'PAID') return NextResponse.json({ error: 'Only paid orders can be refunded.' }, { status: 409 });
@@ -155,13 +161,7 @@ export async function POST(
           where: { orderId: order.id, status: 'ACTIVE' },
           data: { status: 'REVOKED', revokedAt: new Date() },
         });
-        const refundSubscriptionIds = [
-          ...(order.subscriptionId ? [order.subscriptionId] : []),
-          ...(await tx.orderItem.findMany({
-            where: { orderId: order.id, subscriptionId: { not: null } },
-            select: { subscriptionId: true },
-          })).flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : [])),
-        ];
+        const refundSubscriptionIds = orderSubscriptionIds(order);
         if (refundSubscriptionIds.length > 0) {
           await tx.subscription.updateMany({
             where: { id: { in: refundSubscriptionIds }, status: { in: ['ACTIVE', 'PAST_DUE'] } },

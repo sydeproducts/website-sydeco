@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { Loader2, Minus, Plus, Trash2 } from 'lucide-react';
+import { Loader2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/components/cart-provider';
-import { MAX_LINE_QUANTITY, cartKey } from '@/lib/cart';
+import { cartKey } from '@/lib/cart';
 import { MAX_QRIS_AMOUNT_IDR } from '@/data/commerce-plans';
 import { formatRupiah } from '@/lib/format';
 
@@ -14,7 +14,7 @@ export default function CartClient() {
   const t = useTranslations('cart');
   const locale = useLocale();
   const router = useRouter();
-  const { lines, total, ready, remove, setQuantity, clear } = useCart();
+  const { lines, total, ready, remove, clear } = useCart();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -102,27 +102,6 @@ export default function CartClient() {
                 </div>
 
                 <div className="flex flex-col items-end gap-3">
-                  <div className="flex items-center border border-sy-control-line">
-                    <button
-                      type="button"
-                      aria-label={`${t('quantity')} -`}
-                      onClick={() => setQuantity(key, line.item.quantity - 1)}
-                      disabled={line.item.quantity <= 1}
-                      className="flex size-11 items-center justify-center text-sy-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
-                    >
-                      <Minus aria-hidden className="size-4" />
-                    </button>
-                    <span className="w-10 text-center font-mono text-mono-data">{line.item.quantity}</span>
-                    <button
-                      type="button"
-                      aria-label={`${t('quantity')} +`}
-                      onClick={() => setQuantity(key, line.item.quantity + 1)}
-                      disabled={line.item.quantity >= MAX_LINE_QUANTITY}
-                      className="flex size-11 items-center justify-center text-sy-ink disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
-                    >
-                      <Plus aria-hidden className="size-4" />
-                    </button>
-                  </div>
                   <p className="font-mono text-mono-label uppercase text-sy-ink">
                     {formatRupiah(line.lineAmount)}
                   </p>

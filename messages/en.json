@@ -961,9 +961,10 @@
     "creatingQr": "Creating your QR code…",
     "qrFailed": "The QR code could not be created. Your order is not paid; try again.",
     "orderTotal": "Total",
-    "quantityLabel": "Qty",
     "backToCart": "Back to cart",
     "orderExpired": "This order has expired. Start a new checkout from your cart.",
+    "qrLapsed": "This QR code has expired. Create a new one to keep paying for the same order.",
+    "newQr": "Create a new QR code",
     "startNewOrder": "Start a new order"
   },
   "cart": {
@@ -977,7 +978,6 @@
     "empty": "Your cart is empty.",
     "emptyHint": "Add a product plan to start a checkout.",
     "browseProducts": "Browse products",
-    "quantity": "Quantity",
     "unitPrice": "Unit price",
     "remove": "Remove",
     "total": "Total",

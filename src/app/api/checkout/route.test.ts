@@ -37,6 +37,12 @@ const analyzer = {
   productId: 'product-analyzer', product: { name: 'Contract Risk Analyzer', slug: 'contract-risk-analyzer', active: true },
 };
 
+const ritapi = {
+  id: 'plan-ritapi', code: 'monthly', name: 'Monthly', purchaseType: 'SUBSCRIPTION',
+  priceIdr: 6_200_000, currency: 'IDR', intervalUnit: 'MONTH', intervalCount: 1,
+  productId: 'product-ritapi', product: { name: 'Ritapi', slug: 'ritapi', active: true },
+};
+
 function request(body: string) {
   return new NextRequest('https://syde.co/api/checkout', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body,
@@ -51,9 +57,13 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.auth.mockResolvedValue({ user: { id: 'user-id', email: 'user@example.test' } });
   mocks.rateLimit.mockResolvedValue({ success: true, remaining: 4, resetTime: Date.now() + 60_000 });
-  mocks.prisma.productPlan.findFirst.mockImplementation(async ({ where }) =>
-    where.product.slug === 'archangel' ? archangel : where.product.slug === 'contract-risk-analyzer' ? analyzer : null
-  );
+  mocks.prisma.productPlan.findFirst.mockImplementation(async ({ where }) => {
+    const slug = where.product.slug;
+    if (slug === 'archangel') return archangel;
+    if (slug === 'contract-risk-analyzer') return analyzer;
+    if (slug === 'ritapi') return ritapi;
+    return null;
+  });
   mocks.prisma.user.findUnique.mockResolvedValue({ id: 'user-id', email: 'user@example.test', name: 'User' });
   mocks.prisma.order.create.mockResolvedValue({ id: 'order-db-id', orderId: 'SYD-test' });
   mocks.prisma.orderItem.create.mockResolvedValue({});
@@ -93,14 +103,15 @@ describe('POST /api/checkout', () => {
   it('rejects a duplicate line', async () => {
     const response = await POST(cart([
       { productSlug: 'archangel', planCode: 'monthly', quantity: 1 },
-      { productSlug: 'archangel', planCode: 'monthly', quantity: 2 },
+      { productSlug: 'archangel', planCode: 'monthly', quantity: 1 },
     ]));
     expect(response.status).toBe(400);
   });
 
-  it.each([0, -1, 1.5, 11, 'two'])('rejects quantity %s', async (quantity) => {
+  it.each([0, -1, 1.5, 2, 3, 11, 'two'])('rejects quantity %s', async (quantity) => {
     const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity }]));
     expect(response.status).toBe(400);
+    expect(mocks.prisma.order.create).not.toHaveBeenCalled();
   });
 
   it('rejects an unavailable plan', async () => {
@@ -126,23 +137,23 @@ describe('POST /api/checkout', () => {
     expect(await response.json()).toMatchObject({ amount: 4_700_000 });
   });
 
-  it('creates one order item per cart line and totals the quantities', async () => {
+  it('creates one order item per cart line and sums the lines', async () => {
     const response = await POST(cart([
-      { productSlug: 'archangel', planCode: 'monthly', quantity: 2 },
+      { productSlug: 'archangel', planCode: 'monthly', quantity: 1 },
       { productSlug: 'contract-risk-analyzer', planCode: 'starter-monthly', quantity: 1 },
     ]));
     expect(response.status).toBe(200);
     expect(mocks.prisma.orderItem.create).toHaveBeenCalledTimes(2);
     expect(mocks.prisma.orderItem.create).toHaveBeenCalledWith(expect.objectContaining({
-      data: expect.objectContaining({ unitAmount: 4_700_000, quantity: 2, lineAmount: 9_400_000 }),
+      data: expect.objectContaining({ unitAmount: 4_700_000, quantity: 1, lineAmount: 4_700_000 }),
     }));
     expect(mocks.prisma.orderItem.create).toHaveBeenCalledWith(expect.objectContaining({
       data: expect.objectContaining({ unitAmount: 250_000, quantity: 1, lineAmount: 250_000 }),
     }));
     expect(mocks.prisma.order.create).toHaveBeenCalledWith(expect.objectContaining({
-      data: expect.objectContaining({ amount: 9_650_000 }),
+      data: expect.objectContaining({ amount: 4_950_000 }),
     }));
-    expect(await response.json()).toMatchObject({ amount: 9_650_000 });
+    expect(await response.json()).toMatchObject({ amount: 4_950_000 });
   });
 
   it('does not call the payment provider while creating the order', async () => {
@@ -155,7 +166,10 @@ describe('POST /api/checkout', () => {
   });
 
   it('rejects a total above the QRIS ceiling', async () => {
-    const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity: 3 }]));
+    const response = await POST(cart([
+      { productSlug: 'archangel', planCode: 'monthly', quantity: 1 },
+      { productSlug: 'ritapi', planCode: 'monthly', quantity: 1 },
+    ]));
     expect(response.status).toBe(422);
     expect(mocks.prisma.order.create).not.toHaveBeenCalled();
   });

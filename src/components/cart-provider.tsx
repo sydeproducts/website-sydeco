@@ -19,7 +19,6 @@ import {
   removeCartItem,
   resolveCartLines,
   serializeCart,
-  setCartQuantity,
   type CartItem,
   type CartLine,
 } from '@/lib/cart';
@@ -33,7 +32,6 @@ interface CartContextValue {
   ready: boolean;
   add: (item: CartItem) => void;
   remove: (key: string) => void;
-  setQuantity: (key: string, quantity: number) => void;
   clear: () => void;
   has: (key: string) => boolean;
 }
@@ -66,10 +64,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback((item: CartItem) => setItems((current) => addCartItem(current, item)), []);
   const remove = useCallback((key: string) => setItems((current) => removeCartItem(current, key)), []);
-  const setQuantity = useCallback(
-    (key: string, quantity: number) => setItems((current) => setCartQuantity(current, key, quantity)),
-    []
-  );
   const clear = useCallback(() => setItems([]), []);
 
   const value = useMemo<CartContextValue>(() => {
@@ -82,11 +76,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       ready,
       add,
       remove,
-      setQuantity,
       clear,
       has: (key: string) => items.some((item) => cartKey(item) === key),
     };
-  }, [items, ready, add, remove, setQuantity, clear]);
+  }, [items, ready, add, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

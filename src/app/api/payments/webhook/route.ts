@@ -7,6 +7,7 @@ import { publishOrderUpdate } from '@/lib/order-events';
 import { env } from '@/lib/env';
 import { securityAlertTracker } from '@/lib/security';
 import { orderLineSummary } from '@/lib/order-lines';
+import { orderSubscriptionIds } from '@/lib/order-subscriptions';
 
 type XenditWebhook = {
   event?: unknown;
@@ -104,7 +105,10 @@ async function processRefundWebhook(body: XenditWebhook, event: string) {
         });
       }
 
-      const current = await tx.order.findUnique({ where: { id: order.id } });
+      const current = await tx.order.findUnique({
+        where: { id: order.id },
+        include: { items: { select: { subscriptionId: true } } },
+      });
       if (!current || current.refundStatus !== 'PENDING' || current.refundReference !== referenceId) {
         throw new Error('Refund request changed during webhook processing');
       }
@@ -119,13 +123,7 @@ async function processRefundWebhook(body: XenditWebhook, event: string) {
           where: { orderId: current.id, status: 'ACTIVE' },
           data: { status: 'REVOKED', revokedAt: new Date() },
         });
-        const refundSubscriptionIds = [
-          ...(current.subscriptionId ? [current.subscriptionId] : []),
-          ...(await tx.orderItem.findMany({
-            where: { orderId: current.id, subscriptionId: { not: null } },
-            select: { subscriptionId: true },
-          })).flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : [])),
-        ];
+        const refundSubscriptionIds = orderSubscriptionIds(current);
         if (refundSubscriptionIds.length > 0) {
           await tx.subscription.updateMany({
             where: { id: { in: refundSubscriptionIds }, status: { in: ['ACTIVE', 'PAST_DUE'] } },
@@ -365,7 +363,11 @@ export async function POST(request: NextRequest) {
                 itemStartsAt = subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
                   ? subscription.currentPeriodEnd
                   : paidAt;
-                itemEndsAt = addInterval(itemStartsAt, item.plan.intervalUnit, item.plan.intervalCount);
+                itemEndsAt = addInterval(
+                  itemStartsAt,
+                  item.plan.intervalUnit,
+                  item.plan.intervalCount * item.quantity
+                );
                 itemSubscriptionId = subscription.id;
                 await tx.subscription.update({
                   where: { id: subscription.id },
@@ -378,7 +380,7 @@ export async function POST(request: NextRequest) {
                   },
                 });
               } else if (item.plan.accessDurationDays) {
-                itemEndsAt = addInterval(itemStartsAt, 'DAY', item.plan.accessDurationDays);
+                itemEndsAt = addInterval(itemStartsAt, 'DAY', item.plan.accessDurationDays * item.quantity);
               }
 
               const existingItemEntitlement = await tx.entitlement.findUnique({ where: { orderItemId: item.id } });
@@ -462,10 +464,7 @@ export async function POST(request: NextRequest) {
             where: { id: currentOrder.id },
             data: { status: outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED' },
           });
-          const subscriptionIds = [
-            ...(currentOrder.subscriptionId ? [currentOrder.subscriptionId] : []),
-            ...currentOrder.items.flatMap((item) => (item.subscriptionId ? [item.subscriptionId] : [])),
-          ];
+          const subscriptionIds = orderSubscriptionIds(currentOrder);
           if (subscriptionIds.length > 0) {
             await tx.subscription.updateMany({
               where: { id: { in: subscriptionIds }, status: 'INCOMPLETE' },

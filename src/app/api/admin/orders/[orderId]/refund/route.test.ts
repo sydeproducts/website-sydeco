@@ -30,7 +30,7 @@ import { POST } from '@/app/api/admin/orders/[orderId]/refund/route';
 const order = {
   id: 'db-order', orderId: 'SYD-1', status: 'PAID', refundStatus: null, refundReference: null, refundRef: null,
   amount: 50000, userId: 'user-1', user: { email: 'user@example.test', name: 'Customer' },
-  product: { name: 'Product' }, planNameSnapshot: null, subscriptionId: null,
+  product: { name: 'Product' }, planNameSnapshot: null, subscriptionId: null, items: [],
   payments: [{ id: 'payment-1', provider: 'XENDIT', providerPaymentId: 'py-original', status: 'SUCCEEDED' }],
 };
 

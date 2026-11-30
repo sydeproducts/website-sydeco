@@ -172,13 +172,13 @@ export default function CheckoutClient({
     }
   }
 
-  const isExpired = status === 'PENDING' && qr !== null && remainingMs <= 0;
-  const isInactive = status === 'EXPIRED' || status === 'FAILED' || isExpired;
+  const qrLapsed = status === 'PENDING' && qr !== null && remainingMs <= 0;
+  const isInactive = status === 'EXPIRED' || status === 'FAILED';
 
   const statusLabel =
     status === 'PAID'
       ? t('statusPaid')
-      : isInactive
+      : isInactive || qrLapsed
         ? t('statusExpired')
         : t('statusPending');
 
@@ -197,10 +197,7 @@ export default function CheckoutClient({
             >
               <div className="min-w-0">
                 <p className="text-title text-sy-ink">{item.productName}</p>
-                <p className="mt-1 text-body-s text-sy-muted">
-                  {item.planName}
-                  {item.quantity > 1 ? ` · ${t('quantityLabel')} ${item.quantity}` : ''}
-                </p>
+                <p className="mt-1 text-body-s text-sy-muted">{item.planName}</p>
               </div>
               <p className="shrink-0 font-mono text-mono-label uppercase text-sy-ink">
                 {formatRupiah(item.lineAmount)}
@@ -248,7 +245,7 @@ export default function CheckoutClient({
           </>
         )}
 
-        {qr && !isInactive && (
+        {qr && !qrLapsed && (
           <>
             <h2 className="text-title text-sy-ink">{t('title')}</h2>
             <div className="mt-5 flex justify-center">
@@ -270,7 +267,7 @@ export default function CheckoutClient({
               <Clock aria-hidden className="size-4 text-sy-muted" />
               <span className="text-sy-muted">{t('expiresIn')}</span>
               <span className="font-mono font-medium text-sy-ink">
-                {isExpired ? t('expired') : formatCountdown(remainingMs)}
+                {formatCountdown(remainingMs)}
               </span>
             </div>
 
@@ -300,6 +297,35 @@ export default function CheckoutClient({
                 {t('statusCheckFailed')}
               </p>
             )}
+          </>
+        )}
+
+        {qrLapsed && (
+          <>
+            <div className="flex items-center gap-2">
+              <Clock aria-hidden className="size-5 text-sy-muted" />
+              <span className="text-title-s text-sy-ink">
+                {t('statusLabel')}: {t('statusExpired')}
+              </span>
+            </div>
+            <p className="mt-3 text-body-s text-sy-muted">{t('qrLapsed')}</p>
+
+            {qrError && (
+              <p role="alert" className="mt-4 text-body-s text-sy-danger">
+                {qrError}
+              </p>
+            )}
+
+            <Button className="mt-6 w-full" onClick={createQris} disabled={creating}>
+              {creating ? (
+                <>
+                  <Loader2 aria-hidden className="size-4 animate-spin" />
+                  {t('creatingQr')}
+                </>
+              ) : (
+                t('newQr')
+              )}
+            </Button>
           </>
         )}
 
