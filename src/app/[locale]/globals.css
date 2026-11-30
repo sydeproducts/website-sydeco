@@ -485,6 +485,24 @@ html.lenis body {
   background-size: 100% 1px;
 }
 
+/* Footer register link rule draw */
+.sy-footer-link {
+  background-image: linear-gradient(var(--color-sy-accent) 0 0);
+  background-position: left calc(100% - 8px);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  transition: color 180ms var(--ease-house), background-size 260ms var(--ease-out), translate 180ms var(--ease-out);
+}
+@media (hover: hover) {
+  .sy-footer-link:hover {
+    background-size: 100% 1px;
+    translate: 2px 0;
+  }
+}
+.sy-footer-link:focus-visible {
+  background-size: 100% 1px;
+}
+
 /* Brand mark hairline register on hover */
 .sy-logo-link {
   position: relative;

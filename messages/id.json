@@ -47,8 +47,14 @@
     "sectorHospital": "Rumah sakit",
     "sectorSchool": "Sekolah",
     "sectorLegal": "Hukum",
+    "sectorEstablishments": "Institusi",
     "supportEmail": "support@sydeco.co.id",
-    "legalLine": "© {year} PT SYDECO"
+    "legalLine": "© {year} PT SYDECO",
+    "colophonTag": "INDONESIA · ON-PREM · SEJAK 2013",
+    "backToTop": "Kembali ke atas",
+    "deploymentHead": "PENEMPATAN",
+    "deploymentSpec": "On-Prem · Cloud Privat · Air-Gapped",
+    "securitySpec": "SOC 24/7 · AES-256"
   },
   "common": {
     "loading": "Memuat...",

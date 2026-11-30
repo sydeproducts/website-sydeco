@@ -453,7 +453,7 @@ Figma sheet 07 holds these, and the section "Product page template · one layout
 ### Navigation
 - **Header:** 80px on `bg` with a hairline below. The horizontal logo (32px) on the left, four destinations centered (Nav style, current page in ink, the rest muted, 40 apart), and the locale switch plus the primary button on the right. No sticky glass, no shadow, no blur.
 - **Locale switch:** Mono Label `EN · FR · ID`, current locale in ink, middle-dot separators in both header and footer.
-- **Footer:** hairline, four Footer Columns of 3 grid columns each (Mono Caps head, Body S links in ink, underline on hover), hairline, then the legal line in Mono Data with the locale switch on the right.
+- **Footer:** hairline, horizontal colophon bar (horizontal logo, Mono Caps identity tag, and square "Return to top" control on the Lenis clock), four hairline-ruled Footer Columns of 3 grid columns each (Mono Caps head + entry count, Body S links with teal rule draw + right-arrow hover feedback, deployment specs under Contact), hairline, then the legal line in Mono Data with the locale switch on the right.
 - **Mobile:** provisional. Logo and a square menu button; the menu opens as a full-height `bg` sheet with the same list, ruled by hairlines.
 
 ### Stat Figure (signature)

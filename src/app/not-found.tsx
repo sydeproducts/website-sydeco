@@ -181,15 +181,21 @@ export default function GlobalNotFound() {
 
         <footer className="border-t border-sy-hairline bg-sy-bg text-sy-ink">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 py-8 font-mono text-mono-data text-sy-muted wrap-pad">
-            <span>© {new Date().getFullYear()} PT SYDECO</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>© {new Date().getFullYear()} PT SYDECO</span>
+              <span aria-hidden className="hidden text-sy-hairline sm:inline">
+                ·
+              </span>
+              <span>INDONESIA · ON-PREM · SINCE 2013</span>
+            </div>
             <div className="flex flex-wrap items-center gap-6">
-              <Link href="/en" className={cn("inline-flex min-h-11 items-center hover:text-sy-ink hover:underline", linkFocus)}>
+              <Link href="/en" className={cn("sy-nav-rule inline-flex min-h-11 items-center hover:text-sy-ink", linkFocus)}>
                 Home
               </Link>
-              <Link href="/en/products" className={cn("inline-flex min-h-11 items-center hover:text-sy-ink hover:underline", linkFocus)}>
+              <Link href="/en/products" className={cn("sy-nav-rule inline-flex min-h-11 items-center hover:text-sy-ink", linkFocus)}>
                 Products
               </Link>
-              <Link href="/en/demo" className={cn("inline-flex min-h-11 items-center hover:text-sy-ink hover:underline", linkFocus)}>
+              <Link href="/en/demo" className={cn("sy-nav-rule inline-flex min-h-11 items-center hover:text-sy-ink", linkFocus)}>
                 Request a demo
               </Link>
             </div>

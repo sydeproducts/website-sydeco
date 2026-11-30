@@ -47,8 +47,14 @@
     "sectorHospital": "Hospital",
     "sectorSchool": "School",
     "sectorLegal": "Legal",
+    "sectorEstablishments": "Establishments",
     "supportEmail": "support@sydeco.co.id",
-    "legalLine": "© {year} PT SYDECO"
+    "legalLine": "© {year} PT SYDECO",
+    "colophonTag": "INDONESIA · ON-PREM · SINCE 2013",
+    "backToTop": "Return to top",
+    "deploymentHead": "DEPLOYMENT",
+    "deploymentSpec": "On-Prem · Private Cloud · Air-Gapped",
+    "securitySpec": "24/7 SOC · AES-256"
   },
   "common": {
     "loading": "Loading...",
