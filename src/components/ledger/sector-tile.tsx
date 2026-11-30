@@ -28,7 +28,7 @@ export function SectorTile({
           : ({ "--sd": `${reveal}ms` } as CSSProperties)
       }
       className={cn(
-        "group grid gap-y-3 bg-sy-bg px-3 -mx-3 pt-6 pb-10 text-sy-ink transition-colors hover:bg-sy-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent",
+        "group grid gap-y-3 bg-transparent px-3 -mx-3 pt-6 pb-10 text-sy-ink transition-colors hover:bg-sy-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent",
         reveal === undefined ? "border-t border-sy-hairline" : "sy-rule-t"
       )}
     >

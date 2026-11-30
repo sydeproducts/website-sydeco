@@ -1,7 +1,8 @@
 // Global motion setup: runs once on the client before the first page initializes.
 import { gsap } from "gsap";
-import { ease, setTransition } from "@/engine";
+import { ease, setBackground, setTransition } from "@/engine";
 import { startLedgerDriver } from "./ledger-driver";
+import { ledgerBgFragment } from "./ledger-bg-shader";
 
 export function setupMotion() {
   // Sovereign Ledger sheet transition: charcoal sheet with a 2px teal leading rule.
@@ -29,5 +30,6 @@ export function setupMotion() {
     },
   });
 
+  setBackground(ledgerBgFragment);
   startLedgerDriver();
 }

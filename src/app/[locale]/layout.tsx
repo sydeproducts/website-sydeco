@@ -138,6 +138,7 @@ export default async function RootLayout({
         <a href="#main" className="skip-link">
           {skipLabel}
         </a>
+        <div id="gl" aria-hidden="true" />
         <div id="curtain" aria-hidden="true">
           <div className="curtain__panel">
             <div className="curtain__rule" />

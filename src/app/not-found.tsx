@@ -54,6 +54,7 @@ export default function GlobalNotFound() {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <div id="gl" aria-hidden="true" />
         <div id="curtain" aria-hidden="true">
           <div className="curtain__panel">
             <div className="curtain__rule" />
@@ -149,7 +150,7 @@ export default function GlobalNotFound() {
                   </div>
                 </div>
 
-                <div className="rounded-stage bg-sy-wash p-6 lg:p-8">
+                <div className="self-start rounded-stage bg-sy-wash p-6 lg:p-8">
                   <div className="overflow-hidden rounded-window border border-sy-hairline bg-sy-paper font-mono shadow-[0_8px_20px_rgba(18,23,26,0.14)]">
                     <div className="flex items-center justify-between border-b border-sy-hairline bg-sy-surface px-5 py-3 text-mono-label uppercase text-sy-ink">
                       <span>LEDGER LOOKUP</span>
