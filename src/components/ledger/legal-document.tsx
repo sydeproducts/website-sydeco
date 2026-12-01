@@ -1,5 +1,4 @@
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
 import { linkFocus } from "@/lib/ui";
@@ -144,7 +143,6 @@ export function LegalDocument({
         </Screen>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

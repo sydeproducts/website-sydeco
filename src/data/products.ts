@@ -83,7 +83,7 @@ export const featuredProducts: Product[] = [
       "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
-    downloadUrl: "#",
+    downloadUrl: "/products/Archangel Presentation.pdf",
     demoUrl: "#"
   },
   {
@@ -897,49 +897,6 @@ export const featuredProducts: Product[] = [
     useIconInsteadOfImage: false,
     gallery: [
       "/products/riskipso-logo.png",
-      "/api/placeholder/600/400"
-    ],
-    downloadUrl: "#",
-    demoUrl: "https://sydeco.taplink.id/"
-  },
-  {
-    id: 16,
-    slug: "riskipso",
-    name: "RISKIPSO",
-    category: "Risk Governance",
-    description: "AI Risk Governance & Compliance Platform - in preparation",
-    longDescription: "RISKIPSO dari Sydeco merupakan platform tata kelola risiko dan kepatuhan mutakhir berbasis kecerdasan buatan. Dirancang untuk membantu organisasi melakukan evaluasi risiko komprehensif, pemantauan kepatuhan regulasi otomatis, serta perlindungan postur digital perusahaan (dalam tahap persiapan).",
-    price: "In Preparation",
-    rating: 5.0,
-    reviews: 0,
-    features: [
-      "Automated Risk Assessment",
-      "Regulatory Compliance Mapping",
-      "Real-time Vulnerability Posture",
-      "AI Threat & Risk Analytics",
-      "Comprehensive Audit Trails",
-      "Sovereignty & Privacy Assurance"
-    ],
-    specifications: {
-      "Platform": "RISKIPSO Core",
-      "Status": "In Preparation",
-      "Deployment": "On-Premise / Local Infrastructure",
-      "Compliance Standards": "ISO 27001, GDPR, UU PDP",
-      "Ecosystem": "Sydeco Security Suite"
-    },
-    benefits: [
-      "Visibilitas risiko digital menyeluruh secara real-time",
-      "Otomatisasi pemetaan kepatuhan standar internasional dan nasional",
-      "Deteksi dini potensi risiko dan kerentanan tata kelola",
-      "Kedaulatan digital dan keamanan data 100% tanpa ketergantungan cloud asing"
-    ],
-    icon: ShieldCheck,
-    badge: "In Preparation",
-    image: "/products/Archangel.png",
-    useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
     downloadUrl: "#",

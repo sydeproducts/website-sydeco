@@ -60,7 +60,7 @@ export function HeroStage({
 
   return (
     <div
-      className="relative overflow-hidden rounded-stage p-4 sm:p-6 lg:-mr-10 lg:p-9"
+      className="relative overflow-hidden rounded-stage p-4 sm:p-6 lg:p-9"
       style={stageArt}
       data-stage
       data-stage-paused={isInteractive ? "true" : undefined}

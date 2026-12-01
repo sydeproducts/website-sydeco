@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import { SpecSheet } from "@/components/ledger/spec-sheet";
@@ -40,19 +39,6 @@ export async function generateMetadata({
   });
 }
 
-// Datasheets & presentations that exist in public/products/ — every other slug hides them.
-const datasheets: Record<string, string> = {
-  archangel: "/products/Archangel Presentation.pdf",
-  "legal-doc-verifier": "/products/Legal-Doc-Verifier Presentation.pdf",
-  "ritapi-v-sentinel": "/products/RitAPI V-Sentinel.pdf",
-  "mini-fw-ai-establishments": "/products/MiniFW-AI_Establishments.pdf",
-  "mini-fw-ai-financial": "/products/MiniFW-AI_Financial.pdf",
-  "mini-fw-ai-government": "/products/MiniFW-AI_Government.pdf",
-  "mini-fw-ai-hospital": "/products/MiniFW-AI_Hospitals.pdf",
-  "mini-fw-ai-legal": "/products/MiniFW-AI_Legal.pdf",
-  "mini-fw-ai-school": "/products/MiniFW-AI_Schools.pdf",
-};
-
 // The merged [data-product] accent blocks are keyed by product line, not slug.
 const zoneKey = (slug: string) =>
   slug.startsWith("mini-fw-ai-")
@@ -71,7 +57,8 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const t = await getTranslations("productDetail");
-  const datasheet = datasheets[slug];
+  const datasheet =
+    product.downloadUrl && product.downloadUrl !== "#" ? product.downloadUrl : undefined;
   const plate = productPlateAsset(slug, product.image, product.useIconInsteadOfImage);
   const archangel = slug === "archangel" && t.has("archangel.category")
     ? t.raw("archangel") as {
@@ -404,7 +391,6 @@ export default async function ProductDetailPage({
         </section>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

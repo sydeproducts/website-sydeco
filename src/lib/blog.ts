@@ -47,22 +47,22 @@ export function plainExcerpt(content: string): string {
 
 export function renderBlogHtml(content: string): string {
   return content
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<(script|iframe|object|embed|svg|style)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(iframe|object|embed|svg)\b[^>]*\/?>/gi, "")
     .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/\n\n/g, "</p><p>")
-    .replace(/^(.+)$/gm, "<p>$1</p>")
-    .replace(/^# (.+)/gm, "<h1>$1</h1>")
-    .replace(/^## (.+)/gm, "<h2>$1</h2>")
-    .replace(/^### (.+)/gm, "<h3>$1</h3>")
-    .replace(/^#### (.+)/gm, "<h4>$1</h4>")
+    .replace(/\b(href|src)\s*=\s*(?:"\s*(?:javascript|vbscript|data:text\/html)[^"]*"|'\s*(?:javascript|vbscript|data:text\/html)[^']*')/gi, '$1="#"')
+    .replace(/^#### (.+)$/gm, "<h4>$1</h4>")
+    .replace(/^### (.+)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.+)$/gm, "<h2>$1</h2>")
+    .replace(/^# (.+)$/gm, "<h1>$1</h1>")
+    .replace(/^- (.+)$/gm, "<li>$1</li>")
+    .replace(/((?:<li>.*<\/li>\n?)+)/g, "<ul>$1</ul>")
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(/`(.*?)`/g, "<code>$1</code>")
-    .replace(/- (.+)/g, "<li>$1</li>")
-    .replace(/(<li>[\s\S]*?<\/li>)/g, "<ul>$1</ul>")
+    .replace(/\n\n+/g, "</p><p>")
+    .replace(/^(?!<(?:h[1-6]|ul|ol|li|p|blockquote|pre|hr|div|figure|img)\b)(.+)$/gm, "<p>$1</p>")
     .replace(/<p><\/p>/g, "")
-    .replace(/<p>(<h[1-6]>)/g, "$1")
-    .replace(/(<\/h[1-6]>)<\/p>/g, "$1")
-    .replace(/<p>(<ul>)/g, "$1")
-    .replace(/(<\/ul>)<\/p>/g, "$1");
+    .replace(/<p>(<(?:h[1-6]|ul|ol|blockquote|pre)>)/g, "$1")
+    .replace(/(<\/(?:h[1-6]|ul|ol|blockquote|pre)>)<\/p>/g, "$1");
 }

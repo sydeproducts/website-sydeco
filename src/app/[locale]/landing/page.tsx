@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
 import { Button } from "@/components/ui/button";
@@ -312,7 +311,6 @@ export default function LandingPage() {
         </section>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
 import { doctrineHref } from "@/i18n/locale";
@@ -127,7 +126,6 @@ export default function AIDoctrinePage() {
         </section>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

@@ -8,14 +8,13 @@ import { useLocale, useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
 import Close from "@/components/home/close";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import { SpecSheet } from "@/components/ledger/spec-sheet";
 import { StatFigure } from "@/components/ledger/stat-figure";
 import Navbar from "@/components/navbar";
 import { Button } from "@/components/ui/button";
-import { getMiniFwCopy, miniFwSpecs } from "@/data/mini-fw-ai";
+import { getMiniFwCopy, miniFwPresentationUrl, miniFwSpecs } from "@/data/mini-fw-ai";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
@@ -219,7 +218,7 @@ export default function MiniFWAIPage() {
                 <SpecSheet head={copy.specsHead} rows={miniFwSpecs} />
                 <div className="mt-6">
                   <a
-                    href={currentSector.presentationUrl}
+                    href={miniFwPresentationUrl(currentSector.id)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
@@ -242,7 +241,6 @@ export default function MiniFWAIPage() {
         <Close href={demoHref("mini-fw-ai")} className="border-t border-sy-hairline" />
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

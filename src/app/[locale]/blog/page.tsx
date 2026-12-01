@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
 import { Link } from "@/i18n/navigation";
@@ -224,7 +223,6 @@ export default function BlogPage() {
         </Screen>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

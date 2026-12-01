@@ -8,9 +8,7 @@ import {
   cleanup,
   enter,
   leave,
-  onPage,
   scrollToTarget,
-  type PageFn,
 } from "./index";
 
 export function Engine({ setup }: { setup?: () => void }) {
@@ -19,6 +17,8 @@ export function Engine({ setup }: { setup?: () => void }) {
   const mode = useRef<"idle" | "push" | "pop">("idle");
   const first = useRef(true);
   const recoveryTimer = useRef<number | null>(null);
+  const setupRef = useRef(setup);
+  setupRef.current = setup;
 
   const clearRecovery = () => {
     if (recoveryTimer.current !== null) {
@@ -28,9 +28,8 @@ export function Engine({ setup }: { setup?: () => void }) {
   };
 
   useEffect(() => {
-    boot(setup);
+    boot(() => setupRef.current?.());
     return clearRecovery;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -113,8 +112,4 @@ export function Engine({ setup }: { setup?: () => void }) {
   }, [pathname]);
 
   return null;
-}
-
-export function usePage(fn: PageFn) {
-  useEffect(() => onPage(fn), [fn]);
 }

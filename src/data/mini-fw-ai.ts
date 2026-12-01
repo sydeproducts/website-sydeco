@@ -9,7 +9,19 @@ export interface MiniFWSector {
   longDescription: string;
   features: string[];
   benefits: string[];
-  presentationUrl: string;
+}
+
+const MINI_FW_PRESENTATION_URLS: Record<string, string> = {
+  hospital: "/products/MiniFW-AI_Hospitals.pdf",
+  financial: "/products/MiniFW-AI_Financial.pdf",
+  legal: "/products/MiniFW-AI_Legal.pdf",
+  government: "/products/MiniFW-AI_Government.pdf",
+  school: "/products/MiniFW-AI_Schools.pdf",
+  establishments: "/products/MiniFW-AI_Establishments.pdf",
+};
+
+export function miniFwPresentationUrl(sectorId: string): string {
+  return MINI_FW_PRESENTATION_URLS[sectorId] ?? MINI_FW_PRESENTATION_URLS.hospital;
 }
 
 export interface MiniFwCopy {
@@ -94,7 +106,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Supports healthcare regulatory compliance",
           "Enables rapid containment of clinical network incidents",
         ],
-        presentationUrl: "/products/MiniFW-AI_Hospitals.pdf",
       },
       {
         id: "financial",
@@ -121,7 +132,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Protects ATM and digital banking links",
           "Provides full visibility across branch traffic",
         ],
-        presentationUrl: "/products/MiniFW-AI_Financial.pdf",
       },
       {
         id: "legal",
@@ -148,7 +158,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Supports data protection compliance audits",
           "Keeps firm operations responsive and secure",
         ],
-        presentationUrl: "/products/MiniFW-AI_Legal.pdf",
       },
       {
         id: "government",
@@ -175,7 +184,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Supports national cybersecurity compliance",
           "Accelerates containment of insider anomalies",
         ],
-        presentationUrl: "/products/MiniFW-AI_Government.pdf",
       },
       {
         id: "school",
@@ -202,7 +210,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Protects student and faculty records",
           "Simple day-to-day administration for school IT",
         ],
-        presentationUrl: "/products/MiniFW-AI_Schools.pdf",
       },
       {
         id: "establishments",
@@ -229,7 +236,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Rapid rollout without dedicated security staff",
           "Scales from single storefronts to large campuses",
         ],
-        presentationUrl: "/products/MiniFW-AI_Establishments.pdf",
       },
     ],
   },
@@ -283,7 +289,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Facilite la conformité réglementaire santé",
           "Accélère le confinement des incidents cliniques",
         ],
-        presentationUrl: "/products/MiniFW-AI_Hospitals.pdf",
       },
       {
         id: "financial",
@@ -310,7 +315,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Sécurise les liaisons DAB et banque numérique",
           "Visibilité complète sur le trafic des agences",
         ],
-        presentationUrl: "/products/MiniFW-AI_Financial.pdf",
       },
       {
         id: "legal",
@@ -337,7 +341,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Soutient les audits de protection des données",
           "Maintient des opérations juridiques fluides",
         ],
-        presentationUrl: "/products/MiniFW-AI_Legal.pdf",
       },
       {
         id: "government",
@@ -364,7 +367,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Renforce la conformité cybersécurité publique",
           "Accélère la réponse face aux menaces internes",
         ],
-        presentationUrl: "/products/MiniFW-AI_Government.pdf",
       },
       {
         id: "school",
@@ -391,7 +393,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Protège les données des élèves et enseignants",
           "Administration simple pour les équipes IT scolaires",
         ],
-        presentationUrl: "/products/MiniFW-AI_Schools.pdf",
       },
       {
         id: "establishments",
@@ -418,7 +419,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Déploiement rapide sans équipe sécurité dédiée",
           "Évolue de la boutique au grand campus",
         ],
-        presentationUrl: "/products/MiniFW-AI_Establishments.pdf",
       },
     ],
   },
@@ -472,7 +472,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Kepatuhan regulasi kesehatan otomatis",
           "Pemulihan cepat dari insiden keamanan",
         ],
-        presentationUrl: "/products/MiniFW-AI_Hospitals.pdf",
       },
       {
         id: "financial",
@@ -499,7 +498,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Melindungi transaksi ATM dan digital banking",
           "Visibilitas penuh atas lalu lintas jaringan cabang",
         ],
-        presentationUrl: "/products/MiniFW-AI_Financial.pdf",
       },
       {
         id: "legal",
@@ -526,7 +524,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Kepatuhan regulasi perlindungan data",
           "Operasional firma yang aman dan efisien",
         ],
-        presentationUrl: "/products/MiniFW-AI_Legal.pdf",
       },
       {
         id: "government",
@@ -553,7 +550,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Kepatuhan regulasi keamanan siber pemerintah",
           "Respons cepat terhadap ancaman insider",
         ],
-        presentationUrl: "/products/MiniFW-AI_Government.pdf",
       },
       {
         id: "school",
@@ -580,7 +576,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Melindungi data siswa dan staf pengajar",
           "Mudah dikelola oleh tim IT sekolah",
         ],
-        presentationUrl: "/products/MiniFW-AI_Schools.pdf",
       },
       {
         id: "establishments",
@@ -607,7 +602,6 @@ const miniFwCopy: Record<MiniFwLocale, MiniFwCopy> = {
           "Setup cepat tanpa tim IT khusus",
           "Skalabilitas untuk toko kecil hingga kampus besar",
         ],
-        presentationUrl: "/products/MiniFW-AI_Establishments.pdf",
       },
     ],
   },

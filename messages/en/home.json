@@ -1,0 +1,262 @@
+{
+  "hero": {
+    "slides": {
+      "ai": {
+        "title": "Artificial Intelligence",
+        "subtitle": "PT SYDECO",
+        "tagline": "has already created its own AI",
+        "description": "SYDECO Light Machine Learning Engine & SYDECO Deep Machine Learning.",
+        "features": "Artificial Intelligence",
+        "stepTitle": "Artificial Intelligence"
+      },
+      "securing": {
+        "title": "Securing",
+        "subtitle": "Tomorrow",
+        "tagline": "Advanced Cybersecurity Solutions",
+        "description": "Comprehensive IT security services protecting your digital assets from evolving cyber threats.",
+        "features": "24/7 threat monitoring and advanced security protocols",
+        "stepTitle": "Threat Assessment"
+      },
+      "protecting": {
+        "title": "Protecting",
+        "subtitle": "Assets",
+        "tagline": "Enterprise Security Framework",
+        "description": "Robust security infrastructure with dedicated on-premise technology and expert threat intelligence.",
+        "features": "Multi-layered defense systems for complete protection",
+        "stepTitle": "Security Implementation"
+      },
+      "defending": {
+        "title": "Defending",
+        "subtitle": "Excellence",
+        "tagline": "Continuous Security Monitoring",
+        "description": "Real-time threat detection and incident response ensuring your business stays secure.",
+        "features": "Proactive monitoring and rapid incident response protocols",
+        "stepTitle": "Threat Response"
+      }
+    },
+    "cta": "Get in touch",
+    "learnMore": "Learn More About Our Process",
+    "security": "Security",
+    "ctaButtons": {
+      "primary": {
+        "text": "Learn More",
+        "url": "/products/sydeco-light-machine-learning-engine",
+        "type": "internal"
+      },
+      "secondary": {
+        "text": "Learn More About Our Process",
+        "url": "/about",
+        "type": "internal"
+      },
+      "contact": {
+        "text": "Contact Us",
+        "url": "#contact",
+        "type": "anchor"
+      },
+      "demo": {
+        "text": "Get in touch",
+        "url": "https://sydeco.taplink.id/",
+        "type": "external"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "h1": "Sovereign cyber\ndefense and AI\nfor institutions",
+      "lead": "Firewalls, private cloud, and document AI that run inside your infrastructure: online, offline, or air-gapped.",
+      "primaryButton": "Request a demo",
+      "linkButton": "Explore the stack →",
+      "proofLine": "24/7 SOC · ON-PREM OR PRIVATE CLOUD · AES-256",
+      "console": {
+        "title": "ARCHANGEL · THREAT MONITOR",
+        "stageTag": "LIVE PACKET REGISTER",
+        "inspectHint": "SELECT FLOW TO INSPECT",
+        "dpiLabel": "DPI ON",
+        "colHeads": [
+          "Source → destination",
+          "Verdict"
+        ],
+        "verdictLabels": {
+          "PASS": "PASS",
+          "TLS": "TLS",
+          "BLOCKED": "BLOCKED"
+        },
+        "rows": [
+          {
+            "flow": "10.42.1.8 → 157.240.16.35 : 443",
+            "verdict": "TLS",
+            "eventTitle": "Encrypted egress verified",
+            "eventMeta": "TLS 1.3 · EGRESS · WORKSTATION-18",
+            "eventBody": "Certificate pinned and SNI verified; session continues under inline inspection."
+          },
+          {
+            "flow": "10.42.7.14 → 91.214.6.38 : 8443",
+            "verdict": "BLOCKED",
+            "flagged": true,
+            "eventTitle": "Threat contained",
+            "eventMeta": "DPI · C2 BEACON · FINANCE-PC-04",
+            "eventBody": "Deep inspection stopped an outbound call to a known command-and-control host."
+          },
+          {
+            "flow": "10.42.2.31 → 10.42.0.9 : 445",
+            "verdict": "PASS",
+            "eventTitle": "Authorized internal share",
+            "eventMeta": "SMB · INTERNAL VLAN · VAULT-NODE-09",
+            "eventBody": "Lateral file transfer permitted between mutually authenticated LAN hosts."
+          },
+          {
+            "flow": "10.42.9.5 → 45.60.11.90 : 8443",
+            "verdict": "BLOCKED",
+            "eventTitle": "Payload exfiltration dropped",
+            "eventMeta": "DPI · ANOMALY RULE · REGISTRY-05",
+            "eventBody": "Archangel blocked repeated non-standard TLS beacons leaving the core subnet."
+          },
+          {
+            "flow": "10.42.3.77 → 172.64.14.9 : 443",
+            "verdict": "TLS",
+            "eventTitle": "Session inspected inline",
+            "eventMeta": "TLS 1.3 · CLOUD GATEWAY · HOST-77",
+            "eventBody": "Zero-copy inspection verified handshake integrity with sub-millisecond overhead."
+          },
+          {
+            "flow": "10.42.4.12 → 10.42.0.2 : 53",
+            "verdict": "PASS",
+            "eventTitle": "Local DNS query resolved",
+            "eventMeta": "DNS · ON-PREM RESOLVER · CORE-02",
+            "eventBody": "Lookup answered inside your sovereign network without external forwarding."
+          }
+        ],
+        "sampleChip": "Illustrative example",
+        "flowsLabel": "All flows",
+        "summary": "6 flows · 2 blocked"
+      },
+      "eventCard": {
+        "title": "Threat contained",
+        "meta": "DPI · C2 BEACON · FINANCE-PC-04",
+        "body": "Deep inspection stopped an outbound call to a known command-and-control host."
+      }
+    },
+    "stack": {
+      "h2": "The Sydeco stack",
+      "lead": "Six instruments, deployed on your own ground, licensed per month.",
+      "rows": [
+        {
+          "name": "Archangel",
+          "role": "Deep-inspection enterprise firewall",
+          "spec": "10 GBPS · 1M SESSIONS",
+          "price": "$299/MO",
+          "href": "/products/archangel"
+        },
+        {
+          "name": "Sydecloud",
+          "role": "Private cloud storage",
+          "spec": "AES-256 · 99.99% UPTIME",
+          "price": "$199/MO",
+          "href": "/products/sydecloud"
+        },
+        {
+          "name": "RitAPI",
+          "role": "Web application firewall",
+          "spec": "<1 MS · 99.9% DETECTION",
+          "price": "$399/MO",
+          "href": "/products/ritapi"
+        },
+        {
+          "name": "MiniFW-AI",
+          "role": "Sector-tuned firewalls",
+          "spec": "6 EDITIONS · 5 GBPS",
+          "price": "BY SECTOR",
+          "href": "/products/mini-fw-ai"
+        },
+        {
+          "name": "Legal Doc Verifier",
+          "role": "Contract risk analysis",
+          "spec": "PDF REPORT · OFFLINE",
+          "price": "RP 250-500K",
+          "href": "/products/legal-doc-verifier"
+        },
+        {
+          "name": "Deep Learning Machine",
+          "role": "On-prem AI platform",
+          "spec": "OFFLINE · GPU/CPU HYBRID",
+          "price": "BY CONFIG",
+          "href": "/products/sydeco-deep-learning-machine"
+        }
+      ],
+      "proofLine": "Every instrument runs on-prem or in your private cloud. Nothing phones home."
+    },
+    "sectors": {
+      "h2": "MiniFW-AI, tuned to the sector",
+      "lead": "Six editions with preset policies, deployed without specialist teams.",
+      "tiles": [
+        {
+          "title": "Government",
+          "body": "Zero-trust segmentation for offices and public services.",
+          "label": "GOVERNMENT EDITION",
+          "href": "/products/mini-fw-ai-government"
+        },
+        {
+          "title": "Financial",
+          "body": "Branch, ATM, and back-office templates.",
+          "label": "FINANCIAL EDITION",
+          "href": "/products/mini-fw-ai-financial"
+        },
+        {
+          "title": "Hospital",
+          "body": "Clinical networks and connected devices.",
+          "label": "HOSPITAL EDITION",
+          "href": "/products/mini-fw-ai-hospital"
+        },
+        {
+          "title": "School",
+          "body": "Labs, classrooms, and guest Wi-Fi.",
+          "label": "SCHOOL EDITION",
+          "href": "/products/mini-fw-ai-school"
+        },
+        {
+          "title": "Legal",
+          "body": "Confidential matters and e-discovery workflows.",
+          "label": "LEGAL EDITION",
+          "href": "/products/mini-fw-ai-legal"
+        },
+        {
+          "title": "Establishments",
+          "body": "Stores, hotels, and campuses.",
+          "label": "ESTABLISHMENTS EDITION",
+          "href": "/products/mini-fw-ai-establishments"
+        }
+      ]
+    },
+    "figures": {
+      "h2": "What the instruments measure",
+      "lead": "From the product datasheets. Nothing projected.",
+      "items": [
+        {
+          "figure": "99.9%",
+          "caption": "WEB ATTACKS BLOCKED",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "10 Gbps",
+          "caption": "INSPECTED THROUGHPUT",
+          "source": "ARCHANGEL"
+        },
+        {
+          "figure": "<1 ms",
+          "caption": "ADDED LATENCY",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "24/7",
+          "caption": "SOC COVERAGE",
+          "source": "SYDECO"
+        }
+      ]
+    },
+    "close": {
+      "word": "SYDECO",
+      "lead": "Cyber defense, built in Indonesia.",
+      "primaryButton": "Request a demo"
+    }
+  }
+}

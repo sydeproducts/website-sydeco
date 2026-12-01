@@ -1,0 +1,262 @@
+{
+  "hero": {
+    "slides": {
+      "ai": {
+        "title": "Artificial Intelligence",
+        "subtitle": "PT SYDECO",
+        "tagline": "a déjà créé son propre AI",
+        "description": "SYDECO Light Machine Learning Engine & SYDECO Deep Machine Learning.",
+        "features": "Artificial Intelligence",
+        "stepTitle": "Artificial Intelligence"
+      },
+      "securing": {
+        "title": "Sécuriser",
+        "subtitle": "Demain",
+        "tagline": "Solutions de Cybersécurité Avancées",
+        "description": "Services de sécurité informatique complets protégeant vos actifs numériques contre les cybermenaces évolutives.",
+        "features": "Surveillance des menaces 24/7 et protocoles de sécurité avancés",
+        "stepTitle": "Évaluation des Menaces"
+      },
+      "protecting": {
+        "title": "Protéger",
+        "subtitle": "Actifs",
+        "tagline": "Cadre de Sécurité d'Entreprise",
+        "description": "Infrastructure de sécurité robuste avec technologie de pointe et renseignement expert sur les menaces.",
+        "features": "Systèmes de défense multicouches pour une protection complète",
+        "stepTitle": "Mise en Œuvre de la Sécurité"
+      },
+      "defending": {
+        "title": "Défendre",
+        "subtitle": "Excellence",
+        "tagline": "Surveillance Continue de la Sécurité",
+        "description": "Détection des menaces en temps réel et réponse aux incidents pour assurer la sécurité de votre entreprise.",
+        "features": "Surveillance proactive et protocoles de réponse rapide aux incidents",
+        "stepTitle": "Réponse aux Menaces"
+      }
+    },
+    "cta": "Prendre contact",
+    "learnMore": "En Savoir Plus Sur Notre Processus",
+    "security": "Sécurité",
+    "ctaButtons": {
+      "primary": {
+        "text": "Prendre contact",
+        "url": "https://sydeco.taplink.id/",
+        "type": "external"
+      },
+      "secondary": {
+        "text": "En Savoir Plus Sur Notre Processus",
+        "url": "/about",
+        "type": "internal"
+      },
+      "contact": {
+        "text": "Nous Contacter",
+        "url": "#contact",
+        "type": "anchor"
+      },
+      "demo": {
+        "text": "Demander une Démo",
+        "url": "#contact-form",
+        "type": "anchor"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "h1": "Cyberdéfense souveraine\net IA au service\ndes institutions",
+      "lead": "Pare-feu, cloud privé et IA documentaire qui s'exécutent dans votre infrastructure : en ligne, hors ligne ou en réseau isolé.",
+      "primaryButton": "Demander une démo",
+      "linkButton": "Explorer la gamme →",
+      "proofLine": "SOC 24/7 · ON-PREM OU CLOUD PRIVÉ · AES-256",
+      "console": {
+        "title": "ARCHANGEL · MONITEUR MENACES",
+        "stageTag": "REGISTRE PAQUETS ACTIF",
+        "inspectHint": "SÉLECTIONNER UN FLUX",
+        "dpiLabel": "DPI ACTIF",
+        "colHeads": [
+          "Source → destination",
+          "Verdict"
+        ],
+        "verdictLabels": {
+          "PASS": "AUTORISÉ",
+          "TLS": "TLS",
+          "BLOCKED": "BLOQUÉ"
+        },
+        "rows": [
+          {
+            "flow": "10.42.1.8 → 157.240.16.35 : 443",
+            "verdict": "TLS",
+            "eventTitle": "Flux chiffré vérifié",
+            "eventMeta": "TLS 1.3 · SORTANT · POSTE-18",
+            "eventBody": "Certificat validé et SNI vérifié ; session poursuivie sous inspection continue."
+          },
+          {
+            "flow": "10.42.7.14 → 91.214.6.38 : 8443",
+            "verdict": "BLOCKED",
+            "flagged": true,
+            "eventTitle": "Menace neutralisée",
+            "eventMeta": "DPI · C2 BEACON · FINANCE-PC-04",
+            "eventBody": "L'inspection approfondie a stoppé un appel sortant vers un hôte de commande et contrôle connu."
+          },
+          {
+            "flow": "10.42.2.31 → 10.42.0.9 : 445",
+            "verdict": "PASS",
+            "eventTitle": "Partage interne autorisé",
+            "eventMeta": "SMB · VLAN INTERNE · COFFRE-09",
+            "eventBody": "Transfert latéral autorisé entre hôtes locaux authentifiés sur le réseau."
+          },
+          {
+            "flow": "10.42.9.5 → 45.60.11.90 : 8443",
+            "verdict": "BLOCKED",
+            "eventTitle": "Exfiltration bloquée",
+            "eventMeta": "DPI · RÈGLE ANOMALIE · REGISTRE-05",
+            "eventBody": "Archangel a bloqué des balises TLS non standard quittant le sous-réseau critique."
+          },
+          {
+            "flow": "10.42.3.77 → 172.64.14.9 : 443",
+            "verdict": "TLS",
+            "eventTitle": "Session inspectée en ligne",
+            "eventMeta": "TLS 1.3 · PASSERELLE · HÔTE-77",
+            "eventBody": "L'inspection sans copie valide la poignée de main avec une latence minimale."
+          },
+          {
+            "flow": "10.42.4.12 → 10.42.0.2 : 53",
+            "verdict": "PASS",
+            "eventTitle": "Résolution DNS locale",
+            "eventMeta": "DNS · RÉSOLVEUR LOCAL · CORE-02",
+            "eventBody": "Requête résolue dans votre réseau souverain sans relais externe."
+          }
+        ],
+        "sampleChip": "Exemple illustratif",
+        "flowsLabel": "Tous les flux",
+        "summary": "6 flux · 2 bloqués"
+      },
+      "eventCard": {
+        "title": "Menace neutralisée",
+        "meta": "DPI · C2 BEACON · FINANCE-PC-04",
+        "body": "L'inspection approfondie a stoppé un appel sortant vers un hôte de commande et contrôle connu."
+      }
+    },
+    "stack": {
+      "h2": "La gamme Sydeco",
+      "lead": "Six instruments, déployés sur votre propre infrastructure, sous licence mensuelle.",
+      "rows": [
+        {
+          "name": "Archangel",
+          "role": "Pare-feu d'inspection approfondie",
+          "spec": "10 GBPS · 1M SESSIONS",
+          "price": "$299/MOIS",
+          "href": "/products/archangel"
+        },
+        {
+          "name": "Sydecloud",
+          "role": "Stockage cloud privé",
+          "spec": "AES-256 · 99.99% DISPO",
+          "price": "$199/MOIS",
+          "href": "/products/sydecloud"
+        },
+        {
+          "name": "RitAPI",
+          "role": "Pare-feu applicatif web",
+          "spec": "<1 MS · 99.9% DÉTECTION",
+          "price": "$399/MOIS",
+          "href": "/products/ritapi"
+        },
+        {
+          "name": "MiniFW-AI",
+          "role": "Pare-feu adaptés au secteur",
+          "spec": "6 ÉDITIONS · 5 GBPS",
+          "price": "PAR SECTEUR",
+          "href": "/products/mini-fw-ai"
+        },
+        {
+          "name": "Legal Doc Verifier",
+          "role": "Analyse des risques contractuels",
+          "spec": "RAPPORT PDF · HORS LIGNE",
+          "price": "RP 250-500K",
+          "href": "/products/legal-doc-verifier"
+        },
+        {
+          "name": "Deep Learning Machine",
+          "role": "Plateforme IA sur site",
+          "spec": "HORS LIGNE · GPU/CPU HYBRIDE",
+          "price": "SUR CONFIG",
+          "href": "/products/sydeco-deep-learning-machine"
+        }
+      ],
+      "proofLine": "Chaque instrument fonctionne sur site ou dans votre cloud privé. Rien ne communique avec l'extérieur."
+    },
+    "sectors": {
+      "h2": "MiniFW-AI, réglé pour le secteur",
+      "lead": "Six éditions avec des politiques prédéfinies, déployées sans équipe spécialisée.",
+      "tiles": [
+        {
+          "title": "Gouvernement",
+          "body": "Segmentation zéro confiance pour les bureaux et les services publics.",
+          "label": "ÉDITION GOUVERNEMENT",
+          "href": "/products/mini-fw-ai-government"
+        },
+        {
+          "title": "Finance",
+          "body": "Modèles pour agences, distributeurs automatiques et back-office.",
+          "label": "ÉDITION FINANCE",
+          "href": "/products/mini-fw-ai-financial"
+        },
+        {
+          "title": "Hôpital",
+          "body": "Réseaux cliniques et dispositifs connectés.",
+          "label": "ÉDITION HÔPITAL",
+          "href": "/products/mini-fw-ai-hospital"
+        },
+        {
+          "title": "École",
+          "body": "Laboratoires, salles de classe et Wi-Fi invité.",
+          "label": "ÉDITION ÉCOLE",
+          "href": "/products/mini-fw-ai-school"
+        },
+        {
+          "title": "Juridique",
+          "body": "Dossiers confidentiels et flux de e-discovery.",
+          "label": "ÉDITION JURIDIQUE",
+          "href": "/products/mini-fw-ai-legal"
+        },
+        {
+          "title": "Établissements",
+          "body": "Magasins, hôtels et campus.",
+          "label": "ÉDITION ÉTABLISSEMENTS",
+          "href": "/products/mini-fw-ai-establishments"
+        }
+      ]
+    },
+    "figures": {
+      "h2": "Ce que mesurent les instruments",
+      "lead": "D'après les fiches techniques des produits. Aucune projection.",
+      "items": [
+        {
+          "figure": "99.9%",
+          "caption": "ATTAQUES WEB BLOQUÉES",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "10 Gbps",
+          "caption": "DÉBIT INSPECTÉ",
+          "source": "ARCHANGEL"
+        },
+        {
+          "figure": "<1 ms",
+          "caption": "LATENCE AJOUTÉE",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "24/7",
+          "caption": "COUVERTURE SOC",
+          "source": "SYDECO"
+        }
+      ]
+    },
+    "close": {
+      "word": "SYDECO",
+      "lead": "Cyberdéfense, conçue en Indonésie.",
+      "primaryButton": "Demander une démo"
+    }
+  }
+}

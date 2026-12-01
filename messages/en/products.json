@@ -1,0 +1,324 @@
+{
+  "productsPage": {
+    "h2": "Every instrument",
+    "lead": "Sixteen products in six registers, one stack.",
+    "registers": [
+      {
+        "head": "Firewalls",
+        "products": [
+          {
+            "slug": "archangel",
+            "spec": "10 Gbps",
+            "price": "$299/mo",
+            "description": "Network firewall with AI threat detection and live monitoring."
+          },
+          {
+            "slug": "mini-fw-ai-establishments",
+            "spec": "5 Gbps",
+            "price": "by sector",
+            "description": "Network policies for shops, hotels and campuses."
+          },
+          {
+            "slug": "mini-fw-ai-financial",
+            "spec": "5 Gbps",
+            "price": "by sector",
+            "description": "Controls for branches, ATMs and banking systems."
+          },
+          {
+            "slug": "mini-fw-ai-government",
+            "spec": "5 Gbps",
+            "price": "by sector",
+            "description": "Segmentation and strict access controls for public networks."
+          },
+          {
+            "slug": "mini-fw-ai-hospital",
+            "spec": "5 Gbps",
+            "price": "by sector",
+            "description": "Protection for clinical networks and connected medical devices."
+          },
+          {
+            "slug": "mini-fw-ai-legal",
+            "spec": "5 Gbps",
+            "price": "by sector",
+            "description": "Confidential files and e-discovery workflows."
+          },
+          {
+            "slug": "mini-fw-ai-school",
+            "spec": "5 Gbps",
+            "price": "by sector",
+            "description": "Separate profiles for labs, classrooms and guest Wi-Fi."
+          }
+        ],
+        "id": "firewalls"
+      },
+      {
+        "head": "AI & documents",
+        "products": [
+          {
+            "slug": "sydeco-deep-learning-machine",
+            "spec": "on-prem",
+            "price": "contact sales",
+            "description": "On-premise AI training and inference platform for documents and defense."
+          },
+          {
+            "slug": "sydeco-light-machine-learning-engine",
+            "spec": "CPU-only",
+            "price": "contact sales",
+            "description": "Offline CPU machine learning engine for modest hardware and edge routers."
+          },
+          {
+            "slug": "legal-doc-verifier",
+            "spec": "PDF report",
+            "price": "Rp250.000 - Rp500.000",
+            "description": "Offline clause verification and risk inspection for legal and procurement files."
+          },
+          {
+            "slug": "contract-risk-analyzer",
+            "spec": "risk score",
+            "description": "Contract risk scoring and PDF reports."
+          }
+        ],
+        "id": "ai-and-documents"
+      },
+      {
+        "head": "Cloud",
+        "products": [
+          {
+            "slug": "sydecloud",
+            "spec": "AES-256",
+            "price": "$199/mo",
+            "description": "Private cloud storage with AES-256 encryption and full data sovereignty."
+          }
+        ],
+        "id": "cloud"
+      },
+      {
+        "head": "Application security",
+        "products": [
+          {
+            "slug": "ritapi",
+            "spec": "<1 ms",
+            "price": "$399/mo",
+            "description": "Web application firewall with sub-millisecond inspection and behavioral rules."
+          },
+          {
+            "slug": "ritapi-v-sentinel",
+            "spec": "1M req/s",
+            "price": "contact sales",
+            "description": "Inline API sentinel for bot defense, anomaly detection, and rate control."
+          }
+        ],
+        "id": "application-security"
+      },
+      {
+        "head": "Governance",
+        "products": [
+          {
+            "slug": "riskipso",
+            "spec": "SOC-AI-SOAR",
+            "price": "in preparation",
+            "description": "Policy-guided security response with dual human approval and audit seals."
+          }
+        ],
+        "id": "governance"
+      },
+      {
+        "head": "Bundles",
+        "products": [
+          {
+            "slug": "all-in-one",
+            "spec": "4 products",
+            "price": "$799/mo",
+            "description": "Four-product suite: Archangel + MiniFW-AI, Sydecloud, SP One, and SST."
+          }
+        ],
+        "id": "bundles"
+      }
+    ],
+    "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies.",
+    "cta": {
+      "title": "Ready to Protect Your Business?",
+      "description": "Contact our experts to find the perfect cybersecurity products for your organization's unique needs.",
+      "requestDemo": "Request Demo",
+      "exploreServices": "Explore services"
+    }
+  },
+  "productDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "products": "Products"
+    },
+    "requestDemo": "Request a demo",
+    "readDatasheet": "Read the datasheet",
+    "whatItDoes": "What it does",
+    "specifications": "Specifications",
+    "bundled": "Bundled in All In One",
+    "bySydeco": "by Sydeco",
+    "contactSales": "Contact sales",
+    "presentationTitle": "{productName} presentation",
+    "features": {
+      "title": "Key Features",
+      "description": "Discover what makes {productName} the perfect solution for your cybersecurity needs."
+    },
+    "benefits": {
+      "title": "Business Benefits",
+      "description": "See how {productName} can transform your business operations and security posture."
+    },
+    "bundleSection": {
+      "title": "Included products",
+      "description": "This security suite includes {count} products covering network defense, private cloud storage, system protection, and encrypted transmission."
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "description": "Request a walkthrough of {productName} on your own infrastructure."
+    },
+    "allProducts": "View all products",
+    "monthlyFrom": "From {price}/month",
+    "inPreparation": "In preparation"
+  },
+  "contractRiskAnalyzer": {
+    "category": "Legal AI",
+    "lead": "Review contracts with AI. Flag harmful, unfair and missing clauses, see an overall risk score, and export a PDF report.",
+    "example": {
+      "title": "Procurement contract",
+      "label": "Illustrative example",
+      "score": "Risk score",
+      "verdict": "Medium risk. Review recommended.",
+      "missing": "Missing clauses",
+      "harmful": "Harmful clauses",
+      "safe": "Safe clauses",
+      "result": "PDF report ready"
+    },
+    "figures": {
+      "report": "Report format",
+      "score": "Risk scoring",
+      "onPrem": "On-prem",
+      "deployment": "Deployment option"
+    },
+    "capabilities": {
+      "title": "Key capabilities",
+      "lead": "Review the document, investigate flagged clauses and share the findings.",
+      "items": [
+        {
+          "title": "Contract upload",
+          "description": "Upload PDF or DOCX contracts for automatic processing."
+        },
+        {
+          "title": "Automatic risk score",
+          "description": "Get an overall score based on the contract analysis."
+        },
+        {
+          "title": "Missing clauses",
+          "description": "Identify important provisions that are absent from the contract."
+        },
+        {
+          "title": "Harmful and unfair clauses",
+          "description": "Flag language that may disadvantage a party."
+        },
+        {
+          "title": "PDF report",
+          "description": "Export the risk summary, detailed findings and recommendations."
+        },
+        {
+          "title": "Multilingual analysis",
+          "description": "Analyze contracts in Indonesian, English and other supported languages."
+        }
+      ]
+    },
+    "useCases": {
+      "title": "Who uses it",
+      "lead": "For teams that regularly review contracts.",
+      "items": [
+        {
+          "title": "Law firms",
+          "description": "Find problematic clauses in client contracts."
+        },
+        {
+          "title": "Procurement teams",
+          "description": "Review supplier contracts before signing."
+        },
+        {
+          "title": "Risk management",
+          "description": "Monitor contract portfolios for potential risk."
+        },
+        {
+          "title": "Government",
+          "description": "Review public procurement contracts against applicable requirements."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Plans and pricing",
+      "period": "per month",
+      "view": "See pricing",
+      "lead": "Compare the monthly plans by contract volume and review needs.",
+      "enterprise": "Need higher volumes or on-premises deployment?",
+      "starter": {
+        "description": "For individuals and small teams starting with AI-assisted contract review.",
+        "features": [
+          "Up to 10 contracts per month",
+          "Automatic risk score",
+          "Missing-clause detection",
+          "Harmful-clause detection",
+          "Standard PDF report",
+          "Indonesian and English support"
+        ]
+      },
+      "professional": {
+        "description": "For law firms, procurement teams and organizations that review contracts at scale.",
+        "features": [
+          "Unlimited contracts",
+          "Automatic risk score",
+          "Detection of all supported clause issues",
+          "Detailed PDF report",
+          "Jurisdiction and regulatory analysis",
+          "Full multilingual support",
+          "Batch processing",
+          "Priority technical support"
+        ]
+      }
+    },
+    "specifications": {
+      "title": "Technical specifications",
+      "lead": "Document formats, processing modes and deployment.",
+      "rows": [
+        {
+          "label": "Input formats",
+          "value": "PDF, DOCX"
+        },
+        {
+          "label": "Output",
+          "value": "PDF report"
+        },
+        {
+          "label": "Languages",
+          "value": "Multilingual"
+        },
+        {
+          "label": "Processing mode",
+          "value": "Online and offline"
+        },
+        {
+          "label": "Risk scoring",
+          "value": "Automated (AI)"
+        },
+        {
+          "label": "Deployment",
+          "value": "On-premises or cloud"
+        },
+        {
+          "label": "Batch analysis",
+          "value": "Professional plan"
+        },
+        {
+          "label": "Data security",
+          "value": "End-to-end encryption"
+        }
+      ]
+    },
+    "closing": {
+      "title": "See how contract review works",
+      "lead": "Request a walkthrough of risk scoring, flagged clauses and PDF reporting."
+    }
+  }
+}

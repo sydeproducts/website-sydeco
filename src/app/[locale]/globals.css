@@ -373,22 +373,6 @@ html.lenis body {
 }
 
 /* Hidden-until-revealed gated on .js.motion so no-JS & reduced-motion show everything immediately */
-.js.motion [data-split] {
-  visibility: hidden;
-}
-.split-line {
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-[data-split] > *,
-[data-split] > * > * {
-  text-indent: 0;
-}
-[data-split] > :first-child,
-[data-split] > :first-child > :first-child {
-  text-indent: inherit;
-}
-
 .js.motion [data-reveal] {
   opacity: 0;
   transform: translateY(28px);

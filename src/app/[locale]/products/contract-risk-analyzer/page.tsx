@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import { SpecSheet } from "@/components/ledger/spec-sheet";
@@ -361,7 +360,6 @@ export default function ContractRiskAnalyzerPage() {
         </section>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

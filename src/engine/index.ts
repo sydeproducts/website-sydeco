@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "./env";
 import { initScroll, resetScroll, scrollToTarget, startScroll, stopScroll } from "./scroll";
 import { initReveals } from "./reveal";
 import { playEnter, playLeave } from "./transition";
-import { initGL, ensureGLHost, mountGL, unmountGL } from "./gl";
+import { initGL, ensureGLHost } from "./gl";
 
 export {
   onScroll,
@@ -18,8 +18,6 @@ export {
 export { setTransition } from "./transition";
 export {
   setBackground,
-  clearBackground,
-  hideGL,
   glSupported,
 } from "./gl";
 export { ease, isTouch, isMobile, prefersReducedMotion } from "./env";
@@ -67,7 +65,6 @@ function initPage() {
   });
   ready = true;
   pageFns.forEach(runPageFn);
-  mountGL(document);
   requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
@@ -106,7 +103,6 @@ export function cleanup() {
   cleanups.splice(0).forEach((fn) => fn());
   ctx?.revert();
   ctx = null;
-  unmountGL();
 }
 
 function resolveHashTarget(): HTMLElement | null {

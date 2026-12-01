@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
 import {
@@ -288,7 +287,6 @@ export default function AboutPage() {
         </section>
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }

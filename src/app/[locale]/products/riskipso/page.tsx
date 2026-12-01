@@ -8,7 +8,6 @@ import { useLocale } from "next-intl";
 
 import Footer from "@/components/footer";
 import Close from "@/components/home/close";
-import { Motion } from "@/components/home/motion";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import Navbar from "@/components/navbar";
@@ -300,7 +299,6 @@ export default function RiskipsoProductPage() {
         <Close href={demoHref("riskipso")} className="border-t border-sy-hairline" />
       </main>
       <Footer />
-      <Motion />
     </div>
   );
 }
