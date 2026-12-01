@@ -4,6 +4,12 @@ Bagaimana checkout menerima pembayaran, dan apa yang harus dikonfigurasi sebelum
 sungguhan bisa dibuat. Kodenya sudah lengkap; yang belum hanya kredensial dan pendaftaran
 webhook.
 
+> **Akun Xendit saat ini milik pribadi, bukan PT Sydeco.** PT Sydeco belum membuat akun
+> Xendit. Key yang dipakai di `.env` dan `~/sydeco-stage.env` adalah key **test**
+> (`xnd_development_`) milik akun pribadi tersebut, jadi tidak ada uang sungguhan yang
+> berpindah. Rencananya akun akan dialihkan ke akun Xendit perusahaan setelah akun itu
+> dibuat — lihat [bagian 6](#6-pindah-ke-akun-xendit-perusahaan).
+
 ## Cara kerja alurnya
 
 1. Pelanggan menambahkan produk ke cart (`/[locale]/cart`). Cart hanya menyimpan
@@ -121,6 +127,63 @@ Refund hanya untuk admin: `POST /api/admin/orders/[orderId]/refund` dengan
 membatalkan subscription order tersebut saat refund selesai. Refund yang hasilnya tidak
 diketahui mengembalikan `502 REFUND_RESULT_UNKNOWN` dan harus direkonsiliasi di dashboard
 Xendit sebelum dicoba lagi.
+
+## 6. Pindah ke akun Xendit perusahaan
+
+Bagian ini mencatat apa yang harus dilakukan saat akun Xendit perusahaan sudah ada.
+
+### Yang berubah dan yang tidak
+
+Kode tidak perlu diubah sama sekali. Seluruh integrasi hanya bergantung pada dua variabel
+environment, jadi perpindahan akun adalah penggantian nilai, bukan perubahan implementasi.
+Tidak ada `business_id`, `merchant_id`, atau identifier akun lain yang tertanam di kode —
+sudah diperiksa dengan menyisir `src/` untuk pola tersebut, hasilnya nol.
+
+| Hal | Status |
+| --- | --- |
+| Kode aplikasi (`src/app/api/payments`, `src/lib/xendit*`) | tidak berubah |
+| Skema database | tidak berubah |
+| `XENDIT_SECRET_KEY` | diganti dengan key milik akun perusahaan |
+| `XENDIT_CALLBACK_TOKEN` | diganti dengan verification token akun perusahaan |
+| URL webhook | didaftarkan ulang di dashboard akun perusahaan |
+| Data order lama | tetap di database, tetapi tidak bisa direfund dari akun baru |
+
+### Urutan perpindahan
+
+1. **Buat akun Xendit atas nama PT Sydeco** dan selesaikan verifikasi bisnis. Proses ini
+   butuh dokumen perusahaan (NIB/akta, NPWP, rekening bank atas nama PT), jadi pemilik
+   akun pribadi tidak bisa memindahkannya sendiri — akun baru harus dibuat dari nol.
+2. **Ambil key test akun baru** (`xnd_development_`) dan verification token-nya.
+3. **Daftarkan webhook** di dashboard akun baru:
+   `https://<domain-anda>/api/payments/webhook`, dengan event yang sama seperti
+   [bagian 2](#2-daftarkan-webhook).
+4. **Ganti dua variabel** di `.env` dan `~/sydeco-stage.env`, lalu restart prosesnya.
+   Env di-cache di `src/lib/env.ts`, jadi tanpa restart nilai lama tetap dipakai.
+5. **Uji ulang alur penuh** dengan key test akun baru: buat QR, bayar lewat simulator,
+   pastikan order berubah `PAID` dan email kuitansi masuk antrean.
+6. **Baru naik ke production** dengan key `xnd_production_` akun perusahaan.
+
+### Jangan lakukan bersamaan
+
+Jangan mengganti key dan menaikkan mode ke production dalam satu langkah. Kalau keduanya
+berubah sekaligus dan ada yang gagal, tidak jelas mana penyebabnya. Ganti akun dulu dengan
+key test, buktikan alurnya, baru naik ke production.
+
+### Yang perlu diperhatikan saat pindah
+
+- **Order lama tidak bisa direfund dari akun baru.** Refund harus diproses dari akun
+  Xendit yang menerima pembayarannya. Sebelum pindah, selesaikan atau refund semua order
+  yang masih terbuka di akun lama.
+- **Verification token berbeda.** Token akun lama akan ditolak akun baru, dan sebaliknya.
+  Webhook yang dikirim akun lama ke URL yang sama akan gagal `401` setelah token diganti.
+  Kalau masih ada order terbuka di akun lama, matikan webhook akun lama lebih dulu agar
+  tidak ada callback yang ditolak.
+- **Batas QRIS mengikuti akun.** `MAX_QRIS_AMOUNT_IDR` (Rp10 juta) adalah batas umum QRIS.
+  Kalau akun perusahaan mendapat batas berbeda, sesuaikan konstanta itu di
+  `src/data/commerce-plans.ts` — nilai yang sama dipakai validasi cart dan `POST /api/checkout`.
+- **Rekening pencairan berbeda.** Settlement akun pribadi masuk ke rekening pribadi. Setelah
+  pindah, pastikan rekening pencairan akun perusahaan sudah benar sebelum transaksi
+  pertama, bukan sesudahnya.
 
 ## Troubleshooting
 
