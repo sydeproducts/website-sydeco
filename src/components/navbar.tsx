@@ -7,6 +7,8 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import LocaleSwitch from "@/components/locale-switch";
+import { CartLink } from "@/components/add-to-cart-button";
+import UserMenu from "@/components/user-menu";
 import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
@@ -171,7 +173,7 @@ export default function Navbar() {
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
+      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-sy-hairline wrap-pad xl:gap-6">
         <Link href="/" className={cn("justify-self-start", linkFocus)}>
           <Image
             src="/logo-sydeco-horizontal-2x.png"
@@ -183,7 +185,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-10 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-10">
           <div
             className="relative"
             ref={productsOpen ? openDropdown : undefined}
@@ -295,8 +297,10 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center justify-self-end gap-8">
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-3 lg:flex xl:gap-6">
             <LocaleSwitch />
+            <CartLink />
+            <UserMenu />
             <Button asChild>
               <a href={DEMO_HREF}>{t("navigation.requestDemo")}</a>
             </Button>
@@ -342,15 +346,19 @@ export default function Navbar() {
               className="h-8 w-auto"
             />
           </Link>
-          <Button
-            variant="outline"
-            size="icon"
-            className="border-sy-hairline"
-            aria-label={t("navigation.closeMenu")}
-            onClick={closeMobile}
-          >
-            <X className="h-5 w-5" />
-          </Button>
+          <div className="flex items-center gap-3">
+            <CartLink />
+            <UserMenu />
+            <Button
+              variant="outline"
+              size="icon"
+              className="border-sy-hairline"
+              aria-label={t("navigation.closeMenu")}
+              onClick={closeMobile}
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto wrap-pad">

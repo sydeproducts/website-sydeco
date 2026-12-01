@@ -24,6 +24,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import ProductCtaSection from "@/components/product-cta-section";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -679,61 +680,26 @@ export default function MiniFWAIPage() {
       </motion.section>
 
       {/* CTA Section */}
-      <motion.section
-        ref={ctaRef}
-        className="py-20 bg-gradient-to-br from-blue-500 to-red-600"
-        initial="hidden"
-        animate={ctaInView ? "visible" : "hidden"}
-        variants={containerVariants}
-      >
-        <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="text-center max-w-4xl mx-auto">
-            <motion.h2
-              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
-              variants={itemVariants}
-            >
-              Siap Melindungi Jaringan Anda?
-            </motion.h2>
-            <motion.p
-              className="text-xl text-blue-100 mb-8 leading-relaxed"
-              variants={itemVariants}
-            >
-              Hubungi tim Sydeco dan dapatkan rekomendasi edisi MiniFW-AI yang
-              tepat untuk sektor dan kebutuhan organisasi Anda.
-            </motion.p>
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center"
-              variants={itemVariants}
-            >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button
-                  size="lg"
-                  asChild
-                  className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
-                >
-                  <a
-                    href="https://sydeco.taplink.id/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Hubungi Kami Sekarang
-                    <ExternalLink className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button
-                  size="lg"
-                  asChild
-                  className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
-                >
-                  <Link href="/products">Lihat Semua Produk</Link>
-                </Button>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </motion.section>
+      <ProductCtaSection
+        sectionRef={ctaRef}
+        inView={ctaInView}
+        slug={currentSector.slug}
+        productName={`MiniFW-AI ${currentSector.name}`}
+        planCode="monthly"
+        title="Ready to Get Started?"
+        description={`Join thousands of organizations who trust MiniFW-AI ${currentSector.name} to protect their critical assets.`}
+        buyLabel="Buy Now"
+        gradient="from-blue-500 to-red-600"
+        helpText={
+          <>
+            Butuh bantuan memilih edisi yang tepat?{" "}
+            <span className="text-white font-semibold">
+              Tim ahli kami siap membantu
+            </span>{" "}
+            dengan konsultasi gratis.
+          </>
+        }
+      />
 
       <Footer />
     </div>

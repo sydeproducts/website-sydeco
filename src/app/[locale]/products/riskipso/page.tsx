@@ -1,6 +1,7 @@
 "use client";
 
-import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Card } from "@/components/ui/card";
@@ -27,20 +28,27 @@ import { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
+import ProductCtaSection from "@/components/product-cta-section";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "../../../../fonts/Inter-latin.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "../../../../fonts/JetBrainsMono-latin.woff2",
+  weight: "400 500",
+  style: "normal",
+  display: "swap",
+  variable: "--font-jetbrains-mono",
 });
 
 export default function RiskipsoProductPage() {
@@ -705,7 +713,7 @@ export default function RiskipsoProductPage() {
                         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                       </svg>
                     )}
-                    <span>{isFullySigned ? "APPROVED (Lease Armed)" : "PENDING_APPROVAL"}</span>
+                    <span>{isFullySigned ? "APPROVED (Awaiting Execution)" : "PENDING_APPROVAL"}</span>
                   </div>
                 </div>
 
@@ -772,7 +780,7 @@ export default function RiskipsoProductPage() {
                       </p>
                       <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 px-2.5 py-1 rounded">
                         <Clock className="w-3 h-3 shrink-0" />
-                        <span className="text-[11px] font-medium">Restorative Guard: Mandatory Max 30s Lease Armed</span>
+                        <span className="text-[11px] font-medium">Restorative Guard: 30s lease arms on execution</span>
                       </div>
                     </div>
                   </div>
@@ -854,7 +862,7 @@ export default function RiskipsoProductPage() {
                     <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                       <span className="font-medium text-zinc-800 dark:text-zinc-200">Policy Enforced: </span>
                       {isFullySigned
-                        ? "Dual-authorization satisfied. SIGSTOP pause executed under 30s restoration guard lease."
+                        ? "Dual-authorization satisfied. SIGSTOP pause authorized; 30s restoration guard arms on execution."
                         : "Kernel UID separation required (UID 1000 ≠ UID 1001 via SO_PEERCRED). Action blocked until secondary approval."}
                     </p>
                   </div>
@@ -1006,6 +1014,62 @@ export default function RiskipsoProductPage() {
           </div>
         </div>
       </section>
+
+      {/* 7. CALL TO ACTION: Early access for RISKIPSO */}
+      {/*
+        RISKIPSO is in controlled evaluation, not general availability. The copy
+        below must not imply otherwise: no "thousands of organizations", no plain
+        "Buy Now". The purchase flow is still exercised (placeholder price), but it
+        is framed as reserving early access, which is what the FAQ above promises.
+      */}
+      <ProductCtaSection
+        slug="riskipso"
+        productName="RISKIPSO"
+        planCode="monthly"
+        title={
+          isId
+            ? "Ajukan Akses Evaluasi Awal"
+            : isFr
+            ? "Demander un Accès Anticipé"
+            : "Request Early Access"
+        }
+        description={
+          isId
+            ? "RISKIPSO sedang dalam evaluasi terkendali bersama organisasi mitra terpilih. Reservasi akses awal untuk organisasi Anda dan tim kami akan menjadwalkan tinjauan arsitektur."
+            : isFr
+            ? "RISKIPSO est en évaluation contrôlée avec des organisations partenaires sélectionnées. Réservez un accès anticipé pour votre organisation et notre équipe planifiera une revue d'architecture."
+            : "RISKIPSO is in controlled evaluation with selected partner organizations. Reserve early access for your organization and our team will schedule an architectural review."
+        }
+        buyLabel={
+          isId
+            ? "Reservasi Akses Awal"
+            : isFr
+            ? "Réserver l'Accès Anticipé"
+            : "Reserve Early Access"
+        }
+        gradient="from-blue-500 to-red-600"
+        helpText={
+          <>
+            {isId
+              ? "Butuh bantuan memilih paket yang tepat?"
+              : isFr
+              ? "Besoin d'aide pour choisir la formule adaptée ?"
+              : "Need help choosing the right plan?"}{" "}
+            <span className="text-white font-semibold">
+              {isId
+                ? "Tim ahli kami siap membantu"
+                : isFr
+                ? "Nos experts sont là pour vous aider"
+                : "Contact our experts"}
+            </span>{" "}
+            {isId
+              ? "dengan konsultasi gratis."
+              : isFr
+              ? "pour une consultation personnalisée."
+              : "for a personalized consultation."}
+          </>
+        }
+      />
 
       <Footer />
     </div>

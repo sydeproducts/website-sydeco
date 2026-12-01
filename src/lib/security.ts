@@ -91,6 +91,7 @@ class SecurityAlertTracker {
       'CSRF_TOKEN_INVALID': this.config.alertThresholds.csrfFailures,
       'XSS_ATTEMPT_DETECTED': this.config.alertThresholds.xssAttempts,
       'VALIDATION_FAILED': this.config.alertThresholds.validationFailures,
+      'PAYMENT_AMOUNT_MISMATCH': 1,
     };
     return thresholdMap[eventType];
   }
@@ -159,6 +160,7 @@ class SecurityAlertTracker {
       'CSRF_INVALID': 'high',
       'CSRF_TOKEN_INVALID': 'high',
       'XSS_ATTEMPT_DETECTED': 'critical',
+      'PAYMENT_AMOUNT_MISMATCH': 'critical',
     };
     return severityMap[eventType] || 'medium';
   }
@@ -561,49 +563,6 @@ export async function checkRateLimit(
   
   entry.count++;
   rateLimitStore.set(key, entry);
-  
-  return {
-    success: true,
-    remaining: config.maxRequests - entry.count,
-    resetTime: entry.resetTime
-  };
-}
-
-/**
- * Synchronous rate limit check for simpler use cases
- */
-export function checkRateLimitSync(
-  identifier: string,
-  config: RateLimitConfig
-): RateLimitResult {
-  const now = Date.now();
-  const key = `rate_limit:${identifier}`;
-  
-  let entry = rateLimitStore.get(key);
-  
-  if (!entry || now > entry.resetTime) {
-    entry = {
-      count: 1,
-      resetTime: now + config.windowMs
-    };
-    rateLimitStore.set(key, entry);
-    
-    return {
-      success: true,
-      remaining: config.maxRequests - 1,
-      resetTime: entry.resetTime
-    };
-  }
-  
-  if (entry.count >= config.maxRequests) {
-    return {
-      success: false,
-      remaining: 0,
-      resetTime: entry.resetTime
-    };
-  }
-  
-  entry.count++;
   
   return {
     success: true,
@@ -1058,6 +1017,7 @@ export async function checkRateLimitDistributed(
       };
     } catch (error) {
       // Fallback to in-memory on Redis error
+      console.error('[security] distributed rate limit unavailable; using per-instance fallback', error);
       securityLogger.log({
         level: 'error',
         event: 'REDIS_ERROR',

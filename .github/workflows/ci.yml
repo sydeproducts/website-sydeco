@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, ui, masAdmin]
+  push:
+    branches: [main, ui, masAdmin]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sydeco_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sydeco_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      shadowdb:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sydeco_shadow
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sydeco_shadow"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
+      PAYMENT_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
+      SHADOW_DATABASE_URL: postgresql://postgres:postgres@localhost:5433/sydeco_shadow
+      AUTH_SECRET: ci-secret-that-is-long-enough-for-authentication
+      AUTH_GOOGLE_ID: ci-google-client-id
+      AUTH_GOOGLE_SECRET: ci-google-client-secret
+      XENDIT_SECRET_KEY: xnd_development_ci
+      XENDIT_CALLBACK_TOKEN: ci-callback-token-at-least-16-characters
+      SMTP_HOST: localhost
+      SMTP_PORT: '1025'
+      SMTP_USER: ci@example.test
+      SMTP_PASS: ci-password
+      CRON_SECRET: ci-cron-secret-that-is-at-least-32-characters
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate:deploy
+      - run: npm run db:migrate:diff
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npm run build || npm run build

@@ -3,6 +3,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import AuthProvider from '@/components/auth-provider';
+import { CartProvider } from '@/components/cart-provider';
 import { Instrument_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -57,7 +59,9 @@ export default async function RootLayout({
       </head>
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AuthProvider>
+            <CartProvider>{children}</CartProvider>
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

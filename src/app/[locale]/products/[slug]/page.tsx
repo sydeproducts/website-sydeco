@@ -9,6 +9,8 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
 import type { Product } from "@/data/products";
+import AddToCartButton from "@/components/add-to-cart-button";
+import { getCheckoutPlan } from "@/data/commerce-plans";
 import {
     CheckCircle,
     Shield,
@@ -471,10 +473,28 @@ export default function ProductDetailPage() {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                <Button size="lg" className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300">
-                                    {t('productDetail.cta.startTrial')}
-                                    <Zap className="ml-2 h-5 w-5" />
-                                </Button>
+                                {getCheckoutPlan(product.slug, 'monthly') ? (
+                                    <AddToCartButton
+                                        slug={product.slug}
+                                        planCode="monthly"
+                                        label={t('productDetail.cta.buyNow')}
+                                    />
+                                ) : (
+                                    <Button
+                                        asChild
+                                        size="lg"
+                                        className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
+                                    >
+                                        <a
+                                            href="https://sydeco.taplink.id/"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {t('common.contactUs')}
+                                            <Zap className="ml-2 h-5 w-5" />
+                                        </a>
+                                    </Button>
+                                )}
                             </motion.div>
                             {/* <motion.div
                                 whileHover={{ scale: 1.05 }}

@@ -31,11 +31,22 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# local scratch files (verification scripts, logs)
+.tmp-*
+
 # env files (can opt-in for committing if needed)
 .env*
+# ...but the template must be committed so a fresh clone has something to copy.
+!.env.example
 
 # vercel
 .vercel
+
+# editor-local MCP server config (machine-specific, may hold tokens)
+.vscode/mcp.json
+
+# Local planning documents
+/plan/
 
 # typescript
 *.tsbuildinfo

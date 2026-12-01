@@ -16,6 +16,12 @@ export interface Product {
   description: string;
   longDescription: string;
   price: string;
+  /**
+   * Harga numerik dalam Rupiah penuh (tanpa desimal).
+   * Ini adalah SATU-SATUNYA sumber harga yang dipakai backend checkout.
+   * Kosongkan untuk produk yang tidak dijual langsung (Contact Sales).
+   */
+  priceIdr?: number;
   rating: number;
   reviews: number;
   features: string[];
@@ -40,6 +46,7 @@ export const featuredProducts: Product[] = [
     description: "The intelligent firewall solution with AI-driven threat detection and real-time monitoring.",
     longDescription: "ARCHANGEL© 2.0 Next Generation Firewall is a very sophisticated protection system, much more than simple peripheral protection: It protects in depth against any attack coming from the outside as well as against those coming from within the private network.",
     price: "$299/month",
+    priceIdr: 4700000,
     rating: 4.9,
     reviews: 1250,
     features: [
@@ -92,6 +99,7 @@ export const featuredProducts: Product[] = [
     description: "The secure and scalable cloud storage solution with end-to-end encryption and real-time monitoring.",
     longDescription: "Sydecloud delivers enterprise-grade cloud storage with military-level encryption and complete data sovereignty. Built for organizations that cannot compromise on security, our private cloud solution ensures your sensitive data remains under your complete control while providing the flexibility and scalability of cloud computing.",
     price: "$199/month",
+    priceIdr: 3100000,
     rating: 4.8,
     reviews: 890,
     features: [
@@ -143,6 +151,7 @@ export const featuredProducts: Product[] = [
     description: "The comprehensive web application firewall with advanced threat intelligence and real-time monitoring.",
     longDescription: "RitAPI provides comprehensive protection for your web applications with advanced threat intelligence and machine learning capabilities. Our Web Application Firewall goes beyond traditional signature-based detection to provide behavioral analysis and zero-day protection, ensuring your web applications remain secure against sophisticated attacks.",
     price: "$399/month",
+    priceIdr: 6200000,
     rating: 4.9,
     reviews: 675,
     features: [
@@ -194,6 +203,7 @@ export const featuredProducts: Product[] = [
     description: "Complete cybersecurity solution bundle including Archangel 2.0 MiniFW-AI_Sectors, Sydecloud, SP One, and SST for comprehensive enterprise protection.",
     longDescription: "The All In One bundle provides the ultimate cybersecurity solution by combining our most powerful products: Archangel firewall protection, Sydecloud secure storage, SP One system protection, and SST (Secure System of Transmission) for complete data transmission security. This comprehensive suite offers enterprise-grade protection across all critical security domains, ensuring your organization has layered defense against modern cyber threats.",
     price: "$799/month",
+    priceIdr: 12500000,
     rating: 5.0,
     reviews: 450,
     features: [
@@ -818,6 +828,7 @@ export const featuredProducts: Product[] = [
     description: "AI Legal Intelligence",
     longDescription: "Contract Risk Analyzer dari Sydeco menggunakan kecerdasan buatan untuk menganalisis dokumen kontrak secara mendalam. Sistem ini mengenali pola klausul berbahaya, abusif, atau yang hilang; memberikan skor risiko keseluruhan; dan menghasilkan laporan PDF yang siap digunakan oleh tim hukum, pengadaan, dan manajemen risiko. Mendukung berbagai bahasa dan dapat beroperasi sepenuhnya secara offline untuk keamanan data tertinggi.",
     price: "Rp 250.000 – Rp 500.000",
+    priceIdr: 250000,
     rating: 4.8,
     reviews: 180,
     features: [
@@ -863,7 +874,7 @@ export const featuredProducts: Product[] = [
     category: "Sovereign SOC-AI-SOAR",
     description: "Policy-guided security response with independent human review and traceable evidence.",
     longDescription: "RISKIPSO adalah inisiatif SOC-AI-SOAR berdaulat dari PT SYDECO untuk meninjau peristiwa keamanan, mengoordinasikan respons terkendali, dan memeriksa rekaman bukti. Menempatkan kendali manusia di pusat otoritas respons dengan dukungan AI penasihat Sydeco LightML dan verifikasi kebijakan eksplisit (saat ini dalam tahap persiapan).",
-    price: "In Preparation",
+    price: "Contact Sales",
     rating: 5.0,
     reviews: 0,
     features: [
@@ -895,49 +906,6 @@ export const featuredProducts: Product[] = [
     useIconInsteadOfImage: false,
     gallery: [
       "/products/riskipso-logo.png",
-      "/api/placeholder/600/400"
-    ],
-    downloadUrl: "#",
-    demoUrl: "https://sydeco.taplink.id/"
-  },
-  {
-    id: 16,
-    slug: "riskipso",
-    name: "RISKIPSO",
-    category: "Risk Governance",
-    description: "AI Risk Governance & Compliance Platform - in preparation",
-    longDescription: "RISKIPSO dari Sydeco merupakan platform tata kelola risiko dan kepatuhan mutakhir berbasis kecerdasan buatan. Dirancang untuk membantu organisasi melakukan evaluasi risiko komprehensif, pemantauan kepatuhan regulasi otomatis, serta perlindungan postur digital perusahaan (dalam tahap persiapan).",
-    price: "In Preparation",
-    rating: 5.0,
-    reviews: 0,
-    features: [
-      "Automated Risk Assessment",
-      "Regulatory Compliance Mapping",
-      "Real-time Vulnerability Posture",
-      "AI Threat & Risk Analytics",
-      "Comprehensive Audit Trails",
-      "Sovereignty & Privacy Assurance"
-    ],
-    specifications: {
-      "Platform": "RISKIPSO Core",
-      "Status": "In Preparation",
-      "Deployment": "On-Premise / Local Infrastructure",
-      "Compliance Standards": "ISO 27001, GDPR, UU PDP",
-      "Ecosystem": "Sydeco Security Suite"
-    },
-    benefits: [
-      "Visibilitas risiko digital menyeluruh secara real-time",
-      "Otomatisasi pemetaan kepatuhan standar internasional dan nasional",
-      "Deteksi dini potensi risiko dan kerentanan tata kelola",
-      "Kedaulatan digital dan keamanan data 100% tanpa ketergantungan cloud asing"
-    ],
-    icon: ShieldCheck,
-    badge: "In Preparation",
-    image: "/products/Archangel.png",
-    useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
       "/api/placeholder/600/400"
     ],
     downloadUrl: "#",

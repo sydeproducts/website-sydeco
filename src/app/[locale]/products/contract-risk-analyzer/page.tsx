@@ -25,6 +25,8 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import AddToCartButton from "@/components/add-to-cart-button";
+import ProductCtaSection from "@/components/product-cta-section";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -103,6 +105,7 @@ const capabilities = [
 const pricingPlans = [
   {
     name: "Starter",
+    code: "starter-monthly",
     price: "Rp 250.000",
     period: "/ bulan",
     description: "Ideal untuk individu dan tim kecil yang mulai menggunakan analisis kontrak berbasis AI.",
@@ -120,6 +123,7 @@ const pricingPlans = [
   },
   {
     name: "Professional",
+    code: "professional-monthly",
     price: "Rp 500.000",
     period: "/ bulan",
     description: "Untuk firma hukum, tim pengadaan, dan organisasi yang membutuhkan analisis kontrak intensif.",
@@ -604,24 +608,18 @@ export default function ContractRiskAnalyzerPage() {
                     ))}
                   </div>
 
-                  <Button
-                    asChild
-                    size="lg"
-                    className={`w-full rounded-full font-semibold ${
+                  <div className="w-full">
+                    <AddToCartButton
+                      slug="contract-risk-analyzer"
+                      planCode={plan.code}
+                      label={plan.cta}
+                      className={`w-full rounded-full font-semibold ${
                       plan.highlight
                         ? "bg-blue-500 hover:bg-blue-600 text-white shadow-lg shadow-blue-200"
                         : "border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700"
-                    }`}
-                  >
-                    <a
-                      href="https://sydeco.taplink.id/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {plan.cta}
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
+                      }`}
+                    />
+                  </div>
                 </Card>
               </motion.div>
             ))}
@@ -703,82 +701,26 @@ export default function ContractRiskAnalyzerPage() {
       </motion.section>
 
       {/* CTA Section */}
-      <motion.section
-        ref={ctaRef}
-        className="py-20 bg-gradient-to-br from-blue-500 to-purple-600"
-        initial="hidden"
-        animate={ctaInView ? "visible" : "hidden"}
-        variants={containerVariants}
-      >
-        <div className="container mx-auto px-8 lg:px-16 xl:px-24">
-          <div className="text-center max-w-4xl mx-auto">
-            <motion.h2
-              className={`${poppins.className} text-4xl lg:text-5xl font-bold text-white mb-6`}
-              variants={itemVariants}
-            >
-              Mulai Analisis Kontrak Anda
-            </motion.h2>
-            <motion.p
-              className="text-xl text-blue-100 mb-8 leading-relaxed"
-              variants={itemVariants}
-            >
-              Lindungi organisasi Anda dari risiko kontrak yang tidak terlihat.
-              Hubungi tim Sydeco dan mulai uji coba Contract Risk Analyzer
-              sekarang.
-            </motion.p>
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center"
-              variants={itemVariants}
-            >
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button
-                  size="lg"
-                  asChild
-                  className="bg-white text-blue-500 hover:bg-gray-50 px-8 py-6 rounded-full text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
-                >
-                  <a
-                    href="https://sydeco.taplink.id/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Hubungi Kami
-                    <ExternalLink className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button
-                  size="lg"
-                  variant="outline"
-                  asChild
-                  className="border-white text-white hover:bg-white hover:text-blue-500 px-8 py-6 rounded-full text-lg font-semibold transition-all duration-300"
-                >
-                  <Link href="/products">Lihat Semua Produk</Link>
-                </Button>
-              </motion.div>
-            </motion.div>
-
-            <motion.div
-              className="mt-12 pt-8 border-t border-white/20"
-              variants={itemVariants}
-            >
-              <p className="text-blue-100 text-sm">
-                Butuh bantuan memilih paket yang tepat?{" "}
-                <span className="text-white font-semibold">
-                  Tim ahli kami siap membantu
-                </span>{" "}
-                dengan konsultasi gratis.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </motion.section>
+      <ProductCtaSection
+        sectionRef={ctaRef}
+        inView={ctaInView}
+        slug="contract-risk-analyzer"
+        productName="Contract Risk Analyzer"
+        planCode="starter-monthly"
+        title="Ready to Get Started?"
+        description="Join thousands of organizations who trust Contract Risk Analyzer to protect their critical assets."
+        buyLabel="Buy Now"
+        gradient="from-blue-500 to-purple-600"
+        helpText={
+          <>
+            Butuh bantuan memilih paket yang tepat?{" "}
+            <span className="text-white font-semibold">
+              Tim ahli kami siap membantu
+            </span>{" "}
+            dengan konsultasi gratis.
+          </>
+        }
+      />
 
       <Footer />
     </div>
