@@ -127,20 +127,20 @@ export default function Navbar() {
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
+      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center gap-6 border-b border-sy-hairline wrap-pad">
         <div
           aria-hidden="true"
           data-scroll-rule
           className="pointer-events-none absolute inset-x-5 -bottom-px h-px origin-left scale-x-0 bg-sy-accent md:inset-x-10 lg:inset-x-16 min-[1440px]:inset-x-[120px]"
         />
-        <Link href="/" className={cn("sy-logo-link inline-flex min-h-11 items-center justify-self-start", linkFocus)}>
+        <Link href="/" className={cn("sy-logo-link inline-flex min-h-11 shrink-0 items-center justify-self-start", linkFocus)}>
           <Image
             src="/logo-sydeco-horizontal-2x.png"
             alt="Sydeco"
             width={132}
             height={32}
             priority
-            className="h-8 w-auto"
+            className="h-8 w-auto shrink-0 max-w-none"
           />
         </Link>
 
@@ -297,14 +297,14 @@ export default function Navbar() {
         }}
       >
         <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
-          <Link href="/" className={cn("inline-flex min-h-11 items-center", linkFocus)} onClick={closeMobile}>
+          <Link href="/" className={cn("inline-flex min-h-11 shrink-0 items-center", linkFocus)} onClick={closeMobile}>
             <Image
               src="/logo-sydeco-horizontal-2x.png"
               alt="Sydeco"
               width={132}
               height={32}
               priority
-              className="h-8 w-auto"
+              className="h-8 w-auto shrink-0 max-w-none"
             />
           </Link>
           <Button

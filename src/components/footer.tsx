@@ -78,14 +78,14 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link
               href="/"
-              className={cn("sy-logo-link inline-flex min-h-11 items-center", linkFocus)}
+              className={cn("sy-logo-link inline-flex min-h-11 shrink-0 items-center", linkFocus)}
             >
               <Image
                 src="/logo-sydeco-horizontal-2x.png"
                 alt="Sydeco"
                 width={132}
                 height={32}
-                className="h-7 w-auto"
+                className="h-7 w-auto shrink-0 max-w-none"
               />
             </Link>
             <span
