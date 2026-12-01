@@ -18,14 +18,14 @@ export function EventCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden border border-sy-hairline bg-sy-paper p-5 text-sy-ink shadow-[0_8px_20px_rgba(18,23,26,0.14)] transition-transform hover:-translate-y-0.5",
+        "relative overflow-hidden border border-sy-hairline bg-sy-paper p-5 text-sy-ink shadow-[0_8px_20px_rgba(18,23,26,0.14)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5",
         className
       )}
     >
       <div
         aria-hidden
         className={cn(
-          "sy-event-rule absolute left-0 right-0 top-0 h-[2px] origin-left bg-sy-accent transition-transform duration-300",
+          "sy-event-rule absolute left-0 right-0 top-0 h-[2px] origin-left bg-sy-accent transition-transform duration-300 motion-reduce:transition-none",
           pinned && "scale-x-100!"
         )}
       />

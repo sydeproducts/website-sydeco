@@ -189,7 +189,7 @@ export function RiskipsoConsole({
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-sy-hairline pt-3 font-mono text-mono-data">
                 <span className="text-sy-muted">
-                  Anomaly Score <strong className="text-sy-ink">0.912</strong>
+                  Anomaly Score <strong className="font-mono tabular-nums text-sy-ink">0.912</strong>
                 </span>
                 <span className="rounded-chip bg-sy-ink px-2 py-0.5 font-mono text-mono-chip uppercase text-sy-paper">
                   Auto-Exec: Disabled

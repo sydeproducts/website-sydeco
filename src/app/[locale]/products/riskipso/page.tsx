@@ -76,7 +76,7 @@ export default function RiskipsoProductPage() {
                   {copy.hero.secondaryCta}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                    className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                   />
                 </a>
               </div>
@@ -275,7 +275,7 @@ export default function RiskipsoProductPage() {
                       <ChevronDown
                         aria-hidden
                         className={cn(
-                          "mt-1 size-5 shrink-0 text-sy-accent transition-transform",
+                          "mt-1 size-5 shrink-0 text-sy-accent transition-transform motion-reduce:transition-none",
                           isOpen && "rotate-180"
                         )}
                       />

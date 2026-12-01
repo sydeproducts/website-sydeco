@@ -171,7 +171,7 @@ export default function Navbar() {
               <ChevronDown
                 aria-hidden
                 className={cn(
-                  "h-3 w-3 transition-transform duration-[var(--dur-state)]",
+                  "h-3 w-3 transition-transform duration-[var(--dur-state)] motion-reduce:transition-none",
                   productsOpen && "rotate-180"
                 )}
               />
@@ -334,7 +334,7 @@ export default function Navbar() {
               <ChevronDown
                 aria-hidden
                 className={cn(
-                  "h-4 w-4 transition-transform duration-[var(--dur-state)]",
+                  "h-4 w-4 transition-transform duration-[var(--dur-state)] motion-reduce:transition-none",
                   mobileProducts && "rotate-180"
                 )}
               />

@@ -73,7 +73,7 @@ export default function MiniFWAIPage() {
                   {copy.secondaryCta}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                    className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                   />
                 </Link>
               </div>
@@ -146,7 +146,7 @@ export default function MiniFWAIPage() {
                     aria-selected={isActive}
                     onClick={() => setActiveSector(sector.id)}
                     className={cn(
-                      "h-11 border px-5 text-button transition-colors",
+                      "h-11 border px-5 text-button transition-colors motion-reduce:transition-none active:opacity-90",
                       linkFocus,
                       isActive
                         ? "border-sy-accent bg-sy-accent text-sy-accent-ink"
@@ -208,7 +208,7 @@ export default function MiniFWAIPage() {
                     {copy.productDetailLink}
                     <ArrowRight
                       aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                      className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                     />
                   </Link>
                 </div>
@@ -229,7 +229,7 @@ export default function MiniFWAIPage() {
                     {copy.downloadPresentationPrefix} {currentSector.name}
                     <ArrowRight
                       aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                      className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                     />
                   </a>
                 </div>

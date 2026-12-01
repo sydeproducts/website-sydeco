@@ -115,7 +115,7 @@ export default function LandingPage() {
                 {t("statement.requestDemo")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                  className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                 />
               </Link>
             </div>

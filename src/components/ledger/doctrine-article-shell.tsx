@@ -95,7 +95,7 @@ export function DoctrineArticleShell({
                 {pdfLabel}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                  className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                 />
               </a>
             </div>

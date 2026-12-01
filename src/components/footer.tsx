@@ -108,7 +108,7 @@ export default function Footer() {
             <span>{t("footer.backToTop")}</span>
             <ArrowRight
               aria-hidden
-              className="size-[18px] -rotate-90 text-sy-accent transition-transform duration-150 group-hover:-translate-y-0.5"
+              className="size-[18px] -rotate-90 text-sy-accent transition-transform duration-150 motion-reduce:transition-none group-hover:-translate-y-0.5"
             />
           </button>
         </div>
@@ -129,7 +129,7 @@ export default function Footer() {
                 <h2 className="font-mono text-mono-caps uppercase text-sy-muted">
                   {column.head}
                 </h2>
-                <span className="font-mono text-mono-chip text-sy-accent-text">
+                <span className="font-mono text-mono-chip tabular-nums text-sy-accent-text">
                   {String(column.links.length).padStart(2, "0")}
                 </span>
               </div>
@@ -140,7 +140,7 @@ export default function Footer() {
                       <span>{link.label}</span>
                       <ArrowRight
                         aria-hidden
-                        className="size-[16px] shrink-0 -translate-x-1 text-sy-accent opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                        className="size-[16px] shrink-0 -translate-x-1 text-sy-accent opacity-0 transition-[opacity,transform] duration-150 motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                       />
                     </>
                   );

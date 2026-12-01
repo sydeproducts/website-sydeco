@@ -647,3 +647,11 @@ html.lenis body {
     transform: translateY(calc(var(--d, 0) * -10%)) !important;
   }
 }
+
+/* Ruled stage background for hero console surface */
+.sy-stage-surface {
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 23px, rgba(194, 219, 221, 0.55) 23px 24px),
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 65%),
+    linear-gradient(135deg, #edf4f5, #d2e7e9);
+}

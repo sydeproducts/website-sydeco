@@ -1,0 +1,44 @@
+name: unslop
+
+on:
+  pull_request:
+
+concurrency:
+  group: unslop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unslop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: install
+        run: npm ci
+
+      - name: run unslop audit
+        run: |
+          npx unslop audit src --json --no-fail > "$RUNNER_TEMP/unslop-report.json"
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/unslop-report.json", "utf8"));
+            const lines = [
+              `## Unslop Craft Audit — ${r.score}/100 (${r.grade})`,
+              "",
+              `Scanned **${r.filesScanned}** files · **${(r.violations || []).length}** findings`,
+            ];
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unslop-report
+          path: ${{ runner.TEMP }}/unslop-report.json
+          if-no-files-found: ignore

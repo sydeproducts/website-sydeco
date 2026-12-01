@@ -142,7 +142,7 @@ export default async function ProductDetailPage({
                     {datasheetLabel}
                     <ArrowRight
                       aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                      className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                     />
                   </a>
                 )}
@@ -214,7 +214,7 @@ export default async function ProductDetailPage({
                   {datasheetLabel}
                   <ArrowRight
                     aria-hidden
-                    className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                    className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                   />
                 </a>
               </div>
@@ -383,7 +383,7 @@ export default async function ProductDetailPage({
                 {t("allProducts")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                  className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                 />
               </Link>
             </div>

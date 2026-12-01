@@ -132,7 +132,7 @@ export default function GlobalNotFound() {
                       Inspect product catalog
                       <ArrowRight
                         aria-hidden
-                        className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                        className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                       />
                     </Link>
                   </div>
@@ -142,7 +142,7 @@ export default function GlobalNotFound() {
                   <div className="overflow-hidden rounded-window border border-sy-hairline bg-sy-paper font-mono shadow-[0_8px_20px_rgba(18,23,26,0.14)]">
                     <div className="flex items-center justify-between border-b border-sy-hairline bg-sy-surface px-5 py-3 text-mono-label uppercase text-sy-ink">
                       <span>LEDGER LOOKUP</span>
-                      <span className="rounded-chip bg-sy-ink px-2 py-0.5 text-mono-chip uppercase text-sy-paper">
+                      <span className="rounded-chip bg-sy-ink px-2 py-0.5 tabular-nums text-mono-chip uppercase text-sy-paper">
                         404
                       </span>
                     </div>

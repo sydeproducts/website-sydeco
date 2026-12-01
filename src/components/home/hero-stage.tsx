@@ -9,14 +9,6 @@ import {
 } from "@/components/ledger/console-window";
 import { EventCard } from "@/components/ledger/event-card";
 
-const stageArt = {
-  backgroundImage: [
-    "repeating-linear-gradient(to bottom, transparent 0 23px, rgba(194,219,221,.55) 23px 24px)",
-    "radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,.85), rgba(255,255,255,0) 65%)",
-    "linear-gradient(135deg, #EDF4F5, #D2E7E9)",
-  ].join(", "),
-};
-
 export function HeroStage({
   stageTag,
   inspectHint,
@@ -60,8 +52,7 @@ export function HeroStage({
 
   return (
     <div
-      className="relative overflow-hidden rounded-stage p-4 sm:p-6 lg:p-9"
-      style={stageArt}
+      className="sy-stage-surface relative overflow-hidden rounded-stage p-4 sm:p-6 lg:p-9"
       data-stage
       data-stage-paused={isInteractive ? "true" : undefined}
       data-enter="7"

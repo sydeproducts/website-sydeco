@@ -154,7 +154,7 @@ export const timelineMilestones: TimelineMilestone[] = [
   {
     year: "2021",
     title: "SP-One",
-    description: "The ultimate protection of source codes and programs.",
+    description: "Source code and compiled binary protection.",
   },
   {
     year: "2021",

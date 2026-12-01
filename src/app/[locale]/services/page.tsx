@@ -56,7 +56,7 @@ export default function ServicesPage() {
                 {t("cta.contactSales")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                  className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                 />
               </a>
             </div>
@@ -116,7 +116,7 @@ export default function ServicesPage() {
                           <span>{feature}</span>
                           <ArrowRight
                             aria-hidden
-                            className="size-[18px] shrink-0 text-sy-accent transition-transform group-hover:translate-x-1"
+                            className="size-[18px] shrink-0 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                           />
                         </Link>
                       </li>
@@ -212,7 +212,7 @@ export default function ServicesPage() {
                 {t("cta.contactSales")}
                 <ArrowRight
                   aria-hidden
-                  className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+                  className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                 />
               </a>
             </div>

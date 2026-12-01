@@ -194,7 +194,7 @@ export const featuredProducts: Product[] = [
     name: "All In One",
     category: "Security Suite Bundle",
     description: "Complete cybersecurity solution bundle including Archangel 2.0 MiniFW-AI Sectors, Sydecloud, SP One, and SST for comprehensive enterprise protection.",
-    longDescription: "The All In One bundle provides the ultimate cybersecurity solution by combining our most powerful products: Archangel firewall protection, Sydecloud secure storage, SP One system protection, and SST (Secure System of Transmission) for complete data transmission security. This comprehensive suite offers enterprise-grade protection across all critical security domains, ensuring your organization has layered defense against modern cyber threats.",
+    longDescription: "The All In One bundle combines Sydeco's core security products: Archangel firewall protection, Sydecloud secure storage, SP One system protection, and SST (Secure System of Transmission) for data transmission security. This enterprise suite provides layered defense across critical security domains against modern cyber threats.",
     price: "$799/month",
     rating: 5.0,
     reviews: 450,

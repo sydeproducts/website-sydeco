@@ -98,7 +98,7 @@ export function ConsoleWindow({
                     : "opacity-0 group-hover/row:opacity-60"
                 )}
               />
-              <span className="relative truncate transition-transform duration-150 group-hover/row:translate-x-0.5">
+              <span className="relative truncate transition-transform duration-150 motion-reduce:transition-none group-hover/row:translate-x-0.5">
                 {row.flow}
               </span>
               <span

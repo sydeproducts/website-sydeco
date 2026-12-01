@@ -37,7 +37,7 @@ export function SectorTile({
         <div className="flex size-6 shrink-0 items-center justify-center">
           <ArrowRight
             aria-hidden
-            className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1"
+            className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
           />
         </div>
       </div>

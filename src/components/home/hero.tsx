@@ -58,7 +58,7 @@ export default function Hero() {
                 )}
               >
                 {t("linkButton").replace(/\s*→\s*$/, "")}
-                <ArrowRight className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
               </a>
             </div>
           </div>

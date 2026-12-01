@@ -71,7 +71,7 @@ export default async function DemoPage() {
                   support@sydeco.co.id
                   <ArrowRight
                     aria-hidden
-                    className="size-4 text-sy-accent transition-transform group-hover:translate-x-1"
+                    className="size-4 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                   />
                 </a>
               </p>
