@@ -472,6 +472,77 @@ html.lenis body {
   background-size: 100% 1px;
 }
 
+/* Navbar vertical mechanical label roll + sliding vernier rule */
+.sy-nav-roll {
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.35;
+}
+.sy-nav-roll > span {
+  position: relative;
+  display: block;
+  transition: translate 320ms var(--ease-out);
+}
+.sy-nav-roll > span::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 110%;
+  width: 100%;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .group\/nav:hover .sy-nav-roll > span {
+    translate: 0 -110%;
+  }
+}
+.group\/nav:focus-visible .sy-nav-roll > span {
+  translate: 0 -110%;
+}
+
+.sy-nav-vernier {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 1px;
+  background-color: var(--color-sy-accent);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 180ms var(--ease-house);
+}
+
+@keyframes sy-sheet-unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+}
+
+/* Ledger index dropdown panel: flat paper + clip-path unfold along the rule */
+.sy-nav-sheet {
+  animation: sy-sheet-unfold 260ms var(--ease-out) both;
+}
+
+/* Mobile collapsible products register */
+.sy-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out);
+}
+.sy-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.sy-accordion > div {
+  overflow: hidden;
+}
+
 /* Footer register link rule draw */
 .sy-footer-link {
   background-image: linear-gradient(var(--color-sy-accent) 0 0);
@@ -635,6 +706,32 @@ html.lenis body {
     .sy-logo-link:hover {
       translate: none;
     }
+    .group\/nav:hover .sy-nav-roll > span {
+      translate: none;
+    }
+    .group\/nav:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  .sy-nav-roll > span,
+  .sy-nav-vernier,
+  .sy-accordion {
+    transition: none;
+    translate: none !important;
+  }
+  .sy-nav-sheet {
+    animation: none;
+  }
+  .sy-nav-roll > span::after {
+    display: none;
+  }
+  .group\/nav:focus-visible .sy-nav-roll > span {
+    translate: none;
+  }
+  .group\/nav:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .sy-btn-wipe:focus-visible::before {
     opacity: 1;
