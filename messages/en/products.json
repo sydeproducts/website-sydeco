@@ -170,7 +170,8 @@
     },
     "cta": {
       "title": "Ready to Get Started?",
-      "description": "Request a walkthrough of {productName} on your own infrastructure."
+      "description": "Request a walkthrough of {productName} on your own infrastructure.",
+      "buyNow": "Buy Now"
     },
     "allProducts": "View all products",
     "monthlyFrom": "From {price}/month",

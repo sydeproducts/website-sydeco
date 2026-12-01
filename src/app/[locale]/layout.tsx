@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import AuthProvider from "@/components/auth-provider";
+import { CartProvider } from "@/components/cart-provider";
 import { Instrument_Sans, DM_Mono } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { MotionRoot } from "@/components/motion-root";
@@ -139,7 +141,9 @@ export default async function RootLayout({
         </a>
         <EngineLayers />
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AuthProvider>
+            <CartProvider>{children}</CartProvider>
+          </AuthProvider>
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

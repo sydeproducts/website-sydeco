@@ -9,6 +9,7 @@ import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import { SpecSheet } from "@/components/ledger/spec-sheet";
 import { StatFigure } from "@/components/ledger/stat-figure";
 import Navbar from "@/components/navbar";
+import AddToCartButton from "@/components/add-to-cart-button";
 import { Button } from "@/components/ui/button";
 import {
   craFindings,
@@ -282,14 +283,13 @@ export default function ContractRiskAnalyzerPage() {
                     </ul>
                   </div>
 
-                  <div className="mt-8">
-                    <Button
-                      asChild
-                      variant={plan.highlight ? "default" : "outline"}
+                  <div className="mt-8 flex flex-col gap-2">
+                    <AddToCartButton
+                      slug="contract-risk-analyzer"
+                      planCode={`${plan.id}-monthly`}
+                      label={detail("cta.buyNow")}
                       className="w-full"
-                    >
-                      <Link href={demoHref("contract-risk-analyzer")}>{detail("requestDemo")}</Link>
-                    </Button>
+                    />
                   </div>
                 </div>
               ))}

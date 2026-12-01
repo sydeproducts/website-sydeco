@@ -3,17 +3,19 @@ import { hasLocale } from 'next-intl';
 import { routing } from './routing';
 
 const loadLocaleMessages = async (locale: string) => {
-    const [core, home, products, pages] = await Promise.all([
+    const [core, home, products, pages, commerce] = await Promise.all([
         import(`../../messages/${locale}/core.json`),
         import(`../../messages/${locale}/home.json`),
         import(`../../messages/${locale}/products.json`),
         import(`../../messages/${locale}/pages.json`),
+        import(`../../messages/${locale}/commerce.json`),
     ]);
     return {
         ...core.default,
         ...home.default,
         ...products.default,
         ...pages.default,
+        ...commerce.default,
     };
 };
 

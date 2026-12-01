@@ -1,0 +1,4 @@
+# Shell scripts must keep LF endings: a CRLF shebang line makes bash fail with
+# `set: pipefail: invalid option name` before the script runs a single check.
+*.sh text eol=lf
+.githooks/* text eol=lf

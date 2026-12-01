@@ -170,7 +170,8 @@
     },
     "cta": {
       "title": "Siap Untuk Memulai?",
-      "description": "Minta demonstrasi {productName} untuk infrastruktur organisasi Anda."
+      "description": "Minta demonstrasi {productName} untuk infrastruktur organisasi Anda.",
+      "buyNow": "Beli Sekarang"
     },
     "allProducts": "Lihat semua produk",
     "monthlyFrom": "Mulai {price}/bulan",

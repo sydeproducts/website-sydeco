@@ -170,7 +170,8 @@
     },
     "cta": {
       "title": "Prêt à Commencer?",
-      "description": "Demandez une présentation de {productName} déployé sur votre infrastructure."
+      "description": "Demandez une présentation de {productName} déployé sur votre infrastructure.",
+      "buyNow": "Acheter Maintenant"
     },
     "allProducts": "Voir tous les produits",
     "monthlyFrom": "À partir de {price}/mois",
