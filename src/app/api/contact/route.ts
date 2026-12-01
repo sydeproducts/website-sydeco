@@ -190,10 +190,11 @@ export async function POST(request: NextRequest) {
     const sanitizedMessage = sanitizeHtml(sanitizeInput(message));
 
     // Create transporter using environment variables
+    const smtpPort = parseInt(process.env.SMTP_PORT || '465');
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: parseInt(process.env.SMTP_PORT || '587'),
-      secure: true, // true for 465, false for other ports
+      host: process.env.SMTP_HOST || 'mail.privateemail.com',
+      port: smtpPort,
+      secure: smtpPort === 465, // 465 uses implicit TLS; 587 uses STARTTLS
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,

@@ -40,6 +40,13 @@ if ! lsof -ti:"$PORT" >/dev/null 2>&1; then
     say "INFO  node_modules missing, installing without touching the lockfile"
     (cd "$ROOT" && npm ci >"$OUT/install.log" 2>&1)
   fi
+  # `next build` leaves a production .next behind. `next dev` then writes into the same
+  # directory and dies on ENOENT for .next/static/development/_buildManifest.js, so every
+  # route 500s. ship.sh runs build immediately before this script, so clear it here.
+  if [ -d "$ROOT/.next" ]; then
+    rm -rf "$ROOT/.next"
+    say "INFO  cleared the production .next left by the build gate"
+  fi
   (cd "$ROOT" && PORT="$PORT" npm run dev >"$OUT/dev.log" 2>&1) &
   LAUNCHED_PID=$!
   echo "$LAUNCHED_PID" > "$OUT/dev.pid"
