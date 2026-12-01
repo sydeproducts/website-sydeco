@@ -129,24 +129,24 @@ export default function Navbar() {
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-sy-hairline wrap-pad xl:gap-6">
+      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center gap-3 border-b border-sy-hairline wrap-pad xl:gap-6">
         <div
           aria-hidden="true"
           data-scroll-rule
           className="pointer-events-none absolute inset-x-5 -bottom-px h-px origin-left scale-x-0 bg-sy-accent md:inset-x-10 lg:inset-x-16 min-[1440px]:inset-x-[120px]"
         />
-        <Link href="/" className={cn("sy-logo-link inline-flex min-h-11 items-center justify-self-start", linkFocus)}>
+        <Link href="/" className={cn("sy-logo-link inline-flex min-h-11 shrink-0 items-center justify-self-start", linkFocus)}>
           <Image
             src="/logo-sydeco-horizontal-2x.png"
             alt="Sydeco"
             width={132}
             height={32}
             priority
-            className="h-8 w-auto"
+            className="h-8 w-auto shrink-0 max-w-none"
           />
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-10">
+        <nav className="hidden items-center gap-3 lg:flex xl:gap-7">
           <div
             className="relative"
             ref={productsOpen ? openDropdown : undefined}
@@ -260,12 +260,12 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center justify-self-end gap-8">
-          <div className="hidden items-center gap-3 lg:flex xl:gap-6">
+        <div className="flex items-center justify-self-end gap-4 xl:gap-6">
+          <div className="hidden items-center gap-2 lg:flex xl:gap-4">
             <LocaleSwitch />
             <CartLink />
             <UserMenu />
-            <Button asChild>
+            <Button asChild className="px-4 xl:px-6">
               <Link href={DEMO_HREF}>{t("navigation.requestDemo")}</Link>
             </Button>
           </div>
@@ -301,14 +301,14 @@ export default function Navbar() {
         }}
       >
         <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
-          <Link href="/" className={cn("inline-flex min-h-11 items-center", linkFocus)} onClick={closeMobile}>
+          <Link href="/" className={cn("inline-flex min-h-11 shrink-0 items-center", linkFocus)} onClick={closeMobile}>
             <Image
               src="/logo-sydeco-horizontal-2x.png"
               alt="Sydeco"
               width={132}
               height={32}
               priority
-              className="h-8 w-auto"
+              className="h-8 w-auto shrink-0 max-w-none"
             />
           </Link>
           <div className="flex items-center gap-3">

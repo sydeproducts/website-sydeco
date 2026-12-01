@@ -87,7 +87,7 @@ export function CartLink({ className }: { className?: string }) {
       )}
     >
       <ShoppingCart aria-hidden className="size-4" />
-      <span className="hidden lg:inline">{t('cart')}</span>
+      <span className="hidden xl:inline">{t('cart')}</span>
       {ready && count > 0 && (
         <span className="inline-flex min-w-5 items-center justify-center rounded-chip bg-sy-accent px-1.5 font-mono text-mono-chip tabular-nums text-sy-accent-ink">
           {count}

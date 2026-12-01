@@ -59,7 +59,7 @@ export default function GlobalNotFound() {
           <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 border-b border-sy-hairline wrap-pad">
             <Link
               href="/en"
-              className={cn("sy-logo-link inline-flex min-h-11 items-center", linkFocus)}
+              className={cn("sy-logo-link inline-flex min-h-11 shrink-0 items-center", linkFocus)}
             >
               <Image
                 src="/logo-sydeco-horizontal-2x.png"
@@ -67,7 +67,7 @@ export default function GlobalNotFound() {
                 width={132}
                 height={32}
                 priority
-                className="h-8 w-auto"
+                className="h-8 w-auto shrink-0 max-w-none"
               />
             </Link>
             <nav className="hidden items-center gap-8 md:flex">

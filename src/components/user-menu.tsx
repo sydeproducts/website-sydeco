@@ -51,7 +51,7 @@ export default function UserMenu() {
         className="border-sy-hairline px-3 lg:px-4"
       >
         <LogIn aria-hidden className="size-4 text-sy-accent-text" />
-        <span className="hidden lg:inline">{t('signIn')}</span>
+        <span className="hidden xl:inline">{t('signIn')}</span>
       </Button>
     );
   }
