@@ -15,37 +15,37 @@
           {
             "slug": "mini-fw-ai-establishments",
             "spec": "5 Gbps",
-            "price": "by sector",
+            "price": "Rp 18.000.000",
             "description": "Network policies for shops, hotels and campuses."
           },
           {
             "slug": "mini-fw-ai-financial",
             "spec": "5 Gbps",
-            "price": "by sector",
+            "price": "Rp 18.000.000",
             "description": "Controls for branches, ATMs and banking systems."
           },
           {
             "slug": "mini-fw-ai-government",
             "spec": "5 Gbps",
-            "price": "by sector",
+            "price": "Rp 18.000.000",
             "description": "Segmentation and strict access controls for public networks."
           },
           {
             "slug": "mini-fw-ai-hospital",
             "spec": "5 Gbps",
-            "price": "by sector",
+            "price": "Rp 18.000.000",
             "description": "Protection for clinical networks and connected medical devices."
           },
           {
             "slug": "mini-fw-ai-legal",
             "spec": "5 Gbps",
-            "price": "by sector",
+            "price": "Rp 18.000.000",
             "description": "Confidential files and e-discovery workflows."
           },
           {
             "slug": "mini-fw-ai-school",
             "spec": "5 Gbps",
-            "price": "by sector",
+            "price": "Rp 18.000.000",
             "description": "Separate profiles for labs, classrooms and guest Wi-Fi."
           }
         ],
@@ -86,7 +86,7 @@
           {
             "slug": "sydecloud",
             "spec": "AES-256",
-            "price": "$199/mo",
+            "price": "Rp 19.000.000",
             "description": "Private cloud storage with AES-256 encryption and full data sovereignty."
           }
         ],
@@ -98,13 +98,13 @@
           {
             "slug": "ritapi",
             "spec": "<1 ms",
-            "price": "$399/mo",
+            "price": "Rp 19.000.000/yr",
             "description": "Web application firewall with sub-millisecond inspection and behavioral rules."
           },
           {
             "slug": "ritapi-v-sentinel",
             "spec": "1M req/s",
-            "price": "contact sales",
+            "price": "Rp 2.000.000/mo",
             "description": "Inline API sentinel for bot defense, anomaly detection, and rate control."
           }
         ],
@@ -116,7 +116,7 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "in preparation",
+            "price": "Rp 975.000.000",
             "description": "Policy-guided security response with dual human approval and audit seals."
           }
         ],
@@ -175,6 +175,7 @@
     },
     "allProducts": "View all products",
     "monthlyFrom": "From {price}/month",
+    "yearlyFrom": "From {price}/year",
     "inPreparation": "In preparation"
   },
   "contractRiskAnalyzer": {

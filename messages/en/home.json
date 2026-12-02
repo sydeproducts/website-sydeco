@@ -151,21 +151,21 @@
           "name": "Sydecloud",
           "role": "Private cloud storage",
           "spec": "AES-256 · 99.99% UPTIME",
-          "price": "$199/MO",
+          "price": "RP 19.000.000",
           "href": "/products/sydecloud"
         },
         {
           "name": "RitAPI",
           "role": "Web application firewall",
           "spec": "<1 MS · 99.9% DETECTION",
-          "price": "$399/MO",
+          "price": "RP 19.000.000/YR",
           "href": "/products/ritapi"
         },
         {
           "name": "MiniFW-AI",
           "role": "Sector-tuned firewalls",
           "spec": "6 EDITIONS · 5 GBPS",
-          "price": "BY SECTOR",
+          "price": "RP 18.000.000",
           "href": "/products/mini-fw-ai"
         },
         {

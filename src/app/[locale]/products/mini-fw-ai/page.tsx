@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import Footer from "@/components/footer";
+import AddToCartButton from "@/components/add-to-cart-button";
 import Close from "@/components/home/close";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
@@ -14,6 +15,7 @@ import { SpecSheet } from "@/components/ledger/spec-sheet";
 import { StatFigure } from "@/components/ledger/stat-figure";
 import Navbar from "@/components/navbar";
 import { Button } from "@/components/ui/button";
+import { getDefaultCheckoutPlan } from "@/data/commerce-plans";
 import { getMiniFwCopy, miniFwPresentationUrl, miniFwSpecs } from "@/data/mini-fw-ai";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
@@ -27,6 +29,7 @@ export default function MiniFWAIPage() {
   const [activeSector, setActiveSector] = useState<string>("hospital");
   const currentSector =
     copy.sectors.find((s) => s.id === activeSector) ?? copy.sectors[0];
+  const defaultPlan = getDefaultCheckoutPlan(currentSector.slug);
 
   return (
     <div className="font-sans">
@@ -195,7 +198,16 @@ export default function MiniFWAIPage() {
                 </ul>
 
                 <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-3">
-                  <Button asChild>
+                  {defaultPlan && (
+                    <div className="w-full sm:w-auto sm:min-w-[180px]">
+                      <AddToCartButton
+                        slug={currentSector.slug}
+                        planCode={defaultPlan.code}
+                        label={t("productDetail.cta.buyNow")}
+                      />
+                    </div>
+                  )}
+                  <Button asChild variant={defaultPlan ? "outline" : "default"}>
                     <Link href={demoHref(currentSector.slug)}>{copy.contactCta}</Link>
                   </Button>
                   <Link

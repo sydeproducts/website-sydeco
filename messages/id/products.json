@@ -15,37 +15,37 @@
           {
             "slug": "mini-fw-ai-establishments",
             "spec": "5 Gbps",
-            "price": "per sektor",
+            "price": "Rp 18.000.000",
             "description": "Kebijakan jaringan untuk toko, hotel, dan kampus."
           },
           {
             "slug": "mini-fw-ai-financial",
             "spec": "5 Gbps",
-            "price": "per sektor",
+            "price": "Rp 18.000.000",
             "description": "Kontrol untuk kantor cabang, ATM, dan sistem perbankan."
           },
           {
             "slug": "mini-fw-ai-government",
             "spec": "5 Gbps",
-            "price": "per sektor",
+            "price": "Rp 18.000.000",
             "description": "Segmentasi dan kontrol akses ketat untuk jaringan pemerintah."
           },
           {
             "slug": "mini-fw-ai-hospital",
             "spec": "5 Gbps",
-            "price": "per sektor",
+            "price": "Rp 18.000.000",
             "description": "Perlindungan jaringan klinis dan perangkat medis terhubung."
           },
           {
             "slug": "mini-fw-ai-legal",
             "spec": "5 Gbps",
-            "price": "per sektor",
+            "price": "Rp 18.000.000",
             "description": "Perlindungan berkas rahasia dan alur pencarian bukti elektronik."
           },
           {
             "slug": "mini-fw-ai-school",
             "spec": "5 Gbps",
-            "price": "per sektor",
+            "price": "Rp 18.000.000",
             "description": "Profil terpisah untuk lab, ruang kelas, dan Wi-Fi tamu."
           }
         ],
@@ -86,7 +86,7 @@
           {
             "slug": "sydecloud",
             "spec": "AES-256",
-            "price": "$199/bulan",
+            "price": "Rp 19.000.000",
             "description": "Penyimpanan cloud privat dengan enkripsi AES-256 dan kedaulatan data penuh."
           }
         ],
@@ -98,13 +98,13 @@
           {
             "slug": "ritapi",
             "spec": "<1 ms",
-            "price": "$399/bulan",
+            "price": "Rp 19.000.000/thn",
             "description": "Firewall aplikasi web dengan inspeksi sub-milidetik dan pemantauan perilaku."
           },
           {
             "slug": "ritapi-v-sentinel",
             "spec": "1M req/s",
-            "price": "hubungi penjualan",
+            "price": "Rp 2.000.000/bulan",
             "description": "Sentinel API inline untuk pertahanan bot, deteksi anomali, dan kontrol laju."
           }
         ],
@@ -116,7 +116,7 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "dalam persiapan",
+            "price": "Rp 975.000.000",
             "description": "Respons keamanan terpandu kebijakan dengan persetujuan ganda manusia."
           }
         ],
@@ -175,6 +175,7 @@
     },
     "allProducts": "Lihat semua produk",
     "monthlyFrom": "Mulai {price}/bulan",
+    "yearlyFrom": "Mulai {price}/tahun",
     "inPreparation": "Dalam persiapan",
     "archangel": {
       "category": "Firewall",

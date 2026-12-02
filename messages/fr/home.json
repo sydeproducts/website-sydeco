@@ -151,21 +151,21 @@
           "name": "Sydecloud",
           "role": "Stockage cloud privé",
           "spec": "AES-256 · 99.99% DISPO",
-          "price": "$199/MOIS",
+          "price": "RP 19.000.000",
           "href": "/products/sydecloud"
         },
         {
           "name": "RitAPI",
           "role": "Pare-feu applicatif web",
           "spec": "<1 MS · 99.9% DÉTECTION",
-          "price": "$399/MOIS",
+          "price": "RP 19.000.000/AN",
           "href": "/products/ritapi"
         },
         {
           "name": "MiniFW-AI",
           "role": "Pare-feu adaptés au secteur",
           "spec": "6 ÉDITIONS · 5 GBPS",
-          "price": "PAR SECTEUR",
+          "price": "RP 18.000.000",
           "href": "/products/mini-fw-ai"
         },
         {

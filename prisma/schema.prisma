@@ -266,6 +266,8 @@ model Payment {
   providerPaymentId String?       @unique
   providerRequestId String?       @unique
   qrString          String?       @db.Text
+  // Set instead of qrString when the channel is a virtual account.
+  virtualAccountNumber String?
   expiresAt         DateTime?
   paidAt            DateTime?
   failureCode       String?

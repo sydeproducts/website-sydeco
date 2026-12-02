@@ -95,8 +95,8 @@ export const featuredProducts: Product[] = [
     category: "Private Cloud Storage",
     description: "The secure and scalable cloud storage solution with end-to-end encryption and real-time monitoring.",
     longDescription: "Sydecloud delivers enterprise-grade cloud storage with military-level encryption and complete data sovereignty. Built for organizations that cannot compromise on security, our private cloud solution ensures your sensitive data remains under your complete control while providing the flexibility and scalability of cloud computing.",
-    price: "$199/month",
-    priceIdr: 3100000,
+    price: "Rp 19.000.000",
+    priceIdr: 19000000,
     rating: 4.8,
     reviews: 890,
     features: [
@@ -147,8 +147,8 @@ export const featuredProducts: Product[] = [
     category: "Web Application Firewall",
     description: "The comprehensive web application firewall with advanced threat intelligence and real-time monitoring.",
     longDescription: "RitAPI provides comprehensive protection for your web applications with advanced threat intelligence and machine learning capabilities. Our Web Application Firewall goes beyond traditional signature-based detection to provide behavioral analysis and zero-day protection, ensuring your web applications remain secure against sophisticated attacks.",
-    price: "$399/month",
-    priceIdr: 6200000,
+    price: "Rp 19.000.000/year",
+    priceIdr: 19000000,
     rating: 4.9,
     reviews: 675,
     features: [
@@ -528,7 +528,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Sector-tuned MiniFW-AI edition for stores, hotels, and campuses with prebuilt policies and AI threat detection.",
     longDescription: "MiniFW-AI Establishments ships with presets for retail, hospitality, and campus environments, combining Archangel-grade firewalling with AI-driven traffic behavior analysis to keep guests and staff safe without complex setup.",
-    price: "Contact Sales",
+    price: "Rp 18.000.000",
+    priceIdr: 18000000,
     rating: 4.8,
     reviews: 280,
     features: [
@@ -570,7 +571,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Financial-sector MiniFW-AI with compliance-focused policies and AI anomaly detection for transactions and branches.",
     longDescription: "MiniFW-AI Financial delivers banking-grade protection with templates for branch networks, ATMs, and back-office systems, pairing strict compliance controls with AI-based anomaly detection for faster incident response.",
-    price: "Contact Sales",
+    price: "Rp 18.000.000",
+    priceIdr: 18000000,
     rating: 4.9,
     reviews: 310,
     features: [
@@ -612,7 +614,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Government-focused MiniFW-AI with zero-trust policies, segmentation, and AI-driven threat visibility.",
     longDescription: "MiniFW-AI Government provides secure segmentation for government offices and services, enforcing strict access controls while AI monitors traffic patterns to detect insider and external threats in real time.",
-    price: "Contact Sales",
+    price: "Rp 18.000.000",
+    priceIdr: 18000000,
     rating: 4.9,
     reviews: 295,
     features: [
@@ -654,7 +657,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Healthcare-grade MiniFW-AI to secure patient data, medical devices, and hospital operations with AI oversight.",
     longDescription: "MiniFW-AI Hospital protects clinical networks and connected devices, combining HIPAA-ready controls with AI-driven anomaly detection to keep patient data and hospital workflows safe.",
-    price: "Contact Sales",
+    price: "Rp 18.000.000",
+    priceIdr: 18000000,
     rating: 4.8,
     reviews: 260,
     features: [
@@ -696,7 +700,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "MiniFW-AI for legal teams and firms with document-centric protections and AI monitoring for compliance.",
     longDescription: "MiniFW-AI Legal helps firms protect confidential matters and e-discovery workflows with policy templates for legal operations and AI that spots suspicious data movements early.",
-    price: "Contact Sales",
+    price: "Rp 18.000.000",
+    priceIdr: 18000000,
     rating: 4.7,
     reviews: 240,
     features: [
@@ -738,7 +743,8 @@ export const featuredProducts: Product[] = [
     category: "MiniFW-AI",
     description: "Education-ready MiniFW-AI for schools and universities with classroom-safe policies and AI behavior analysis.",
     longDescription: "MiniFW-AI School secures learning networks with profiles for labs, classrooms, and guest Wi-Fi, while AI monitors traffic behavior to block threats without slowing teachers or students.",
-    price: "Contact Sales",
+    price: "Rp 18.000.000",
+    priceIdr: 18000000,
     rating: 4.8,
     reviews: 275,
     features: [
@@ -780,7 +786,8 @@ export const featuredProducts: Product[] = [
     category: "API Security",
     description: "Inline API sentinel that extends RitAPI with advanced anomaly detection, bot defense, and adaptive rate controls.",
     longDescription: "RitAPI V-Sentinel is the next evolution of RitAPI, delivering inline protection for modern APIs and microservices. It blends signatureless anomaly detection with bot defense, adaptive rate limiting, and real-time threat intel to shield sensitive endpoints without impacting latency.",
-    price: "Contact Sales",
+    price: "Rp 2.000.000/month",
+    priceIdr: 2000000,
     rating: 4.9,
     reviews: 520,
     features: [
@@ -871,7 +878,8 @@ export const featuredProducts: Product[] = [
     category: "Sovereign SOC-AI-SOAR",
     description: "Policy-guided security response with independent human review and traceable evidence.",
     longDescription: "RISKIPSO adalah inisiatif SOC-AI-SOAR berdaulat dari PT SYDECO untuk meninjau peristiwa keamanan, mengoordinasikan respons terkendali, dan memeriksa rekaman bukti. Menempatkan kendali manusia di pusat otoritas respons dengan dukungan AI penasihat Sydeco LightML dan verifikasi kebijakan eksplisit (saat ini dalam tahap persiapan).",
-    price: "In Preparation",
+    price: "Rp 975.000.000",
+    priceIdr: 975000000,
     rating: 5.0,
     reviews: 0,
     features: [

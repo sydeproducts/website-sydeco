@@ -6,7 +6,7 @@ const future = new Date('2026-01-01T12:15:00Z');
 const past = new Date('2026-01-01T11:45:00Z');
 
 const attempt = (overrides: Record<string, unknown> = {}) => ({
-  status: 'PENDING', providerRequestId: 'pr-1', qrString: 'emvco', expiresAt: future, ...overrides,
+  status: 'PENDING', providerRequestId: 'pr-1', qrString: 'emvco', virtualAccountNumber: null, expiresAt: future, ...overrides,
 });
 
 describe('isLivePayment', () => {
@@ -14,10 +14,14 @@ describe('isLivePayment', () => {
     expect(isLivePayment(attempt(), now)).toBe(true);
   });
 
+  it('accepts a pending attempt with an unexpired virtual account', () => {
+    expect(isLivePayment(attempt({ qrString: null, virtualAccountNumber: '381659999490731' }), now)).toBe(true);
+  });
+
   it.each([
     ['a settled attempt', { status: 'SUCCEEDED' }],
     ['an attempt without a provider request', { providerRequestId: null }],
-    ['an attempt without a QR', { qrString: null }],
+    ['an attempt without a QR or virtual account', { qrString: null, virtualAccountNumber: null }],
     ['an attempt without an expiry', { expiresAt: null }],
     ['an expired QR', { expiresAt: past }],
   ])('rejects %s', (_label, overrides) => {

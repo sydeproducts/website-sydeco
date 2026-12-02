@@ -88,7 +88,22 @@
     "orderExpired": "This order has expired. Start a new checkout from your cart.",
     "qrLapsed": "This QR code has expired. Create a new one to keep paying for the same order.",
     "newQr": "Create a new QR code",
-    "startNewOrder": "Start a new order"
+    "startNewOrder": "Start a new order",
+    "methodVirtualAccount": "Bank transfer (virtual account)",
+    "methodVirtualAccountHint": "Pay from any bank app or ATM. The account number is issued for this order only.",
+    "chooseBank": "Choose your bank",
+    "payWithVirtualAccount": "Pay by bank transfer",
+    "creatingPayment": "Preparing your payment…",
+    "paymentFailed": "The payment could not be created. Your order is not paid; try again.",
+    "qrisUnavailable": "QRIS is limited to Rp10,000,000 per transaction, so this order can only be paid by bank transfer.",
+    "virtualAccountTitle": "Complete your bank transfer",
+    "virtualAccountBank": "Bank: {bank}",
+    "virtualAccountNumber": "Virtual account number",
+    "virtualAccountHint": "Transfer exactly {amount}. The number is valid for this order only; a different amount will not be credited.",
+    "copyNumber": "Copy number",
+    "copied": "Copied",
+    "paymentLapsed": "This payment window has closed. Create a new one to keep paying for the same order.",
+    "newPayment": "Create a new payment"
   },
   "cart": {
     "cart": "Cart",
@@ -106,8 +121,9 @@
     "total": "Total",
     "checkout": "Continue to payment",
     "checkoutFailed": "We could not create your order. Please try again.",
-    "qrisLimit": "QRIS accepts up to Rp10,000,000 per transaction. Contact sales for larger orders.",
+    "qrisLimit": "QRIS accepts up to Rp10,000,000 per transaction. This order will be paid by bank transfer.",
     "clear": "Clear cart",
-    "subscriptionNote": "Subscriptions are billed manually by QRIS each period."
+    "subscriptionNote": "Subscriptions are billed manually each period.",
+    "bundleApplied": "Package price applied"
   }
 }

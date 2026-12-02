@@ -15,37 +15,37 @@
           {
             "slug": "mini-fw-ai-establishments",
             "spec": "5 Gbps",
-            "price": "par secteur",
+            "price": "Rp 18.000.000",
             "description": "Règles réseau pour les commerces, hôtels et campus."
           },
           {
             "slug": "mini-fw-ai-financial",
             "spec": "5 Gbps",
-            "price": "par secteur",
+            "price": "Rp 18.000.000",
             "description": "Contrôles pour les agences, distributeurs et systèmes bancaires."
           },
           {
             "slug": "mini-fw-ai-government",
             "spec": "5 Gbps",
-            "price": "par secteur",
+            "price": "Rp 18.000.000",
             "description": "Segmentation et contrôles d’accès stricts pour les réseaux publics."
           },
           {
             "slug": "mini-fw-ai-hospital",
             "spec": "5 Gbps",
-            "price": "par secteur",
+            "price": "Rp 18.000.000",
             "description": "Protection des réseaux cliniques et des dispositifs médicaux connectés."
           },
           {
             "slug": "mini-fw-ai-legal",
             "spec": "5 Gbps",
-            "price": "par secteur",
+            "price": "Rp 18.000.000",
             "description": "Dossiers confidentiels et recherche de preuves."
           },
           {
             "slug": "mini-fw-ai-school",
             "spec": "5 Gbps",
-            "price": "par secteur",
+            "price": "Rp 18.000.000",
             "description": "Profils distincts pour les laboratoires, les classes et le Wi-Fi invité."
           }
         ],
@@ -86,7 +86,7 @@
           {
             "slug": "sydecloud",
             "spec": "AES-256",
-            "price": "$199/mois",
+            "price": "Rp 19.000.000",
             "description": "Stockage cloud privé avec chiffrement AES-256 et souveraineté des données."
           }
         ],
@@ -98,13 +98,13 @@
           {
             "slug": "ritapi",
             "spec": "<1 ms",
-            "price": "$399/mois",
+            "price": "Rp 19.000.000/an",
             "description": "Pare-feu applicatif web avec inspection sous la milliseconde et règles comportementales."
           },
           {
             "slug": "ritapi-v-sentinel",
             "spec": "1M req/s",
-            "price": "contacter les ventes",
+            "price": "Rp 2.000.000/mois",
             "description": "Sentinelle API en ligne pour défense anti-bot, anomalies et limitation de débit."
           }
         ],
@@ -116,7 +116,7 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "en préparation",
+            "price": "Rp 975.000.000",
             "description": "Réponse de sécurité guidée par règles avec double validation humaine."
           }
         ],
@@ -175,6 +175,7 @@
     },
     "allProducts": "Voir tous les produits",
     "monthlyFrom": "À partir de {price}/mois",
+    "yearlyFrom": "À partir de {price}/an",
     "inPreparation": "En préparation",
     "archangel": {
       "category": "Pare-feu",

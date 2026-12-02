@@ -88,7 +88,22 @@
     "orderExpired": "Cette commande a expiré. Recommencez depuis votre panier.",
     "qrLapsed": "Ce code QR a expiré. Créez-en un nouveau pour continuer à payer cette commande.",
     "newQr": "Créer un nouveau code QR",
-    "startNewOrder": "Nouvelle commande"
+    "startNewOrder": "Nouvelle commande",
+    "methodVirtualAccount": "Virement bancaire (compte virtuel)",
+    "methodVirtualAccountHint": "Payez depuis n'importe quelle application bancaire ou distributeur. Le numéro est émis pour cette commande uniquement.",
+    "chooseBank": "Choisissez votre banque",
+    "payWithVirtualAccount": "Payer par virement",
+    "creatingPayment": "Préparation de votre paiement…",
+    "paymentFailed": "Le paiement n'a pas pu être créé. Votre commande n'est pas payée ; réessayez.",
+    "qrisUnavailable": "QRIS est limité à 10 000 000 IDR par transaction ; cette commande ne peut être payée que par virement bancaire.",
+    "virtualAccountTitle": "Finalisez votre virement",
+    "virtualAccountBank": "Banque : {bank}",
+    "virtualAccountNumber": "Numéro de compte virtuel",
+    "virtualAccountHint": "Transférez exactement {amount}. Le numéro n'est valable que pour cette commande ; un autre montant ne sera pas crédité.",
+    "copyNumber": "Copier le numéro",
+    "copied": "Copié",
+    "paymentLapsed": "Cette fenêtre de paiement est fermée. Créez-en une nouvelle pour continuer à payer cette commande.",
+    "newPayment": "Créer un nouveau paiement"
   },
   "cart": {
     "cart": "Panier",
@@ -106,8 +121,9 @@
     "total": "Total",
     "checkout": "Passer au paiement",
     "checkoutFailed": "La commande n'a pas pu être créée. Veuillez réessayer.",
-    "qrisLimit": "QRIS accepte jusqu'à 10 000 000 IDR par transaction. Contactez le service commercial pour les commandes plus importantes.",
+    "qrisLimit": "QRIS accepte jusqu'à 10 000 000 IDR par transaction. Cette commande sera payée par virement bancaire.",
     "clear": "Vider le panier",
-    "subscriptionNote": "Les abonnements sont facturés manuellement par QRIS à chaque période."
+    "subscriptionNote": "Les abonnements sont facturés manuellement à chaque période.",
+    "bundleApplied": "Prix du pack appliqué"
   }
 }

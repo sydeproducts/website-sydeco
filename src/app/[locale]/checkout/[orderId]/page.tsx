@@ -5,9 +5,14 @@ import { getTranslations } from 'next-intl/server';
 import QRCode from 'qrcode';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
 import { orderLines } from '@/lib/order-lines';
+import { bankOfChannel } from '@/lib/payment-methods';
 import { isLivePayment } from '@/lib/payments';
-import CheckoutClient from './checkout-client';
+import { linkFocus } from '@/lib/ui';
+import { cn } from '@/lib/utils';
+import CheckoutClient, { type Credential } from './checkout-client';
 
 interface CheckoutPageProps {
   params: Promise<{ locale: string; orderId: string }>;
@@ -55,23 +60,41 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   const livePayment = order.payments.find((payment) => isLivePayment(payment, now));
 
   const t = await getTranslations('checkout');
-  let qrDataUrl: string | null = null;
-  if (livePayment?.qrString) {
-    try {
-      qrDataUrl = await renderQrDataUrl(livePayment.qrString);
-    } catch (error) {
-      console.error('[checkout] QR rendering failed', { orderId, paymentId: livePayment.id, error });
+  let initialCredential: Credential | null = null;
+  if (livePayment?.expiresAt) {
+    const expiresAt = livePayment.expiresAt.toISOString();
+    if (livePayment.qrString) {
+      try {
+        initialCredential = {
+          kind: 'QRIS',
+          qrDataUrl: await renderQrDataUrl(livePayment.qrString),
+          expiresAt,
+        };
+      } catch (error) {
+        console.error('[checkout] QR rendering failed', { orderId, paymentId: livePayment.id, error });
+      }
+    } else if (livePayment.virtualAccountNumber) {
+      initialCredential = {
+        kind: 'VIRTUAL_ACCOUNT',
+        bank: bankOfChannel(livePayment.channel),
+        number: livePayment.virtualAccountNumber,
+        expiresAt,
+      };
     }
   }
 
   const items = orderLines(order);
 
   return (
-    <div className="min-h-screen bg-sy-bg py-16">
-      <div className="wrap-pad mx-auto max-w-[1440px]">
+    <div className="min-h-screen bg-sy-bg font-sans">
+      <Navbar />
+      <main id="main" tabIndex={-1} className="wrap-pad mx-auto max-w-[1440px] py-16">
         <Link
           href={`/${locale}/cart`}
-          className="inline-flex min-h-11 items-center gap-2 text-body-s text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
+          className={cn(
+            'inline-flex min-h-11 items-center gap-2 text-body-s text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-ink',
+            linkFocus
+          )}
         >
           <ArrowLeft aria-hidden className="size-4" />
           {t('backToCart')}
@@ -82,13 +105,10 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
           amount={order.amount}
           items={items}
           initialStatus={order.status}
-          initialQr={
-            qrDataUrl && livePayment?.expiresAt
-              ? { qrDataUrl, expiresAt: livePayment.expiresAt.toISOString() }
-              : null
-          }
+          initialCredential={initialCredential}
         />
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

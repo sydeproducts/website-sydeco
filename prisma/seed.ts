@@ -62,6 +62,22 @@ async function main() {
     console.log(`  ✓ ${plan.productSlug}/${plan.code} (${plan.purchaseType}, Rp ${plan.priceIdr.toLocaleString('id-ID')})`);
   }
 
+  // A plan that left the catalog must stop being purchasable, otherwise an old
+  // price stays live in the database and checkout keeps accepting it.
+  const retired = await prisma.productPlan.updateMany({
+    where: {
+      active: true,
+      NOT: {
+        OR: commercePlans.map((plan) => ({
+          code: plan.code,
+          product: { slug: plan.productSlug },
+        })),
+      },
+    },
+    data: { active: false },
+  });
+  console.log(`  – retired ${retired.count} plan(s) no longer in the catalog`);
+
   console.log('Done.');
 }
 

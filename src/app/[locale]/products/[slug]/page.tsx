@@ -12,7 +12,7 @@ import { SpecSheet } from "@/components/ledger/spec-sheet";
 import Navbar from "@/components/navbar";
 import AddToCartButton from "@/components/add-to-cart-button";
 import { Button } from "@/components/ui/button";
-import { getCheckoutPlan } from "@/data/commerce-plans";
+import { getDefaultCheckoutPlan } from "@/data/commerce-plans";
 import { getProductBySlug } from "@/data/products";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
@@ -73,14 +73,17 @@ export default async function ProductDetailPage({
     : null;
   const datasheetLabel = archangel ? t("readEnglishDatasheet") : t("readDatasheet");
   const benefits = archangel?.benefits ?? product.benefits;
-  const monthlyPlan = getCheckoutPlan(slug, "monthly");
+  const defaultPlan = getDefaultCheckoutPlan(slug);
 
   const isContactSales = /^contact sales$/i.test(product.price);
   const isInPreparation = /^in preparation$/i.test(product.price);
   const monthlyPrice = product.price.match(/^(.+)\/month$/i);
+  const yearlyPrice = product.price.match(/^(.+)\/year$/i);
   const priceLine = monthlyPrice
     ? t("monthlyFrom", { price: monthlyPrice[1] })
-    : product.price;
+    : yearlyPrice
+      ? t("yearlyFrom", { price: yearlyPrice[1] })
+      : product.price;
 
   const allInOne = getProductBySlug("all-in-one");
   const bundled = Boolean(
@@ -125,12 +128,16 @@ export default async function ProductDetailPage({
                 </p>
               ) : null}
               <div className="mt-6 flex flex-wrap items-center gap-x-9 gap-y-2">
-                {monthlyPlan && (
+                {defaultPlan && (
                   <div className="w-full sm:w-auto sm:min-w-[180px]">
-                    <AddToCartButton slug={slug} planCode="monthly" label={t("cta.buyNow")} />
+                    <AddToCartButton
+                      slug={slug}
+                      planCode={defaultPlan.code}
+                      label={t("cta.buyNow")}
+                    />
                   </div>
                 )}
-                <Button asChild variant={monthlyPlan ? "outline" : "default"}>
+                <Button asChild variant={defaultPlan ? "outline" : "default"}>
                   <Link href={demoHref(slug)}>
                     {isContactSales || isInPreparation
                       ? t("contactSales")

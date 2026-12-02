@@ -151,21 +151,21 @@
           "name": "Sydecloud",
           "role": "Penyimpanan cloud privat",
           "spec": "AES-256 · 99.99% UPTIME",
-          "price": "$199/BULAN",
+          "price": "RP 19.000.000",
           "href": "/products/sydecloud"
         },
         {
           "name": "RitAPI",
           "role": "Firewall aplikasi web",
           "spec": "<1 MS · 99.9% DETEKSI",
-          "price": "$399/BULAN",
+          "price": "RP 19.000.000/THN",
           "href": "/products/ritapi"
         },
         {
           "name": "MiniFW-AI",
           "role": "Firewall yang disesuaikan per sektor",
           "spec": "6 EDISI · 5 GBPS",
-          "price": "PER SEKTOR",
+          "price": "RP 18.000.000",
           "href": "/products/mini-fw-ai"
         },
         {

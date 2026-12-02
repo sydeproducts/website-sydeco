@@ -8,6 +8,7 @@ import { env } from '@/lib/env';
 import { securityAlertTracker } from '@/lib/security';
 import { orderLineSummary } from '@/lib/order-lines';
 import { orderSubscriptionIds } from '@/lib/order-subscriptions';
+import { isVirtualAccountChannel } from '@/lib/payment-methods';
 
 type XenditWebhook = {
   event?: unknown;
@@ -224,7 +225,12 @@ export async function POST(request: NextRequest) {
   const amount = typeof amountValue === 'number' ? amountValue : Number.NaN;
   const currency = typeof data?.currency === 'string' ? data.currency : '';
   const channel = typeof data?.channel_code === 'string' ? data.channel_code : '';
-  if (!Number.isSafeInteger(amount) || amount <= 0 || currency !== 'IDR' || channel !== 'QRIS') {
+  if (
+    !Number.isSafeInteger(amount) ||
+    amount <= 0 ||
+    currency !== 'IDR' ||
+    !(channel === 'QRIS' || isVirtualAccountChannel(channel))
+  ) {
     console.error('[webhook] invalid amount/currency/channel', { orderId, amountValue, currency, channel });
     return errorResponse('Payment amount, currency, or channel is invalid.', 422);
   }
