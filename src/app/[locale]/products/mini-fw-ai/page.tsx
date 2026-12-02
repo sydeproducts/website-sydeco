@@ -17,7 +17,7 @@ import Navbar from "@/components/navbar";
 import { Button } from "@/components/ui/button";
 import { getDefaultCheckoutPlan } from "@/data/commerce-plans";
 import { getMiniFwCopy, miniFwPresentationUrl, miniFwSpecs } from "@/data/mini-fw-ai";
-import { demoHref } from "@/i18n/locale";
+import { demoHref, whatsappHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
@@ -209,6 +209,15 @@ export default function MiniFWAIPage() {
                   )}
                   <Button asChild variant={defaultPlan ? "outline" : "default"}>
                     <Link href={demoHref(currentSector.slug)}>{copy.contactCta}</Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <a
+                      href={whatsappHref(`MiniFW-AI ${currentSector.name}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("productDetail.whatsappSales")}
+                    </a>
                   </Button>
                   <Link
                     href={`/products/${currentSector.slug}`}

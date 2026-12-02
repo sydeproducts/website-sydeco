@@ -454,6 +454,8 @@
     "h2": "Demander une démo",
     "lead": "Dites-nous ce que vous souhaitez voir.",
     "preferEmail": "Vous préférez l'e-mail ?",
+    "preferWhatsapp": "Vous préférez WhatsApp ?",
+    "whatsappCta": "Écrire sur WhatsApp",
     "fields": {
       "name": {
         "label": "Nom",

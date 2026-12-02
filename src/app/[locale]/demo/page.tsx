@@ -7,6 +7,7 @@ import Footer from "@/components/footer";
 import { DemoForm } from "@/components/demo/demo-form";
 import { Screen } from "@/components/home/screen";
 import Navbar from "@/components/navbar";
+import { WHATSAPP_DISPLAY, whatsappHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
@@ -64,11 +65,29 @@ export default async function DemoPage() {
                 <a
                   href="mailto:support@sydeco.co.id"
                   className={cn(
-                    "group inline-flex items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
+                    "group inline-flex min-h-11 items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
                     linkFocus
                   )}
                 >
                   support@sydeco.co.id
+                  <ArrowRight
+                    aria-hidden
+                    className="size-4 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
+                  />
+                </a>
+              </p>
+              <p className="mt-2 text-body-s text-sy-muted" data-enter="3">
+                {t("preferWhatsapp")}{" "}
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "group inline-flex min-h-11 items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
+                    linkFocus
+                  )}
+                >
+                  {WHATSAPP_DISPLAY} · {t("whatsappCta")}
                   <ArrowRight
                     aria-hidden
                     className="size-4 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
