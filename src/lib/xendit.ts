@@ -43,6 +43,7 @@ export interface XenditPaymentRequest {
   channel_properties?: {
     expires_at?: string;
     qr_string?: string;
+    display_name?: string;
   };
   actions?: XenditAction[];
   status: 'ACCEPTING_PAYMENTS' | 'REQUIRES_ACTION' | 'AUTHORIZED' | 'CANCELED' | 'EXPIRED' | 'SUCCEEDED' | 'FAILED';
@@ -73,7 +74,7 @@ export async function getPaymentRequestStatus(paymentRequestId: string): Promise
   }
 }
 
-export interface CreateQrisInput {
+export interface CreatePaymentRequestInput {
   orderId: string;
   amount: number;
   email: string;
@@ -85,6 +86,10 @@ export interface CreateQrisInput {
   idempotencyKey: string;
   /** Expiry in minutes. Default 15. */
   expiryMinutes?: number;
+  /** Xendit v3 channel code: `QRIS` or `<BANK>_VIRTUAL_ACCOUNT`. */
+  channelCode: string;
+  /** Shown to the payer on a virtual account. Required by Xendit for VA. */
+  displayName?: string;
 }
 
 export type XenditRefundReason = 'FRAUDULENT' | 'DUPLICATE' | 'REQUESTED_BY_CUSTOMER' | 'CANCELLATION' | 'OTHERS';
@@ -179,11 +184,14 @@ export async function createRefund(input: {
 }
 
 /**
- * Creates a single-use dynamic QRIS payment request.
- * The amount is embedded in the QR, so the payer cannot change it.
+ * Creates a single-use payment request on the given channel.
+ *
+ * For QRIS the amount is embedded in the QR, so the payer cannot change it.
+ * For a virtual account the payer transfers the exact amount to a number
+ * Xendit issues for this request.
  */
-export async function createQrisPaymentRequest(
-  input: CreateQrisInput
+export async function createPaymentRequest(
+  input: CreatePaymentRequestInput
 ): Promise<XenditPaymentRequest> {
   const expiresAt = new Date(
     Date.now() + (input.expiryMinutes ?? 15) * 60 * 1000
@@ -196,9 +204,10 @@ export async function createQrisPaymentRequest(
     currency: 'IDR',
     request_amount: input.amount,
     capture_method: 'AUTOMATIC',
-    channel_code: 'QRIS',
+    channel_code: input.channelCode,
     channel_properties: {
       expires_at: expiresAt,
+      ...(input.displayName ? { display_name: input.displayName } : {}),
     },
     description: `Sydeco order ${input.orderId}`,
     metadata: {
@@ -243,6 +252,17 @@ export function extractQrString(result: XenditPaymentRequest): string | null {
     (a) => a.descriptor === 'QR_STRING' && a.value
   )?.value;
   return fromActions ?? result.channel_properties?.qr_string ?? null;
+}
+
+/**
+ * Extracts the virtual account number from the payment request actions.
+ * Xendit returns it as `{ type: 'PRESENT_TO_CUSTOMER', descriptor: 'VIRTUAL_ACCOUNT_NUMBER', value: '3816...' }`
+ */
+export function extractVirtualAccountNumber(result: XenditPaymentRequest): string | null {
+  return (
+    result.actions?.find((a) => a.descriptor === 'VIRTUAL_ACCOUNT_NUMBER' && a.value)?.value ??
+    null
+  );
 }
 
 /**

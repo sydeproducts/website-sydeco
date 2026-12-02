@@ -7,7 +7,7 @@ import { Loader2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/components/cart-provider';
 import { cartKey } from '@/lib/cart';
-import { MAX_QRIS_AMOUNT_IDR } from '@/data/commerce-plans';
+import { qrisAvailable } from '@/lib/payment-methods';
 import { formatRupiah } from '@/lib/format';
 
 export default function CartClient() {
@@ -18,7 +18,7 @@ export default function CartClient() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const overLimit = total > MAX_QRIS_AMOUNT_IDR;
+  const overLimit = !qrisAvailable(total);
 
   async function handleCheckout() {
     setSubmitting(true);
@@ -96,9 +96,13 @@ export default function CartClient() {
                     {line.plan.name}
                     {line.plan.purchaseType === 'SUBSCRIPTION' ? ` · ${t('subscriptionNote')}` : ''}
                   </p>
-                  <p className="mt-2 font-mono text-mono-data text-sy-muted">
-                    {t('unitPrice')}: {formatRupiah(line.unitAmount)}
-                  </p>
+                  {line.bundleCode ? (
+                    <p className="mt-2 text-body-s text-sy-accent-text">{t('bundleApplied')}</p>
+                  ) : (
+                    <p className="mt-2 font-mono text-mono-data text-sy-muted">
+                      {t('unitPrice')}: {formatRupiah(line.unitAmount)}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col items-end gap-3">
@@ -135,7 +139,7 @@ export default function CartClient() {
         </div>
 
         {overLimit && (
-          <p role="alert" className="mt-4 text-body-s text-sy-danger">
+          <p className="mt-4 text-body-s text-sy-muted">
             {t('qrisLimit')}
           </p>
         )}
@@ -148,7 +152,7 @@ export default function CartClient() {
         <Button
           className="mt-6 w-full"
           onClick={handleCheckout}
-          disabled={submitting || overLimit}
+          disabled={submitting}
         >
           {submitting ? (
             <>

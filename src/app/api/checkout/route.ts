@@ -1,10 +1,11 @@
-import { getCheckoutPlan, MAX_QRIS_AMOUNT_IDR } from '@/data/commerce-plans';
+import { getCheckoutPlan } from '@/data/commerce-plans';
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { checkRateLimitDistributed, getClientIP, securityHeaders } from '@/lib/security';
 import { MAX_CART_LINES, MAX_LINE_QUANTITY, cartKey } from '@/lib/cart';
+import { priceLines } from '@/lib/bundles';
 
 const CHECKOUT_RATE_LIMIT = { windowMs: 60 * 1000, maxRequests: 5 };
 
@@ -45,12 +46,14 @@ type PlanOffer = NonNullable<Awaited<ReturnType<typeof prisma.productPlan.findFi
 interface ResolvedLine {
   item: RequestedItem;
   offer: PlanOffer;
-  lineAmount: number;
+  /** What this line is charged, after package pricing. */
+  amount: number;
 }
 
 /**
- * Resolves every requested line against the database. Returns a message when a
- * line cannot be sold, so the caller never has to re-check for a missing offer.
+ * Resolves every requested line against the database and applies package
+ * pricing. Returns a message when a line cannot be sold, so the caller never
+ * has to re-check for a missing offer.
  */
 async function resolveLines(
   requested: RequestedItem[]
@@ -85,9 +88,15 @@ async function resolveLines(
       console.error('[checkout] subscription plan has no valid billing interval', { planId: offer.id });
       return { error: 'Jadwal penagihan paket belum dikonfigurasi.', status: 409 };
     }
-    lines.push({ item, offer, lineAmount: offer.priceIdr * item.quantity });
+    lines.push({ item, offer, amount: offer.priceIdr * item.quantity });
   }
-  return { lines };
+
+  const prices = priceLines(
+    lines.map((line) => ({ productSlug: line.item.productSlug, lineAmount: line.amount }))
+  );
+  return {
+    lines: lines.map((line, index) => ({ ...line, amount: prices[index].amount })),
+  };
 }
 
 /**
@@ -147,13 +156,7 @@ export async function POST(request: NextRequest) {
     }
     const { lines } = resolved;
 
-    const total = lines.reduce((sum, line) => sum + line.lineAmount, 0);
-    if (total > MAX_QRIS_AMOUNT_IDR) {
-      return NextResponse.json(
-        { error: 'Total pesanan melebihi batas transaksi QRIS. Hubungi tim penjualan untuk metode pembayaran lain.' },
-        { status: 422, headers: securityHeaders }
-      );
-    }
+    const total = lines.reduce((sum, line) => sum + line.amount, 0);
 
     const user = await prisma.user.findUnique({ where: { id: session.user.id } });
     if (!user || user.email !== session.user.email) {
@@ -176,7 +179,7 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      for (const { item, offer, lineAmount } of lines) {
+      for (const { item, offer, amount } of lines) {
         const subscription = offer.purchaseType === 'SUBSCRIPTION'
           ? await tx.subscription.create({
               data: {
@@ -199,18 +202,19 @@ export async function POST(request: NextRequest) {
             purchaseTypeSnapshot: offer.purchaseType,
             unitAmount: offer.priceIdr,
             quantity: item.quantity,
-            lineAmount,
+            lineAmount: amount,
           },
         });
       }
 
+      // The channel is decided when the customer picks a method; this row only
+      // reserves the attempt.
       await tx.payment.create({
         data: {
           orderId: created.id,
           amount: total,
           currency: 'IDR',
           provider: 'XENDIT',
-          channel: 'QRIS',
           status: 'PENDING',
         },
       });
@@ -222,14 +226,14 @@ export async function POST(request: NextRequest) {
       {
         orderId: order.orderId,
         amount: total,
-        items: lines.map(({ item, offer, lineAmount }) => ({
+        items: lines.map(({ item, offer, amount }) => ({
           productSlug: item.productSlug,
           productName: offer.product.name,
           planCode: item.planCode,
           planName: offer.name,
           quantity: item.quantity,
           unitAmount: offer.priceIdr,
-          lineAmount,
+          lineAmount: amount,
         })),
       },
       { headers: { ...securityHeaders, 'Cache-Control': 'no-store' } }

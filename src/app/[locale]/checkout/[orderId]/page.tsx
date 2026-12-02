@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { orderLines } from '@/lib/order-lines';
 import { isLivePayment } from '@/lib/payments';
-import CheckoutClient from './checkout-client';
+import CheckoutClient, { type Credential } from './checkout-client';
 
 interface CheckoutPageProps {
   params: Promise<{ locale: string; orderId: string }>;
@@ -55,12 +55,26 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   const livePayment = order.payments.find((payment) => isLivePayment(payment, now));
 
   const t = await getTranslations('checkout');
-  let qrDataUrl: string | null = null;
-  if (livePayment?.qrString) {
-    try {
-      qrDataUrl = await renderQrDataUrl(livePayment.qrString);
-    } catch (error) {
-      console.error('[checkout] QR rendering failed', { orderId, paymentId: livePayment.id, error });
+  let initialCredential: Credential | null = null;
+  if (livePayment?.expiresAt) {
+    const expiresAt = livePayment.expiresAt.toISOString();
+    if (livePayment.qrString) {
+      try {
+        initialCredential = {
+          kind: 'QRIS',
+          qrDataUrl: await renderQrDataUrl(livePayment.qrString),
+          expiresAt,
+        };
+      } catch (error) {
+        console.error('[checkout] QR rendering failed', { orderId, paymentId: livePayment.id, error });
+      }
+    } else if (livePayment.virtualAccountNumber) {
+      initialCredential = {
+        kind: 'VIRTUAL_ACCOUNT',
+        bank: livePayment.channel.replace(/_VIRTUAL_ACCOUNT$/, ''),
+        number: livePayment.virtualAccountNumber,
+        expiresAt,
+      };
     }
   }
 
@@ -82,11 +96,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
           amount={order.amount}
           items={items}
           initialStatus={order.status}
-          initialQr={
-            qrDataUrl && livePayment?.expiresAt
-              ? { qrDataUrl, expiresAt: livePayment.expiresAt.toISOString() }
-              : null
-          }
+          initialCredential={initialCredential}
         />
       </div>
     </div>

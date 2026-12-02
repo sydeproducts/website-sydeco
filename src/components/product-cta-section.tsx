@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ShoppingCart, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AddToCartButton from "@/components/add-to-cart-button";
-import { getCheckoutPlan } from "@/data/commerce-plans";
+import { getCheckoutPlan, getDefaultCheckoutPlan } from "@/data/commerce-plans";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -17,7 +17,7 @@ export interface ProductCtaSectionProps {
   slug: string;
   /** Product display name, interpolated into the description. */
   productName: string;
-  /** Plan code to purchase. Defaults to "monthly". */
+  /** Plan code to purchase. Defaults to the product's first plan. */
   planCode?: string;
   /** Optional override for the heading. */
   title?: string;
@@ -44,7 +44,7 @@ export interface ProductCtaSectionProps {
 export default function ProductCtaSection({
   slug,
   productName,
-  planCode = "monthly",
+  planCode,
   title,
   description,
   buyLabel,
@@ -53,7 +53,9 @@ export default function ProductCtaSection({
   sectionRef,
   inView = true,
 }: ProductCtaSectionProps) {
-  const plan = getCheckoutPlan(slug, planCode);
+  const plan = planCode
+    ? getCheckoutPlan(slug, planCode)
+    : getDefaultCheckoutPlan(slug);
 
   const containerVariants = {
     hidden: { opacity: 0 },

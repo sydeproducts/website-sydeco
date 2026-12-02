@@ -4,17 +4,40 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { CheckCircle2, Clock, Loader2, QrCode, Wifi, WifiOff, XCircle } from 'lucide-react';
+import {
+  Building2,
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Loader2,
+  QrCode,
+  Wifi,
+  WifiOff,
+  XCircle,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/format';
+import {
+  VIRTUAL_ACCOUNT_BANKS,
+  availablePaymentMethods,
+  bankOfChannel,
+  type PaymentMethod,
+  type VirtualAccountBank,
+} from '@/lib/payment-methods';
 import type { OrderLine } from '@/lib/order-lines';
+
+/** What the provider issued for this order, whichever channel it used. */
+export type Credential =
+  | { kind: 'QRIS'; qrDataUrl: string; expiresAt: string }
+  | { kind: 'VIRTUAL_ACCOUNT'; bank: string; number: string; expiresAt: string };
 
 interface CheckoutClientProps {
   orderId: string;
   amount: number;
   items: OrderLine[];
   initialStatus: string;
-  initialQr: { qrDataUrl: string; expiresAt: string } | null;
+  initialCredential: Credential | null;
 }
 
 const FALLBACK_POLL_MS = 5000;
@@ -33,20 +56,25 @@ export default function CheckoutClient({
   amount,
   items,
   initialStatus,
-  initialQr,
+  initialCredential,
 }: CheckoutClientProps) {
   const t = useTranslations('checkout');
   const router = useRouter();
   const locale = useLocale();
 
+  const methods = availablePaymentMethods(amount);
+
   const [status, setStatus] = useState(initialStatus);
-  const [qr, setQr] = useState(initialQr);
+  const [credential, setCredential] = useState(initialCredential);
+  const [method, setMethod] = useState<PaymentMethod>(methods[0]);
+  const [bank, setBank] = useState<VirtualAccountBank>(VIRTUAL_ACCOUNT_BANKS[0]);
   const [creating, setCreating] = useState(false);
-  const [qrError, setQrError] = useState<string | null>(null);
+  const [createError, setCreateError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const [live, setLive] = useState(false);
   const [syncError, setSyncError] = useState(false);
   const [remainingMs, setRemainingMs] = useState<number>(() =>
-    initialQr ? new Date(initialQr.expiresAt).getTime() - Date.now() : 0
+    initialCredential ? new Date(initialCredential.expiresAt).getTime() - Date.now() : 0
   );
 
   const esRef = useRef<EventSource | null>(null);
@@ -133,54 +161,126 @@ export default function CheckoutClient({
 
   // ---- Countdown ----
   useEffect(() => {
-    if (!qr) return;
+    if (!credential) return;
     const id = setInterval(() => {
-      setRemainingMs(new Date(qr.expiresAt).getTime() - Date.now());
+      setRemainingMs(new Date(credential.expiresAt).getTime() - Date.now());
     }, 1000);
     return () => clearInterval(id);
-  }, [qr]);
+  }, [credential]);
 
-  async function createQris() {
+  async function createPayment() {
     setCreating(true);
-    setQrError(null);
+    setCreateError(null);
     try {
-      const res = await fetch(`/api/orders/${orderId}/payments`, { method: 'POST' });
+      const res = await fetch(`/api/orders/${orderId}/payments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(
+          method === 'QRIS' ? { method } : { method, bank }
+        ),
+      });
       const data = (await res.json()) as {
+        channel?: string;
         qrString?: string;
+        virtualAccountNumber?: string;
         expiresAt?: string;
         error?: string;
       };
-      if (!res.ok || !data.qrString || !data.expiresAt) {
-        setQrError(data.error ?? t('qrFailed'));
+      if (!res.ok || !data.expiresAt) {
+        setCreateError(data.error ?? t('paymentFailed'));
         setCreating(false);
         return;
       }
-      // The QR is rendered client-side from the EMVCo payload.
-      const QRCode = (await import('qrcode')).default;
-      const dataUrl = await QRCode.toDataURL(data.qrString, {
-        errorCorrectionLevel: 'M',
-        margin: 1,
-        width: 560,
-        color: { dark: '#000000', light: '#FFFFFF' },
-      });
-      setQr({ qrDataUrl: dataUrl, expiresAt: data.expiresAt });
+
+      if (data.qrString) {
+        // The QR is rendered client-side from the EMVCo payload.
+        const QRCode = (await import('qrcode')).default;
+        const qrDataUrl = await QRCode.toDataURL(data.qrString, {
+          errorCorrectionLevel: 'M',
+          margin: 1,
+          width: 560,
+          color: { dark: '#000000', light: '#FFFFFF' },
+        });
+        setCredential({ kind: 'QRIS', qrDataUrl, expiresAt: data.expiresAt });
+      } else if (data.virtualAccountNumber) {
+        setCredential({
+          kind: 'VIRTUAL_ACCOUNT',
+          bank: bankOfChannel(data.channel ?? ''),
+          number: data.virtualAccountNumber,
+          expiresAt: data.expiresAt,
+        });
+      } else {
+        setCreateError(t('paymentFailed'));
+        setCreating(false);
+        return;
+      }
+
       setRemainingMs(new Date(data.expiresAt).getTime() - Date.now());
       setCreating(false);
     } catch {
-      setQrError(t('qrFailed'));
+      setCreateError(t('paymentFailed'));
       setCreating(false);
     }
   }
 
-  const qrLapsed = status === 'PENDING' && qr !== null && remainingMs <= 0;
+  async function copyAccountNumber(number: string) {
+    try {
+      await navigator.clipboard.writeText(number);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access can be denied; the number stays readable on screen.
+    }
+  }
+
+  const lapsed = status === 'PENDING' && credential !== null && remainingMs <= 0;
   const isInactive = status === 'EXPIRED' || status === 'FAILED';
 
   const statusLabel =
     status === 'PAID'
       ? t('statusPaid')
-      : isInactive || qrLapsed
+      : isInactive || lapsed
         ? t('statusExpired')
         : t('statusPending');
+
+  const statusRow = (
+    <div className="mt-5 flex items-center justify-center gap-2 border border-sy-hairline bg-sy-bg px-4 py-3">
+      <Loader2 aria-hidden className="size-4 animate-spin text-sy-accent" />
+      <span className="text-body-s text-sy-ink">
+        {t('statusLabel')}: {statusLabel}
+      </span>
+    </div>
+  );
+
+  const liveRow = (
+    <div className="mt-3 flex items-center justify-center gap-1.5 text-body-xs text-sy-muted">
+      {live ? (
+        <>
+          <Wifi aria-hidden className="size-3.5 text-sy-accent" />
+          <span>{t('liveConnected')}</span>
+        </>
+      ) : (
+        <>
+          <WifiOff aria-hidden className="size-3.5 text-sy-muted" />
+          <span>{t('liveReconnecting')}</span>
+        </>
+      )}
+    </div>
+  );
+
+  const syncErrorRow = syncError && (
+    <p role="alert" className="mt-3 text-center text-body-s text-sy-danger">
+      {t('statusCheckFailed')}
+    </p>
+  );
+
+  const expiryRow = (
+    <div className="mt-4 flex items-center justify-center gap-2 text-body-s">
+      <Clock aria-hidden className="size-4 text-sy-muted" />
+      <span className="text-sy-muted">{t('expiresIn')}</span>
+      <span className="font-mono font-medium text-sy-ink">{formatCountdown(remainingMs)}</span>
+    </div>
+  );
 
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_420px]">
@@ -206,52 +306,115 @@ export default function CheckoutClient({
           ))}
         </div>
 
-        <div className="mt-6 flex items-baseline justify-between">
+        <div className="mt-6 flex items-baseline justify-between gap-4">
           <span className="text-label text-sy-muted">{t('orderTotal')}</span>
-          <span className="font-mono text-figure text-sy-ink">{formatRupiah(amount)}</span>
+          <span className="shrink-0 font-mono text-h3 text-sy-ink">{formatRupiah(amount)}</span>
         </div>
       </section>
 
       {/* Payment */}
       <section aria-label={t('methodTitle')} className="h-fit border border-sy-hairline bg-sy-paper p-6">
-        {!qr && !isInactive && (
+        {!credential && !isInactive && (
           <>
             <h2 className="text-title text-sy-ink">{t('methodTitle')}</h2>
-            <div className="mt-5 border border-sy-accent bg-sy-wash p-4">
-              <div className="flex items-center gap-2">
-                <QrCode aria-hidden className="size-4 text-sy-accent-text" />
-                <span className="text-title-s text-sy-ink">{t('methodQris')}</span>
-              </div>
-              <p className="mt-2 text-body-s text-sy-muted">{t('methodQrisHint')}</p>
-            </div>
-            <p className="mt-3 text-body-xs text-sy-muted">{t('methodUnavailable')}</p>
 
-            {qrError && (
+            <div className="mt-5 space-y-3">
+              {methods.includes('QRIS') && (
+                <button
+                  type="button"
+                  onClick={() => setMethod('QRIS')}
+                  aria-pressed={method === 'QRIS'}
+                  className={`w-full border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent ${
+                    method === 'QRIS'
+                      ? 'border-sy-accent bg-sy-wash'
+                      : 'border-sy-hairline bg-sy-paper hover:border-sy-ink'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <QrCode aria-hidden className="size-4 text-sy-accent-text" />
+                    <span className="text-title-s text-sy-ink">{t('methodQris')}</span>
+                  </span>
+                  <span className="mt-2 block text-body-s text-sy-muted">
+                    {t('methodQrisHint')}
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setMethod('VIRTUAL_ACCOUNT')}
+                aria-pressed={method === 'VIRTUAL_ACCOUNT'}
+                className={`w-full border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent ${
+                  method === 'VIRTUAL_ACCOUNT'
+                    ? 'border-sy-accent bg-sy-wash'
+                    : 'border-sy-hairline bg-sy-paper hover:border-sy-ink'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Building2 aria-hidden className="size-4 text-sy-accent-text" />
+                  <span className="text-title-s text-sy-ink">{t('methodVirtualAccount')}</span>
+                </span>
+                <span className="mt-2 block text-body-s text-sy-muted">
+                  {t('methodVirtualAccountHint')}
+                </span>
+              </button>
+            </div>
+
+            {method === 'VIRTUAL_ACCOUNT' && (
+              <fieldset className="mt-5">
+                <legend className="text-label text-sy-muted">{t('chooseBank')}</legend>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {VIRTUAL_ACCOUNT_BANKS.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setBank(option)}
+                      aria-pressed={bank === option}
+                      className={`border px-3 py-2 font-mono text-mono-label uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent ${
+                        bank === option
+                          ? 'border-sy-accent bg-sy-wash text-sy-ink'
+                          : 'border-sy-hairline bg-sy-paper text-sy-muted hover:border-sy-ink'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            {!methods.includes('QRIS') && (
+              <p className="mt-4 text-body-xs text-sy-muted">{t('qrisUnavailable')}</p>
+            )}
+
+            {createError && (
               <p role="alert" className="mt-4 text-body-s text-sy-danger">
-                {qrError}
+                {createError}
               </p>
             )}
 
-            <Button className="mt-6 w-full" onClick={createQris} disabled={creating}>
+            <Button className="mt-6 w-full" onClick={createPayment} disabled={creating}>
               {creating ? (
                 <>
                   <Loader2 aria-hidden className="size-4 animate-spin" />
-                  {t('creatingQr')}
+                  {t('creatingPayment')}
                 </>
-              ) : (
+              ) : method === 'QRIS' ? (
                 t('payWithQris')
+              ) : (
+                t('payWithVirtualAccount')
               )}
             </Button>
           </>
         )}
 
-        {qr && !qrLapsed && (
+        {credential?.kind === 'QRIS' && !lapsed && (
           <>
             <h2 className="text-title text-sy-ink">{t('title')}</h2>
             <div className="mt-5 flex justify-center">
               <div className="border border-sy-hairline bg-sy-paper p-3">
                 <Image
-                  src={qr.qrDataUrl}
+                  src={credential.qrDataUrl}
                   alt={t('methodQris')}
                   width={280}
                   height={280}
@@ -262,45 +425,53 @@ export default function CheckoutClient({
               </div>
             </div>
             <p className="mt-4 text-center text-body-s text-sy-muted">{t('scanHint')}</p>
-
-            <div className="mt-4 flex items-center justify-center gap-2 text-body-s">
-              <Clock aria-hidden className="size-4 text-sy-muted" />
-              <span className="text-sy-muted">{t('expiresIn')}</span>
-              <span className="font-mono font-medium text-sy-ink">
-                {formatCountdown(remainingMs)}
-              </span>
-            </div>
-
-            <div className="mt-5 flex items-center justify-center gap-2 border border-sy-hairline bg-sy-bg px-4 py-3">
-              <Loader2 aria-hidden className="size-4 animate-spin text-sy-accent" />
-              <span className="text-body-s text-sy-ink">
-                {t('statusLabel')}: {statusLabel}
-              </span>
-            </div>
-
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-body-xs text-sy-muted">
-              {live ? (
-                <>
-                  <Wifi aria-hidden className="size-3.5 text-sy-accent" />
-                  <span>{t('liveConnected')}</span>
-                </>
-              ) : (
-                <>
-                  <WifiOff aria-hidden className="size-3.5 text-sy-muted" />
-                  <span>{t('liveReconnecting')}</span>
-                </>
-              )}
-            </div>
-
-            {syncError && (
-              <p role="alert" className="mt-3 text-center text-body-s text-sy-danger">
-                {t('statusCheckFailed')}
-              </p>
-            )}
+            {expiryRow}
+            {statusRow}
+            {liveRow}
+            {syncErrorRow}
           </>
         )}
 
-        {qrLapsed && (
+        {credential?.kind === 'VIRTUAL_ACCOUNT' && !lapsed && (
+          <>
+            <h2 className="text-title text-sy-ink">{t('virtualAccountTitle')}</h2>
+            <p className="mt-2 text-body-s text-sy-muted">
+              {t('virtualAccountBank', { bank: credential.bank })}
+            </p>
+
+            <div className="mt-5 border border-sy-hairline bg-sy-bg p-4">
+              <p className="text-label text-sy-muted">{t('virtualAccountNumber')}</p>
+              <p className="mt-1 break-all font-mono text-title text-sy-ink">{credential.number}</p>
+              <button
+                type="button"
+                onClick={() => copyAccountNumber(credential.number)}
+                className="mt-3 inline-flex items-center gap-1.5 text-body-s text-sy-muted underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
+              >
+                {copied ? (
+                  <>
+                    <Check aria-hidden className="size-3.5" />
+                    {t('copied')}
+                  </>
+                ) : (
+                  <>
+                    <Copy aria-hidden className="size-3.5" />
+                    {t('copyNumber')}
+                  </>
+                )}
+              </button>
+            </div>
+
+            <p className="mt-4 text-body-s text-sy-muted">
+              {t('virtualAccountHint', { amount: formatRupiah(amount) })}
+            </p>
+            {expiryRow}
+            {statusRow}
+            {liveRow}
+            {syncErrorRow}
+          </>
+        )}
+
+        {lapsed && (
           <>
             <div className="flex items-center gap-2">
               <Clock aria-hidden className="size-5 text-sy-muted" />
@@ -308,23 +479,22 @@ export default function CheckoutClient({
                 {t('statusLabel')}: {t('statusExpired')}
               </span>
             </div>
-            <p className="mt-3 text-body-s text-sy-muted">{t('qrLapsed')}</p>
+            <p className="mt-3 text-body-s text-sy-muted">{t('paymentLapsed')}</p>
 
-            {qrError && (
+            {createError && (
               <p role="alert" className="mt-4 text-body-s text-sy-danger">
-                {qrError}
+                {createError}
               </p>
             )}
 
-            <Button className="mt-6 w-full" onClick={createQris} disabled={creating}>
-              {creating ? (
-                <>
-                  <Loader2 aria-hidden className="size-4 animate-spin" />
-                  {t('creatingQr')}
-                </>
-              ) : (
-                t('newQr')
-              )}
+            <Button
+              className="mt-6 w-full"
+              onClick={() => {
+                setCredential(null);
+                setCreateError(null);
+              }}
+            >
+              {t('newPayment')}
             </Button>
           </>
         )}

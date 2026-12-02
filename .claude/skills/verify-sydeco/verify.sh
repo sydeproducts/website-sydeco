@@ -62,9 +62,25 @@ fi
 cleanup() {
   # Only fires an owned port: we launch solely when the port was free, so whatever owns
   # it at exit is our own child tree (`npm run dev` forks `next`, which outlives the npm pid).
+  #
+  # `lsof` does not exist on Windows and Git Bash has no `ss`, so fall back to `netstat`.
+  # Git Bash's `kill` also cannot signal a native Windows pid, so use `taskkill` there.
+  # Without this the dev server survives the run, and the next `next build` writes into the
+  # same `.next` while it is still serving — every route then 500s on a missing manifest.
   if [ -n "$LAUNCHED_PID" ]; then
-    for pid in $(lsof -ti:"$PORT" 2>/dev/null) "$LAUNCHED_PID"; do
-      kill "$pid" 2>/dev/null && say "INFO  stopped dev server pid $pid"
+    local owners
+    owners="$(lsof -ti:"$PORT" 2>/dev/null)"
+    if [ -z "$owners" ] && command -v netstat >/dev/null 2>&1; then
+      owners="$(netstat -ano -p tcp 2>/dev/null \
+        | awk -v port=":$PORT" '$2 ~ port"$" && $4 == "LISTENING" { print $5 }' \
+        | sort -u)"
+    fi
+    for pid in $owners "$LAUNCHED_PID"; do
+      if kill "$pid" 2>/dev/null; then
+        say "INFO  stopped dev server pid $pid"
+      elif command -v taskkill >/dev/null 2>&1 && taskkill //PID "$pid" //F >/dev/null 2>&1; then
+        say "INFO  stopped dev server pid $pid"
+      fi
     done
   fi
 }
