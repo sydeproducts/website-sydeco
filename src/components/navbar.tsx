@@ -204,7 +204,7 @@ function MobileAccordion({
           />
         </span>
       </button>
-      <div className="sy-accordion" data-open={open}>
+      <div className="sy-accordion" data-open={open} inert={!open} aria-hidden={!open}>
         <div>
           <div className="divide-y divide-sy-hairline border-t border-sy-hairline pb-3">
             {children}
