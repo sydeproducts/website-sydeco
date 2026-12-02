@@ -34,8 +34,16 @@ contains() { # contains <label> <needle> <haystack>
 }
 
 # --- launch, only if the port is free -------------------------------------------------
+# `lsof` is absent on Windows and on the GitHub runner image, so a bare `lsof` check
+# reports "free" for a port that is actually serving. That made this script delete `.next`
+# out from under the production server CI had just started, then fail to bind — every route
+# 500s. Probe the port over HTTP instead: it is the thing we actually care about.
+port_in_use() {
+  curl -sf -o /dev/null --max-time 2 "$BASE/en"
+}
+
 LAUNCHED_PID=""
-if ! lsof -ti:"$PORT" >/dev/null 2>&1; then
+if ! port_in_use; then
   if [ ! -d "$ROOT/node_modules" ]; then
     say "INFO  node_modules missing, installing without touching the lockfile"
     (cd "$ROOT" && npm ci >"$OUT/install.log" 2>&1)
