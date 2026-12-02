@@ -9,7 +9,7 @@ export default async function CartPage() {
   return (
     <div className="min-h-screen bg-sy-bg">
       <Navbar />
-      <main className="wrap-pad mx-auto max-w-[1440px] py-16">
+      <main id="main" tabIndex={-1} className="wrap-pad mx-auto max-w-[1440px] py-16">
         <h1 className="text-h2 text-sy-ink">{t('title')}</h1>
         <p className="mt-3 text-lead-s text-sy-muted">{t('subtitle')}</p>
         <div className="mt-10">

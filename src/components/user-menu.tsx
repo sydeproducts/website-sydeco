@@ -15,7 +15,7 @@ const menuRowClass = cn(
   linkFocus
 );
 
-export default function UserMenu() {
+export default function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
   const { data: session, status } = useSession();
   const locale = useLocale();
   const t = useTranslations('auth');
@@ -36,7 +36,7 @@ export default function UserMenu() {
     return (
       <div
         aria-hidden="true"
-        className="h-11 w-11 border border-sy-hairline bg-sy-surface animate-pulse lg:w-24"
+        className="h-11 w-11 border border-sy-hairline bg-sy-surface animate-pulse min-[1440px]:w-24"
       />
     );
   }
@@ -47,11 +47,14 @@ export default function UserMenu() {
         type="button"
         variant="outline"
         aria-label={t('signIn')}
-        onClick={() => router.push(`/${locale}/login`)}
-        className="border-sy-hairline px-3 lg:px-4"
+        onClick={() => {
+          onNavigate?.();
+          router.push(`/${locale}/login`);
+        }}
+        className="border-sy-hairline px-3 min-[1440px]:px-4"
       >
         <LogIn aria-hidden className="size-4 text-sy-accent-text" />
-        <span className="hidden xl:inline">{t('signIn')}</span>
+        <span className="hidden min-[1440px]:inline">{t('signIn')}</span>
       </Button>
     );
   }
@@ -99,7 +102,7 @@ export default function UserMenu() {
             {initial}
           </span>
         )}
-        <span className="hidden max-w-[112px] truncate xl:inline">
+        <span className="hidden max-w-[112px] truncate min-[1440px]:inline">
           {user.name ?? user.email}
         </span>
         <ChevronDown
@@ -125,6 +128,7 @@ export default function UserMenu() {
             role="menuitem"
             onClick={() => {
               setOpen(false);
+              onNavigate?.();
               router.push(`/${locale}/orders`);
             }}
             className={menuRowClass}
@@ -138,6 +142,7 @@ export default function UserMenu() {
             role="menuitem"
             onClick={() => {
               setOpen(false);
+              onNavigate?.();
               router.push(`/${locale}/products`);
             }}
             className={menuRowClass}
@@ -149,7 +154,11 @@ export default function UserMenu() {
           <button
             type="button"
             role="menuitem"
-            onClick={() => signOut({ redirectTo: `/${locale}` })}
+            onClick={() => {
+              setOpen(false);
+              onNavigate?.();
+              signOut({ redirectTo: `/${locale}` });
+            }}
             className={cn(menuRowClass, 'border-t border-sy-hairline')}
           >
             <LogOut aria-hidden className="size-4 text-sy-muted" />

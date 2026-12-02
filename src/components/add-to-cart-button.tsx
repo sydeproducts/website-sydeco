@@ -70,7 +70,13 @@ export default function AddToCartButton({ slug, planCode, label, className }: Ad
 }
 
 /** Small header affordance showing how many lines are in the cart. */
-export function CartLink({ className }: { className?: string }) {
+export function CartLink({
+  className,
+  onNavigate,
+}: {
+  className?: string;
+  onNavigate?: () => void;
+}) {
   const t = useTranslations('cart');
   const locale = useLocale();
   const router = useRouter();
@@ -79,15 +85,18 @@ export function CartLink({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      onClick={() => router.push(`/${locale}/cart`)}
+      onClick={() => {
+        onNavigate?.();
+        router.push(`/${locale}/cart`);
+      }}
       aria-label={t('openCart', { count })}
       className={cn(
-        'relative inline-flex h-11 items-center gap-2 px-3 text-nav text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-ink active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent',
+        'relative inline-flex h-11 items-center gap-2 px-1.5 min-[375px]:px-2 text-nav text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-ink active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent',
         className
       )}
     >
       <ShoppingCart aria-hidden className="size-4" />
-      <span className="hidden xl:inline">{t('cart')}</span>
+      <span className="hidden min-[1440px]:inline">{t('cart')}</span>
       {ready && count > 0 && (
         <span className="inline-flex min-w-5 items-center justify-center rounded-chip bg-sy-accent px-1.5 font-mono text-mono-chip tabular-nums text-sy-accent-ink">
           {count}

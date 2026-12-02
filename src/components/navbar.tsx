@@ -338,7 +338,7 @@ export default function Navbar() {
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center gap-3 xl:gap-6 border-b border-sy-hairline wrap-pad">
+      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center gap-2 xl:gap-5 border-b border-sy-hairline wrap-pad">
         <div
           aria-hidden="true"
           data-scroll-rule
@@ -366,7 +366,7 @@ export default function Navbar() {
           ref={navRef}
           aria-label="Primary"
           onPointerLeave={() => setHoveredKey(null)}
-          className="relative hidden h-full items-center justify-self-center gap-3 whitespace-nowrap lg:flex xl:gap-7"
+          className="relative hidden h-full items-center justify-self-center gap-1.5 whitespace-nowrap lg:flex xl:gap-7"
         >
           <span ref={vernierRef} aria-hidden="true" className="sy-nav-vernier opacity-0" />
 
@@ -493,12 +493,12 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center justify-self-end gap-3 xl:gap-4">
-          <div className="hidden items-center gap-2 lg:flex xl:gap-4">
+        <div className="flex items-center justify-self-end gap-2 xl:gap-3">
+          <div className="hidden items-center gap-1 lg:flex xl:gap-3">
             <LocaleSwitch />
             <CartLink />
             <UserMenu />
-            <Button asChild className="px-4 xl:px-6">
+            <Button asChild className="px-3 min-[1440px]:px-6">
               <Link href={DEMO_HREF}>{t("navigation.requestDemo")}</Link>
             </Button>
           </div>
@@ -546,12 +546,12 @@ export default function Navbar() {
               width={132}
               height={32}
               priority
-              className="h-8 w-auto shrink-0 max-w-none"
+              className="h-7 w-auto shrink-0 max-w-none min-[375px]:h-8"
             />
           </Link>
-          <div className="flex items-center gap-2">
-            <CartLink />
-            <UserMenu />
+          <div className="flex items-center gap-1 min-[375px]:gap-2">
+            <CartLink onNavigate={closeMobile} />
+            <UserMenu onNavigate={closeMobile} />
             <Button
               variant="outline"
               size="icon"
