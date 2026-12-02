@@ -454,6 +454,8 @@
     "h2": "Request a demo",
     "lead": "Tell us what to show you.",
     "preferEmail": "Prefer email?",
+    "preferWhatsapp": "Prefer WhatsApp?",
+    "whatsappCta": "Chat on WhatsApp",
     "fields": {
       "name": {
         "label": "Name",

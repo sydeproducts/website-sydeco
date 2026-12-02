@@ -577,6 +577,8 @@
     "h2": "Minta demo",
     "lead": "Beri tahu kami apa yang ingin Anda lihat.",
     "preferEmail": "Lebih suka email?",
+    "preferWhatsapp": "Lebih suka WhatsApp?",
+    "whatsappCta": "Chat via WhatsApp",
     "fields": {
       "name": {
         "label": "Nama",

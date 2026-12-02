@@ -12,7 +12,7 @@ import { SpecSheet } from "@/components/ledger/spec-sheet";
 import Navbar from "@/components/navbar";
 import { Button } from "@/components/ui/button";
 import { getProductBySlug } from "@/data/products";
-import { demoHref } from "@/i18n/locale";
+import { demoHref, whatsappHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { productPlateAsset } from "@/lib/product-plate";
 import { pageMetadata } from "@/lib/site";
@@ -129,6 +129,17 @@ export default async function ProductDetailPage({
                       : t("requestDemo")}
                   </Link>
                 </Button>
+                {(isContactSales || isInPreparation) && (
+                  <Button asChild variant="outline">
+                    <a
+                      href={whatsappHref(product.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("whatsappSales")}
+                    </a>
+                  </Button>
+                )}
                 {datasheet && (
                   <a
                     href={datasheet}
