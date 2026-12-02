@@ -1088,7 +1088,22 @@
     "orderExpired": "Pesanan ini sudah kedaluwarsa. Mulai checkout baru dari keranjang Anda.",
     "qrLapsed": "Kode QR ini sudah kedaluwarsa. Buat kode QR baru untuk tetap membayar pesanan yang sama.",
     "newQr": "Buat kode QR baru",
-    "startNewOrder": "Buat pesanan baru"
+    "startNewOrder": "Buat pesanan baru",
+    "methodVirtualAccount": "Transfer bank (virtual account)",
+    "methodVirtualAccountHint": "Bayar dari aplikasi bank atau ATM mana pun. Nomor rekening hanya diterbitkan untuk pesanan ini.",
+    "chooseBank": "Pilih bank Anda",
+    "payWithVirtualAccount": "Bayar dengan transfer bank",
+    "creatingPayment": "Menyiapkan pembayaran Anda…",
+    "paymentFailed": "Pembayaran tidak berhasil dibuat. Pesanan belum dibayar; silakan coba lagi.",
+    "qrisUnavailable": "QRIS dibatasi Rp10.000.000 per transaksi, jadi pesanan ini hanya bisa dibayar dengan transfer bank.",
+    "virtualAccountTitle": "Selesaikan transfer bank Anda",
+    "virtualAccountBank": "Bank: {bank}",
+    "virtualAccountNumber": "Nomor virtual account",
+    "virtualAccountHint": "Transfer tepat {amount}. Nomor ini hanya berlaku untuk pesanan ini; nominal berbeda tidak akan masuk.",
+    "copyNumber": "Salin nomor",
+    "copied": "Tersalin",
+    "paymentLapsed": "Waktu pembayaran ini sudah habis. Buat pembayaran baru untuk tetap membayar pesanan yang sama.",
+    "newPayment": "Buat pembayaran baru"
   },
   "cart": {
     "cart": "Keranjang",
@@ -1106,8 +1121,9 @@
     "total": "Total",
     "checkout": "Lanjut ke pembayaran",
     "checkoutFailed": "Pesanan tidak dapat dibuat. Silakan coba lagi.",
-    "qrisLimit": "QRIS menerima hingga Rp10.000.000 per transaksi. Hubungi tim penjualan untuk pesanan lebih besar.",
+    "qrisLimit": "QRIS menerima hingga Rp10.000.000 per transaksi. Pesanan ini akan dibayar dengan transfer bank.",
     "clear": "Kosongkan keranjang",
-    "subscriptionNote": "Langganan ditagih manual melalui QRIS setiap periode."
+    "subscriptionNote": "Langganan ditagih manual setiap periode.",
+    "bundleApplied": "Harga paket diterapkan"
   }
 }

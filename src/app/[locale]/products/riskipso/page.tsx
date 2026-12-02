@@ -1025,7 +1025,6 @@ export default function RiskipsoProductPage() {
       <ProductCtaSection
         slug="riskipso"
         productName="RISKIPSO"
-        planCode="monthly"
         title={
           isId
             ? "Ajukan Akses Evaluasi Awal"

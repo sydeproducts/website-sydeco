@@ -38,9 +38,21 @@ const analyzer = {
 };
 
 const ritapi = {
-  id: 'plan-ritapi', code: 'monthly', name: 'Monthly', purchaseType: 'SUBSCRIPTION',
-  priceIdr: 6_200_000, currency: 'IDR', intervalUnit: 'MONTH', intervalCount: 1,
+  id: 'plan-ritapi', code: 'first-year', name: 'First year', purchaseType: 'ONE_TIME',
+  priceIdr: 19_000_000, currency: 'IDR', intervalUnit: null, intervalCount: null,
   productId: 'product-ritapi', product: { name: 'Ritapi', slug: 'ritapi', active: true },
+};
+
+const miniFw = {
+  id: 'plan-minifw', code: 'first-year', name: 'First year', purchaseType: 'ONE_TIME',
+  priceIdr: 18_000_000, currency: 'IDR', intervalUnit: null, intervalCount: null,
+  productId: 'product-minifw', product: { name: 'MiniFW-AI Legal', slug: 'mini-fw-ai-legal', active: true },
+};
+
+const sydecloud = {
+  id: 'plan-sydecloud', code: 'lifetime', name: 'Lifetime licence', purchaseType: 'ONE_TIME',
+  priceIdr: 19_000_000, currency: 'IDR', intervalUnit: null, intervalCount: null,
+  productId: 'product-sydecloud', product: { name: 'Sydecloud', slug: 'sydecloud', active: true },
 };
 
 function request(body: string) {
@@ -62,6 +74,8 @@ beforeEach(() => {
     if (slug === 'archangel') return archangel;
     if (slug === 'contract-risk-analyzer') return analyzer;
     if (slug === 'ritapi') return ritapi;
+    if (slug === 'mini-fw-ai-legal') return miniFw;
+    if (slug === 'sydecloud') return sydecloud;
     return null;
   });
   mocks.prisma.user.findUnique.mockResolvedValue({ id: 'user-id', email: 'user@example.test', name: 'User' });
@@ -119,7 +133,7 @@ describe('POST /api/checkout', () => {
     expect(response.status).toBe(404);
   });
 
-  it.each(['riskipso', ...['hospital', 'legal', 'financial', 'government', 'school', 'establishments'].map((s) => 'mini-fw-ai-' + s)])('keeps %s off checkout even if the old seed is active', async (productSlug) => {
+  it.each(['riskipso', 'all-in-one'])('keeps %s off checkout', async (productSlug) => {
     const response = await POST(cart([{ productSlug, planCode: 'monthly', quantity: 1 }]));
     expect(response.status).toBe(404);
     expect(mocks.prisma.productPlan.findFirst).not.toHaveBeenCalled();
@@ -160,18 +174,41 @@ describe('POST /api/checkout', () => {
     const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity: 1 }]));
     expect(response.status).toBe(200);
     expect(mocks.prisma.payment.create).toHaveBeenCalledWith(expect.objectContaining({
-      data: expect.objectContaining({ status: 'PENDING', channel: 'QRIS', amount: 4_700_000 }),
+      data: expect.objectContaining({ status: 'PENDING', amount: 4_700_000 }),
     }));
     expect(await response.json()).not.toHaveProperty('qrString');
   });
 
-  it('rejects a total above the QRIS ceiling', async () => {
+  it('accepts a total above the QRIS ceiling, which is paid by virtual account', async () => {
+    const response = await POST(cart([{ productSlug: 'ritapi', planCode: 'first-year', quantity: 1 }]));
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.order.create).toHaveBeenCalledWith(expect.objectContaining({
+      data: expect.objectContaining({ amount: 19_000_000 }),
+    }));
+  });
+
+  it('charges the package price when MiniFW and Sydecloud are bought together', async () => {
     const response = await POST(cart([
-      { productSlug: 'archangel', planCode: 'monthly', quantity: 1 },
-      { productSlug: 'ritapi', planCode: 'monthly', quantity: 1 },
+      { productSlug: 'mini-fw-ai-legal', planCode: 'first-year', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
     ]));
-    expect(response.status).toBe(422);
-    expect(mocks.prisma.order.create).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.order.create).toHaveBeenCalledWith(expect.objectContaining({
+      data: expect.objectContaining({ amount: 25_000_000 }),
+    }));
+    const lineAmounts = mocks.prisma.orderItem.create.mock.calls.map(
+      ([call]) => call.data.lineAmount
+    );
+    expect(lineAmounts.reduce((sum, amount) => sum + amount, 0)).toBe(25_000_000);
+    expect(await response.json()).toMatchObject({ amount: 25_000_000 });
+  });
+
+  it('keeps list prices when only one half of the package is in the cart', async () => {
+    const response = await POST(cart([{ productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 }]));
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.order.create).toHaveBeenCalledWith(expect.objectContaining({
+      data: expect.objectContaining({ amount: 19_000_000 }),
+    }));
   });
 
   it('returns 429 when the distributed limiter blocks the request', async () => {

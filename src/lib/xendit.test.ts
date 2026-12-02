@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/env', () => ({ env: { XENDIT_SECRET_KEY: 'xnd_development_test' } }));
 
-import { createQrisPaymentRequest, createRefund, extractExpiresAt, extractQrString, getPaymentRequestStatus, type XenditPaymentRequest } from '@/lib/xendit';
+import { createPaymentRequest, createRefund, extractExpiresAt, extractQrString, extractVirtualAccountNumber, getPaymentRequestStatus, type XenditPaymentRequest } from '@/lib/xendit';
 
 const payment = (overrides: Partial<XenditPaymentRequest> = {}) => ({
   payment_request_id: 'pr-test', reference_id: 'order-test', type: 'PAY', country: 'ID', currency: 'IDR',
@@ -25,21 +25,40 @@ describe('extractExpiresAt', () => {
   it('returns null for an invalid expiry timestamp', () => expect(extractExpiresAt(payment({ channel_properties: { expires_at: 'bad-date' } }))).toBeNull());
 });
 
-describe('createQrisPaymentRequest', () => {
+describe('extractVirtualAccountNumber', () => {
+  it('reads the virtual account number action', () => expect(extractVirtualAccountNumber(payment({ actions: [{ type: 'PRESENT_TO_CUSTOMER', descriptor: 'VIRTUAL_ACCOUNT_NUMBER', value: '381659999490731' }] }))).toBe('381659999490731'));
+  it('returns null if the response has no virtual account number', () => expect(extractVirtualAccountNumber(payment())).toBeNull());
+});
+
+describe('createPaymentRequest', () => {
   it('sends a QRIS request with the server amount and provider headers', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(payment()), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
-    await createQrisPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id' });
+    await createPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id', channelCode: 'QRIS' });
     expect(fetchMock).toHaveBeenCalledOnce();
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(JSON.parse(String(init.body)).request_amount).toBe(10000);
+    const body = JSON.parse(String(init.body));
+    expect(body.request_amount).toBe(10000);
+    expect(body.channel_code).toBe('QRIS');
+    expect(body.channel_properties).not.toHaveProperty('display_name');
     expect(new Headers(init.headers).get('api-version')).toBe('2024-11-11');
     expect(new Headers(init.headers).get('idempotency-key')).toBe('payment-db-id');
   });
 
+  it('sends the bank channel and display name for a virtual account', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(payment({ channel_code: 'BCA_VIRTUAL_ACCOUNT' })), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    await createPaymentRequest({ orderId: 'order-test', amount: 19000000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id', channelCode: 'BCA_VIRTUAL_ACCOUNT', displayName: 'PT Sydeco' });
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(String(init.body));
+    expect(body.channel_code).toBe('BCA_VIRTUAL_ACCOUNT');
+    expect(body.channel_properties.display_name).toBe('PT Sydeco');
+    expect(body.request_amount).toBe(19000000);
+  });
+
   it('throws with provider status for an Xendit error', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('invalid request', { status: 422 })));
-    await expect(createQrisPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id' })).rejects.toThrow('failed (422)');
+    await expect(createPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id', channelCode: 'QRIS' })).rejects.toThrow('failed (422)');
   });
 
   it('creates a refund with the original payment ID and unique merchant reference', async () => {

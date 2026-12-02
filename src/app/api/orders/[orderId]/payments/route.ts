@@ -1,21 +1,78 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
-import { createQrisPaymentRequest, extractQrString, extractExpiresAt } from '@/lib/xendit';
+import {
+  createPaymentRequest,
+  extractExpiresAt,
+  extractQrString,
+  extractVirtualAccountNumber,
+} from '@/lib/xendit';
 import { checkRateLimitDistributed, getClientIP, securityHeaders } from '@/lib/security';
 import { isLivePayment, isStalePayment } from '@/lib/payments';
+import {
+  isVirtualAccountBank,
+  qrisAvailable,
+  virtualAccountChannel,
+} from '@/lib/payment-methods';
 
 const PAY_RATE_LIMIT = { windowMs: 60 * 1000, maxRequests: 10 };
+
+/** Shown to the payer on the virtual account. Xendit may replace it with the registered name. */
+const MERCHANT_DISPLAY_NAME = 'PT Sydeco';
+
+interface RequestedChannel {
+  channelCode: string;
+  displayName?: string;
+}
+
+/**
+ * Reads the channel the customer picked. Returns a reason instead of a channel
+ * when the request is unusable, so the caller can answer with the right status.
+ */
+function parseChannel(
+  body: unknown,
+  amount: number
+): { channel: RequestedChannel } | { error: string; status: number } {
+  const payload = (body ?? {}) as { method?: unknown; bank?: unknown };
+
+  if (payload.method === 'QRIS') {
+    if (!qrisAvailable(amount)) {
+      return {
+        error: 'QRIS tidak tersedia untuk nominal ini. Pilih transfer bank.',
+        status: 422,
+      };
+    }
+    return { channel: { channelCode: 'QRIS' } };
+  }
+
+  if (payload.method === 'VIRTUAL_ACCOUNT') {
+    if (!isVirtualAccountBank(payload.bank)) {
+      return { error: 'Bank tidak dikenali.', status: 400 };
+    }
+    return {
+      channel: {
+        channelCode: virtualAccountChannel(payload.bank),
+        displayName: MERCHANT_DISPLAY_NAME,
+      },
+    };
+  }
+
+  return { error: 'Metode pembayaran tidak dikenali.', status: 400 };
+}
 
 /**
  * Claims the single payment attempt this order is allowed to have in flight.
  *
  * The order row is locked for the whole read-decide-write, so two concurrent
- * clicks cannot both decide the order has no live QR and each create a charge.
- * The provider call happens after the lock is released; the claimed row's id is
- * the idempotency key, so a retry of the same attempt cannot charge twice.
+ * clicks cannot both decide the order has no live credential and each create a
+ * charge. The provider call happens after the lock is released; the claimed
+ * row's id is the idempotency key, so a retry of the same attempt cannot charge
+ * twice.
+ *
+ * Switching method supersedes the attempt in flight: the old credential is
+ * expired rather than left payable alongside the new one.
  */
-async function claimPayment(orderDbId: string) {
+async function claimPayment(orderDbId: string, channelCode: string) {
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${orderDbId} FOR UPDATE`;
 
@@ -29,44 +86,60 @@ async function claimPayment(orderDbId: string) {
 
     const now = new Date();
     const live = current.payments.find((payment) => isLivePayment(payment, now));
-    if (live) return { kind: 'live' as const, payment: live };
+    if (live && live.channel === channelCode) return { kind: 'live' as const, payment: live };
 
-    // A previous attempt that ran out of time must not be reused.
-    const staleIds = current.payments
-      .filter((payment) => isStalePayment(payment, now))
+    // A previous attempt that ran out of time, or that used another method,
+    // must not be reused.
+    const retiredIds = current.payments
+      .filter((payment) => isStalePayment(payment, now) || payment.id === live?.id)
       .map((payment) => payment.id);
-    if (staleIds.length > 0) {
+    if (retiredIds.length > 0) {
       await tx.payment.updateMany({
-        where: { id: { in: staleIds }, status: 'PENDING' },
+        where: { id: { in: retiredIds }, status: 'PENDING' },
         data: { status: 'EXPIRED' },
       });
     }
 
     const reusable = current.payments.find(
       (payment) =>
-        payment.status === 'PENDING' && !payment.providerRequestId && !staleIds.includes(payment.id)
+        payment.status === 'PENDING' &&
+        !payment.providerRequestId &&
+        payment.channel === channelCode &&
+        !retiredIds.includes(payment.id)
     );
-    const payment = reusable ?? (await tx.payment.create({
-      data: {
-        orderId: current.id,
-        amount: current.amount,
-        currency: 'IDR',
-        provider: 'XENDIT',
-        channel: 'QRIS',
-        status: 'PENDING',
-      },
-    }));
+    const payment =
+      reusable ??
+      (await tx.payment.create({
+        data: {
+          orderId: current.id,
+          amount: current.amount,
+          currency: 'IDR',
+          provider: 'XENDIT',
+          channel: channelCode,
+          status: 'PENDING',
+        },
+      }));
 
     return { kind: 'claimed' as const, payment };
   });
 }
 
+/** The payable credential for a payment row, whichever channel issued it. */
+function credentialOf(payment: {
+  qrString: string | null;
+  virtualAccountNumber: string | null;
+}) {
+  return payment.qrString
+    ? { qrString: payment.qrString }
+    : { virtualAccountNumber: payment.virtualAccountNumber };
+}
+
 /**
- * Creates the QRIS payment request for an existing PENDING order.
+ * Creates the payment request for an existing PENDING order.
  *
- * Called when the customer picks QRIS on the checkout page, so the QR only
- * exists after a method is chosen. Repeating the call returns the same live
- * QR instead of creating a second charge.
+ * Called when the customer picks a method on the checkout page, so the QR or
+ * virtual account only exists after a method is chosen. Repeating the call for
+ * the same method returns the same live credential instead of a second charge.
  */
 export async function POST(
   request: NextRequest,
@@ -102,7 +175,16 @@ export async function POST(
     return NextResponse.json({ error: 'Pesanan tidak ditemukan.' }, { status: 404, headers: securityHeaders });
   }
 
-  const claim = await claimPayment(order.id);
+  const parsed = parseChannel(await request.json().catch(() => null), order.amount);
+  if ('error' in parsed) {
+    return NextResponse.json(
+      { error: parsed.error },
+      { status: parsed.status, headers: securityHeaders }
+    );
+  }
+  const { channelCode, displayName } = parsed.channel;
+
+  const claim = await claimPayment(order.id, channelCode);
   if (claim.kind === 'missing') {
     return NextResponse.json({ error: 'Pesanan tidak ditemukan.' }, { status: 404, headers: securityHeaders });
   }
@@ -120,7 +202,8 @@ export async function POST(
       {
         orderId: order.orderId,
         amount: claim.payment.amount,
-        qrString: claim.payment.qrString,
+        channel: claim.payment.channel,
+        ...credentialOf(claim.payment),
         expiresAt: claim.payment.expiresAt!.toISOString(),
         reused: true,
       },
@@ -130,26 +213,29 @@ export async function POST(
 
   const payment = claim.payment;
   try {
-    const providerResult = await createQrisPaymentRequest({
+    const providerResult = await createPaymentRequest({
       orderId: order.orderId,
       amount: order.amount,
       email: order.user.email,
       name: order.user.name ?? 'Customer',
       idempotencyKey: payment.id,
+      channelCode,
+      displayName,
     });
 
     const qrString = extractQrString(providerResult);
+    const virtualAccountNumber = extractVirtualAccountNumber(providerResult);
     const expiresAt = extractExpiresAt(providerResult);
     if (
-      !qrString ||
+      !(qrString || virtualAccountNumber) ||
       !expiresAt ||
       !providerResult.payment_request_id ||
       providerResult.reference_id !== order.orderId ||
-      providerResult.channel_code !== 'QRIS' ||
+      providerResult.channel_code !== channelCode ||
       providerResult.currency !== 'IDR' ||
       Number(providerResult.request_amount) !== order.amount
     ) {
-      throw new Error('Xendit returned an incomplete or mismatched QRIS payment request');
+      throw new Error(`Xendit returned an incomplete or mismatched ${channelCode} payment request`);
     }
 
     await prisma.payment.update({
@@ -158,6 +244,7 @@ export async function POST(
         providerPaymentId: providerResult.payment_id ?? null,
         providerRequestId: providerResult.payment_request_id,
         qrString,
+        virtualAccountNumber,
         expiresAt,
       },
     });
@@ -166,16 +253,18 @@ export async function POST(
       {
         orderId: order.orderId,
         amount: order.amount,
-        qrString,
+        channel: channelCode,
+        ...(qrString ? { qrString } : { virtualAccountNumber }),
         expiresAt: expiresAt.toISOString(),
         reused: false,
       },
       { headers: { ...securityHeaders, 'Cache-Control': 'no-store' } }
     );
   } catch (error) {
-    console.error('[payments] Xendit QRIS creation failed', {
+    console.error('[payments] Xendit payment creation failed', {
       orderId: order.orderId,
       paymentId: payment.id,
+      channel: channelCode,
       error: error instanceof Error ? error.message : String(error),
     });
 
@@ -187,7 +276,7 @@ export async function POST(
     });
 
     return NextResponse.json(
-      { error: 'QRIS tidak berhasil dibuat. Pesanan belum dibayar; silakan coba lagi.' },
+      { error: 'Pembayaran tidak berhasil dibuat. Pesanan belum dibayar; silakan coba lagi.' },
       { status: 502, headers: securityHeaders }
     );
   }

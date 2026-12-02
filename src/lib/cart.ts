@@ -1,4 +1,5 @@
 import { getCheckoutPlan, type CommercePlanDefinition } from '@/data/commerce-plans';
+import { priceLines } from '@/lib/bundles';
 
 /**
  * Client-side cart model.
@@ -27,6 +28,32 @@ export interface CartLine {
   plan: CommercePlanDefinition;
   unitAmount: number;
   lineAmount: number;
+  /** Set when a package replaced this line's price. */
+  bundleCode?: string;
+}
+
+/** Resolves every line against the catalog, then applies package pricing. */
+export function resolveCartLines(items: CartItem[]): CartLine[] {
+  const lines: CartLine[] = [];
+  for (const item of items) {
+    const plan = getCheckoutPlan(item.productSlug, item.planCode);
+    if (!plan) continue;
+    lines.push({
+      item,
+      plan,
+      unitAmount: plan.priceIdr,
+      lineAmount: plan.priceIdr * item.quantity,
+    });
+  }
+
+  const prices = priceLines(
+    lines.map((line) => ({ productSlug: line.plan.productSlug, lineAmount: line.lineAmount }))
+  );
+  return lines.map((line, index) =>
+    prices[index].bundleCode
+      ? { ...line, lineAmount: prices[index].amount, bundleCode: prices[index].bundleCode }
+      : line
+  );
 }
 
 export function cartKey(item: Pick<CartItem, 'productSlug' | 'planCode'>): string {
@@ -94,22 +121,6 @@ export function addCartItem(items: CartItem[], next: CartItem): CartItem[] {
 
 export function removeCartItem(items: CartItem[], key: string): CartItem[] {
   return items.filter((item) => cartKey(item) !== key);
-}
-
-/** Resolves every line against the catalog. Unknown plans are skipped. */
-export function resolveCartLines(items: CartItem[]): CartLine[] {
-  const lines: CartLine[] = [];
-  for (const item of items) {
-    const plan = getCheckoutPlan(item.productSlug, item.planCode);
-    if (!plan) continue;
-    lines.push({
-      item,
-      plan,
-      unitAmount: plan.priceIdr,
-      lineAmount: plan.priceIdr * item.quantity,
-    });
-  }
-  return lines;
 }
 
 export function cartTotal(lines: CartLine[]): number {

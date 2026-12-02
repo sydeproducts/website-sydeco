@@ -685,7 +685,6 @@ export default function MiniFWAIPage() {
         inView={ctaInView}
         slug={currentSector.slug}
         productName={`MiniFW-AI ${currentSector.name}`}
-        planCode="monthly"
         title="Ready to Get Started?"
         description={`Join thousands of organizations who trust MiniFW-AI ${currentSector.name} to protect their critical assets.`}
         buyLabel="Buy Now"

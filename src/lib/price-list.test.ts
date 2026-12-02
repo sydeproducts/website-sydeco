@@ -1,0 +1,49 @@
+﻿import { describe, expect, it } from 'vitest';
+import { commercePlans, bundles, getDefaultCheckoutPlan, getCheckoutPlan } from '@/data/commerce-plans';
+import { priceLines } from '@/lib/bundles';
+import { resolveCartLines, cartTotal } from '@/lib/cart';
+
+describe('price list 2026-10', () => {
+  it.each([
+    ['archangel', 'monthly', 4_700_000],
+    ['sydecloud', 'lifetime', 19_000_000],
+    ['ritapi', 'first-year', 19_000_000],
+    ['ritapi', 'renewal', 9_000_000],
+    ['mini-fw-ai-legal', 'first-year', 18_000_000],
+    ['mini-fw-ai-legal', 'renewal', 9_000_000],
+    ['contract-risk-analyzer', 'starter-monthly', 250_000],
+    ['contract-risk-analyzer', 'professional-monthly', 500_000],
+  ])('%s/%s costs %i', (slug, code, price) => {
+    expect(getCheckoutPlan(slug, code)?.priceIdr).toBe(price);
+  });
+
+  it('never defaults a new customer onto a renewal', () => {
+    for (const slug of new Set(commercePlans.map((p) => p.productSlug))) {
+      expect(getDefaultCheckoutPlan(slug)?.code).not.toBe('renewal');
+    }
+  });
+
+  it('prices the MiniFW + Sydecloud package at 25,000,000', () => {
+    const lines = resolveCartLines([
+      { productSlug: 'mini-fw-ai-legal', planCode: 'first-year', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
+    ]);
+    expect(cartTotal(lines)).toBe(25_000_000);
+    expect(lines.every((line) => line.bundleCode === bundles[0].code)).toBe(true);
+  });
+
+  it('leaves list prices alone when the package is incomplete', () => {
+    const lines = resolveCartLines([{ productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 }]);
+    expect(cartTotal(lines)).toBe(19_000_000);
+    expect(lines[0].bundleCode).toBeUndefined();
+  });
+
+  it('keeps the split exact for an odd package price', () => {
+    const prices = priceLines([
+      { productSlug: 'mini-fw-ai-legal', lineAmount: 18_000_000 },
+      { productSlug: 'sydecloud', lineAmount: 19_000_000 },
+    ]);
+    expect(prices.reduce((sum, p) => sum + p.amount, 0)).toBe(25_000_000);
+    expect(prices.every((p) => p.amount > 0)).toBe(true);
+  });
+});
