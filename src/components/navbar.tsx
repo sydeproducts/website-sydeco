@@ -546,7 +546,7 @@ export default function Navbar() {
               width={132}
               height={32}
               priority
-              className="h-7 w-auto shrink-0 max-w-none min-[375px]:h-8"
+              className="h-6 w-auto shrink-0 max-w-none min-[375px]:h-8"
             />
           </Link>
           <div className="flex items-center gap-1 min-[375px]:gap-2">

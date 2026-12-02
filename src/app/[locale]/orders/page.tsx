@@ -42,11 +42,8 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
     include: {
       product: { select: { name: true, slug: true } },
       items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
-      payments: { orderBy: { createdAt: 'desc' }, take: 1, select: { expiresAt: true } },
     },
   });
-
-  const now = new Date();
 
   return (
     <div className="min-h-screen bg-sy-bg font-sans">
@@ -79,11 +76,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
         ) : (
           <ul className="border-b border-sy-hairline">
             {orders.map((order) => {
-              const paymentExpired =
-                order.status === 'PENDING' &&
-                !!order.payments[0]?.expiresAt &&
-                order.payments[0].expiresAt <= now;
-              const displayStatus = paymentExpired ? 'EXPIRED' : order.status;
+              const displayStatus = order.status;
 
               return (
                 <li
@@ -121,7 +114,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
                     </Badge>
                   </div>
 
-                  {order.status === 'PENDING' && !paymentExpired && (
+                  {order.status === 'PENDING' && (
                     <div className="md:justify-self-end">
                       <Link
                         href={`/${locale}/checkout/${order.orderId}`}

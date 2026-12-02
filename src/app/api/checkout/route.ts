@@ -207,18 +207,6 @@ export async function POST(request: NextRequest) {
         });
       }
 
-      // The channel is decided when the customer picks a method; this row only
-      // reserves the attempt.
-      await tx.payment.create({
-        data: {
-          orderId: created.id,
-          amount: total,
-          currency: 'IDR',
-          provider: 'XENDIT',
-          status: 'PENDING',
-        },
-      });
-
       return created;
     });
 

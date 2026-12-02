@@ -1,7 +1,14 @@
 ﻿import { describe, expect, it } from 'vitest';
 import { commercePlans, bundles, getDefaultCheckoutPlan, getCheckoutPlan } from '@/data/commerce-plans';
+import { getProductBySlug } from '@/data/products';
 import { priceLines } from '@/lib/bundles';
 import { resolveCartLines, cartTotal } from '@/lib/cart';
+import enProducts from '../../messages/en/products.json';
+import frProducts from '../../messages/fr/products.json';
+import idProducts from '../../messages/id/products.json';
+import enHome from '../../messages/en/home.json';
+import frHome from '../../messages/fr/home.json';
+import idHome from '../../messages/id/home.json';
 
 describe('price list 2026-10', () => {
   it.each([
@@ -20,6 +27,32 @@ describe('price list 2026-10', () => {
   it('never defaults a new customer onto a renewal', () => {
     for (const slug of new Set(commercePlans.map((p) => p.productSlug))) {
       expect(getDefaultCheckoutPlan(slug)?.code).not.toBe('renewal');
+    }
+  });
+
+  it('keeps catalog priceIdr aligned with the default checkout plan', () => {
+    for (const slug of new Set(commercePlans.map((p) => p.productSlug))) {
+      const product = getProductBySlug(slug);
+      const plan = getDefaultCheckoutPlan(slug);
+      expect(product?.priceIdr).toBe(plan?.priceIdr);
+    }
+  });
+
+  it('keeps locale product registers and homepage stack synced to October 2026 prices', () => {
+    const legacy = /\$199|\$399|by sector|par secteur|per sektor/i;
+    for (const dict of [enProducts, frProducts, idProducts]) {
+      for (const reg of dict.productsPage.registers) {
+        for (const row of reg.products) {
+          if ('price' in row && typeof row.price === 'string') {
+            expect(row.price).not.toMatch(legacy);
+          }
+        }
+      }
+    }
+    for (const dict of [enHome, frHome, idHome]) {
+      for (const row of dict.home.stack.rows) {
+        expect(row.price).not.toMatch(legacy);
+      }
     }
   });
 

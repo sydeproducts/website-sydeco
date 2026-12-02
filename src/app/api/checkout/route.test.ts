@@ -170,12 +170,10 @@ describe('POST /api/checkout', () => {
     expect(await response.json()).toMatchObject({ amount: 4_950_000 });
   });
 
-  it('does not call the payment provider while creating the order', async () => {
+  it('does not call the payment provider or create a payment row while creating the order', async () => {
     const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity: 1 }]));
     expect(response.status).toBe(200);
-    expect(mocks.prisma.payment.create).toHaveBeenCalledWith(expect.objectContaining({
-      data: expect.objectContaining({ status: 'PENDING', amount: 4_700_000 }),
-    }));
+    expect(mocks.prisma.payment.create).not.toHaveBeenCalled();
     expect(await response.json()).not.toHaveProperty('qrString');
   });
 
