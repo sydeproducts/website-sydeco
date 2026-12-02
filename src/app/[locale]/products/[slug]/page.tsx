@@ -144,7 +144,7 @@ export default async function ProductDetailPage({
                       : t("requestDemo")}
                   </Link>
                 </Button>
-                {(isContactSales || isInPreparation) && (
+                {!defaultPlan && (
                   <Button asChild variant="outline">
                     <a
                       href={whatsappHref(product.name)}
