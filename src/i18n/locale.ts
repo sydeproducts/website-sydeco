@@ -22,9 +22,19 @@ export const TAPLINK_HREF = "https://sydeco.taplink.id/";
 /** Official sales WhatsApp number (+62 821-2288-7796). */
 export const WHATSAPP_DISPLAY = "+62 821-2288-7796";
 
+const WHATSAPP_GREETINGS: Record<string, (productName: string) => string> = {
+  fr: (productName) =>
+    `Bonjour PT Sydeco, je souhaite obtenir des informations sur ${productName}.`,
+  id: (productName) =>
+    `Halo PT Sydeco, saya ingin menanyakan tentang ${productName}.`,
+};
+
 /** Build a WhatsApp click-to-chat URL, optionally prefilled with a product name. */
-export const whatsappHref = (productName?: string) => {
+export const whatsappHref = (productName?: string, locale = "en") => {
   const base = "https://wa.me/6282122887796";
   if (!productName) return base;
-  return `${base}?text=${encodeURIComponent(`Hello PT Sydeco, I would like to inquire about ${productName}.`)}`;
+  const format =
+    WHATSAPP_GREETINGS[locale] ??
+    ((name: string) => `Hello PT Sydeco, I would like to inquire about ${name}.`);
+  return `${base}?text=${encodeURIComponent(format(productName))}`;
 };

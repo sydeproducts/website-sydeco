@@ -13,9 +13,10 @@ import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import { SpecSheet } from "@/components/ledger/spec-sheet";
 import { StatFigure } from "@/components/ledger/stat-figure";
 import Navbar from "@/components/navbar";
+import { WhatsappSalesButton } from "@/components/products/whatsapp-sales-button";
 import { Button } from "@/components/ui/button";
 import { getMiniFwCopy, miniFwPresentationUrl, miniFwSpecs } from "@/data/mini-fw-ai";
-import { demoHref, whatsappHref } from "@/i18n/locale";
+import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
@@ -198,15 +199,7 @@ export default function MiniFWAIPage() {
                   <Button asChild>
                     <Link href={demoHref(currentSector.slug)}>{copy.contactCta}</Link>
                   </Button>
-                  <Button asChild variant="outline">
-                    <a
-                      href={whatsappHref(`MiniFW-AI ${currentSector.name}`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t("productDetail.whatsappSales")}
-                    </a>
-                  </Button>
+                  <WhatsappSalesButton productName={`MiniFW-AI ${currentSector.name}`} />
                   <Link
                     href={`/products/${currentSector.slug}`}
                     className={cn(

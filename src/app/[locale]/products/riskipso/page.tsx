@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 import Footer from "@/components/footer";
 import Close from "@/components/home/close";
@@ -12,16 +12,16 @@ import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import Navbar from "@/components/navbar";
 import { RiskipsoConsole } from "@/components/products/riskipso-console";
+import { WhatsappSalesButton } from "@/components/products/whatsapp-sales-button";
 import { Button } from "@/components/ui/button";
 import { getRiskipsoCopy } from "@/data/riskipso";
-import { demoHref, whatsappHref } from "@/i18n/locale";
+import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export default function RiskipsoProductPage() {
   const locale = useLocale();
-  const t = useTranslations("productDetail");
   const copy = getRiskipsoCopy(locale);
   const [openFaqs, setOpenFaqs] = useState<number[]>([0, 1, 2]);
 
@@ -67,15 +67,7 @@ export default function RiskipsoProductPage() {
                 <Button asChild>
                   <Link href={demoHref("riskipso")}>{copy.hero.primaryCta}</Link>
                 </Button>
-                <Button asChild variant="outline">
-                  <a
-                    href={whatsappHref("RISKIPSO")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t("whatsappSales")}
-                  </a>
-                </Button>
+                <WhatsappSalesButton productName="RISKIPSO" />
                 <a
                   href="#how-it-works"
                   className={cn(
