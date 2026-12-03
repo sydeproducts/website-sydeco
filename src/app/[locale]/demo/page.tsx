@@ -21,6 +21,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function DemoPage() {
   const t = await getTranslations("demoPage");
+  const contactLinkClass = cn(
+    "group inline-flex min-h-11 items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
+    linkFocus
+  );
 
   return (
     <div className="font-sans">
@@ -64,10 +68,7 @@ export default async function DemoPage() {
                 {t("preferEmail")}{" "}
                 <a
                   href="mailto:support@sydeco.co.id"
-                  className={cn(
-                    "group inline-flex min-h-11 items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
-                    linkFocus
-                  )}
+                  className={contactLinkClass}
                 >
                   support@sydeco.co.id
                   <ArrowRight
@@ -82,10 +83,7 @@ export default async function DemoPage() {
                   href={whatsappHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(
-                    "group inline-flex min-h-11 items-center gap-1.5 font-mono text-mono-data text-sy-accent-text hover:underline underline-offset-4",
-                    linkFocus
-                  )}
+                  className={contactLinkClass}
                 >
                   {WHATSAPP_DISPLAY} · {t("whatsappCta")}
                   <ArrowRight

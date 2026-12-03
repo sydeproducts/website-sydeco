@@ -125,7 +125,7 @@ describe('POST /api/orders/:orderId/payments', () => {
     }));
     expect(mocks.prisma.payment.update).toHaveBeenCalledWith({
       where: { id: 'payment-db-id' },
-      data: expect.objectContaining({ providerRequestId: 'pr-test', qrString: '000201-test-qr' }),
+      data: expect.objectContaining({ status: 'PENDING', providerRequestId: 'pr-test', qrString: '000201-test-qr' }),
     });
     expect(await response.json()).toMatchObject({
       orderId: 'SYD-test', amount: 4_700_000, qrString: '000201-test-qr', reused: false,

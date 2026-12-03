@@ -11,10 +11,11 @@ import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import { SpecSheet } from "@/components/ledger/spec-sheet";
 import Navbar from "@/components/navbar";
 import AddToCartButton from "@/components/add-to-cart-button";
+import { WhatsappSalesButton } from "@/components/products/whatsapp-sales-button";
 import { Button } from "@/components/ui/button";
 import { getDefaultCheckoutPlan } from "@/data/commerce-plans";
 import { getProductBySlug } from "@/data/products";
-import { demoHref, whatsappHref } from "@/i18n/locale";
+import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { productPlateAsset } from "@/lib/product-plate";
 import { pageMetadata } from "@/lib/site";
@@ -77,6 +78,7 @@ export default async function ProductDetailPage({
 
   const isContactSales = /^contact sales$/i.test(product.price);
   const isInPreparation = /^in preparation$/i.test(product.price);
+  const isSalesOnly = !defaultPlan || isContactSales || isInPreparation;
   const monthlyPrice = product.price.match(/^(.+)\/month$/i);
   const yearlyPrice = product.price.match(/^(.+)\/year$/i);
   const priceLine = monthlyPrice
@@ -139,21 +141,13 @@ export default async function ProductDetailPage({
                 )}
                 <Button asChild variant={defaultPlan ? "outline" : "default"}>
                   <Link href={demoHref(slug)}>
-                    {isContactSales || isInPreparation
+                    {isSalesOnly
                       ? t("contactSales")
                       : t("requestDemo")}
                   </Link>
                 </Button>
-                {!defaultPlan && (
-                  <Button asChild variant="outline">
-                    <a
-                      href={whatsappHref(product.name)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t("whatsappSales")}
-                    </a>
-                  </Button>
+                {isSalesOnly && (
+                  <WhatsappSalesButton productName={product.name} />
                 )}
                 {datasheet && (
                   <a

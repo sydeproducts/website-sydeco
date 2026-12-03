@@ -238,9 +238,12 @@ export async function POST(
       throw new Error(`Xendit returned an incomplete or mismatched ${channelCode} payment request`);
     }
 
+    // Restore PENDING when storing the credential in case an overlapping
+    // failed retry on the same unclaimed row happened before Xendit responded.
     await prisma.payment.update({
       where: { id: payment.id },
       data: {
+        status: 'PENDING',
         providerPaymentId: providerResult.payment_id ?? null,
         providerRequestId: providerResult.payment_request_id,
         qrString,
