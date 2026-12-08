@@ -102,8 +102,11 @@ export async function startOrderSubscriber(): Promise<void> {
   return globalForEvents.__orderSubscriberPromise;
 }
 
-/** Subscribe to updates in this process; PostgreSQL listener fans out to every subscriber. */
+/** Subscribe to updates in this process; PostgreSQL listener connects on demand and fans out to subscribers. */
 export function subscribeOrder(orderId: string, listener: OrderListener): () => void {
+  if (process.env.DIRECT_URL && process.env.NODE_ENV !== 'test') {
+    void startOrderSubscriber();
+  }
   let set = bus.listeners.get(orderId);
   if (!set) {
     set = new Set();

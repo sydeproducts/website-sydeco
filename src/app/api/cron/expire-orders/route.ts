@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { env } from '@/lib/env';
-import { secureCompare } from '@/lib/security';
+import { isCronAuthorized, unauthorizedCronResponse } from '@/lib/cron-auth';
 import { publishOrderUpdate } from '@/lib/order-events';
 import { orderSubscriptionIds } from '@/lib/order-subscriptions';
 
@@ -11,12 +10,7 @@ export const runtime = 'nodejs';
 const BATCH_SIZE = 500;
 
 export async function GET(request: NextRequest) {
-  const expected = env.CRON_SECRET;
-  const authorization = request.headers.get('authorization') ?? '';
-  const supplied = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-  if (!expected || !secureCompare(supplied, expected)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  if (!isCronAuthorized(request)) return unauthorizedCronResponse();
 
   const now = new Date();
   const expiredPayments = await prisma.payment.findMany({

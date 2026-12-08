@@ -60,6 +60,133 @@ function errorResponse(error: string, status: number) {
   return NextResponse.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
+type FulfillmentLine = {
+  orderItemId: string | null;
+  productId: string;
+  planId: string;
+  purchaseType: string;
+  quantity: number;
+  plan: {
+    intervalUnit: string | null;
+    intervalCount: number | null;
+    accessDurationDays: number | null;
+  };
+  subscription: {
+    id: string;
+    currentPeriodEnd: Date | null;
+  } | null;
+};
+
+/**
+ * Normalizes cart order items or legacy single-line order fields into uniform fulfillment lines.
+ */
+function normalizeFulfillmentLines(currentOrder: {
+  productId: string;
+  planId: string | null;
+  purchaseTypeSnapshot: string | null;
+  plan: FulfillmentLine['plan'] | null;
+  subscription: FulfillmentLine['subscription'];
+  items: Array<{
+    id: string;
+    productId: string;
+    planId: string;
+    purchaseTypeSnapshot: string;
+    quantity: number;
+    plan: FulfillmentLine['plan'] | null;
+    subscription: FulfillmentLine['subscription'];
+  }>;
+}): FulfillmentLine[] {
+  if (currentOrder.items.length > 0) {
+    return currentOrder.items.map((item) => {
+      if (!item.plan) throw new Error('Paid order item is missing its configured product plan');
+      return {
+        orderItemId: item.id,
+        productId: item.productId,
+        planId: item.planId,
+        purchaseType: item.purchaseTypeSnapshot,
+        quantity: item.quantity,
+        plan: item.plan,
+        subscription: item.subscription,
+      };
+    });
+  }
+
+  if (!currentOrder.plan || !currentOrder.planId || !currentOrder.purchaseTypeSnapshot) {
+    throw new Error('Paid order is missing its configured product plan');
+  }
+  return [{
+    orderItemId: null,
+    productId: currentOrder.productId,
+    planId: currentOrder.planId,
+    purchaseType: currentOrder.purchaseTypeSnapshot,
+    quantity: 1,
+    plan: currentOrder.plan,
+    subscription: currentOrder.subscription,
+  }];
+}
+
+/**
+ * Activates a subscription (if applicable) and creates the entitlement for a single paid order line.
+ */
+async function fulfillOrderLine(
+  tx: Prisma.TransactionClient,
+  order: { id: string; userId: string },
+  line: FulfillmentLine,
+  paidAt: Date
+) {
+  let startsAt = paidAt;
+  let endsAt: Date | null = null;
+  let subscriptionId: string | null = null;
+
+  if (line.purchaseType === 'SUBSCRIPTION') {
+    const subscription = line.subscription;
+    if (!subscription || !line.plan.intervalUnit || !line.plan.intervalCount) {
+      throw new Error(
+        line.orderItemId
+          ? 'Subscription order item is missing its subscription or billing interval'
+          : 'Subscription order is missing its subscription or billing interval'
+      );
+    }
+    startsAt =
+      subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
+        ? subscription.currentPeriodEnd
+        : paidAt;
+    endsAt = addInterval(startsAt, line.plan.intervalUnit, line.plan.intervalCount * line.quantity);
+    subscriptionId = subscription.id;
+    await tx.subscription.update({
+      where: { id: subscription.id },
+      data: {
+        status: 'ACTIVE',
+        currentPeriodStart: startsAt,
+        currentPeriodEnd: endsAt,
+        canceledAt: null,
+        cancelAtPeriodEnd: false,
+      },
+    });
+  } else if (line.plan.accessDurationDays) {
+    endsAt = addInterval(startsAt, 'DAY', line.plan.accessDurationDays * line.quantity);
+  }
+
+  const existingEntitlement = line.orderItemId
+    ? await tx.entitlement.findUnique({ where: { orderItemId: line.orderItemId } })
+    : await tx.entitlement.findFirst({ where: { orderId: order.id } });
+  if (!existingEntitlement) {
+    await tx.entitlement.create({
+      data: {
+        userId: order.userId,
+        productId: line.productId,
+        planId: line.planId,
+        orderId: order.id,
+        ...(line.orderItemId ? { orderItemId: line.orderItemId } : {}),
+        subscriptionId,
+        startsAt,
+        endsAt,
+        status: 'ACTIVE',
+      },
+    });
+  }
+}
+
 async function processRefundWebhook(body: XenditWebhook, event: string) {
   const data = body.data;
   const refundId = typeof data?.refund_id === 'string' ? data.refund_id : '';
@@ -366,106 +493,8 @@ export async function POST(request: NextRequest) {
             amount: order.amount, paidAt,
           });
 
-          if (currentOrder.items.length > 0) {
-            // Cart order: every line gets its own subscription period and entitlement.
-            for (const item of currentOrder.items) {
-              if (!item.plan) throw new Error('Paid order item is missing its configured product plan');
-              let itemStartsAt = paidAt;
-              let itemEndsAt: Date | null = null;
-              let itemSubscriptionId: string | null = null;
-
-              if (item.purchaseTypeSnapshot === 'SUBSCRIPTION') {
-                const subscription = item.subscription;
-                if (!subscription || !item.plan.intervalUnit || !item.plan.intervalCount) {
-                  throw new Error('Subscription order item is missing its subscription or billing interval');
-                }
-                itemStartsAt = subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
-                  ? subscription.currentPeriodEnd
-                  : paidAt;
-                itemEndsAt = addInterval(
-                  itemStartsAt,
-                  item.plan.intervalUnit,
-                  item.plan.intervalCount * item.quantity
-                );
-                itemSubscriptionId = subscription.id;
-                await tx.subscription.update({
-                  where: { id: subscription.id },
-                  data: {
-                    status: 'ACTIVE',
-                    currentPeriodStart: itemStartsAt,
-                    currentPeriodEnd: itemEndsAt,
-                    canceledAt: null,
-                    cancelAtPeriodEnd: false,
-                  },
-                });
-              } else if (item.plan.accessDurationDays) {
-                itemEndsAt = addInterval(itemStartsAt, 'DAY', item.plan.accessDurationDays * item.quantity);
-              }
-
-              const existingItemEntitlement = await tx.entitlement.findUnique({ where: { orderItemId: item.id } });
-              if (!existingItemEntitlement) {
-                await tx.entitlement.create({
-                  data: {
-                    userId: currentOrder.userId,
-                    productId: item.productId,
-                    planId: item.planId,
-                    orderId: currentOrder.id,
-                    orderItemId: item.id,
-                    subscriptionId: itemSubscriptionId,
-                    startsAt: itemStartsAt,
-                    endsAt: itemEndsAt,
-                    status: 'ACTIVE',
-                  },
-                });
-              }
-            }
-          } else {
-            if (!currentOrder.plan || !currentOrder.planId || !currentOrder.purchaseTypeSnapshot) {
-              throw new Error('Paid order is missing its configured product plan');
-            }
-
-            let startsAt = paidAt;
-            let endsAt: Date | null = null;
-            let subscriptionId: string | null = null;
-            if (currentOrder.purchaseTypeSnapshot === 'SUBSCRIPTION') {
-              const subscription = currentOrder.subscription;
-              if (!subscription || !currentOrder.plan.intervalUnit || !currentOrder.plan.intervalCount) {
-                throw new Error('Subscription order is missing its subscription or billing interval');
-              }
-              startsAt = subscription.currentPeriodEnd && subscription.currentPeriodEnd > paidAt
-                ? subscription.currentPeriodEnd
-                : paidAt;
-              endsAt = addInterval(startsAt, currentOrder.plan.intervalUnit, currentOrder.plan.intervalCount);
-              subscriptionId = subscription.id;
-              await tx.subscription.update({
-                where: { id: subscription.id },
-                data: {
-                  status: 'ACTIVE',
-                  currentPeriodStart: startsAt,
-                  currentPeriodEnd: endsAt,
-                  canceledAt: null,
-                  cancelAtPeriodEnd: false,
-                },
-              });
-            } else if (currentOrder.plan.accessDurationDays) {
-              endsAt = addInterval(startsAt, 'DAY', currentOrder.plan.accessDurationDays);
-            }
-
-            const existingEntitlement = await tx.entitlement.findFirst({ where: { orderId: currentOrder.id } });
-            if (!existingEntitlement) {
-              await tx.entitlement.create({
-                data: {
-                  userId: currentOrder.userId,
-                  productId: currentOrder.productId,
-                  planId: currentOrder.planId,
-                  orderId: currentOrder.id,
-                  subscriptionId,
-                  startsAt,
-                  endsAt,
-                  status: 'ACTIVE',
-                },
-              });
-            }
+          for (const line of normalizeFulfillmentLines(currentOrder)) {
+            await fulfillOrderLine(tx, currentOrder, line, paidAt);
           }
         }
       } else if (outcome === 'FAILED' || outcome === 'EXPIRED' || outcome === 'CANCELED') {

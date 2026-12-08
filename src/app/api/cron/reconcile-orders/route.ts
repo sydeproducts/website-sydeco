@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { env } from '@/lib/env';
-import { secureCompare } from '@/lib/security';
+import { isCronAuthorized, unauthorizedCronResponse } from '@/lib/cron-auth';
 import { getPaymentRequestStatus, getRefundForReference } from '@/lib/xendit';
 import { POST as processWebhook } from '@/app/api/payments/webhook/route';
 
@@ -147,12 +147,7 @@ async function reconcileRefunds(staleBefore: Date) {
 }
 
 export async function GET(request: NextRequest) {
-  const expected = env.CRON_SECRET;
-  const authorization = request.headers.get('authorization') ?? '';
-  const supplied = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-  if (!expected || !secureCompare(supplied, expected)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  if (!isCronAuthorized(request)) return unauthorizedCronResponse();
 
   const staleBefore = new Date(Date.now() - MIN_AGE_MS);
   const [payments, refunds] = await Promise.all([

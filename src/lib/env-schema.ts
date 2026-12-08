@@ -30,26 +30,27 @@ function optionalUrl() {
     .pipe(z.url().optional());
 }
 
+/**
+ * Validates a required PostgreSQL connection string.
+ */
+function postgresUrl(name: string) {
+  return z
+    .string()
+    .min(1, `${name} wajib diisi`)
+    .refine(
+      (value) => value.startsWith('postgres://') || value.startsWith('postgresql://'),
+      `${name} harus berupa connection string PostgreSQL`
+    );
+}
+
 export const serverSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 
   // ---- Database ----
-  DATABASE_URL: z
-    .string()
-    .min(1, 'DATABASE_URL wajib diisi')
-    .refine(
-      (value) => value.startsWith('postgres://') || value.startsWith('postgresql://'),
-      'DATABASE_URL harus berupa connection string PostgreSQL'
-    ),
+  DATABASE_URL: postgresUrl('DATABASE_URL'),
   // Prisma migrations and PostgreSQL LISTEN/NOTIFY require a direct/session URL.
   // A pooled DATABASE_URL may still be used for application queries.
-  DIRECT_URL: z
-    .string()
-    .min(1, 'DIRECT_URL wajib diisi')
-    .refine(
-      (value) => value.startsWith('postgres://') || value.startsWith('postgresql://'),
-      'DIRECT_URL harus berupa connection string PostgreSQL'
-    ),
+  DIRECT_URL: postgresUrl('DIRECT_URL'),
 
   // ---- Auth.js ----
   AUTH_SECRET: z.string().min(32, 'AUTH_SECRET minimal 32 karakter'),
@@ -77,8 +78,8 @@ export const serverSchema = z.object({
   SMTP_PASS: z.string().min(1, 'SMTP_PASS wajib diisi'),
 
   // ---- Cron jobs ----
-  // Shared secret for /api/cron/*. Vercel Cron sends it automatically as
-  // `Authorization: Bearer $CRON_SECRET` when the variable is set.
+  // Shared secret for /api/cron/* (used by GitHub Actions prod-cron, Vercel Cron,
+  // and self-hosted cron-runner.sh via `Authorization: Bearer $CRON_SECRET`).
   CRON_SECRET: z.string().min(32, 'CRON_SECRET minimal 32 karakter'),
 
   // Optional distributed rate limiting for serverless deployments.
@@ -112,4 +113,15 @@ export function formatEnvIssues(error: z.ZodError): string {
   return error.issues
     .map((issue) => `  - ${issue.path.join('.') || '(root)'}: ${issue.message}`)
     .join('\n');
+}
+
+/**
+ * Returns sorted unique missing or invalid server env variable names without exposing values.
+ */
+export function getInvalidEnvKeys(source: NodeJS.ProcessEnv = process.env): string[] {
+  const result = serverSchema.safeParse(source);
+  if (result.success) return [];
+  return Array.from(
+    new Set(result.error.issues.map((issue) => issue.path.join('.') || '(root)'))
+  ).sort();
 }

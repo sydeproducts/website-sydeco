@@ -2,31 +2,34 @@
 
 Concise cutover guide for deploying `website-sydeco` to production. All variable names, paths, and behaviors below match `.env.example`, `vercel.json`, `XENDIT_QRIS_SETUP.md`, `CONTACT_FORM_SETUP.md`, and `scripts/deploy-stage.sh`.
 
+- **Production host:** Netlify site `sydeco-profile` serving **`https://www.syde.co`** (`https://syde.co` returns `301` → `https://www.syde.co/`).
+- **Important:** Netlify ignores `vercel.json` crons, so production scheduled jobs run via GitHub Actions (`.github/workflows/prod-cron.yml`; see Section 6, Option C).
+
 ---
 
-## 1. Required Environment Variables
+## 1. Required Environment Variables (Netlify `sydeco-profile`)
 
-All runtime variables are validated by `src/lib/env.ts` / `src/lib/env-schema.ts` lazily on first access (and eagerly where `assertEnv()` is called; validation is skipped during `next build`, and values are cached in `src/lib/env.ts` so any change requires an app restart). `NEXT_PUBLIC_SITE_URL` (`src/lib/site.ts`) and `ENABLE_HSTS` (`next.config.ts`) are read outside `env-schema.ts`, including during `next build`, so set them before building.
+All runtime variables are validated by `src/lib/env.ts` / `src/lib/env-schema.ts` lazily on first access (and eagerly where `assertEnv()` is called; validation is skipped during `next build`, and values are cached in `src/lib/env.ts` so any change requires a redeploy/restart). `NEXT_PUBLIC_SITE_URL` (`src/lib/site.ts`) and `ENABLE_HSTS` (`next.config.ts`) are read outside `env-schema.ts`, including during `next build`, so set them in Netlify Site Environment Variables before building.
 
-| Variable | Production Requirement | Notes |
+| Variable | Production Value / Requirement | Notes |
 | --- | --- | --- |
 | `DATABASE_URL` | Required | PostgreSQL connection string (pooled connection permitted in prod). |
 | `DIRECT_URL` | **Mandatory (non-pooled)** | Direct PostgreSQL session URL (`directUrl` in `prisma/schema.prisma`). Prisma fails with `P1012` if blank. Required for `prisma migrate deploy` advisory locks and PostgreSQL `LISTEN`/`NOTIFY`. Supabase: port `5432` (not `6543`); Neon: host without `-pooler`. |
-| `NEXT_PUBLIC_SITE_URL` | Required | Canonical HTTPS production origin (`https://<prod-domain>`). |
+| `NEXT_PUBLIC_SITE_URL` | `"https://www.syde.co"` | Canonical HTTPS production origin. |
 | `AUTH_SECRET` | Required | Random 32-byte base64 secret (`openssl rand -base64 32`). |
-| `AUTH_URL` | Required | Canonical HTTPS production URL (`https://<prod-domain>`). |
-| `AUTH_TRUST_HOST` | `"true"` | Required when running behind a TLS-terminating reverse proxy. |
+| `AUTH_URL` | `"https://www.syde.co"` | Canonical HTTPS production URL. |
+| `AUTH_TRUST_HOST` | `"true"` | Required behind Netlify's TLS-terminating edge proxy. |
 | `AUTH_GOOGLE_ID` | Required | Google OAuth 2.0 Client ID. |
 | `AUTH_GOOGLE_SECRET` | Required | Google OAuth 2.0 Client Secret. |
 | `XENDIT_SECRET_KEY` | Required | Corporate Xendit key (`xnd_development_*` during pre-cutover verification, then `xnd_production_*`). |
 | `XENDIT_CALLBACK_TOKEN` | Required | Corporate Xendit Webhook Verification Token. |
-| `SMTP_HOST` | `mail.privateemail.com` | Namecheap Private Email host (do **not** use `smtp.gmail.com`). |
-| `SMTP_PORT` | `465` | Implicit TLS (`587` STARTTLS also supported). |
-| `SMTP_USER` | `info@syde.co` | Authenticated sender mailbox. |
+| `SMTP_HOST` | `"mail.privateemail.com"` | Namecheap Private Email host (do **not** use `smtp.gmail.com`). |
+| `SMTP_PORT` | `"465"` | Implicit TLS (`587` STARTTLS also supported). |
+| `SMTP_USER` | `"info@syde.co"` | Authenticated sender mailbox. |
 | `SMTP_PASS` | Required | Namecheap mailbox password for `info@syde.co`. |
-| `CRON_SECRET` | Required | 64 hex chars (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). |
+| `CRON_SECRET` | Required | 64 hex chars (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). Must match GitHub Actions secret `PROD_CRON_SECRET`. |
 | `ENABLE_HSTS` | `"true"` | Enables HSTS security headers in production. |
-| `UPSTASH_REDIS_REST_URL` | Recommended | Enables distributed rate limiting across instances (falls back to per-instance memory if unset). |
+| `UPSTASH_REDIS_REST_URL` | Recommended | Enables distributed rate limiting across serverless instances (falls back to per-instance memory if unset). |
 | `UPSTASH_REDIS_REST_TOKEN` | Recommended | REST token for Upstash Redis. |
 | `ADMIN_EMAILS` | Recommended | Bootstrap allowlist elevating matching emails to `ADMIN` (`src/lib/user-access.ts`). Primary access control is `User.role` (`ADMIN`, `FINANCE`, `SUPPORT`) in PostgreSQL, so clearing `ADMIN_EMAILS` does **not** revoke access for users who already hold those DB roles. |
 | `SECURITY_ALERTS_ENABLED` | Optional (`"false"`) | Optional security alerting toggle (`src/lib/env-schema.ts`). |
@@ -57,15 +60,15 @@ Follow `XENDIT_QRIS_SETUP.md` (Section 6: *Pindah ke akun Xendit perusahaan*). N
 2. **Verify corporate account & settlement bank:** Confirm PT Sydeco's corporate Xendit account is verified (NIB/akta, NPWP, corporate bank account) and the disbursement/settlement bank account is confirmed before live traffic.
 3. **Register webhook on corporate dashboard:** In Xendit Dashboard → *Settings → Developers → Webhooks*, register:
    ```text
-   https://<prod-domain>/api/payments/webhook
+   https://www.syde.co/api/payments/webhook
    ```
    Subscribe to:
    - `payment.capture`
    - `payment.failure`
    - `payment.expiry` / `payment_request.expiry`
    - `refund.succeeded` / `refund.failed`
-4. **Test-key verification first:** Set the corporate account's `XENDIT_SECRET_KEY="xnd_development_..."` and `XENDIT_CALLBACK_TOKEN`, then restart the app so `src/lib/env.ts` reloads. Create a test checkout, pay via the Xendit simulator, and verify the order transitions to `PAID` and the receipt queues in `EmailLog`.
-5. **Cut over to live keys:** Replace `XENDIT_SECRET_KEY` with the corporate `xnd_production_...` key and restart the app.
+4. **Test-key verification first:** Set the corporate account's `XENDIT_SECRET_KEY="xnd_development_..."` and `XENDIT_CALLBACK_TOKEN` in Netlify, then redeploy so `src/lib/env.ts` reloads. Create a test checkout, pay via the Xendit simulator, and verify the order transitions to `PAID` and the receipt queues in `EmailLog`.
+5. **Cut over to live keys:** Replace `XENDIT_SECRET_KEY` with the corporate `xnd_production_...` key and redeploy.
 6. **Confirm channel limits:** Verify `MAX_QRIS_AMOUNT_IDR` (`10000000` in `src/lib/payment-methods.ts`) and active `VIRTUAL_ACCOUNT_BANKS` match `GET /payment_channels` on the corporate account.
 
 ---
@@ -85,14 +88,14 @@ Follow `XENDIT_QRIS_SETUP.md` (Section 6: *Pindah ke akun Xendit perusahaan*). N
 2. Confirm with the Namecheap account administrator that SMTP access is enabled for `info@syde.co` and confirm who monitors the `info@syde.co` inbox (the contact form routes to `info@syde.co` in `src/app/api/contact/route.ts`).
 3. Verify credentials live before flushing queued mail:
    ```bash
-   curl -fsS -X POST https://<prod-domain>/api/contact \
+   curl -fsS -X POST https://www.syde.co/api/contact \
      -H "Content-Type: application/json" \
      -d '{"name":"SMTP check","email":"ops@syde.co","subject":"SMTP check","message":"Production credential test."}'
    ```
    A `200` confirms authentication; `500` with `535-5.7.8` indicates a wrong password or host.
 4. **Only after SMTP credentials are active and verified**, flush any `PENDING` receipt/refund rows queued in `EmailLog` (rows stop retrying after 5 failed attempts):
    ```bash
-   curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://<prod-domain>/api/cron/retry-emails
+   curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://www.syde.co/api/cron/retry-emails
    ```
 
 ---
@@ -100,9 +103,9 @@ Follow `XENDIT_QRIS_SETUP.md` (Section 6: *Pindah ke akun Xendit perusahaan*). N
 ## 5. Google OAuth Production Callback URI
 
 1. In Google Cloud Console → *APIs & Services → Credentials → OAuth 2.0 Client ID*:
-   - Add Authorized redirect URI: `https://<prod-domain>/api/auth/callback/google`
+   - Add Authorized redirect URI: `https://www.syde.co/api/auth/callback/google`
    - Ensure the OAuth consent screen is published for production users.
-2. Confirm `AUTH_URL="https://<prod-domain>"` and `AUTH_TRUST_HOST="true"` are set in production env.
+2. Confirm `AUTH_URL="https://www.syde.co"` and `AUTH_TRUST_HOST="true"` are set in Netlify production env.
 
 ---
 
@@ -132,6 +135,15 @@ Use `scripts/cron-runner.sh` (sources `ENV_FILE`, validates `CRON_SECRET`, calls
 30 3 * * *  ENV_FILE=/etc/sydeco/prod.env APP_BASE_URL=http://127.0.0.1:3000 LOG_FILE=/var/log/sydeco/prune-webhooks.log /opt/sydeco/scripts/cron-runner.sh prune-webhooks
 ```
 
+### Option C: GitHub Actions Cron (`.github/workflows/prod-cron.yml`) — Active for Netlify
+Netlify (`sydeco-profile`) ignores `vercel.json` crons, so `.github/workflows/prod-cron.yml` runs the four endpoints on schedule via `scripts/cron-runner.sh`:
+
+1. Set GitHub repository secrets in **Settings → Secrets and variables → Actions**:
+   - `PROD_APP_URL="https://www.syde.co"`
+   - `PROD_CRON_SECRET` matching Netlify's `CRON_SECRET`
+2. Until both secrets are configured, the workflow emits a warning and skips cleanly (`exit 0`). Once set, `*/5 * * * *` triggers `retry-emails`, `expire-orders`, and `reconcile-orders`, and `30 3 * * *` triggers `prune-webhooks`. Individual or all endpoints can also be triggered manually via `workflow_dispatch`.
+3. **Post-cutover verification:** Trigger `workflow_dispatch` (`endpoint: all`) in GitHub Actions and confirm the run logs `status=200` for all four endpoints (not the missing-secret skip warning).
+
 ---
 
 ## 7. Reverse Proxy / Nginx Notes
@@ -157,14 +169,36 @@ When self-hosting behind nginx in front of `next start` (e.g., `127.0.0.1:3000`)
 ## 8. Verification & Rollback Checklist
 
 ### Post-Cutover Verification
-- [ ] `curl -I https://<prod-domain>/en` returns `200`, `Strict-Transport-Security` header is present, and `X-Robots-Tag: noindex` is **absent**.
-- [ ] Database has 18 active `ProductPlan` rows matching `src/data/commerce-plans.ts`.
-- [ ] Google OAuth login completes via `https://<prod-domain>/api/auth/callback/google`.
-- [ ] `POST /api/contact` returns `200` and delivers mail to `info@syde.co`.
+Run the automated cutover verification script (pass `CRON_SECRET` and `REQUIRE_READY=1` to also verify `/api/health?deep=1` DB readiness and seeded plans):
+```bash
+REQUIRE_READY=1 CRON_SECRET="$CRON_SECRET" bash scripts/verify-prod-cutover.sh https://www.syde.co
+```
+
+Checklist:
+- [ ] `scripts/verify-prod-cutover.sh https://www.syde.co` passes all checks (`GET /en` `200`, `Strict-Transport-Security` present, `X-Robots-Tag: noindex` absent, `/robots.txt`, `/en/products/archangel` IDR pricing, `/en/cart`, `/en/login`, `/en/orders`, `/api/auth/session`).
+- [ ] `GET https://www.syde.co/api/health` returns `200` with `ready: true`, `envConfigured: true`, `xenditMode: "live"` (after live flip), and `redisConfigured: true`.
+- [ ] `GET https://www.syde.co/api/health?deep=1` (with `Authorization: Bearer $CRON_SECRET`) returns `200` with `db: "ok"` and `activePlans >= 18` matching `src/data/commerce-plans.ts`.
+- [ ] Google OAuth login completes via `https://www.syde.co/api/auth/callback/google`.
+- [ ] `POST https://www.syde.co/api/contact` returns `200` and delivers mail to `info@syde.co`.
 - [ ] All 4 cron endpoints return `401` without `CRON_SECRET` and `200` with `Authorization: Bearer $CRON_SECRET`.
 - [ ] Checkout flow verified: QRIS offered only for orders `<= Rp10.000.000`, Virtual Account offered for all totals, webhook transitions order to `PAID`, and receipt email sends via `EmailLog`.
 
 ### Rollback Plan
-1. **Application release rollback:** Keep the previous build directory/artifact on disk (as modeled in `scripts/deploy-stage.sh` with `sydeco-stage.prev`). Swap back to the previous release, restart the app service, and verify `http://127.0.0.1:3000/en` returns `200`.
-2. **Configuration rollback:** Restore the prior known-good env file and restart the service so `src/lib/env.ts` reloads. Never leave mismatched `XENDIT_SECRET_KEY` / `XENDIT_CALLBACK_TOKEN` pairs across accounts.
+1. **Application release rollback:** On Netlify (`sydeco-profile`), restore the previous production deploy from Netlify *Deploys*; if self-hosting, keep the previous build directory/artifact on disk (as modeled in `scripts/deploy-stage.sh` with `sydeco-stage.prev`), swap back, restart the app service, and verify `/en` returns `200`.
+2. **Configuration rollback:** Restore the prior known-good env vars in Netlify (or env file) and redeploy/restart so `src/lib/env.ts` reloads. Never leave mismatched `XENDIT_SECRET_KEY` / `XENDIT_CALLBACK_TOKEN` pairs across accounts.
 3. **Database rollback:** Avoid ad-hoc destructive schema edits in production; if a migration must be reverted, restore from the pre-cutover PostgreSQL snapshot taken in Section 2.
+
+---
+
+## 9. Post-Merge GitHub Cleanup
+
+After PR #25 merges to `main`, close the superseded PRs and resolved issues:
+```bash
+for pr in 15 18 23 24; do
+  gh pr close "$pr" --comment "Superseded by PR #25."
+done
+
+for issue in 19 21 22; do
+  gh issue close "$issue" --comment "Resolved in PR #25."
+done
+```

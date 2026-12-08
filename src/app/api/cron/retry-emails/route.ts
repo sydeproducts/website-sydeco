@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { env } from '@/lib/env';
+import { isCronAuthorized, unauthorizedCronResponse } from '@/lib/cron-auth';
 import { retryEmailLog, MAX_EMAIL_ATTEMPTS } from '@/lib/mailer';
-import { secureCompare } from '@/lib/security';
 
 /**
  * Cron: retry failed receipt emails (issue #07).
@@ -23,21 +22,8 @@ export const runtime = 'nodejs';
 /** Cap per run so a large backlog cannot exceed the function timeout. */
 const BATCH_SIZE = 50;
 
-function isAuthorized(request: NextRequest): boolean {
-  const expected = env.CRON_SECRET;
-  if (!expected) return false;
-
-  const header = request.headers.get('authorization') ?? '';
-  const prefix = 'Bearer ';
-  if (!header.startsWith(prefix)) return false;
-
-  return secureCompare(header.slice(prefix.length), expected);
-}
-
 export async function GET(request: NextRequest) {
-  if (!isAuthorized(request)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  if (!isCronAuthorized(request)) return unauthorizedCronResponse();
 
   const now = new Date();
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://sydeco.co.id";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.syde.co";
 
 export const SITE_NAME = "PT Sydeco";
 

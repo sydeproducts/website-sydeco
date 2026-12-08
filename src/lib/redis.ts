@@ -1,6 +1,6 @@
 import 'server-only';
 import { Redis } from '@upstash/redis';
-import { env } from '@/lib/env';
+import { z } from 'zod';
 import { setRedisClient, type RedisClient } from '@/lib/security';
 
 let initialized = false;
@@ -9,15 +9,22 @@ let initialized = false;
 export function initRedis(): void {
   if (initialized) return;
 
-  const url = env.UPSTASH_REDIS_REST_URL;
-  const token = env.UPSTASH_REDIS_REST_TOKEN;
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
   if (!url || !token) {
     console.warn('[redis] Upstash is not configured; rate limiting uses per-instance memory.');
     initialized = true;
     return;
   }
 
-  const redis = new Redis({ url, token });
+  const parsedUrl = z.url().safeParse(url);
+  if (!parsedUrl.success) {
+    console.error('[redis] UPSTASH_REDIS_REST_URL is invalid; falling back to per-instance memory.');
+    initialized = true;
+    return;
+  }
+
+  const redis = new Redis({ url: parsedUrl.data, token });
   const client: RedisClient = {
     get: (key) => redis.get<string>(key),
     async set(key, value, options) {
