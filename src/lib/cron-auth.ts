@@ -3,16 +3,11 @@ import { hasValidBearerSecret } from '@/lib/bearer-auth';
 import { env } from '@/lib/env';
 
 function readCronSecret(): string | undefined {
-  return (
-    process.env.CRON_SECRET ??
-    (() => {
-      try {
-        return env.CRON_SECRET;
-      } catch {
-        return undefined;
-      }
-    })()
-  );
+  try {
+    return env.CRON_SECRET;
+  } catch {
+    return process.env.CRON_SECRET;
+  }
 }
 
 /**

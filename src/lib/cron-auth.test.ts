@@ -47,6 +47,18 @@ describe('cron-auth', () => {
     expect(isCronAuthorized(cronRequest(`Bearer ${mockEnv.CRON_SECRET}`))).toBe(true);
   });
 
+  it('prefers validated env.CRON_SECRET over raw process.env when mocked in tests', () => {
+    const previous = process.env.CRON_SECRET;
+    process.env.CRON_SECRET = 'different-ci-env-secret-value-at-least-32-chars';
+    try {
+      expect(isCronAuthorized(cronRequest(`Bearer ${mockEnv.CRON_SECRET}`))).toBe(true);
+      expect(isCronAuthorized(cronRequest(`Bearer ${process.env.CRON_SECRET}`))).toBe(false);
+    } finally {
+      if (previous === undefined) delete process.env.CRON_SECRET;
+      else process.env.CRON_SECRET = previous;
+    }
+  });
+
   it('returns a 401 Unauthorized JSON response', async () => {
     const response = unauthorizedCronResponse();
     expect(response.status).toBe(401);
