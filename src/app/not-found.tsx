@@ -14,7 +14,6 @@ import "./[locale]/globals.css";
 
 const font = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-instrument-sans",
   display: "swap",
 });
@@ -107,10 +106,7 @@ export default function GlobalNotFound() {
             <div className="mx-auto w-full max-w-[1440px] pt-16 pb-24 wrap-pad">
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-[58%_42%]">
                 <div>
-                  <p className="font-mono text-mono-caps uppercase text-sy-accent-text">
-                    STATUS 404 · UNRECORDED ENTRY
-                  </p>
-                  <h1 className="mt-5 text-display text-sy-ink">
+                  <h1 className="text-display text-sy-ink">
                     Record not found in this ledger
                   </h1>
                   <p className="mt-6 max-w-[52ch] text-lead text-sy-muted">
@@ -141,23 +137,23 @@ export default function GlobalNotFound() {
                 <div className="self-start rounded-stage bg-sy-wash p-6 lg:p-8">
                   <div className="overflow-hidden rounded-window border border-sy-hairline bg-sy-paper font-mono shadow-[0_8px_20px_rgba(18,23,26,0.14)]">
                     <div className="flex items-center justify-between border-b border-sy-hairline bg-sy-surface px-5 py-3 text-mono-label uppercase text-sy-ink">
-                      <span>LEDGER LOOKUP</span>
+                      <span>Ledger lookup</span>
                       <span className="rounded-chip bg-sy-ink px-2 py-0.5 tabular-nums text-mono-chip uppercase text-sy-paper">
                         404
                       </span>
                     </div>
                     <dl className="divide-y divide-sy-hairline px-5 text-mono-data">
                       <div className="flex items-center justify-between gap-4 py-3.5">
-                        <dt className="text-sy-muted">VERDICT</dt>
-                        <dd className="text-sy-ink">NO MATCHING RECORD</dd>
+                        <dt className="text-sy-muted">Verdict</dt>
+                        <dd className="text-sy-ink">No matching record</dd>
                       </div>
                       <div className="flex items-center justify-between gap-4 py-3.5">
-                        <dt className="text-sy-muted">REGISTER</dt>
-                        <dd className="text-sy-ink">PT SYDECO</dd>
+                        <dt className="text-sy-muted">Register</dt>
+                        <dd className="text-sy-ink">PT Sydeco</dd>
                       </div>
                       <div className="flex items-center justify-between gap-4 py-3.5">
-                        <dt className="text-sy-muted">ACTION</dt>
-                        <dd className="text-sy-accent-text">NAVIGATE TO INDEX</dd>
+                        <dt className="text-sy-muted">Action</dt>
+                        <dd className="text-sy-accent-text">Navigate to index</dd>
                       </div>
                     </dl>
                   </div>
@@ -170,11 +166,11 @@ export default function GlobalNotFound() {
         <footer className="border-t border-sy-hairline bg-sy-bg text-sy-ink">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 py-8 font-mono text-mono-data text-sy-muted wrap-pad">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span suppressHydrationWarning>© {new Date().getFullYear()} PT SYDECO</span>
+              <span suppressHydrationWarning>© {new Date().getFullYear()} PT Sydeco</span>
               <span aria-hidden className="hidden text-sy-hairline sm:inline">
                 ·
               </span>
-              <span>INDONESIA · ON-PREM · SINCE 2013</span>
+              <span>Indonesia · On-prem · Since 2013</span>
             </div>
             <div className="flex flex-wrap items-center gap-6">
               <Link href="/en" className={cn("sy-nav-rule inline-flex min-h-11 items-center hover:text-sy-ink", linkFocus)}>

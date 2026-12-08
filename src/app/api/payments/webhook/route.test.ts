@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
     entitlement: { findUnique: vi.fn(), findFirst: vi.fn(), create: vi.fn(), updateMany: vi.fn() },
     orderItem: { findMany: vi.fn() },
     subscription: { update: vi.fn(), updateMany: vi.fn() },
+    auditLog: { create: vi.fn() },
     $transaction: vi.fn(),
   },
   receipt: vi.fn(),
@@ -19,9 +20,14 @@ const mocks = vi.hoisted(() => ({
   env: { XENDIT_CALLBACK_TOKEN: 'callback-token-at-least-16' },
 }));
 
+vi.mock('server-only', () => ({}));
 vi.mock('@/lib/prisma', () => ({ prisma: mocks.prisma }));
 vi.mock('@/lib/env', () => ({ env: mocks.env }));
-vi.mock('@/lib/mailer', () => ({ queuePaymentReceipt: mocks.receipt, retryEmailLog: mocks.deliver, sendRefundNotice: mocks.refundNotice }));
+vi.mock('@/lib/mailer', () => ({
+  queuePaymentReceipt: mocks.receipt,
+  queueRefundNotice: mocks.refundNotice,
+  retryEmailLog: mocks.deliver,
+}));
 vi.mock('@/lib/order-events', () => ({ publishOrderUpdate: mocks.publish }));
 vi.mock('@/lib/security', () => ({ securityAlertTracker: { trackEvent: mocks.alert } }));
 
@@ -65,6 +71,7 @@ beforeEach(() => {
   mocks.prisma.entitlement.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.orderItem.findMany.mockResolvedValue([]);
   mocks.prisma.subscription.updateMany.mockResolvedValue({ count: 0 });
+  mocks.prisma.auditLog.create.mockResolvedValue({});
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
     $queryRaw: vi.fn(),
     webhookEvent: mocks.prisma.webhookEvent,
@@ -78,8 +85,10 @@ beforeEach(() => {
     entitlement: mocks.prisma.entitlement,
     orderItem: mocks.prisma.orderItem,
     subscription: mocks.prisma.subscription,
+    auditLog: mocks.prisma.auditLog,
   }));
   mocks.receipt.mockResolvedValue('job-id');
+  mocks.refundNotice.mockResolvedValue('refund-job-id');
 });
 
 describe('Xendit payment webhook', () => {
@@ -163,16 +172,17 @@ describe('Xendit payment webhook', () => {
     expect(mocks.receipt).not.toHaveBeenCalled();
   });
 
-  it('marks a verified successful refund final and notifies the customer', async () => {
+  it('marks a verified successful refund final and queues the customer notice with cart line summary', async () => {
     const refundOrder = {
       id: 'order-db-id', orderId: 'SYD-test', status: 'PAID', refundStatus: 'PENDING',
-      refundReference: 'refund-SYD-test', refundAmount: 12000, refundReason: 'OTHERS', subscriptionId: null, items: [],
+      refundReference: 'refund-SYD-test', refundAmount: 12000, refundReason: 'OTHERS', subscriptionId: null,
+      items: [{ productNameSnapshot: 'Archangel', planNameSnapshot: 'Monthly', quantity: 2, subscriptionId: null }],
       user: { email: 'user@example.test', name: 'User' }, product: { name: 'Product' }, planNameSnapshot: null,
       payments: [{ id: 'payment-db-id', providerPaymentId: 'py-test' }],
     };
     mocks.prisma.order.findUnique.mockResolvedValue(refundOrder);
     mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
-    $queryRaw: vi.fn(),
+      $queryRaw: vi.fn(),
       webhookEvent: mocks.prisma.webhookEvent,
       order: { findUnique: vi.fn().mockResolvedValue(refundOrder), update: mocks.prisma.order.update },
       payment: { update: mocks.prisma.payment.update },
@@ -186,7 +196,12 @@ describe('Xendit payment webhook', () => {
     }));
     expect(response.status).toBe(200);
     expect(mocks.prisma.order.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'REFUNDED', refundStatus: 'SUCCEEDED' }) }));
-    expect(mocks.refundNotice).toHaveBeenCalledOnce();
+    expect(mocks.refundNotice).toHaveBeenCalledWith(
+      expect.objectContaining({ $queryRaw: expect.any(Function) }),
+      'order-db-id',
+      expect.objectContaining({ productName: 'Archangel — Monthly ×2' })
+    );
+    expect(mocks.deliver).toHaveBeenCalledWith('refund-job-id');
   });
 
   it('keeps an active PENDING order alive when a superseded payment expires while another payment is PENDING', async () => {
@@ -311,12 +326,12 @@ describe('Xendit payment webhook', () => {
     expect(mocks.publish).toHaveBeenCalledWith('SYD-test', 'EXPIRED');
   });
 
-  it('skips duplicate fulfillment and subscription extension when capture arrives for an already-PAID order', async () => {
+  it('persists double capture and logs an audit + alert without extending subscriptions when capture arrives for an already-PAID order', async () => {
     mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
       $queryRaw: vi.fn(),
       webhookEvent: mocks.prisma.webhookEvent,
       order: { findUnique: vi.fn().mockResolvedValue({
-        id: 'order-db-id', userId: 'user-1', productId: 'product-1', planId: 'plan-1',
+        id: 'order-db-id', orderId: 'SYD-test', userId: 'user-1', productId: 'product-1', planId: 'plan-1',
         purchaseTypeSnapshot: 'SUBSCRIPTION', subscriptionId: 'sub-1', status: 'PAID',
         plan: { intervalUnit: 'MONTH', intervalCount: 1, accessDurationDays: null },
         subscription: { id: 'sub-1', currentPeriodEnd: new Date(Date.now() + 30 * 86400_000) },
@@ -327,13 +342,81 @@ describe('Xendit payment webhook', () => {
       entitlement: mocks.prisma.entitlement,
       orderItem: mocks.prisma.orderItem,
       subscription: mocks.prisma.subscription,
+      auditLog: mocks.prisma.auditLog,
     }));
 
     const response = await POST(request(payload()));
     expect(response.status).toBe(200);
+    expect(mocks.prisma.payment.update).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: 'payment-db-id' },
+      data: expect.objectContaining({ status: 'SUCCEEDED', providerPaymentId: 'py-test' }),
+    }));
+    expect(mocks.prisma.auditLog.create).toHaveBeenCalledWith(expect.objectContaining({
+      data: expect.objectContaining({ action: 'DOUBLE_PAYMENT_CAPTURED', entityType: 'Order', entityId: 'order-db-id' }),
+    }));
+    expect(mocks.alert).toHaveBeenCalledWith('DOUBLE_PAYMENT_CAPTURED', expect.objectContaining({ orderId: 'SYD-test', paymentId: 'payment-db-id' }));
     expect(mocks.prisma.order.update).not.toHaveBeenCalled();
     expect(mocks.prisma.subscription.update).not.toHaveBeenCalled();
     expect(mocks.prisma.entitlement.create).not.toHaveBeenCalled();
     expect(mocks.receipt).not.toHaveBeenCalled();
+  });
+
+  it('requires a non-empty payment_id on SUCCEEDED capture webhooks', async () => {
+    const response = await POST(request(payload({ payment_id: '' })));
+    expect(response.status).toBe(422);
+    expect(mocks.prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('sums multi-capture arrays and rejects partial captures', async () => {
+    const ok = await POST(request(payload({ captures: [{ capture_amount: 6000 }, { capture_amount: 6000 }] })));
+    expect(ok.status).toBe(200);
+
+    const partial = await POST(request(payload({ captures: [{ capture_amount: 6000 }, { capture_amount: 4000 }] })));
+    expect(partial.status).toBe(422);
+    expect(mocks.alert).toHaveBeenCalledWith('PAYMENT_AMOUNT_MISMATCH', expect.objectContaining({ expectedAmount: 12000, receivedAmount: 10000 }));
+  });
+
+  it('leaves a PENDING order open for retry when a 15m payment expires before a future 24h order expiresAt', async () => {
+    const futureExpiry = new Date(Date.now() + 24 * 60 * 60_000);
+    mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
+      $queryRaw: vi.fn(),
+      webhookEvent: mocks.prisma.webhookEvent,
+      order: { findUnique: vi.fn().mockResolvedValue({
+        id: 'order-db-id', userId: 'user-1', productId: 'product-1', planId: 'plan-1',
+        purchaseTypeSnapshot: 'ONE_TIME', subscriptionId: null, status: 'PENDING', expiresAt: futureExpiry,
+        plan: { accessDurationDays: 30 }, subscription: null, items: [],
+        product: { name: 'Product' }, planNameSnapshot: null, amount: 12000,
+        payments: [{ id: 'payment-db-id', status: 'PENDING' }],
+      }), update: mocks.prisma.order.update },
+      payment: { findUnique: mocks.prisma.payment.findUnique, update: mocks.prisma.payment.update },
+      entitlement: mocks.prisma.entitlement,
+      orderItem: mocks.prisma.orderItem,
+      subscription: mocks.prisma.subscription,
+      auditLog: mocks.prisma.auditLog,
+    }));
+
+    const response = await POST(request({
+      event: 'payment.expiry',
+      data: {
+        payment_id: 'py-test', payment_request_id: 'pr-test', reference_id: 'SYD-test',
+        status: 'EXPIRED', request_amount: 12000, currency: 'IDR', channel_code: 'QRIS',
+      },
+    }));
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.payment.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'EXPIRED' }) }));
+    expect(mocks.prisma.order.update).not.toHaveBeenCalled();
+  });
+
+  it('returns 422 when a previously rejected event is replayed', async () => {
+    mocks.prisma.webhookEvent.findUnique.mockResolvedValue({ processedAt: new Date(), processingError: 'Invalid amount' });
+    const response = await POST(request(payload()));
+    expect(response.status).toBe(422);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('rejects webhook payloads exceeding 64KB with 413', async () => {
+    const response = await POST(request({ event: 'payment.capture', data: { pad: 'a'.repeat(70_000) } }));
+    expect(response.status).toBe(413);
+    expect(response.headers.get('cache-control')).toBe('no-store');
   });
 });

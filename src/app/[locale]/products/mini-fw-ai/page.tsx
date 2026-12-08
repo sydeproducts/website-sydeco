@@ -1,36 +1,74 @@
-"use client";
-
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import Footer from "@/components/footer";
-import AddToCartButton from "@/components/add-to-cart-button";
 import Close from "@/components/home/close";
 import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
-import { SpecSheet } from "@/components/ledger/spec-sheet";
 import { StatFigure } from "@/components/ledger/stat-figure";
 import Navbar from "@/components/navbar";
-import { WhatsappSalesButton } from "@/components/products/whatsapp-sales-button";
+import { MiniFwSectorTabs } from "@/components/products/mini-fw-sector-tabs";
 import { Button } from "@/components/ui/button";
 import { getDefaultCheckoutPlan } from "@/data/commerce-plans";
 import { getMiniFwCopy, miniFwPresentationUrl, miniFwSpecs } from "@/data/mini-fw-ai";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-export default function MiniFWAIPage() {
-  const t = useTranslations();
-  const locale = useLocale();
+const meta: Record<string, { title: string; description: string }> = {
+  en: {
+    title: "MiniFW-AI Sector Firewalls",
+    description:
+      "Six sector-tuned AI firewalls for government, financial institutions, hospitals, schools, legal practices, and establishments.",
+  },
+  fr: {
+    title: "Pare-feu Sectoriels MiniFW-AI",
+    description:
+      "Six pare-feu IA adaptés aux secteurs : gouvernement, finance, hôpitaux, écoles, cabinets juridiques et établissements.",
+  },
+  id: {
+    title: "Firewall Sektor MiniFW-AI",
+    description:
+      "Enam firewall AI yang disesuaikan per sektor untuk pemerintahan, keuangan, rumah sakit, sekolah, hukum, dan institusi.",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata(meta[locale] ?? meta.en);
+}
+
+export default async function MiniFWAIPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const t = await getTranslations();
   const copy = getMiniFwCopy(locale);
-  const [activeSector, setActiveSector] = useState<string>("hospital");
-  const currentSector =
-    copy.sectors.find((s) => s.id === activeSector) ?? copy.sectors[0];
-  const defaultPlan = getDefaultCheckoutPlan(currentSector.slug);
+  const sectors = copy.sectors.map((sector) => ({
+    id: sector.id,
+    slug: sector.slug,
+    name: sector.name,
+    tagline: sector.tagline,
+    longDescription: sector.longDescription,
+    features: sector.features,
+    benefits: sector.benefits,
+    defaultPlanCode: getDefaultCheckoutPlan(sector.slug)?.code ?? null,
+    demoHref: demoHref(sector.slug),
+    presentationUrl: miniFwPresentationUrl(sector.id),
+  }));
 
   return (
     <div className="font-sans">
@@ -46,15 +84,7 @@ export default function MiniFWAIPage() {
         <Screen className="min-[1024px]:min-h-0">
           <div className="grid grid-cols-1 items-start gap-10 pt-10 pb-20 lg:grid-cols-[55%_45%]">
             <div className="max-w-[588px]">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-chip uppercase text-sy-muted">
-                  {copy.badge}
-                </span>
-                <span className="font-mono text-mono-caps uppercase text-sy-muted">
-                  {copy.bySydeco}
-                </span>
-              </div>
-              <h1 className="mt-6 text-display text-sy-ink" data-enter="1">
+              <h1 className="text-display text-sy-ink" data-enter="1">
                 MiniFW-AI®
               </h1>
               <p className="mt-6 max-w-[540px] text-lead text-sy-muted" data-enter="2">
@@ -80,6 +110,14 @@ export default function MiniFWAIPage() {
                     className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                   />
                 </Link>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span className="rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-chip uppercase text-sy-muted">
+                  {copy.badge}
+                </span>
+                <span className="font-mono text-mono-caps uppercase text-sy-muted">
+                  {copy.bySydeco}
+                </span>
               </div>
             </div>
 
@@ -134,121 +172,18 @@ export default function MiniFWAIPage() {
               {copy.selectorLead}
             </p>
 
-            {/* Sector Tabs (square controls) */}
-            <div
-              role="tablist"
-              aria-label={copy.tablistLabel}
-              className="mt-8 flex flex-wrap gap-2"
-            >
-              {copy.sectors.map((sector) => {
-                const isActive = activeSector === sector.id;
-                return (
-                  <button
-                    key={sector.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveSector(sector.id)}
-                    className={cn(
-                      "h-11 border px-5 text-button transition-colors motion-reduce:transition-none active:opacity-90",
-                      linkFocus,
-                      isActive
-                        ? "border-sy-accent bg-sy-accent text-sy-accent-ink"
-                        : "border-sy-control-line bg-sy-paper text-sy-ink hover:bg-sy-wash"
-                    )}
-                  >
-                    {sector.name}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Sector Detail */}
-            <div className="mt-10 grid grid-cols-1 items-start gap-10 border-t border-sy-hairline pt-10 lg:grid-cols-[51%_49%]">
-              <div className="max-w-[588px]">
-                <h3 className="text-h3 text-sy-ink">
-                  MiniFW-AI {currentSector.name}
-                </h3>
-                <p className="mt-2 font-mono text-mono-caps uppercase text-sy-accent-text">
-                  {currentSector.tagline}
-                </p>
-                <p className="mt-5 max-w-[54ch] text-body text-sy-muted">
-                  {currentSector.longDescription}
-                </p>
-
-                <h4 className="mt-8 font-mono text-mono-label uppercase text-sy-muted">
-                  {copy.featuresHead}
-                </h4>
-                <ul className="mt-3 divide-y divide-sy-hairline border-t border-sy-hairline">
-                  {currentSector.features.map((feature) => (
-                    <li key={feature} className="py-2.5 text-body-s text-sy-ink">
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <h4 className="mt-8 font-mono text-mono-label uppercase text-sy-muted">
-                  {copy.benefitsHead}
-                </h4>
-                <ul className="mt-3 divide-y divide-sy-hairline border-t border-sy-hairline">
-                  {currentSector.benefits.map((benefit) => (
-                    <li key={benefit} className="py-2.5 text-body-s text-sy-muted">
-                      {benefit}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-3">
-                  {defaultPlan && (
-                    <div className="w-full sm:w-auto sm:min-w-[180px]">
-                      <AddToCartButton
-                        slug={currentSector.slug}
-                        planCode={defaultPlan.code}
-                        label={t("productDetail.cta.buyNow")}
-                      />
-                    </div>
-                  )}
-                  <Button asChild variant={defaultPlan ? "outline" : "default"}>
-                    <Link href={demoHref(currentSector.slug)}>{copy.contactCta}</Link>
-                  </Button>
-                  <WhatsappSalesButton productName={`MiniFW-AI ${currentSector.name}`} />
-                  <Link
-                    href={`/products/${currentSector.slug}`}
-                    className={cn(
-                      "group inline-flex h-11 items-center gap-2 text-button text-sy-ink hover:underline underline-offset-4",
-                      linkFocus
-                    )}
-                  >
-                    {copy.productDetailLink}
-                    <ArrowRight
-                      aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
-                    />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="rounded-stage bg-sy-wash p-6 lg:p-8">
-                <SpecSheet head={copy.specsHead} rows={miniFwSpecs} />
-                <div className="mt-6">
-                  <a
-                    href={miniFwPresentationUrl(currentSector.id)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      "group inline-flex h-11 items-center gap-2 text-button text-sy-accent-text hover:underline underline-offset-4",
-                      linkFocus
-                    )}
-                  >
-                    {copy.downloadPresentationPrefix} {currentSector.name}
-                    <ArrowRight
-                      aria-hidden
-                      className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
-                    />
-                  </a>
-                </div>
-              </div>
-            </div>
+            <MiniFwSectorTabs
+              sectors={sectors}
+              tablistLabel={copy.tablistLabel}
+              featuresHead={copy.featuresHead}
+              benefitsHead={copy.benefitsHead}
+              buyNowLabel={t("productDetail.cta.buyNow")}
+              contactCta={copy.contactCta}
+              productDetailLink={copy.productDetailLink}
+              specsHead={copy.specsHead}
+              specs={miniFwSpecs}
+              downloadPresentationPrefix={copy.downloadPresentationPrefix}
+            />
           </div>
         </Screen>
 

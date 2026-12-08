@@ -78,7 +78,7 @@ export default async function ProductsPage() {
                     key={register.id}
                     href={`#${register.id}`}
                     className={cn(
-                      "sy-nav-rule inline-flex min-h-9 items-center gap-2 font-mono text-mono-chip uppercase text-sy-muted hover:text-sy-ink",
+                      "sy-nav-rule inline-flex min-h-11 items-center gap-2 font-mono text-mono-chip uppercase text-sy-muted hover:text-sy-ink",
                       linkFocus
                     )}
                   >
@@ -90,7 +90,7 @@ export default async function ProductsPage() {
                 ))}
               </div>
               <span className="font-mono text-mono-caps uppercase text-sy-accent-text">
-                ON-PREM · AIR-GAPPED
+                {t("airGappedBadge")}
               </span>
             </nav>
 

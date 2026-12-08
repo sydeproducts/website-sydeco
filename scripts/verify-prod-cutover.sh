@@ -153,12 +153,10 @@ else
   REQUIRE_READY="${REQUIRE_READY:-0}" node -e '
     const fs = require("fs");
     const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-    console.log(
-      "  health: envConfigured=" + data.envConfigured +
-      " xenditMode=" + data.xenditMode +
-      " redisConfigured=" + data.redisConfigured +
-      " missingOrInvalidEnv=" + JSON.stringify(data.missingOrInvalidEnv ?? [])
-    );
+    console.log("  health: ready=" + data.ready + " status=" + data.status);
+    if (typeof data.ready !== "boolean" || (data.status !== "ok" && data.status !== "degraded")) {
+      process.exit(3);
+    }
     if (process.env.REQUIRE_READY === "1" && data.ready !== true) {
       process.exit(2);
     }
@@ -170,6 +168,8 @@ else
     fi
   elif [[ "$health_rc" -eq 2 ]]; then
     fail "/api/health ready !== true (REQUIRE_READY=1)"
+  elif [[ "$health_rc" -eq 3 ]]; then
+    fail "/api/health returned unexpected JSON payload"
   else
     fail "/api/health returned invalid JSON"
   fi
@@ -187,16 +187,29 @@ if [[ -n "${CRON_SECRET:-}" ]]; then
       const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
       const expected = Number(process.argv[2]);
       const activePlans = Number(data.activePlans);
-      console.log("  deep-health: db=" + data.db + " activePlans=" + data.activePlans);
-      if (data.db !== "ok" || !Number.isFinite(activePlans) || activePlans < expected) {
+      console.log(
+        "  deep-health: envConfigured=" + data.envConfigured +
+        " xenditMode=" + data.xenditMode +
+        " redisConfigured=" + data.redisConfigured +
+        " missingOrInvalidEnv=" + JSON.stringify(data.missingOrInvalidEnv ?? []) +
+        " db=" + data.db +
+        " activePlans=" + data.activePlans
+      );
+      if (
+        data.envConfigured !== true ||
+        (data.xenditMode !== "live" && data.xenditMode !== "test") ||
+        data.db !== "ok" ||
+        !Number.isFinite(activePlans) ||
+        activePlans < expected
+      ) {
         process.exit(2);
       }
     ' "$tmp_dir/body" "$expected_plans" || deep_rc=$?
 
     if [[ "$deep_rc" -eq 0 ]]; then
-      pass "/api/health?deep=1 db=ok and activePlans >= ${expected_plans}"
+      pass "/api/health?deep=1 envConfigured=true, xenditMode configured, db=ok, activePlans >= ${expected_plans}"
     elif [[ "$deep_rc" -eq 2 ]]; then
-      fail "/api/health?deep=1 check failed (expected db=ok and activePlans >= ${expected_plans})"
+      fail "/api/health?deep=1 check failed (expected envConfigured=true, configured xenditMode, db=ok, activePlans >= ${expected_plans})"
     else
       fail "/api/health?deep=1 returned invalid JSON"
     fi

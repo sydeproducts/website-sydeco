@@ -1,15 +1,13 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-/** Catalog row: hairline-ruled product record with optional square paper plate and description. */
+/** Catalog row: hairline-ruled product record with description, spec, and price. */
 export function RegisterRow({
   name,
   description,
-  plateSrc,
   spec,
   price,
   href,
@@ -17,7 +15,6 @@ export function RegisterRow({
 }: {
   name: string;
   description?: string;
-  plateSrc?: string;
   spec: string;
   price: string;
   href: string;
@@ -32,26 +29,13 @@ export function RegisterRow({
         className
       )}
     >
-      <span className="flex min-w-0 items-center gap-3.5">
-        {plateSrc && (
-          <span className="relative flex size-12 shrink-0 items-center justify-center border border-sy-hairline bg-sy-paper p-1.5">
-            <Image
-              src={plateSrc}
-              alt=""
-              width={36}
-              height={36}
-              className="size-full object-contain"
-            />
+      <span className="min-w-0">
+        <span className="block text-title-s font-semibold">{name}</span>
+        {description && (
+          <span className="mt-0.5 line-clamp-2 text-body-xs text-sy-muted">
+            {description}
           </span>
         )}
-        <span className="min-w-0">
-          <span className="block text-title-s font-semibold">{name}</span>
-          {description && (
-            <span className="mt-0.5 line-clamp-2 text-body-xs text-sy-muted">
-              {description}
-            </span>
-          )}
-        </span>
       </span>
       {/* below 768 the spec sits under the name, per the responsive ledger rule */}
       <span className="col-start-1 row-start-2 flex flex-wrap items-baseline gap-x-4 font-mono min-[768px]:col-start-2 min-[768px]:row-start-1 min-[768px]:justify-self-end">

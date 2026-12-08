@@ -8,11 +8,12 @@ const mocks = vi.hoisted(() => ({
   },
   sendMail: vi.fn(),
 }));
+vi.mock('server-only', () => ({}));
 vi.mock('@/lib/prisma', () => ({ prisma: mocks.prisma }));
 vi.mock('@/lib/env', () => ({ env: { SMTP_HOST: 'localhost', SMTP_PORT: 1025, SMTP_USER: 'test@example.com', SMTP_PASS: 'secret' } }));
 vi.mock('nodemailer', () => ({ default: { createTransport: () => ({ sendMail: mocks.sendMail }) } }));
 
-import { backoffMs, buildReceiptContent, formatRupiah, queuePaymentReceipt, resetEmailLogForRetry, retryEmailLog, sendPaymentReceipt, sendRefundNotice } from '@/lib/mailer';
+import { backoffMs, buildReceiptContent, buildRefundContent, formatRupiah, queuePaymentReceipt, queueRefundNotice, resetEmailLogForRetry, retryEmailLog, sendRefundNotice } from '@/lib/mailer';
 
 const now = new Date('2026-11-25T05:00:00Z');
 const input = { to: 'customer@example.test', name: 'Customer', orderId: 'SYD-1', productName: 'Product', amount: 4700000, paidAt: now };
@@ -43,6 +44,17 @@ describe('mailer helpers', () => {
   });
   it.each([[1, 120_000], [2, 240_000], [5, 1_920_000], [20, 3_600_000]])('uses capped retry delay for attempt count %i', (attempt, expected) => expect(backoffMs(attempt)).toBe(expected));
 
+  it('sanitizes CRLF characters out of email subjects and uses Sovereign Ledger styles', () => {
+    const receipt = buildReceiptContent({ ...input, productName: 'Prod\r\nBcc: evil@test' });
+    expect(receipt.subject).not.toMatch(/[\r\n]/);
+    expect(receipt.html).toContain('#088898');
+    expect(receipt.html).toContain('border-radius:0');
+
+    const refund = buildRefundContent({ ...input, orderId: 'SYD-1\r\nCc: x', amount: 1000, reason: 'OTHERS' });
+    expect(refund.subject).not.toMatch(/[\r\n]/);
+    expect(refund.html).toContain('#088898');
+    expect(refund.html).toContain('border-radius:0');
+  });
 });
 
 describe('billing email queue', () => {
@@ -56,14 +68,30 @@ describe('billing email queue', () => {
         orderId: 'order-db-id', kind: 'PAYMENT_RECEIPT', dedupeKey: 'receipt:order-db-id',
         to: input.to, subject: buildReceiptContent(input).subject, status: 'PENDING', nextRetryAt: now,
       },
-      update: { dedupeKey: 'receipt:order-db-id' },
+      update: {},
       select: { id: true },
     });
     expect(emailLog.upsert).not.toHaveBeenCalled();
     expect(mocks.sendMail).not.toHaveBeenCalled();
   });
 
-  it('uses a single lease for immediate and concurrent cron delivery', async () => {
+  it('queues one immediately due refund notice through the supplied transaction without sending', async () => {
+    const upsert = vi.fn().mockResolvedValue({ id: 'refund-log' });
+    const tx = { emailLog: { upsert } } as unknown as Prisma.TransactionClient;
+    await expect(queueRefundNotice(tx, 'order-db-id', { ...input, amount: 1000, reason: 'OTHERS' })).resolves.toBe('refund-log');
+    expect(upsert).toHaveBeenCalledWith({
+      where: { dedupeKey: 'refund:order-db-id' },
+      create: {
+        orderId: 'order-db-id', kind: 'REFUND_NOTICE', dedupeKey: 'refund:order-db-id',
+        to: input.to, subject: buildRefundContent({ ...input, amount: 1000, reason: 'OTHERS' }).subject, status: 'PENDING', nextRetryAt: now,
+      },
+      update: {},
+      select: { id: true },
+    });
+    expect(mocks.sendMail).not.toHaveBeenCalled();
+  });
+
+  it('uses a single lease for concurrent delivery attempts', async () => {
     let claimed = false;
     emailLog.updateMany.mockImplementation(async ({ data }) => {
       if ('status' in data) return { count: 1 };
@@ -71,7 +99,7 @@ describe('billing email queue', () => {
       claimed = true;
       return { count: 1 };
     });
-    const outcomes = await Promise.all([sendPaymentReceipt(input), retryEmailLog(dueLog.id)]);
+    const outcomes = await Promise.all([retryEmailLog(dueLog.id), retryEmailLog(dueLog.id)]);
     expect(outcomes.sort()).toEqual(['PENDING', 'SENT']);
     expect(mocks.sendMail).toHaveBeenCalledTimes(1);
     const [claim] = emailLog.updateMany.mock.calls[0];
@@ -102,7 +130,7 @@ describe('billing email queue', () => {
 
   it.each(['SENT', 'FAILED', 'SKIPPED'])('preserves the terminal %s state on replay', async (status) => {
     emailLog.findUnique.mockResolvedValue({ ...dueLog, status });
-    expect(await sendPaymentReceipt(input)).toBe(status);
+    expect(await retryEmailLog(dueLog.id)).toBe(status);
     expect(emailLog.updateMany).not.toHaveBeenCalled();
     expect(mocks.sendMail).not.toHaveBeenCalled();
   });
@@ -130,11 +158,23 @@ describe('billing email queue', () => {
     expect(mocks.sendMail).toHaveBeenCalledTimes(1);
   });
 
-  it('queues refund notices under their own key and retries with the refund template', async () => {
-    emailLog.findUnique.mockResolvedValue({ ...dueLog, kind: 'REFUND_NOTICE', order: { ...order, refundAmount: 1000, refundReason: 'OTHERS' } });
+  it('queues refund notices under their own key and retries with the refund template using cart line summary', async () => {
+    emailLog.findUnique.mockResolvedValue({
+      ...dueLog,
+      kind: 'REFUND_NOTICE',
+      order: {
+        ...order,
+        refundAmount: 1000,
+        refundReason: 'OTHERS',
+        items: [{ productNameSnapshot: 'Archangel', planNameSnapshot: 'Monthly', quantity: 2 }],
+      },
+    });
     expect(await sendRefundNotice({ ...input, amount: 1000, reason: 'OTHERS' })).toBe('SENT');
     expect(emailLog.upsert.mock.calls[0][0].create).toMatchObject({ kind: 'REFUND_NOTICE', dedupeKey: 'refund:order-db-id' });
-    expect(mocks.sendMail.mock.calls[0][0]).toMatchObject({ subject: expect.stringContaining('Refund Berhasil') });
+    expect(mocks.sendMail.mock.calls[0][0]).toMatchObject({
+      subject: expect.stringContaining('Refund Berhasil'),
+      text: expect.stringContaining('Archangel — Monthly ×2'),
+    });
   });
 
   it('allows admin reset of terminal or backed-off jobs and reports an active claim', async () => {

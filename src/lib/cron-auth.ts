@@ -2,11 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import { hasValidBearerSecret } from '@/lib/bearer-auth';
 import { env } from '@/lib/env';
 
+function readCronSecret(): string | undefined {
+  return (
+    process.env.CRON_SECRET ??
+    (() => {
+      try {
+        return env.CRON_SECRET;
+      } catch {
+        return undefined;
+      }
+    })()
+  );
+}
+
 /**
  * Verifies the `Authorization: Bearer <CRON_SECRET>` header in constant time.
  */
 export function isCronAuthorized(request: NextRequest): boolean {
-  return hasValidBearerSecret(request, env.CRON_SECRET);
+  return hasValidBearerSecret(request, readCronSecret());
 }
 
 /**

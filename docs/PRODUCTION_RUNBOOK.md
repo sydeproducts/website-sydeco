@@ -3,17 +3,19 @@
 Concise cutover guide for deploying `website-sydeco` to production. All variable names, paths, and behaviors below match `.env.example`, `vercel.json`, `XENDIT_QRIS_SETUP.md`, `CONTACT_FORM_SETUP.md`, and `scripts/deploy-stage.sh`.
 
 - **Production host:** Netlify site `sydeco-profile` serving **`https://www.syde.co`** (`https://syde.co` returns `301` → `https://www.syde.co/`).
-- **Important:** Netlify ignores `vercel.json` crons, so production scheduled jobs run via GitHub Actions (`.github/workflows/prod-cron.yml`; see Section 6, Option C).
+- **Important:** Netlify ignores `vercel.json` crons, so production scheduled jobs should run via **Netlify Scheduled Functions**, **Upstash QStash**, or a self-hosted crontab calling `scripts/cron-runner.sh` (see Section 6). `.github/workflows/prod-cron.yml` is manual `workflow_dispatch` only so this private repository burns 0 GitHub Actions minutes on idle schedules.
 
 ---
 
 ## 1. Required Environment Variables (Netlify `sydeco-profile`)
 
+> **Pre-merge Netlify env order:** Provision all required Netlify Site Environment Variables (especially `NEXT_PUBLIC_SITE_URL`, `ENABLE_HSTS`, `DATABASE_URL`, `DIRECT_URL`, `AUTH_*`, `XENDIT_*`, `CRON_SECRET`, and `SMTP_*`) **before** merging to `main` and triggering the production build. `NEXT_PUBLIC_SITE_URL` and `ENABLE_HSTS` are read at `next build` time, and runtime routes (`auth`, `checkout`, `cron`) fail closed until their variables are set.
+
 All runtime variables are validated by `src/lib/env.ts` / `src/lib/env-schema.ts` lazily on first access (and eagerly where `assertEnv()` is called; validation is skipped during `next build`, and values are cached in `src/lib/env.ts` so any change requires a redeploy/restart). `NEXT_PUBLIC_SITE_URL` (`src/lib/site.ts`) and `ENABLE_HSTS` (`next.config.ts`) are read outside `env-schema.ts`, including during `next build`, so set them in Netlify Site Environment Variables before building.
 
 | Variable | Production Value / Requirement | Notes |
 | --- | --- | --- |
-| `DATABASE_URL` | Required | PostgreSQL connection string (pooled connection permitted in prod). |
+| `DATABASE_URL` | Required | Pooled PostgreSQL connection string for serverless Netlify functions. Append **`?connection_limit=1&pgbouncer=true`** (e.g., Supabase pooler `:6543` or Neon `-pooler` with PgBouncer) so concurrent function invocations do not exhaust DB connection slots. |
 | `DIRECT_URL` | **Mandatory (non-pooled)** | Direct PostgreSQL session URL (`directUrl` in `prisma/schema.prisma`). Prisma fails with `P1012` if blank. Required for `prisma migrate deploy` advisory locks and PostgreSQL `LISTEN`/`NOTIFY`. Supabase: port `5432` (not `6543`); Neon: host without `-pooler`. |
 | `NEXT_PUBLIC_SITE_URL` | `"https://www.syde.co"` | Canonical HTTPS production origin. |
 | `AUTH_SECRET` | Required | Random 32-byte base64 secret (`openssl rand -base64 32`). |
@@ -27,8 +29,8 @@ All runtime variables are validated by `src/lib/env.ts` / `src/lib/env-schema.ts
 | `SMTP_PORT` | `"465"` | Implicit TLS (`587` STARTTLS also supported). |
 | `SMTP_USER` | `"info@syde.co"` | Authenticated sender mailbox. |
 | `SMTP_PASS` | Required | Namecheap mailbox password for `info@syde.co`. |
-| `CRON_SECRET` | Required | 64 hex chars (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). Must match GitHub Actions secret `PROD_CRON_SECRET`. |
-| `ENABLE_HSTS` | `"true"` | Enables HSTS security headers in production. |
+| `CRON_SECRET` | Required | 64 hex chars (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). Sent as `Authorization: Bearer $CRON_SECRET` by your chosen scheduler (Netlify Scheduled Functions, Upstash QStash, or `scripts/cron-runner.sh`), and by `/api/health?deep=1`. |
+| `ENABLE_HSTS` | `"true"` (after subdomain check) | Emits `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`. **Subdomain check:** confirm valid HTTPS across `syde.co`, `www.syde.co`, and **every** active `*.syde.co` subdomain before enabling `ENABLE_HSTS="true"`, because `includeSubDomains` forces browsers to reject plain HTTP on all subdomains. |
 | `UPSTASH_REDIS_REST_URL` | Recommended | Enables distributed rate limiting across serverless instances (falls back to per-instance memory if unset). |
 | `UPSTASH_REDIS_REST_TOKEN` | Recommended | REST token for Upstash Redis. |
 | `ADMIN_EMAILS` | Recommended | Bootstrap allowlist elevating matching emails to `ADMIN` (`src/lib/user-access.ts`). Primary access control is `User.role` (`ADMIN`, `FINANCE`, `SUPPORT`) in PostgreSQL, so clearing `ADMIN_EMAILS` does **not** revoke access for users who already hold those DB roles. |
@@ -86,13 +88,16 @@ Follow `XENDIT_QRIS_SETUP.md` (Section 6: *Pindah ke akun Xendit perusahaan*). N
    ```
    Do **not** use `smtp.gmail.com` or a Google App Password (causes `535-5.7.8 Username and Password not accepted`).
 2. Confirm with the Namecheap account administrator that SMTP access is enabled for `info@syde.co` and confirm who monitors the `info@syde.co` inbox (the contact form routes to `info@syde.co` in `src/app/api/contact/route.ts`).
-3. Verify credentials live before flushing queued mail:
+3. Verify credentials live before flushing queued mail (note `POST /api/contact` requires a matching `sydeco_csrf` cookie + `csrfToken` from `GET /api/contact`):
    ```bash
-   curl -fsS -X POST https://www.syde.co/api/contact \
+   CSRF_COOKIE_JAR="$(mktemp)"
+   CSRF_TOKEN="$(curl -fsS -c "$CSRF_COOKIE_JAR" https://www.syde.co/api/contact | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.csrfToken)")"
+   curl -fsS -b "$CSRF_COOKIE_JAR" -X POST https://www.syde.co/api/contact \
      -H "Content-Type: application/json" \
-     -d '{"name":"SMTP check","email":"ops@syde.co","subject":"SMTP check","message":"Production credential test."}'
+     -d "{\"name\":\"SMTP check\",\"email\":\"ops@syde.co\",\"subject\":\"SMTP check\",\"message\":\"Production credential test.\",\"csrfToken\":\"$CSRF_TOKEN\"}"
+   rm -f "$CSRF_COOKIE_JAR"
    ```
-   A `200` confirms authentication; `500` with `535-5.7.8` indicates a wrong password or host.
+   A `200` confirms authentication (`403` means missing/invalid CSRF token; `500` with `535-5.7.8` indicates a wrong password or host).
 4. **Only after SMTP credentials are active and verified**, flush any `PENDING` receipt/refund rows queued in `EmailLog` (rows stop retrying after 5 failed attempts):
    ```bash
    curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://www.syde.co/api/cron/retry-emails
@@ -122,8 +127,10 @@ Four cron endpoints are defined in `vercel.json`:
 
 Choose **one** scheduler:
 
-### Option A: Vercel Cron
-Deploy with `vercel.json` and set `CRON_SECRET` in Vercel Project Environment Variables. Vercel automatically sends `Authorization: Bearer $CRON_SECRET`.
+### Option A: Netlify Scheduled Functions / Upstash QStash — Recommended for Netlify
+Netlify (`sydeco-profile`) ignores `vercel.json` crons. Configure either:
+- **Netlify Scheduled Functions** (`@netlify/functions` `schedule('*/5 * * * *', ...)` and `schedule('30 3 * * *', ...)`) invoking the four `https://www.syde.co/api/cron/<endpoint>` routes with `Authorization: Bearer $CRON_SECRET`, or
+- **Upstash QStash** schedules calling `https://www.syde.co/api/cron/{retry-emails,expire-orders,reconcile-orders}` every 5 minutes (`*/5 * * * *`) and `/api/cron/prune-webhooks` daily (`30 3 * * *`) with the `Authorization: Bearer $CRON_SECRET` header.
 
 ### Option B: Self-Hosted Crontab (`scripts/cron-runner.sh`)
 Use `scripts/cron-runner.sh` (sources `ENV_FILE`, validates `CRON_SECRET`, calls `${APP_BASE_URL:-http://127.0.0.1:3000}/api/cron/<endpoint>` with `--max-time 120`, and rotates `LOG_FILE` above 1 MB):
@@ -135,14 +142,16 @@ Use `scripts/cron-runner.sh` (sources `ENV_FILE`, validates `CRON_SECRET`, calls
 30 3 * * *  ENV_FILE=/etc/sydeco/prod.env APP_BASE_URL=http://127.0.0.1:3000 LOG_FILE=/var/log/sydeco/prune-webhooks.log /opt/sydeco/scripts/cron-runner.sh prune-webhooks
 ```
 
-### Option C: GitHub Actions Cron (`.github/workflows/prod-cron.yml`) — Active for Netlify
-Netlify (`sydeco-profile`) ignores `vercel.json` crons, so `.github/workflows/prod-cron.yml` runs the four endpoints on schedule via `scripts/cron-runner.sh`:
+### Option C: Manual GitHub Actions Trigger (`.github/workflows/prod-cron.yml`)
+`.github/workflows/prod-cron.yml` has **no `schedule:` trigger** (manual `workflow_dispatch` only) so this private repository consumes 0 GitHub Actions minutes on idle polling. To trigger endpoints manually for ad-hoc ops or post-cutover verification:
 
 1. Set GitHub repository secrets in **Settings → Secrets and variables → Actions**:
    - `PROD_APP_URL="https://www.syde.co"`
    - `PROD_CRON_SECRET` matching Netlify's `CRON_SECRET`
-2. Until both secrets are configured, the workflow emits a warning and skips cleanly (`exit 0`). Once set, `*/5 * * * *` triggers `retry-emails`, `expire-orders`, and `reconcile-orders`, and `30 3 * * *` triggers `prune-webhooks`. Individual or all endpoints can also be triggered manually via `workflow_dispatch`.
-3. **Post-cutover verification:** Trigger `workflow_dispatch` (`endpoint: all`) in GitHub Actions and confirm the run logs `status=200` for all four endpoints (not the missing-secret skip warning).
+2. Trigger `workflow_dispatch` (`endpoint: all` or a single endpoint) in GitHub Actions and confirm the run logs `status=200` for all four endpoints.
+
+### Option D: Vercel Cron (if deploying on Vercel)
+Deploy with `vercel.json` and set `CRON_SECRET` in Vercel Project Environment Variables. Vercel automatically sends `Authorization: Bearer $CRON_SECRET`.
 
 ---
 
@@ -176,8 +185,8 @@ REQUIRE_READY=1 CRON_SECRET="$CRON_SECRET" bash scripts/verify-prod-cutover.sh h
 
 Checklist:
 - [ ] `scripts/verify-prod-cutover.sh https://www.syde.co` passes all checks (`GET /en` `200`, `Strict-Transport-Security` present, `X-Robots-Tag: noindex` absent, `/robots.txt`, `/en/products/archangel` IDR pricing, `/en/cart`, `/en/login`, `/en/orders`, `/api/auth/session`).
-- [ ] `GET https://www.syde.co/api/health` returns `200` with `ready: true`, `envConfigured: true`, `xenditMode: "live"` (after live flip), and `redisConfigured: true`.
-- [ ] `GET https://www.syde.co/api/health?deep=1` (with `Authorization: Bearer $CRON_SECRET`) returns `200` with `db: "ok"` and `activePlans >= 18` matching `src/data/commerce-plans.ts`.
+- [ ] `GET https://www.syde.co/api/health` returns `200` with `{ "ready": true, "status": "ok" }` (minimal public payload without diagnostics).
+- [ ] `GET https://www.syde.co/api/health?deep=1` (with `Authorization: Bearer $CRON_SECRET`) returns `200` with `envConfigured: true`, `xenditMode: "live"` (after live flip), `redisConfigured: true`, `db: "ok"`, and `activePlans >= 18` matching `src/data/commerce-plans.ts`.
 - [ ] Google OAuth login completes via `https://www.syde.co/api/auth/callback/google`.
 - [ ] `POST https://www.syde.co/api/contact` returns `200` and delivers mail to `info@syde.co`.
 - [ ] All 4 cron endpoints return `401` without `CRON_SECRET` and `200` with `Authorization: Bearer $CRON_SECRET`.

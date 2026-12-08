@@ -7,15 +7,17 @@ import {
   extractQrString,
   extractVirtualAccountNumber,
 } from '@/lib/xendit';
-import { checkRateLimitDistributed, getClientIP, securityHeaders } from '@/lib/security';
+import { checkRateLimitDistributed, securityHeaders } from '@/lib/security';
 import { isLivePayment, isStalePayment } from '@/lib/payments';
 import {
   isVirtualAccountBank,
   qrisAvailable,
   virtualAccountChannel,
 } from '@/lib/payment-methods';
+import { renderQrDataUrl } from '@/lib/qr';
 
 const PAY_RATE_LIMIT = { windowMs: 60 * 1000, maxRequests: 10 };
+const IN_PROGRESS_WINDOW_MS = 30_000;
 
 /** Shown to the payer on the virtual account. Xendit may replace it with the registered name. */
 const MERCHANT_DISPLAY_NAME = 'PT Sydeco';
@@ -82,16 +84,21 @@ async function claimPayment(orderDbId: string, channelCode: string) {
     });
     if (!current) return { kind: 'missing' as const };
     if (current.status === 'PAID') return { kind: 'paid' as const };
-    if (current.status !== 'PENDING') return { kind: 'inactive' as const };
-
     const now = new Date();
+    if (current.status !== 'PENDING') return { kind: 'inactive' as const };
+    if (current.expiresAt && current.expiresAt <= now) return { kind: 'inactive' as const };
+
     const live = current.payments.find((payment) => isLivePayment(payment, now));
     if (live && live.channel === channelCode) return { kind: 'live' as const, payment: live };
 
-    // A previous attempt that ran out of time, or that used another method,
-    // must not be reused.
+    // A previous attempt that ran out of time, or that used another method
+    // (even if still unclaimed), must not be reused.
     const retiredIds = current.payments
-      .filter((payment) => isStalePayment(payment, now) || payment.id === live?.id)
+      .filter(
+        (payment) =>
+          payment.status === 'PENDING' &&
+          (isStalePayment(payment, now) || payment.id === live?.id || payment.channel !== channelCode)
+      )
       .map((payment) => payment.id);
     if (retiredIds.length > 0) {
       await tx.payment.updateMany({
@@ -100,15 +107,22 @@ async function claimPayment(orderDbId: string, channelCode: string) {
       });
     }
 
-    const reusable = current.payments.find(
+    const unclaimedSameChannel = current.payments.find(
       (payment) =>
         payment.status === 'PENDING' &&
         !payment.providerRequestId &&
         payment.channel === channelCode &&
         !retiredIds.includes(payment.id)
     );
+    if (
+      unclaimedSameChannel?.createdAt &&
+      now.getTime() - unclaimedSameChannel.createdAt.getTime() < IN_PROGRESS_WINDOW_MS
+    ) {
+      return { kind: 'in_progress' as const };
+    }
+
     const payment =
-      reusable ??
+      unclaimedSameChannel ??
       (await tx.payment.create({
         data: {
           orderId: current.id,
@@ -124,14 +138,18 @@ async function claimPayment(orderDbId: string, channelCode: string) {
   });
 }
 
-/** The payable credential for a payment row, whichever channel issued it. */
-function credentialOf(payment: {
+/** The payable credential for a payment row, with rendered QR image data URL when QRIS. */
+async function credentialPayload(payment: {
   qrString: string | null;
   virtualAccountNumber: string | null;
 }) {
-  return payment.qrString
-    ? { qrString: payment.qrString }
-    : { virtualAccountNumber: payment.virtualAccountNumber };
+  if (payment.qrString) {
+    return {
+      qrString: payment.qrString,
+      qrDataUrl: await renderQrDataUrl(payment.qrString),
+    };
+  }
+  return { virtualAccountNumber: payment.virtualAccountNumber };
 }
 
 /**
@@ -150,8 +168,10 @@ export async function POST(
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: securityHeaders });
   }
 
-  const clientIP = getClientIP(request);
-  const rateLimit = await checkRateLimitDistributed(`pay:${clientIP}`, PAY_RATE_LIMIT);
+  const rateLimit = await checkRateLimitDistributed(
+    `pay:user:${session.user.id}`,
+    PAY_RATE_LIMIT
+  );
   if (!rateLimit.success) {
     return NextResponse.json(
       { error: 'Terlalu banyak permintaan pembayaran. Coba lagi nanti.' },
@@ -197,13 +217,19 @@ export async function POST(
       { status: 409, headers: securityHeaders }
     );
   }
+  if (claim.kind === 'in_progress') {
+    return NextResponse.json(
+      { error: 'Permintaan pembayaran sedang diproses. Tunggu beberapa saat lalu coba lagi.' },
+      { status: 409, headers: securityHeaders }
+    );
+  }
   if (claim.kind === 'live') {
     return NextResponse.json(
       {
         orderId: order.orderId,
         amount: claim.payment.amount,
         channel: claim.payment.channel,
-        ...credentialOf(claim.payment),
+        ...(await credentialPayload(claim.payment)),
         expiresAt: claim.payment.expiresAt!.toISOString(),
         reused: true,
       },
@@ -226,8 +252,10 @@ export async function POST(
     const qrString = extractQrString(providerResult);
     const virtualAccountNumber = extractVirtualAccountNumber(providerResult);
     const expiresAt = extractExpiresAt(providerResult);
+    const hasChannelCredential =
+      channelCode === 'QRIS' ? Boolean(qrString) : Boolean(virtualAccountNumber);
     if (
-      !(qrString || virtualAccountNumber) ||
+      !hasChannelCredential ||
       !expiresAt ||
       !providerResult.payment_request_id ||
       providerResult.reference_id !== order.orderId ||
@@ -239,9 +267,14 @@ export async function POST(
     }
 
     // Restore PENDING when storing the credential in case an overlapping
-    // failed retry on the same unclaimed row happened before Xendit responded.
-    await prisma.payment.update({
-      where: { id: payment.id },
+    // failed retry on the same unclaimed row happened before Xendit responded,
+    // while never overwriting terminal or already-claimed rows.
+    const stored = await prisma.payment.updateMany({
+      where: {
+        id: payment.id,
+        status: { in: ['PENDING', 'FAILED'] },
+        providerRequestId: null,
+      },
       data: {
         status: 'PENDING',
         providerPaymentId: providerResult.payment_id ?? null,
@@ -251,13 +284,25 @@ export async function POST(
         expiresAt,
       },
     });
+    if (stored.count !== 1) {
+      const latest = await prisma.payment.findUnique({
+        where: { id: payment.id },
+        select: { providerRequestId: true },
+      });
+      if (latest?.providerRequestId !== providerResult.payment_request_id) {
+        return NextResponse.json(
+          { error: 'Permintaan pembayaran digantikan oleh percobaan lain. Silakan muat ulang.' },
+          { status: 409, headers: { ...securityHeaders, 'Cache-Control': 'no-store' } }
+        );
+      }
+    }
 
     return NextResponse.json(
       {
         orderId: order.orderId,
         amount: order.amount,
         channel: channelCode,
-        ...(qrString ? { qrString } : { virtualAccountNumber }),
+        ...(await credentialPayload({ qrString, virtualAccountNumber })),
         expiresAt: expiresAt.toISOString(),
         reused: false,
       },

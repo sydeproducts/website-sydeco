@@ -19,12 +19,13 @@ function resolveXenditMode(secretKey: string | undefined): XenditMode {
   return 'unconfigured';
 }
 
-/** Report deployment readiness and non-secret configuration diagnostics. */
+/** Report deployment readiness and bearer-gated configuration diagnostics. */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const deep = request.nextUrl.searchParams.get('deep') === '1';
   const strict = request.nextUrl.searchParams.get('strict') === '1';
+  const authorized = hasValidBearerSecret(request, process.env.CRON_SECRET);
 
-  if (deep && !hasValidBearerSecret(request, process.env.CRON_SECRET)) {
+  if (deep && !authorized) {
     return NextResponse.json(
       { error: 'Unauthorized' },
       { status: 401, headers: RESPONSE_HEADERS },
@@ -32,14 +33,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   const missingOrInvalidEnv = getInvalidEnvKeys(process.env);
-
   const envConfigured = missingOrInvalidEnv.length === 0;
-  const redisConfigured = Boolean(
-    process.env.UPSTASH_REDIS_REST_URL?.trim() &&
-      process.env.UPSTASH_REDIS_REST_TOKEN?.trim(),
-  );
-  const xenditMode = resolveXenditMode(process.env.XENDIT_SECRET_KEY);
-  const hstsEnabled = process.env.ENABLE_HSTS === 'true';
 
   let db: 'ok' | 'error' | undefined;
   let activePlans: number | undefined;
@@ -56,11 +50,29 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   const ready = envConfigured && (!deep || db === 'ok');
-  const status = strict && !ready ? 503 : 200;
+  const httpStatus = strict && !ready ? 503 : 200;
+
+  if (!authorized) {
+    return NextResponse.json(
+      {
+        ready,
+        status: ready ? 'ok' : 'degraded',
+      },
+      { status: httpStatus, headers: RESPONSE_HEADERS },
+    );
+  }
+
+  const redisConfigured = Boolean(
+    process.env.UPSTASH_REDIS_REST_URL?.trim() &&
+      process.env.UPSTASH_REDIS_REST_TOKEN?.trim(),
+  );
+  const xenditMode = resolveXenditMode(process.env.XENDIT_SECRET_KEY);
+  const hstsEnabled = process.env.ENABLE_HSTS === 'true';
 
   return NextResponse.json(
     {
       ready,
+      status: ready ? 'ok' : 'degraded',
       envConfigured,
       missingOrInvalidEnv,
       redisConfigured,
@@ -69,6 +81,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       siteUrl: SITE_URL,
       ...(deep ? { db, ...(activePlans !== undefined ? { activePlans } : {}) } : {}),
     },
-    { status, headers: RESPONSE_HEADERS },
+    { status: httpStatus, headers: RESPONSE_HEADERS },
   );
 }

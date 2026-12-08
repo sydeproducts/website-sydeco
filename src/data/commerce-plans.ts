@@ -57,8 +57,8 @@ export interface BundleDefinition {
   code: string;
   name: string;
   priceIdr: number;
-  /** One line per slot; a slot matches any of its product slugs. */
-  slots: { productSlugs: string[] }[];
+  /** One line per slot; a slot matches any of its product slugs and optional plan codes. */
+  slots: { productSlugs: string[]; planCodes?: string[] }[];
 }
 
 export const bundles: BundleDefinition[] = [
@@ -67,8 +67,8 @@ export const bundles: BundleDefinition[] = [
     name: 'MiniFW-AI + Sydecloud',
     priceIdr: 25_000_000,
     slots: [
-      { productSlugs: MINI_FW_EDITIONS.map(([slug]) => slug) },
-      { productSlugs: ['sydecloud'] },
+      { productSlugs: MINI_FW_EDITIONS.map(([slug]) => slug), planCodes: ['first-year'] },
+      { productSlugs: ['sydecloud'], planCodes: ['lifetime'] },
     ],
   },
 ];

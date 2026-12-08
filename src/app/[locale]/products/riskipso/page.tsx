@@ -1,10 +1,8 @@
-"use client";
-
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { useLocale } from "next-intl";
+import { ArrowRight } from "lucide-react";
+import { setRequestLocale } from "next-intl/server";
 
 import Footer from "@/components/footer";
 import Close from "@/components/home/close";
@@ -12,24 +10,52 @@ import { Screen } from "@/components/home/screen";
 import { ProductBreadcrumb } from "@/components/ledger/product-breadcrumb";
 import Navbar from "@/components/navbar";
 import { RiskipsoConsole } from "@/components/products/riskipso-console";
+import { RiskipsoFaq } from "@/components/products/riskipso-faq";
 import { WhatsappSalesButton } from "@/components/products/whatsapp-sales-button";
 import { Button } from "@/components/ui/button";
 import { getRiskipsoCopy } from "@/data/riskipso";
 import { demoHref } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/site";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-export default function RiskipsoProductPage() {
-  const locale = useLocale();
-  const copy = getRiskipsoCopy(locale);
-  const [openFaqs, setOpenFaqs] = useState<number[]>([0, 1, 2]);
+const meta: Record<string, { title: string; description: string }> = {
+  en: {
+    title: "RISKIPSO Sovereign SOC-AI-SOAR",
+    description:
+      "Sovereign SOC-AI-SOAR platform in preparation by PT Sydeco: advisory LightML triage with two-person authorization and reversible leases.",
+  },
+  fr: {
+    title: "RISKIPSO SOC-AI-SOAR Souverain",
+    description:
+      "Plateforme SOC-AI-SOAR souveraine en préparation par PT Sydeco : triage consultatif LightML avec double validation humaine.",
+  },
+  id: {
+    title: "RISKIPSO SOC-AI-SOAR Berdaulat",
+    description:
+      "Platform SOC-AI-SOAR berdaulat dalam persiapan oleh PT Sydeco: triase penasihat LightML dengan otorisasi ganda manusia.",
+  },
+};
 
-  const toggleFaq = (index: number) => {
-    setOpenFaqs((prev) =>
-      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
-    );
-  };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata(meta[locale] ?? meta.en);
+}
+
+export default async function RiskipsoProductPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const copy = getRiskipsoCopy(locale);
 
   return (
     <div className="font-sans">
@@ -46,15 +72,7 @@ export default function RiskipsoProductPage() {
         <Screen>
           <div className="grid grid-cols-1 items-start gap-10 pt-10 pb-20 lg:grid-cols-[55%_45%]">
             <div className="max-w-[588px]">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-chip uppercase text-sy-muted">
-                  {copy.hero.status}
-                </span>
-                <span className="font-mono text-mono-caps uppercase text-sy-muted">
-                  by Sydeco
-                </span>
-              </div>
-              <h1 className="mt-6 text-display text-sy-ink" data-enter="1">
+              <h1 className="text-display text-sy-ink" data-enter="1">
                 {copy.hero.title}
               </h1>
               <p className="mt-6 max-w-[540px] text-lead text-sy-muted" data-enter="2">
@@ -81,6 +99,14 @@ export default function RiskipsoProductPage() {
                     className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
                   />
                 </a>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span className="rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-chip uppercase text-sy-muted">
+                  {copy.hero.status}
+                </span>
+                <span className="font-mono text-mono-caps uppercase text-sy-muted">
+                  by Sydeco
+                </span>
               </div>
             </div>
 
@@ -170,10 +196,7 @@ export default function RiskipsoProductPage() {
                   className="flex flex-col justify-between border-b border-sy-inv-surface pb-6 lg:border-r lg:border-b-0 lg:px-6 lg:pb-0 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
                 >
                   <div>
-                    <p className="font-mono text-mono-label text-sy-inv-accent">
-                      {step.num}
-                    </p>
-                    <h3 className="mt-4 text-title text-sy-inv-ink">{step.title}</h3>
+                    <h3 className="text-title text-sy-inv-ink">{step.title}</h3>
                     <p className="mt-3 text-body-s text-sy-inv-muted">{step.desc}</p>
                   </div>
                   <p className="mt-6 font-mono text-mono-caps uppercase text-sy-inv-muted">
@@ -254,43 +277,7 @@ export default function RiskipsoProductPage() {
             >
               {copy.faq.lead}
             </p>
-            <div className="mt-10 max-w-[840px] border-t border-sy-hairline">
-              {copy.faq.items.map((faq, index) => {
-                const isOpen = openFaqs.includes(index);
-                return (
-                  <div key={faq.q} className="border-b border-sy-hairline">
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(index)}
-                      aria-expanded={isOpen}
-                      className={cn(
-                        "flex w-full items-start justify-between gap-6 py-5 text-left transition-colors hover:bg-sy-wash",
-                        linkFocus
-                      )}
-                    >
-                      <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-mono-data text-sy-muted">
-                          0{index + 1}
-                        </span>
-                        <span className="text-title text-sy-ink">{faq.q}</span>
-                      </span>
-                      <ChevronDown
-                        aria-hidden
-                        className={cn(
-                          "mt-1 size-5 shrink-0 text-sy-accent transition-transform motion-reduce:transition-none",
-                          isOpen && "rotate-180"
-                        )}
-                      />
-                    </button>
-                    {isOpen && (
-                      <p className="max-w-[54ch] pb-6 pl-9 text-body text-sy-muted">
-                        {faq.a}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <RiskipsoFaq items={copy.faq.items} />
             <div className="mt-10">
               <Button asChild className="whitespace-normal text-center sm:whitespace-nowrap">
                 <Link href={demoHref("riskipso")}>{copy.faq.cta}</Link>

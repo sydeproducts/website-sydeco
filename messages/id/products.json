@@ -116,7 +116,7 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "Rp 975.000.000",
+            "price": "dalam persiapan",
             "description": "Respons keamanan terpandu kebijakan dengan persetujuan ganda manusia."
           }
         ],
@@ -136,6 +136,7 @@
       }
     ],
     "proofLine": "Harga dan spesifikasi dari lembar data produk. Edisi sektor hadir dengan kebijakan yang telah ditetapkan.",
+    "airGappedBadge": "On-prem · Air-gapped",
     "cta": {
       "title": "Siap Melindungi Bisnis Anda?",
       "description": "Hubungi ahli kami untuk menemukan produk keamanan siber yang sempurna untuk kebutuhan unik organisasi Anda.",

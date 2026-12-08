@@ -1,34 +1,61 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
-import { formatRupiah } from '@/lib/format';
+import { formatRupiah, formatWibDate } from '@/lib/format';
 import { orderLineSummary } from '@/lib/order-lines';
 import { prisma } from '@/lib/prisma';
+import { pageMetadata } from '@/lib/site';
 import { getCurrentUserAccess } from '@/lib/user-access';
 import RefundAction from './refund-action';
+import ResendEmailAction from './resend-email-action';
 
-export default async function AdminHomePage() {
+export const dynamic = 'force-dynamic';
+
+interface AdminHomePageProps {
+  params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('adminAccess');
+  return pageMetadata({
+    title: t('title'),
+    description: t('description'),
+    noIndex: true,
+  });
+}
+
+export default async function AdminHomePage({ params }: AdminHomePageProps) {
+  const { locale } = await params;
   const access = await getCurrentUserAccess();
   // The parent layout performs the access check; keep this page fail-closed too.
   if (!access) return null;
 
   const t = await getTranslations('adminAccess');
   const canManagePayments = access.role === 'ADMIN' || access.role === 'FINANCE';
-  const orders = canManagePayments
-    ? await prisma.order.findMany({
-        where: { status: { in: ['PAID', 'REFUNDED'] } },
-        orderBy: { createdAt: 'desc' },
-        take: 50,
-        include: {
-          user: { select: { email: true } },
-          product: { select: { name: true } },
-          items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
-        },
-      })
-    : [];
+
+  const [orders, emails] = canManagePayments
+    ? await Promise.all([
+        prisma.order.findMany({
+          where: { status: { in: ['PAID', 'REFUNDED'] } },
+          orderBy: { createdAt: 'desc' },
+          take: 50,
+          include: {
+            user: { select: { email: true } },
+            product: { select: { name: true } },
+            items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true } },
+          },
+        }),
+        prisma.emailLog.findMany({
+          take: 25,
+          orderBy: { createdAt: 'desc' },
+          include: { order: { select: { orderId: true } } },
+        }),
+      ])
+    : [[], []];
 
   return (
     <div className="min-h-screen bg-sy-bg font-sans">
@@ -71,7 +98,7 @@ export default async function AdminHomePage() {
                     </p>
                     <p className="mt-1 font-mono text-mono-data text-sy-muted">
                       {order.orderId} · {order.user.email} · {order.status} ·{' '}
-                      {formatRupiah(order.amount)}
+                      {formatRupiah(order.amount)} · {formatWibDate(order.createdAt, locale)}
                     </p>
                     {order.refundStatus && (
                       <p className="mt-1 font-mono text-mono-data text-sy-muted">
@@ -92,13 +119,6 @@ export default async function AdminHomePage() {
                         order.status !== 'PAID' ||
                         (order.refundStatus !== null && order.refundStatus !== 'FAILED')
                       }
-                      labels={{
-                        refund: t('refund'),
-                        reason: t('reason'),
-                        requested: t('requested'),
-                        pending: t('pending'),
-                        failed: t('failed'),
-                      }}
                     />
                   )}
                 </li>
@@ -106,6 +126,38 @@ export default async function AdminHomePage() {
             </ul>
           )}
         </section>
+
+        {canManagePayments && emails.length > 0 && (
+          <section className="mt-12">
+            <div className="flex items-baseline justify-between gap-4 border-b border-sy-hairline pb-3">
+              <h2 className="text-h3 text-sy-ink">{t('emailsTitle')}</h2>
+              <span className="font-mono text-mono-caps uppercase text-sy-muted">
+                {String(emails.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <ul className="border-b border-sy-hairline">
+              {emails.map((email) => (
+                <li
+                  key={email.id}
+                  className="flex flex-col gap-4 border-t border-sy-hairline py-4 first:border-t-0 md:flex-row md:items-center md:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="font-mono text-mono-label text-sy-ink">
+                      {email.order?.orderId ?? email.id}
+                    </p>
+                    <p className="mt-1 font-mono text-mono-data text-sy-muted">
+                      {email.status} · {email.attempts}x · {formatWibDate(email.createdAt, locale)}
+                    </p>
+                  </div>
+                  {(email.status === 'PENDING' || email.status === 'FAILED') && (
+                    <ResendEmailAction emailId={email.id} />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
       <Footer />
     </div>

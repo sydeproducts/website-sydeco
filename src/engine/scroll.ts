@@ -38,7 +38,6 @@ export function initScroll() {
     lerp: 0.1,
     wheelMultiplier: 1,
     touchMultiplier: 1.2,
-    anchors: true,
   });
 
   lenis.on("scroll", (l: Lenis) => {

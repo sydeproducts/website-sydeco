@@ -2,6 +2,7 @@ import { bundles } from '@/data/commerce-plans';
 
 export interface PricedLine {
   productSlug: string;
+  planCode?: string;
   lineAmount: number;
 }
 
@@ -32,7 +33,10 @@ export function priceLines(lines: PricedLine[]): LinePrice[] {
     for (const slot of bundle.slots) {
       const index = lines.findIndex(
         (line, position) =>
-          !matched.includes(position) && slot.productSlugs.includes(line.productSlug)
+          !matched.includes(position) &&
+          !prices[position].bundleCode &&
+          slot.productSlugs.includes(line.productSlug) &&
+          (!slot.planCodes || (line.planCode != null && slot.planCodes.includes(line.planCode)))
       );
       if (index === -1) break;
       matched.push(index);

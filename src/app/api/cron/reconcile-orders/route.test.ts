@@ -5,13 +5,20 @@ import { GET } from '@/app/api/cron/reconcile-orders/route';
 const mocks = vi.hoisted(() => ({
   payments: { findMany: vi.fn(), updateMany: vi.fn() },
   orders: { findMany: vi.fn(), updateMany: vi.fn() },
-  paymentStatus: vi.fn(), findRefund: vi.fn(), webhook: vi.fn(),
+  auditLogs: { findFirst: vi.fn() },
+  paymentStatus: vi.fn(),
+  findRefund: vi.fn(),
+  settleReconciledPayment: vi.fn(),
+  settleReconciledRefund: vi.fn(),
 }));
-vi.mock('@/lib/prisma', () => ({ prisma: { payment: mocks.payments, order: mocks.orders } }));
-vi.mock('@/lib/env', () => ({ env: { CRON_SECRET: 'cron', XENDIT_CALLBACK_TOKEN: 'callback' } }));
+vi.mock('@/lib/prisma', () => ({ prisma: { payment: mocks.payments, order: mocks.orders, auditLog: mocks.auditLogs } }));
+vi.mock('@/lib/env', () => ({ env: { CRON_SECRET: 'cron' } }));
 vi.mock('@/lib/security', () => ({ secureCompare: (a: string, b: string) => a === b }));
 vi.mock('@/lib/xendit', () => ({ getPaymentRequestStatus: mocks.paymentStatus, getRefundForReference: mocks.findRefund }));
-vi.mock('@/app/api/payments/webhook/route', () => ({ POST: mocks.webhook }));
+vi.mock('@/lib/order-settlement', () => ({
+  settleReconciledPayment: mocks.settleReconciledPayment,
+  settleReconciledRefund: mocks.settleReconciledRefund,
+}));
 
 const old = new Date(Date.now() - 60 * 60_000);
 const order = {
@@ -31,7 +38,9 @@ beforeEach(() => {
   mocks.payments.findMany.mockResolvedValue([]);
   mocks.orders.findMany.mockResolvedValue([order]);
   mocks.orders.updateMany.mockResolvedValue({ count: 1 });
-  mocks.webhook.mockResolvedValue(Response.json({ received: true }));
+  mocks.auditLogs.findFirst.mockResolvedValue(null);
+  mocks.settleReconciledPayment.mockResolvedValue(undefined);
+  mocks.settleReconciledRefund.mockResolvedValue(undefined);
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -62,7 +71,7 @@ describe('order reconciliation', () => {
     expect(await (await run()).json()).toMatchObject({ scanned: 50, failed: 2 });
     expect(await (await run()).json()).toMatchObject({ scanned: 2, failed: 0 });
     expect(new Set(mocks.paymentStatus.mock.calls.map(([id]) => id)).size).toBe(52);
-    expect(mocks.webhook).not.toHaveBeenCalled();
+    expect(mocks.settleReconciledPayment).not.toHaveBeenCalled();
   });
 
   it('skips both provider lookups when concurrent workers won the row claims', async () => {
@@ -88,9 +97,15 @@ describe('order reconciliation', () => {
 
     expect(mocks.findRefund).toHaveBeenCalledWith('payment', 'attempt');
     expect(result.refunds).toEqual({ scanned: 1, checked: 1, reconciled: 1, failed: 0 });
-    const callback = mocks.webhook.mock.calls[0][0] as NextRequest;
-    expect(callback.headers.get('x-callback-token')).toBe('callback');
-    expect(await callback.json()).toEqual({ event: `refund.${status.toLowerCase()}`, data: { ...refund, status } });
+    expect(mocks.settleReconciledRefund).toHaveBeenCalledWith({
+      refundId: 'refund',
+      referenceId: 'attempt',
+      providerPaymentId: 'payment',
+      status,
+      amount: 50,
+      currency: 'IDR',
+      failureCode: undefined,
+    });
   });
 
   it.each([
@@ -107,6 +122,63 @@ describe('order reconciliation', () => {
 
     expect(mocks.orders.updateMany).toHaveBeenCalledWith(expect.objectContaining({ data: { updatedAt: expect.any(Date) } }));
     expect(result.refunds).toEqual({ scanned: 1, checked: 1, reconciled: 0, failed });
-    expect(mocks.webhook).not.toHaveBeenCalled();
+    expect(mocks.settleReconciledRefund).not.toHaveBeenCalled();
+  });
+
+  it('marks EXPIRED payments with reconciledAt once Xendit confirms terminal EXPIRED status and queries reconciledAt: null', async () => {
+    mocks.orders.findMany.mockResolvedValue([]);
+    mocks.payments.findMany.mockResolvedValue([
+      { id: 'p-exp', providerRequestId: 'pr-exp', updatedAt: old, status: 'EXPIRED', amount: 50, currency: 'IDR', channel: 'QRIS', order: { orderId: 'ORD', amount: 50 } },
+    ]);
+    mocks.payments.updateMany.mockResolvedValue({ count: 1 });
+    mocks.paymentStatus.mockResolvedValue({
+      status: 'EXPIRED', payment_request_id: 'pr-exp', reference_id: 'ORD',
+      request_amount: 50, currency: 'IDR', channel_code: 'QRIS',
+    });
+
+    const result = await (await run()).json();
+    expect(result).toMatchObject({ scanned: 1, checked: 1, reconciled: 1, failed: 0 });
+    expect(mocks.payments.findMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({
+        OR: [{ status: 'PENDING' }, { status: 'EXPIRED', reconciledAt: null }],
+      }),
+    }));
+    expect(mocks.payments.updateMany).toHaveBeenCalledWith({
+      where: { id: 'p-exp' },
+      data: { reconciledAt: expect.any(Date) },
+    });
+  });
+
+  it('marks a missing refund FAILED when older than 60 minutes, but leaves recent missing refunds PENDING', async () => {
+    mocks.findRefund.mockResolvedValue(undefined);
+    await run();
+    expect(mocks.orders.updateMany).toHaveBeenCalledWith({
+      where: { id: order.id, status: 'PAID', refundStatus: 'PENDING', refundReference: 'attempt' },
+      data: { refundStatus: 'FAILED', refundFailureCode: 'REFUND_NOT_FOUND_AT_PROVIDER' },
+    });
+
+    vi.clearAllMocks();
+    const recent = new Date(Date.now() - 10 * 60_000);
+    mocks.payments.findMany.mockResolvedValue([]);
+    mocks.orders.findMany.mockResolvedValue([{ ...order, updatedAt: recent }]);
+    mocks.orders.updateMany.mockResolvedValue({ count: 1 });
+    mocks.findRefund.mockResolvedValue(undefined);
+
+    await run();
+    expect(mocks.orders.updateMany).toHaveBeenCalledTimes(1);
+
+    // Regression: cron rotation resets order.updatedAt every 5m run, yet an AuditLog initiation > 60m old still times out.
+    vi.clearAllMocks();
+    mocks.payments.findMany.mockResolvedValue([]);
+    mocks.orders.findMany.mockResolvedValue([{ ...order, updatedAt: recent }]);
+    mocks.orders.updateMany.mockResolvedValue({ count: 1 });
+    mocks.auditLogs.findFirst.mockResolvedValue({ createdAt: new Date(Date.now() - 65 * 60_000) });
+    mocks.findRefund.mockResolvedValue(undefined);
+
+    await run();
+    expect(mocks.orders.updateMany).toHaveBeenCalledWith({
+      where: { id: order.id, status: 'PAID', refundStatus: 'PENDING', refundReference: 'attempt' },
+      data: { refundStatus: 'FAILED', refundFailureCode: 'REFUND_NOT_FOUND_AT_PROVIDER' },
+    });
   });
 });

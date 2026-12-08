@@ -22,6 +22,21 @@ function authHeader(): string {
   return 'Basic ' + Buffer.from(`${env.XENDIT_SECRET_KEY}:`).toString('base64');
 }
 
+async function xenditFetch(path: string | URL, init: RequestInit = {}): Promise<Response> {
+  const url = path instanceof URL ? path : new URL(path, BASE_URL);
+  const headers = new Headers(init.headers);
+  headers.set('Accept', 'application/json');
+  headers.set('Authorization', authHeader());
+  headers.set('api-version', API_VERSION);
+
+  return fetch(url.toString(), {
+    ...init,
+    headers,
+    cache: 'no-store',
+    signal: init.signal ?? AbortSignal.timeout(15_000),
+  });
+}
+
 export interface XenditAction {
   type: 'PRESENT_TO_CUSTOMER' | 'REDIRECT_CUSTOMER' | 'API_POST_REQUEST';
   descriptor: string;
@@ -54,14 +69,8 @@ export interface XenditPaymentRequest {
 }
 
 export async function getPaymentRequestStatus(paymentRequestId: string): Promise<XenditPaymentRequest> {
-  const res = await fetch(`${BASE_URL}/v3/payment_requests/${encodeURIComponent(paymentRequestId)}`, {
+  const res = await xenditFetch(`/v3/payment_requests/${encodeURIComponent(paymentRequestId)}`, {
     method: 'GET',
-    headers: {
-      Accept: 'application/json',
-      Authorization: authHeader(),
-      'api-version': API_VERSION,
-    },
-    cache: 'no-store',
   });
   const responseText = await res.text();
   if (!res.ok) {
@@ -113,14 +122,22 @@ export class XenditRefundRejectedError extends Error {
 export async function getRefundForReference(paymentId: string, referenceId: string): Promise<XenditRefund | undefined> {
   const url = new URL('/v3/refunds', BASE_URL);
   url.searchParams.set('payment_id', paymentId);
-  const response = await fetch(url, {
-    headers: { Accept: 'application/json', Authorization: authHeader(), 'api-version': API_VERSION },
-    cache: 'no-store',
-  });
+  const response = await xenditFetch(url);
   if (!response.ok) throw new Error(`Xendit refund lookup failed (${response.status})`);
-  const refunds: unknown = await response.json();
-  if (!Array.isArray(refunds)) throw new Error('Unexpected Xendit refund list');
-  const matches = refunds.filter((refund) => refund?.payment_id === paymentId && refund.reference_id === referenceId);
+  const payload: unknown = await response.json();
+  const refunds = Array.isArray(payload)
+    ? payload
+    : payload && typeof payload === 'object' && Array.isArray((payload as { data?: unknown }).data)
+      ? (payload as { data: unknown[] }).data
+      : null;
+  if (!refunds) throw new Error('Unexpected Xendit refund list');
+  const matches = refunds.filter(
+    (refund): refund is XenditRefund =>
+      Boolean(refund) &&
+      typeof refund === 'object' &&
+      (refund as Partial<XenditRefund>).payment_id === paymentId &&
+      (refund as Partial<XenditRefund>).reference_id === referenceId
+  );
   if (matches.length > 1) throw new Error('Ambiguous Xendit refund reference');
   return matches[0];
 }
@@ -132,13 +149,11 @@ export async function createRefund(input: {
   referenceId: string;
   orderId: string;
 }): Promise<XenditRefund> {
-  const res = await fetch(`${BASE_URL}/v3/refunds`, {
+  const res = await xenditFetch('/v3/refunds', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Authorization: authHeader(),
-      'api-version': API_VERSION,
+      'Idempotency-Key': input.referenceId,
     },
     body: JSON.stringify({
       payment_id: input.paymentId,
@@ -147,7 +162,6 @@ export async function createRefund(input: {
       reference_id: input.referenceId,
       metadata: { order_id: input.orderId },
     }),
-    cache: 'no-store',
   });
   const responseText = await res.text();
   if (!res.ok) {
@@ -217,17 +231,13 @@ export async function createPaymentRequest(
     },
   };
 
-  const res = await fetch(`${BASE_URL}/v3/payment_requests`, {
+  const res = await xenditFetch('/v3/payment_requests', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Authorization: authHeader(),
-      'api-version': API_VERSION,
       'Idempotency-Key': input.idempotencyKey,
     },
     body: JSON.stringify(payload),
-    cache: 'no-store',
   });
 
   const text = await res.text();

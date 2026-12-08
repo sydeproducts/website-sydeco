@@ -24,8 +24,10 @@ export function virtualAccountChannel(bank: VirtualAccountBank): string {
   return `${bank}_VIRTUAL_ACCOUNT`;
 }
 
+const VIRTUAL_ACCOUNT_CHANNELS = new Set(VIRTUAL_ACCOUNT_BANKS.map(virtualAccountChannel));
+
 export function isVirtualAccountChannel(channel: string): boolean {
-  return channel.endsWith('_VIRTUAL_ACCOUNT');
+  return VIRTUAL_ACCOUNT_CHANNELS.has(channel);
 }
 
 /** `BCA_VIRTUAL_ACCOUNT` → `BCA`. The inverse of `virtualAccountChannel`. */
@@ -34,7 +36,7 @@ export function bankOfChannel(channel: string): string {
 }
 
 export function qrisAvailable(amount: number): boolean {
-  return amount <= MAX_QRIS_AMOUNT_IDR;
+  return amount > 0 && amount <= MAX_QRIS_AMOUNT_IDR;
 }
 
 /** Methods a customer may pick for this amount, in display order. */

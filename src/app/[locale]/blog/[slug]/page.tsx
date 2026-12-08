@@ -44,13 +44,14 @@ export async function generateMetadata({
   const post = await fetchDetail(slug);
   if (!post) return { title: "Post Not Found | Sydeco Blog" };
   const desc = post.content?.slice(0, 150);
+  const safeThumb = blogThumbnailUrl(post.thumbnail);
   return {
     title: `${post.title} | Sydeco Blog`,
     description: desc,
     openGraph: {
       title: post.title,
       description: desc,
-      images: post.thumbnail ? [post.thumbnail] : undefined,
+      images: safeThumb ? [safeThumb] : undefined,
       type: "article",
     },
   };

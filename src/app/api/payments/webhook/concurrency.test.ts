@@ -4,6 +4,8 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { prisma } from '@/lib/prisma';
 import { POST } from './route';
 
+vi.mock('server-only', () => ({}));
+
 // Always bind the handler and its fixtures to the explicitly supplied test database.
 vi.mock('@/lib/prisma', async () => {
   const { PrismaClient } = await import('@prisma/client');

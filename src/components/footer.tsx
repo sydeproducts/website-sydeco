@@ -1,19 +1,18 @@
-"use client";
-
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
+import BackToTopButton from "@/components/back-to-top-button";
 import LocaleSwitch from "@/components/locale-switch";
-import { scrollToTarget } from "@/engine";
 import { DEMO_HREF } from "@/i18n/locale";
 import { Link } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-export default function Footer() {
-  const t = useTranslations();
+/** Site footer rendered as a Server Component with client islands for scroll-to-top and locale switching. */
+export default async function Footer() {
+  const t = await getTranslations();
 
   const columns = [
     {
@@ -97,20 +96,7 @@ export default function Footer() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => scrollToTarget(0)}
-            className={cn(
-              "group inline-flex min-h-11 cursor-pointer items-center justify-between gap-3 self-start border border-sy-hairline bg-sy-bg px-4 font-mono text-mono-label uppercase text-sy-ink transition-colors hover:border-sy-accent hover:bg-sy-wash sm:self-auto",
-              linkFocus
-            )}
-          >
-            <span>{t("footer.backToTop")}</span>
-            <ArrowRight
-              aria-hidden
-              className="size-[18px] -rotate-90 text-sy-accent transition-transform duration-150 motion-reduce:transition-none group-hover:-translate-y-0.5"
-            />
-          </button>
+          <BackToTopButton label={t("footer.backToTop")} />
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:grid-cols-4 lg:grid-cols-12 lg:gap-x-0 lg:py-12">
@@ -151,13 +137,7 @@ export default function Footer() {
                           {content}
                         </Link>
                       ) : (
-                        <a
-                          href={link.href}
-                          {...(link.href.startsWith("http")
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                          className={linkClass}
-                        >
+                        <a href={link.href} className={linkClass}>
                           {content}
                         </a>
                       )}

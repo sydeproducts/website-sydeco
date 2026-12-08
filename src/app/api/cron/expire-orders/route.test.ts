@@ -4,7 +4,7 @@ import { NextRequest } from 'next/server';
 const mocks = vi.hoisted(() => ({
   prisma: {
     payment: { findMany: vi.fn(), updateMany: vi.fn(), count: vi.fn() },
-    order: { updateMany: vi.fn() },
+    order: { findMany: vi.fn(), updateMany: vi.fn() },
     subscription: { updateMany: vi.fn() },
     $transaction: vi.fn(),
   },
@@ -31,6 +31,7 @@ beforeEach(() => {
   mocks.prisma.payment.findMany.mockResolvedValue([]);
   mocks.prisma.payment.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.payment.count.mockResolvedValue(0);
+  mocks.prisma.order.findMany.mockResolvedValue([]);
   mocks.prisma.order.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.subscription.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
@@ -73,7 +74,11 @@ describe('GET /api/cron/expire-orders', () => {
       where: { orderId: 'order-db-1', id: { not: 'payment-1' }, status: 'PENDING' },
     });
     expect(mocks.prisma.order.updateMany).toHaveBeenCalledWith({
-      where: { id: 'order-db-1', status: 'PENDING' },
+      where: {
+        id: 'order-db-1',
+        status: 'PENDING',
+        OR: [{ expiresAt: null }, { expiresAt: { lte: expect.any(Date) } }],
+      },
       data: { status: 'EXPIRED' },
     });
     expect(mocks.prisma.subscription.updateMany).toHaveBeenCalledWith({
@@ -105,5 +110,53 @@ describe('GET /api/cron/expire-orders', () => {
     expect(mocks.prisma.order.updateMany).not.toHaveBeenCalled();
     expect(mocks.prisma.subscription.updateMany).not.toHaveBeenCalled();
     expect(mocks.publish).not.toHaveBeenCalled();
+  });
+
+  it('expires only the 15m payment and preserves the order retry window when order.expiresAt is in the future', async () => {
+    const futureOrderExpiry = new Date(Date.now() + 23 * 60 * 60_000);
+    mocks.prisma.payment.findMany.mockResolvedValue([
+      {
+        id: 'payment-1',
+        orderId: 'order-db-1',
+        order: { orderId: 'SYD-100', expiresAt: futureOrderExpiry, subscriptionId: 'sub-1', items: [] },
+      },
+    ]);
+
+    const response = await GET(request('cron-secret-at-least-16'));
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body).toEqual({ scanned: 1, expired: 0 });
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith({
+      where: { id: 'payment-1', status: 'PENDING', expiresAt: { lt: expect.any(Date) } },
+      data: { status: 'EXPIRED' },
+    });
+    expect(mocks.prisma.order.updateMany).not.toHaveBeenCalled();
+    expect(mocks.prisma.subscription.updateMany).not.toHaveBeenCalled();
+    expect(mocks.publish).not.toHaveBeenCalled();
+  });
+
+  it('expires abandoned PENDING orders past order.expiresAt with no live PENDING payment', async () => {
+    mocks.prisma.order.findMany.mockResolvedValue([
+      { id: 'order-db-2', orderId: 'SYD-200', subscriptionId: 'sub-2', items: [] },
+    ]);
+
+    const response = await GET(request('cron-secret-at-least-16'));
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body).toEqual({ scanned: 1, expired: 1 });
+    expect(mocks.prisma.payment.count).toHaveBeenCalledWith({
+      where: { orderId: 'order-db-2', status: 'PENDING' },
+    });
+    expect(mocks.prisma.order.updateMany).toHaveBeenCalledWith({
+      where: { id: 'order-db-2', status: 'PENDING', expiresAt: { lt: expect.any(Date) } },
+      data: { status: 'EXPIRED' },
+    });
+    expect(mocks.prisma.subscription.updateMany).toHaveBeenCalledWith({
+      where: { id: { in: ['sub-2'] }, status: 'INCOMPLETE' },
+      data: { status: 'EXPIRED' },
+    });
+    expect(mocks.publish).toHaveBeenCalledWith('SYD-200', 'EXPIRED');
   });
 });

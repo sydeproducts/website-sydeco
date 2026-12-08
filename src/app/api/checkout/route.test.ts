@@ -4,7 +4,7 @@ import { NextRequest } from 'next/server';
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
   prisma: {
-    productPlan: { findFirst: vi.fn() },
+    productPlan: { findMany: vi.fn() },
     user: { findUnique: vi.fn() },
     payment: { create: vi.fn() },
     order: { create: vi.fn() },
@@ -49,11 +49,19 @@ const miniFw = {
   productId: 'product-minifw', product: { name: 'MiniFW-AI Legal', slug: 'mini-fw-ai-legal', active: true },
 };
 
+const miniFwRenewal = {
+  id: 'plan-minifw-renewal', code: 'renewal', name: 'Annual renewal', purchaseType: 'SUBSCRIPTION',
+  priceIdr: 9_000_000, currency: 'IDR', intervalUnit: 'YEAR', intervalCount: 1,
+  productId: 'product-minifw', product: { name: 'MiniFW-AI Legal', slug: 'mini-fw-ai-legal', active: true },
+};
+
 const sydecloud = {
   id: 'plan-sydecloud', code: 'lifetime', name: 'Lifetime licence', purchaseType: 'ONE_TIME',
   priceIdr: 19_000_000, currency: 'IDR', intervalUnit: null, intervalCount: null,
   productId: 'product-sydecloud', product: { name: 'Sydecloud', slug: 'sydecloud', active: true },
 };
+
+const catalogPlans = [archangel, analyzer, ritapi, miniFw, miniFwRenewal, sydecloud];
 
 function request(body: string) {
   return new NextRequest('https://syde.co/api/checkout', {
@@ -69,14 +77,11 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.auth.mockResolvedValue({ user: { id: 'user-id', email: 'user@example.test' } });
   mocks.rateLimit.mockResolvedValue({ success: true, remaining: 4, resetTime: Date.now() + 60_000 });
-  mocks.prisma.productPlan.findFirst.mockImplementation(async ({ where }) => {
-    const slug = where.product.slug;
-    if (slug === 'archangel') return archangel;
-    if (slug === 'contract-risk-analyzer') return analyzer;
-    if (slug === 'ritapi') return ritapi;
-    if (slug === 'mini-fw-ai-legal') return miniFw;
-    if (slug === 'sydecloud') return sydecloud;
-    return null;
+  mocks.prisma.productPlan.findMany.mockImplementation(async ({ where }) => {
+    const clauses: Array<{ code: string; product: { slug: string } }> = where?.OR ?? [];
+    return catalogPlans.filter((plan) =>
+      clauses.some((clause) => clause.code === plan.code && clause.product.slug === plan.product.slug)
+    );
   });
   mocks.prisma.user.findUnique.mockResolvedValue({ id: 'user-id', email: 'user@example.test', name: 'User' });
   mocks.prisma.order.create.mockResolvedValue({ id: 'order-db-id', orderId: 'SYD-test' });
@@ -122,7 +127,7 @@ describe('POST /api/checkout', () => {
     expect(response.status).toBe(400);
   });
 
-  it.each([0, -1, 1.5, 2, 3, 11, 'two'])('rejects quantity %s', async (quantity) => {
+  it.each([0, -1, 1.5, 2, 3, 11, 'two', '1', true, null, undefined])('rejects quantity %s', async (quantity) => {
     const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity }]));
     expect(response.status).toBe(400);
     expect(mocks.prisma.order.create).not.toHaveBeenCalled();
@@ -136,7 +141,7 @@ describe('POST /api/checkout', () => {
   it.each(['riskipso', 'all-in-one'])('keeps %s off checkout', async (productSlug) => {
     const response = await POST(cart([{ productSlug, planCode: 'monthly', quantity: 1 }]));
     expect(response.status).toBe(404);
-    expect(mocks.prisma.productPlan.findFirst).not.toHaveBeenCalled();
+    expect(mocks.prisma.productPlan.findMany).not.toHaveBeenCalled();
     expect(mocks.prisma.order.create).not.toHaveBeenCalled();
   });
 
@@ -222,5 +227,34 @@ describe('POST /api/checkout', () => {
     const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity: 1 }]));
     expect(response.status).toBe(500);
     expect(await response.json()).toMatchObject({ error: expect.stringContaining('Tidak ada pembayaran') });
+  });
+
+  it('rate-limits by authenticated user id and sets a 24h order expiry', async () => {
+    const before = Date.now();
+    const response = await POST(cart([
+      { productSlug: 'archangel', planCode: 'monthly', quantity: 1 },
+      { productSlug: 'contract-risk-analyzer', planCode: 'starter-monthly', quantity: 1 },
+    ]));
+    expect(response.status).toBe(200);
+    expect(mocks.rateLimit).toHaveBeenCalledWith('checkout:user:user-id', expect.any(Object));
+    expect(mocks.prisma.productPlan.findMany).toHaveBeenCalledOnce();
+    const createdData = mocks.prisma.order.create.mock.calls[0][0].data;
+    expect(createdData.expiresAt).toBeInstanceOf(Date);
+    expect(createdData.expiresAt.getTime()).toBeGreaterThanOrEqual(before + 23 * 60 * 60_000);
+  });
+
+  it('normalizes user email casing and whitespace when verifying the session user', async () => {
+    mocks.auth.mockResolvedValue({ user: { id: 'user-id', email: '  USER@Example.Test ' } });
+    const response = await POST(cart([{ productSlug: 'archangel', planCode: 'monthly', quantity: 1 }]));
+    expect(response.status).toBe(200);
+  });
+
+  it('does not charge the bundle price when MiniFW renewal is combined with Sydecloud lifetime', async () => {
+    const response = await POST(cart([
+      { productSlug: 'mini-fw-ai-legal', planCode: 'renewal', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
+    ]));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ amount: 28_000_000 });
   });
 });

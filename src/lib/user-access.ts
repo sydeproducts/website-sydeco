@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { env } from '@/lib/env';
@@ -17,7 +18,7 @@ export type AdminRole = Exclude<UserRole, 'CUSTOMER'>;
  * take effect without waiting for an auth token/session claim to refresh.
  * ADMIN_EMAILS is retained as a server-only bootstrap allowlist.
  */
-export async function getCurrentUserAccess(): Promise<UserAccess | null> {
+export const getCurrentUserAccess = cache(async (): Promise<UserAccess | null> => {
   const session = await auth();
   const userId = session?.user?.id;
   const sessionEmail = session?.user?.email?.trim().toLowerCase();
@@ -35,7 +36,7 @@ export async function getCurrentUserAccess(): Promise<UserAccess | null> {
     email: sessionEmail,
     role: bootstrapAdmin ? 'ADMIN' : user.role,
   };
-}
+});
 
 export function isAdminRole(role: UserRole): role is AdminRole {
   return role !== 'CUSTOMER';

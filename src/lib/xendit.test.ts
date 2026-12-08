@@ -69,6 +69,8 @@ describe('createPaymentRequest', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://api.xendit.co/v3/refunds', expect.objectContaining({ method: 'POST' }));
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(JSON.parse(String(init.body))).toMatchObject({ payment_id: 'py-test', reference_id: 'refund-SYD-test', amount: 10000 });
+    expect(new Headers(init.headers).get('idempotency-key')).toBe('refund-SYD-test');
+    expect(new Headers(init.headers).get('api-version')).toBe('2024-11-11');
   });
 
   it('rejects a mismatched refund response', async () => {
@@ -102,5 +104,12 @@ describe('refund recovery', () => {
     vi.stubGlobal('fetch', fetchMock);
     await expect(getRefundForReference('py-original', 'attempt-2')).resolves.toEqual(refund);
     expect(String(fetchMock.mock.calls[0][0])).toBe('https://api.xendit.co/v3/refunds?payment_id=py-original');
+  });
+
+  it('supports the { data: [...] } envelope when looking up refunds', async () => {
+    const refund = { payment_id: 'py-original', reference_id: 'attempt-2', refund_id: 'rfd-ok' };
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ data: [{ ...refund, reference_id: 'attempt-1' }, refund] }));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(getRefundForReference('py-original', 'attempt-2')).resolves.toEqual(refund);
   });
 });

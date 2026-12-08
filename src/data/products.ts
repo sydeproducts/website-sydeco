@@ -19,15 +19,12 @@ export interface Product {
   longDescription: string;
   price: string;
   priceIdr?: number;
-  rating: number;
-  reviews: number;
   features: string[];
   specifications: { [key: string]: string };
   benefits: string[];
   icon: LucideIcon;
   badge: string;
   image: string;
-  gallery: string[];
   downloadUrl?: string;
   demoUrl?: string;
   bundledProducts?: BundledProduct[];
@@ -44,8 +41,6 @@ export const featuredProducts: Product[] = [
     longDescription: "ARCHANGEL© 2.0 Next Generation Firewall is a very sophisticated protection system, much more than simple peripheral protection: It protects in depth against any attack coming from the outside as well as against those coming from within the private network.",
     price: "Rp 4.700.000/month",
     priceIdr: 4700000,
-    rating: 4.9,
-    reviews: 1250,
     features: [
       "AI-Powered Threat Detection & Protection",
       "Real-time Network Monitoring & Protection",
@@ -79,12 +74,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Most Popular",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/Archangel Presentation.pdf",
     demoUrl: "#"
   },
@@ -97,8 +86,6 @@ export const featuredProducts: Product[] = [
     longDescription: "Sydecloud delivers enterprise-grade cloud storage with military-level encryption and complete data sovereignty. Built for organizations that cannot compromise on security, our private cloud solution ensures your sensitive data remains under your complete control while providing the flexibility and scalability of cloud computing.",
     price: "Rp 19.000.000",
     priceIdr: 19000000,
-    rating: 4.8,
-    reviews: 890,
     features: [
       "End-to-End Encryption",
       "Automated Backup Systems",
@@ -131,12 +118,6 @@ export const featuredProducts: Product[] = [
     icon: Lock,
     badge: "Enterprise Choice",
     image: "/products/SydeCloud.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "#"
   },
@@ -149,8 +130,6 @@ export const featuredProducts: Product[] = [
     longDescription: "RitAPI provides comprehensive protection for your web applications with advanced threat intelligence and machine learning capabilities. Our Web Application Firewall goes beyond traditional signature-based detection to provide behavioral analysis and zero-day protection, ensuring your web applications remain secure against sophisticated attacks.",
     price: "Rp 19.000.000/year",
     priceIdr: 19000000,
-    rating: 4.9,
-    reviews: 675,
     features: [
       "360° Threat Visibility",
       "Proactive Threat Hunting",
@@ -183,12 +162,6 @@ export const featuredProducts: Product[] = [
     icon: Eye,
     badge: "Premium",
     image: "/products/RitAPI.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "#"
   },
@@ -200,9 +173,6 @@ export const featuredProducts: Product[] = [
     description: "Complete cybersecurity solution bundle including Archangel 2.0 MiniFW-AI Sectors, Sydecloud, SP One, and SST for comprehensive enterprise protection.",
     longDescription: "The All In One bundle combines Sydeco's core security products: Archangel firewall protection, Sydecloud secure storage, SP One system protection, and SST (Secure System of Transmission) for data transmission security. This enterprise suite provides layered defense across critical security domains against modern cyber threats.",
     price: "$799/month",
-    priceIdr: 12500000,
-    rating: 5.0,
-    reviews: 450,
     features: [
       "Complete Firewall Protection (Archangel 2.0 MiniFW-AI Sectors)",
       "Secure Cloud Storage (Sydecloud)",
@@ -244,12 +214,6 @@ export const featuredProducts: Product[] = [
     badge: "Best Value",
     image: "/products/AllInOne.png",
     useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "#",
     bundledProducts: [
@@ -355,8 +319,6 @@ export const featuredProducts: Product[] = [
     description: "SYDECO Deep Learning Machine: the intelligent engine behind AI innovation for document analysis, cybersecurity, education, and decision support.",
     longDescription: "The SYDECO Deep Learning Machine is a modular AI system built to reliably and securely handle complex tasks. Combining high performance with a modular architecture, it enables legal document analysis, cybersecurity event correlation, teaching and learning support, and decision-making across sectors. Proudly built in Indonesia, it can operate fully offline or integrate with existing systems, and is easy to deploy in on‑premises or private cloud environments.",
     price: "Contact Sales",
-    rating: 4.9,
-    reviews: 320,
     features: [
       // Core Capabilities
       "Legal Document Analysis",
@@ -395,11 +357,6 @@ export const featuredProducts: Product[] = [
     badge: "AI Platform",
     image: "/products/ArtificialIntelligence.png",
     useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "#"
   }
@@ -412,8 +369,6 @@ export const featuredProducts: Product[] = [
     description: "Modular, efficient, and multi-purpose ML engine designed for local CPU execution on modest hardware: fast, cloud-independent, and easy to integrate.",
     longDescription: "Sydeco LightML Engine is a modular machine learning platform engineered for local execution without cloud dependency. Optimized for low-resource environments, it supports multiple input types and produces interpretable outputs. The engine powers real-time use cases across cybersecurity, legal tech, document verification, and education, and can be embedded on desktops or scaled to servers as needs evolve.",
     price: "Contact Sales",
-    rating: 4.8,
-    reviews: 210,
     features: [
       "Modular architecture with pluggable models per task",
       "Supports text, image, and structured data inputs",
@@ -464,11 +419,6 @@ export const featuredProducts: Product[] = [
     badge: "Edge AI",
     image: "/artificial-intelligence.jpeg",
     useIconInsteadOfImage: false,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "#"
   }
@@ -481,8 +431,6 @@ export const featuredProducts: Product[] = [
     description: "AI-assisted verification workbench that validates legal documents, clauses, and compliance requirements in minutes.",
     longDescription: "Legal Doc Verifier combines Sydeco's NLP pipelines and expert-created rule sets to inspect agreements, procurement packages, and government forms in a single view. It highlights risky clauses, missing attachments, or jurisdiction mismatches, and produces an audit-friendly summary that can be exported or shared instantly.",
     price: "Contact Sales",
-    rating: 4.7,
-    reviews: 145,
     features: [
       "Clause pattern recognition with multilingual support",
       "Automatic risk scoring & compliance heatmaps",
@@ -512,11 +460,6 @@ export const featuredProducts: Product[] = [
     badge: "Document AI",
     image: "/products/Archangel.png",
     useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/Legal-Doc-Verifier Presentation.pdf",
     demoUrl: "/products/legal-doc-verifier"
   }
@@ -530,8 +473,6 @@ export const featuredProducts: Product[] = [
     longDescription: "MiniFW-AI Establishments ships with presets for retail, hospitality, and campus environments, combining Archangel-grade firewalling with AI-driven traffic behavior analysis to keep guests and staff safe without complex setup.",
     price: "Rp 18.000.000",
     priceIdr: 18000000,
-    rating: 4.8,
-    reviews: 280,
     features: [
       "AI-powered threat detection and policy enforcement",
       "Real-time network monitoring with alerting",
@@ -555,11 +496,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Sector Edition",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/MiniFW-AI_Establishments.pdf",
     demoUrl: "#"
   }
@@ -573,8 +509,6 @@ export const featuredProducts: Product[] = [
     longDescription: "MiniFW-AI Financial delivers banking-grade protection with templates for branch networks, ATMs, and back-office systems, pairing strict compliance controls with AI-based anomaly detection for faster incident response.",
     price: "Rp 18.000.000",
     priceIdr: 18000000,
-    rating: 4.9,
-    reviews: 310,
     features: [
       "AI-powered threat detection and policy enforcement",
       "Real-time network monitoring with alerting",
@@ -598,11 +532,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Sector Edition",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/MiniFW-AI_Financial.pdf",
     demoUrl: "#"
   }
@@ -616,8 +545,6 @@ export const featuredProducts: Product[] = [
     longDescription: "MiniFW-AI Government provides secure segmentation for government offices and services, enforcing strict access controls while AI monitors traffic patterns to detect insider and external threats in real time.",
     price: "Rp 18.000.000",
     priceIdr: 18000000,
-    rating: 4.9,
-    reviews: 295,
     features: [
       "AI-powered threat detection and policy enforcement",
       "Real-time network monitoring with alerting",
@@ -641,11 +568,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Sector Edition",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/MiniFW-AI_Government.pdf",
     demoUrl: "#"
   }
@@ -659,8 +581,6 @@ export const featuredProducts: Product[] = [
     longDescription: "MiniFW-AI Hospital protects clinical networks and connected devices, combining HIPAA-ready controls with AI-driven anomaly detection to keep patient data and hospital workflows safe.",
     price: "Rp 18.000.000",
     priceIdr: 18000000,
-    rating: 4.8,
-    reviews: 260,
     features: [
       "AI-powered threat detection and policy enforcement",
       "Real-time network monitoring with alerting",
@@ -684,11 +604,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Sector Edition",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/MiniFW-AI_Hospitals.pdf",
     demoUrl: "#"
   }
@@ -702,8 +617,6 @@ export const featuredProducts: Product[] = [
     longDescription: "MiniFW-AI Legal helps firms protect confidential matters and e-discovery workflows with policy templates for legal operations and AI that spots suspicious data movements early.",
     price: "Rp 18.000.000",
     priceIdr: 18000000,
-    rating: 4.7,
-    reviews: 240,
     features: [
       "AI-powered threat detection and policy enforcement",
       "Real-time network monitoring with alerting",
@@ -727,11 +640,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Sector Edition",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/MiniFW-AI_Legal.pdf",
     demoUrl: "#"
   }
@@ -745,8 +653,6 @@ export const featuredProducts: Product[] = [
     longDescription: "MiniFW-AI School secures learning networks with profiles for labs, classrooms, and guest Wi-Fi, while AI monitors traffic behavior to block threats without slowing teachers or students.",
     price: "Rp 18.000.000",
     priceIdr: 18000000,
-    rating: 4.8,
-    reviews: 275,
     features: [
       "AI-powered threat detection and policy enforcement",
       "Real-time network monitoring with alerting",
@@ -770,11 +676,6 @@ export const featuredProducts: Product[] = [
     icon: Shield,
     badge: "Sector Edition",
     image: "/products/Archangel.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/MiniFW-AI_Schools.pdf",
     demoUrl: "#"
   }
@@ -788,8 +689,6 @@ export const featuredProducts: Product[] = [
     longDescription: "RitAPI V-Sentinel is the next evolution of RitAPI, delivering inline protection for modern APIs and microservices. It blends signatureless anomaly detection with bot defense, adaptive rate limiting, and real-time threat intel to shield sensitive endpoints without impacting latency.",
     price: "Rp 2.000.000/month",
     priceIdr: 2000000,
-    rating: 4.9,
-    reviews: 520,
     features: [
       "Adaptive anomaly detection for APIs and microservices",
       "Bot mitigation with behavioral scoring",
@@ -815,11 +714,6 @@ export const featuredProducts: Product[] = [
     icon: Eye,
     badge: "Premium",
     image: "/products/RitAPI.png",
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "/products/RitAPI V-Sentinel.pdf",
     demoUrl: "#"
   }
@@ -833,8 +727,6 @@ export const featuredProducts: Product[] = [
     longDescription: "Contract Risk Analyzer dari Sydeco menggunakan kecerdasan buatan untuk menganalisis dokumen kontrak secara mendalam. Sistem ini mengenali pola klausul berbahaya, abusif, atau yang hilang; memberikan skor risiko keseluruhan; dan menghasilkan laporan PDF yang siap digunakan oleh tim hukum, pengadaan, dan manajemen risiko. Mendukung berbagai bahasa dan dapat beroperasi sepenuhnya secara offline untuk keamanan data tertinggi.",
     price: craPriceRange,
     priceIdr: 250000,
-    rating: 4.8,
-    reviews: 180,
     features: [
       "Upload Contract",
       "Risk Score",
@@ -863,11 +755,6 @@ export const featuredProducts: Product[] = [
     badge: "Legal AI",
     image: "/products/Archangel.png",
     useIconInsteadOfImage: true,
-    gallery: [
-      "/api/placeholder/800/400",
-      "/api/placeholder/600/400",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "https://sydeco.taplink.id/"
   },
@@ -878,10 +765,7 @@ export const featuredProducts: Product[] = [
     category: "Sovereign SOC-AI-SOAR",
     description: "Policy-guided security response with independent human review and traceable evidence.",
     longDescription: "RISKIPSO adalah inisiatif SOC-AI-SOAR berdaulat dari PT SYDECO untuk meninjau peristiwa keamanan, mengoordinasikan respons terkendali, dan memeriksa rekaman bukti. Menempatkan kendali manusia di pusat otoritas respons dengan dukungan AI penasihat Sydeco LightML dan verifikasi kebijakan eksplisit (saat ini dalam tahap persiapan).",
-    price: "Rp 975.000.000",
-    priceIdr: 975000000,
-    rating: 5.0,
-    reviews: 0,
+    price: "In Preparation",
     features: [
       "Validated Security Events",
       "Policy-Guided Response",
@@ -909,10 +793,6 @@ export const featuredProducts: Product[] = [
     badge: "In Preparation",
     image: "/products/riskipso-logo.png",
     useIconInsteadOfImage: false,
-    gallery: [
-      "/products/riskipso-logo.png",
-      "/api/placeholder/600/400"
-    ],
     downloadUrl: "#",
     demoUrl: "https://sydeco.taplink.id/"
   }

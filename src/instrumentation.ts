@@ -16,7 +16,7 @@ export async function register() {
     // marketing/health cold starts do not open idle direct PostgreSQL connections.
     const { closeOrderEventConnections } = await import('@/lib/order-events');
     const closeConnections = () => {
-      void closeOrderEventConnections().finally(() => process.exit(0));
+      void closeOrderEventConnections();
     };
     process.once('SIGTERM', closeConnections);
     process.once('SIGINT', closeConnections);

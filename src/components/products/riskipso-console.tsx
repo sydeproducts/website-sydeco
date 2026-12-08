@@ -30,15 +30,11 @@ export function RiskipsoConsole({
   }, []);
 
   const handleCopy = async (text: string) => {
+    if (!navigator.clipboard?.writeText) return;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+      return;
     }
     if (copyTimer.current) clearTimeout(copyTimer.current);
     setCopiedHash(true);
@@ -303,16 +299,15 @@ export function RiskipsoConsole({
       </div>
 
       {/* Toast */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={cn(
-          "pointer-events-none fixed right-5 bottom-5 z-50 bg-sy-ink px-4 py-2.5 font-mono text-mono-data text-sy-paper transition-opacity",
-          copiedHash ? "opacity-100" : "opacity-0"
-        )}
-      >
-        SHA-256 hash copied to clipboard
-      </div>
+      {copiedHash && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed right-5 bottom-5 z-50 bg-sy-ink px-4 py-2.5 font-mono text-mono-data text-sy-paper"
+        >
+          SHA-256 hash copied to clipboard
+        </div>
+      )}
     </div>
   );
 }

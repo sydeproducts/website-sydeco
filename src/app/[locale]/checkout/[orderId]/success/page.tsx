@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ArrowRight, Mail } from 'lucide-react';
@@ -7,14 +7,27 @@ import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatRupiah } from '@/lib/format';
+import { Link } from '@/i18n/navigation';
+import { formatRupiah, formatWibDate } from '@/lib/format';
 import { orderLineSummary } from '@/lib/order-lines';
 import { prisma } from '@/lib/prisma';
+import { pageMetadata } from '@/lib/site';
 import { linkFocus } from '@/lib/ui';
 import { cn } from '@/lib/utils';
 
+export const dynamic = 'force-dynamic';
+
 interface SuccessPageProps {
   params: Promise<{ locale: string; orderId: string }>;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('checkout');
+  return pageMetadata({
+    title: t('successTitle'),
+    description: t('successSubtitle'),
+    noIndex: true,
+  });
 }
 
 export default async function CheckoutSuccessPage({ params }: SuccessPageProps) {
@@ -38,7 +51,7 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
   if (!order || order.userId !== session.user.id) {
     redirect(`/${locale}/products`);
   }
-  if (order.status !== 'PAID' || !order.paidAt) {
+  if (order.status !== 'PAID') {
     redirect(`/${locale}/checkout/${orderId}`);
   }
 
@@ -76,12 +89,7 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
               <div className="flex items-baseline justify-between gap-6 py-4">
                 <dt className="text-mono-data uppercase text-sy-muted">{t('paidAtLabel')}</dt>
                 <dd className="text-right text-mono-data text-sy-ink">
-                  {order.paidAt.toLocaleString('id-ID', {
-                    timeZone: 'Asia/Jakarta',
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                  })}{' '}
-                  WIB
+                  {formatWibDate(order.paidAt, locale)}
                 </dd>
               </div>
             )}
@@ -91,7 +99,7 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
             className={cn(
               'mt-6 flex items-start gap-3 border border-sy-hairline border-l-2 p-4 text-body-s',
               emailFailed
-                ? 'border-l-sy-danger bg-sy-paper text-sy-danger'
+                ? 'border-l-sy-ink bg-sy-paper text-sy-muted'
                 : 'border-l-sy-accent bg-sy-wash text-sy-ink'
             )}
           >
@@ -99,7 +107,7 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
               aria-hidden
               className={cn(
                 'mt-0.5 size-4 shrink-0',
-                emailFailed ? 'text-sy-danger' : 'text-sy-accent-text'
+                emailFailed ? 'text-sy-muted' : 'text-sy-accent-text'
               )}
             />
             <p className="max-w-[68ch]">
@@ -115,10 +123,10 @@ export default async function CheckoutSuccessPage({ params }: SuccessPageProps) 
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
             <Button asChild>
-              <Link href={`/${locale}/orders`}>{t('viewOrders')}</Link>
+              <Link href="/orders">{t('viewOrders')}</Link>
             </Button>
             <Link
-              href={`/${locale}/products`}
+              href="/products"
               className={cn(
                 'group inline-flex min-h-11 items-center gap-2 text-button text-sy-ink hover:underline underline-offset-4',
                 linkFocus

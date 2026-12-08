@@ -15,13 +15,16 @@ export const DEFAULT_DESCRIPTION =
 export function pageMetadata({
   title,
   description,
+  noIndex,
 }: {
   title: string;
   description: string;
+  noIndex?: boolean;
 }): Metadata {
   return {
     title,
     description,
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: `${title} | ${SITE_NAME}`,
       description,

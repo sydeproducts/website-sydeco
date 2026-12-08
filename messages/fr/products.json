@@ -116,7 +116,7 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "Rp 975.000.000",
+            "price": "en préparation",
             "description": "Réponse de sécurité guidée par règles avec double validation humaine."
           }
         ],
@@ -136,6 +136,7 @@
       }
     ],
     "proofLine": "Prix et caractéristiques issus des fiches techniques des produits. Les éditions sectorielles incluent des politiques prédéfinies.",
+    "airGappedBadge": "Sur site · Air-gapped",
     "cta": {
       "title": "Prêt à Protéger Votre Entreprise?",
       "description": "Contactez nos experts pour trouver les produits de cybersécurité parfaits pour les besoins uniques de votre organisation.",

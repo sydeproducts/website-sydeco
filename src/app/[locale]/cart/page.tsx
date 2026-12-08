@@ -1,7 +1,18 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
+import { pageMetadata } from '@/lib/site';
 import CartClient from './cart-client';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('cart');
+  return pageMetadata({
+    title: t('title'),
+    description: t('subtitle'),
+    noIndex: true,
+  });
+}
 
 export default async function CartPage() {
   const t = await getTranslations('cart');

@@ -116,7 +116,7 @@
           {
             "slug": "riskipso",
             "spec": "SOC-AI-SOAR",
-            "price": "Rp 975.000.000",
+            "price": "in preparation",
             "description": "Policy-guided security response with dual human approval and audit seals."
           }
         ],
@@ -136,6 +136,7 @@
       }
     ],
     "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies.",
+    "airGappedBadge": "On-prem · Air-gapped",
     "cta": {
       "title": "Ready to Protect Your Business?",
       "description": "Contact our experts to find the perfect cybersecurity products for your organization's unique needs.",
@@ -177,7 +178,62 @@
     "allProducts": "View all products",
     "monthlyFrom": "From {price}/month",
     "yearlyFrom": "From {price}/year",
-    "inPreparation": "In preparation"
+    "inPreparation": "In preparation",
+    "archangel": {
+      "category": "Firewall",
+      "description": "Archangel 2.0 is a next-generation firewall. It protects your network in depth against attacks coming from the outside as well as from within the private network.",
+      "specs": {
+        "Throughput": [
+          "Throughput"
+        ],
+        "Concurrent Sessions": [
+          "Concurrent Sessions"
+        ],
+        "VPN Tunnels": [
+          "VPN Tunnels"
+        ],
+        "Users": [
+          "Users",
+          "Unlimited"
+        ],
+        "High Availability": [
+          "High Availability",
+          "Active/Passive & Active/Active"
+        ],
+        "Form Factor": [
+          "Form Factor",
+          "1U Rackmount"
+        ],
+        "Power Consumption": [
+          "Power Consumption"
+        ],
+        "Operating Temperature": [
+          "Operating Temperature",
+          "0°C to 40°C"
+        ]
+      },
+      "features": [
+        "AI-Powered Threat Detection & Protection",
+        "Real-time Network Monitoring & Protection",
+        "Advanced Firewall Protection",
+        "Intrusion Prevention System",
+        "24/7 Security Operations Center",
+        "Traffic Scanning",
+        "Deep Packet Inspection",
+        "Geolocation Blocking",
+        "Application Control",
+        "VPN Support",
+        "NIDS / HIDS / IPS / DPI"
+      ],
+      "benefits": [
+        "Detect and respond to threats in real time",
+        "Improve network performance with intelligent traffic management",
+        "Lower operational costs with automated threat response",
+        "Support compliance efforts",
+        "Scale reliably as your business grows"
+      ]
+    },
+    "readEnglishDatasheet": "Read the datasheet (English)"
   },
   "contractRiskAnalyzer": {
     "category": "Legal AI",

@@ -52,19 +52,15 @@ export function orderLines(order: PricedOrder): OrderLine[] {
 
 /** `Archangel — Monthly ×2, RitAPI — Monthly` for one-line summaries. */
 export function orderLineSummary(order: OrderLike): string {
-  const lines: OrderItemLike[] = order.items.length > 0
-    ? order.items
-    : [{
-        productNameSnapshot: order.product.name,
-        planNameSnapshot: order.planNameSnapshot ?? '',
-        quantity: 1,
-      }];
-
-  return lines
+  return orderLines({
+    ...order,
+    amount: 0,
+    items: order.items.map((item) => ({ ...item, lineAmount: 0 })),
+  })
     .map((line) => {
-      const label = line.planNameSnapshot
-        ? `${line.productNameSnapshot} — ${line.planNameSnapshot}`
-        : line.productNameSnapshot;
+      const label = line.planName
+        ? `${line.productName} — ${line.planName}`
+        : line.productName;
       return line.quantity > 1 ? `${label} ×${line.quantity}` : label;
     })
     .join(', ');

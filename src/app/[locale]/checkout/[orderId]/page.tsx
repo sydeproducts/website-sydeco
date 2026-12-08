@@ -1,33 +1,33 @@
+import type { Metadata } from 'next';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
-import QRCode from 'qrcode';
-import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
+import { Link } from '@/i18n/navigation';
 import { orderLines } from '@/lib/order-lines';
 import { bankOfChannel } from '@/lib/payment-methods';
 import { isLivePayment } from '@/lib/payments';
+import { renderQrDataUrl } from '@/lib/qr';
+import { pageMetadata } from '@/lib/site';
 import { linkFocus } from '@/lib/ui';
 import { cn } from '@/lib/utils';
 import CheckoutClient, { type Credential } from './checkout-client';
+
+export const dynamic = 'force-dynamic';
 
 interface CheckoutPageProps {
   params: Promise<{ locale: string; orderId: string }>;
 }
 
-/**
- * Renders the EMVCo QR payload returned by Xendit into a PNG data URL.
- * Done on the server so the raw payload never needs a client-side library.
- */
-async function renderQrDataUrl(qrString: string): Promise<string> {
-  return QRCode.toDataURL(qrString, {
-    errorCorrectionLevel: 'M',
-    margin: 1,
-    width: 560,
-    color: { dark: '#000000', light: '#FFFFFF' },
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('checkout');
+  return pageMetadata({
+    title: t('title'),
+    description: t('summaryTitle'),
+    noIndex: true,
   });
 }
 
@@ -52,8 +52,8 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
     redirect(`/${locale}/products`);
   }
 
-  if (order.status === 'PAID' && order.paidAt) {
-    redirect(`/${locale}/checkout/${orderId}/success`);
+  if (order.status === 'PAID') {
+    redirect(`/${locale}/checkout/${order.orderId}/success`);
   }
 
   const now = new Date();
@@ -90,7 +90,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
       <Navbar />
       <main id="main" tabIndex={-1} className="wrap-pad mx-auto max-w-[1440px] py-16">
         <Link
-          href={`/${locale}/cart`}
+          href="/cart"
           className={cn(
             'inline-flex min-h-11 items-center gap-2 text-body-s text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-ink',
             linkFocus

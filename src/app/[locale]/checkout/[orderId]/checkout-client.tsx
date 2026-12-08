@@ -1,22 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import {
-  Building2,
   Check,
   CheckCircle2,
   Clock,
   Copy,
   Loader2,
-  QrCode,
   Wifi,
   WifiOff,
   XCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
 import { formatRupiah } from '@/lib/format';
 import {
   VIRTUAL_ACCOUNT_BANKS,
@@ -26,6 +24,10 @@ import {
   type VirtualAccountBank,
 } from '@/lib/payment-methods';
 import type { OrderLine } from '@/lib/order-lines';
+import { linkFocus } from '@/lib/ui';
+import { cn } from '@/lib/utils';
+import PaymentMethodPicker from './payment-method-picker';
+import { useOrderStatus } from './use-order-status';
 
 /** What the provider issued for this order, whichever channel it used. */
 export type Credential =
@@ -40,15 +42,26 @@ interface CheckoutClientProps {
   initialCredential: Credential | null;
 }
 
+type InactiveStatus = 'EXPIRED' | 'FAILED' | 'REFUNDED';
+
 type CheckoutView =
   | { kind: 'PAID' }
-  | { kind: 'INACTIVE' }
+  | { kind: 'INACTIVE'; status: InactiveStatus }
   | { kind: 'LAPSED' }
   | { kind: 'CREDENTIAL'; credential: Credential }
   | { kind: 'PICK_METHOD' };
 
-const FALLBACK_POLL_MS = 5000;
-const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
+const INACTIVE_KEYS: Record<
+  InactiveStatus,
+  {
+    label: 'statusExpired' | 'statusFailed' | 'statusRefunded';
+    description: 'orderExpired' | 'orderFailed' | 'orderRefunded';
+  }
+> = {
+  EXPIRED: { label: 'statusExpired', description: 'orderExpired' },
+  FAILED: { label: 'statusFailed', description: 'orderFailed' },
+  REFUNDED: { label: 'statusRefunded', description: 'orderRefunded' },
+};
 
 function formatCountdown(ms: number | null) {
   if (ms === null) return '--:--';
@@ -59,102 +72,6 @@ function formatCountdown(ms: number | null) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-/** Subscribes to SSE order status updates and falls back to polling on error. */
-function useOrderStatus(orderId: string, initialStatus: string) {
-  const router = useRouter();
-  const locale = useLocale();
-  const [status, setStatus] = useState(initialStatus);
-  const [live, setLive] = useState(false);
-  const [syncError, setSyncError] = useState(false);
-  const esRef = useRef<EventSource | null>(null);
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const doneRef = useRef(TERMINAL_STATUSES.has(initialStatus));
-
-  const finish = useCallback(
-    (nextStatus: string) => {
-      if (doneRef.current) return;
-      setStatus(nextStatus);
-      if (!TERMINAL_STATUSES.has(nextStatus)) return;
-      doneRef.current = true;
-      esRef.current?.close();
-      esRef.current = null;
-      if (pollRef.current) {
-        clearInterval(pollRef.current);
-        pollRef.current = null;
-      }
-      if (nextStatus === 'PAID') {
-        router.replace(`/${locale}/checkout/${orderId}/success`);
-      }
-    },
-    [locale, orderId, router]
-  );
-
-  useEffect(() => {
-    if (TERMINAL_STATUSES.has(initialStatus)) return;
-    let cancelled = false;
-
-    const startPolling = () => {
-      if (pollRef.current || doneRef.current) return;
-      pollRef.current = setInterval(async () => {
-        try {
-          const res = await fetch(`/api/orders/${orderId}`, { cache: 'no-store' });
-          if (!res.ok) {
-            setSyncError(true);
-            return;
-          }
-          const data = (await res.json()) as { status: string };
-          setSyncError(false);
-          finish(data.status);
-        } catch {
-          setSyncError(true);
-        }
-      }, FALLBACK_POLL_MS);
-    };
-
-    const es = new EventSource(`/api/orders/${orderId}/stream`);
-    esRef.current = es;
-
-    es.addEventListener('open', () => {
-      if (cancelled || doneRef.current) return;
-      setLive(true);
-      setSyncError(false);
-      if (pollRef.current) {
-        clearInterval(pollRef.current);
-        pollRef.current = null;
-      }
-    });
-
-    es.addEventListener('status', (event) => {
-      if (cancelled) return;
-      try {
-        const payload = JSON.parse((event as MessageEvent).data) as { status: string };
-        finish(payload.status);
-      } catch {
-        // ignore malformed frame
-      }
-    });
-
-    es.addEventListener('error', () => {
-      if (cancelled || doneRef.current) return;
-      setLive(false);
-      if (es.readyState === EventSource.CLOSED) esRef.current = null;
-      startPolling();
-    });
-
-    return () => {
-      cancelled = true;
-      es.close();
-      esRef.current = null;
-      if (pollRef.current) {
-        clearInterval(pollRef.current);
-        pollRef.current = null;
-      }
-    };
-  }, [orderId, initialStatus, finish]);
-
-  return { status, live, syncError };
-}
-
 function resolveView(
   status: string,
   credential: Credential | null,
@@ -162,7 +79,7 @@ function resolveView(
 ): CheckoutView {
   if (status === 'PAID') return { kind: 'PAID' };
   if (status === 'EXPIRED' || status === 'FAILED' || status === 'REFUNDED') {
-    return { kind: 'INACTIVE' };
+    return { kind: 'INACTIVE', status };
   }
   if (credential) {
     if (remainingMs !== null && remainingMs <= 0) return { kind: 'LAPSED' };
@@ -205,114 +122,7 @@ function OrderSummary({ orderId, items, amount }: { orderId: string; items: Orde
   );
 }
 
-function PaymentMethodPicker({
-  methods,
-  method,
-  bank,
-  creating,
-  createError,
-  onSelectMethod,
-  onSelectBank,
-  onCreate,
-}: {
-  methods: PaymentMethod[];
-  method: PaymentMethod;
-  bank: VirtualAccountBank;
-  creating: boolean;
-  createError: string | null;
-  onSelectMethod: (m: PaymentMethod) => void;
-  onSelectBank: (b: VirtualAccountBank) => void;
-  onCreate: () => void;
-}) {
-  const t = useTranslations('checkout');
-  const optionClass = (selected: boolean) =>
-    `w-full border p-4 text-left transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent ${
-      selected ? 'border-sy-accent bg-sy-wash' : 'border-sy-hairline bg-sy-paper hover:border-sy-ink'
-    }`;
-
-  return (
-    <>
-      <h2 className="text-title text-sy-ink">{t('methodTitle')}</h2>
-
-      <div className="mt-5 space-y-3">
-        {methods.includes('QRIS') && (
-          <button
-            type="button"
-            onClick={() => onSelectMethod('QRIS')}
-            aria-pressed={method === 'QRIS'}
-            className={optionClass(method === 'QRIS')}
-          >
-            <span className="flex items-center gap-2">
-              <QrCode aria-hidden className="size-4 text-sy-accent-text" />
-              <span className="text-title-s text-sy-ink">{t('methodQris')}</span>
-            </span>
-            <span className="mt-2 block text-body-s text-sy-muted">{t('methodQrisHint')}</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={() => onSelectMethod('VIRTUAL_ACCOUNT')}
-          aria-pressed={method === 'VIRTUAL_ACCOUNT'}
-          className={optionClass(method === 'VIRTUAL_ACCOUNT')}
-        >
-          <span className="flex items-center gap-2">
-            <Building2 aria-hidden className="size-4 text-sy-accent-text" />
-            <span className="text-title-s text-sy-ink">{t('methodVirtualAccount')}</span>
-          </span>
-          <span className="mt-2 block text-body-s text-sy-muted">{t('methodVirtualAccountHint')}</span>
-        </button>
-      </div>
-
-      {method === 'VIRTUAL_ACCOUNT' && (
-        <fieldset className="mt-5">
-          <legend className="text-label text-sy-muted">{t('chooseBank')}</legend>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {VIRTUAL_ACCOUNT_BANKS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => onSelectBank(option)}
-                aria-pressed={bank === option}
-                className={`min-h-11 border px-3 py-2 font-mono text-mono-label uppercase transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent ${
-                  bank === option
-                    ? 'border-sy-accent bg-sy-wash text-sy-ink'
-                    : 'border-sy-hairline bg-sy-paper text-sy-muted hover:border-sy-ink'
-                }`}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      {!methods.includes('QRIS') && (
-        <p className="mt-4 text-body-xs text-sy-muted">{t('qrisUnavailable')}</p>
-      )}
-
-      {createError && (
-        <p role="alert" className="mt-4 text-body-s text-sy-danger">
-          {createError}
-        </p>
-      )}
-
-      <Button className="mt-6 w-full" onClick={onCreate} disabled={creating}>
-        {creating ? (
-          <>
-            <Loader2 aria-hidden className="size-4 animate-spin" />
-            {t('creatingPayment')}
-          </>
-        ) : method === 'QRIS' ? (
-          t('payWithQris')
-        ) : (
-          t('payWithVirtualAccount')
-        )}
-      </Button>
-    </>
-  );
-}
-
+/** Coordinates payment method selection, live status tracking, and credential display. */
 export default function CheckoutClient({
   orderId,
   amount,
@@ -321,8 +131,6 @@ export default function CheckoutClient({
   initialCredential,
 }: CheckoutClientProps) {
   const t = useTranslations('checkout');
-  const router = useRouter();
-  const locale = useLocale();
   const methods = availablePaymentMethods(amount);
 
   const { status, live, syncError } = useOrderStatus(orderId, initialStatus);
@@ -341,10 +149,22 @@ export default function CheckoutClient({
       return;
     }
     const targetMs = new Date(credential.expiresAt).getTime();
-    const tick = () => setRemainingMs(targetMs - Date.now());
+    let id: ReturnType<typeof setInterval> | null = null;
+    const tick = () => {
+      const next = targetMs - Date.now();
+      setRemainingMs(next);
+      if (next <= 0 && id !== null) {
+        clearInterval(id);
+        id = null;
+      }
+    };
     tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    if (targetMs - Date.now() > 0) {
+      id = setInterval(tick, 1000);
+    }
+    return () => {
+      if (id !== null) clearInterval(id);
+    };
   }, [credential]);
 
   useEffect(() => {
@@ -362,29 +182,21 @@ export default function CheckoutClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(method === 'QRIS' ? { method } : { method, bank }),
       });
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => null)) as {
         channel?: string;
-        qrString?: string;
+        qrDataUrl?: string;
         virtualAccountNumber?: string;
         expiresAt?: string;
         error?: string;
-      };
-      if (!res.ok || !data.expiresAt) {
-        setCreateError(data.error ?? t('paymentFailed'));
-        setCreating(false);
+      } | null;
+
+      if (!res.ok || !data?.expiresAt) {
+        setCreateError(data?.error ?? t('paymentFailed'));
         return;
       }
 
-      if (data.qrString) {
-        // The QR is rendered client-side from the EMVCo payload.
-        const QRCode = (await import('qrcode')).default;
-        const qrDataUrl = await QRCode.toDataURL(data.qrString, {
-          errorCorrectionLevel: 'M',
-          margin: 1,
-          width: 560,
-          color: { dark: '#000000', light: '#FFFFFF' },
-        });
-        setCredential({ kind: 'QRIS', qrDataUrl, expiresAt: data.expiresAt });
+      if (data.qrDataUrl) {
+        setCredential({ kind: 'QRIS', qrDataUrl: data.qrDataUrl, expiresAt: data.expiresAt });
       } else if (data.virtualAccountNumber) {
         setCredential({
           kind: 'VIRTUAL_ACCOUNT',
@@ -394,14 +206,13 @@ export default function CheckoutClient({
         });
       } else {
         setCreateError(t('paymentFailed'));
-        setCreating(false);
         return;
       }
 
       setRemainingMs(new Date(data.expiresAt).getTime() - Date.now());
-      setCreating(false);
     } catch {
       setCreateError(t('paymentFailed'));
+    } finally {
       setCreating(false);
     }
   }
@@ -517,7 +328,10 @@ export default function CheckoutClient({
               <button
                 type="button"
                 onClick={() => copyAccountNumber(va.number)}
-                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-body-s text-sy-muted underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
+                className={cn(
+                  'mt-2 inline-flex min-h-11 items-center gap-1.5 text-body-s text-sy-muted underline-offset-4 hover:underline',
+                  linkFocus
+                )}
               >
                 {copied ? (
                   <>
@@ -569,14 +383,16 @@ export default function CheckoutClient({
         {view.kind === 'INACTIVE' && (
           <>
             <div className="flex items-center gap-2">
-              <XCircle aria-hidden className="size-5 text-sy-danger" />
+              <XCircle aria-hidden className="size-5 text-sy-muted" />
               <span className="text-title-s text-sy-ink">
-                {t('statusLabel')}: {t('statusExpired')}
+                {t('statusLabel')}: {t(INACTIVE_KEYS[view.status].label)}
               </span>
             </div>
-            <p className="mt-3 text-body-s text-sy-muted">{t('orderExpired')}</p>
-            <Button className="mt-6 w-full" onClick={() => router.push(`/${locale}/cart`)}>
-              {t('startNewOrder')}
+            <p className="mt-3 text-body-s text-sy-muted">
+              {t(INACTIVE_KEYS[view.status].description)}
+            </p>
+            <Button asChild className="mt-6 w-full">
+              <Link href="/cart">{t('startNewOrder')}</Link>
             </Button>
           </>
         )}

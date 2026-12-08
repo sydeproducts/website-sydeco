@@ -83,7 +83,6 @@ export async function generateMetadata({
 
 const font = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-instrument-sans",
   display: "swap",
 });

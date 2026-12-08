@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { getAdminSession } from '@/lib/admin';
+import { requireAdminAccess } from '@/lib/admin';
 import { createRefund, XenditRefundRejectedError, type XenditRefund, type XenditRefundReason } from '@/lib/xendit';
-import { sendRefundNotice } from '@/lib/mailer';
-import { orderSubscriptionIds } from '@/lib/order-subscriptions';
+import { queueRefundNotice, retryEmailLog } from '@/lib/mailer';
+import { orderLineSummary } from '@/lib/order-lines';
+import { applyRefundSuccess } from '@/lib/order-settlement';
+import { publishOrderUpdate } from '@/lib/order-events';
 
 const REASONS = new Set<XenditRefundReason>([
   'FRAUDULENT',
@@ -31,7 +33,7 @@ const refundFields = { refundReference: true, refundStatus: true, refundRef: tru
 
 function settledRefund(current: { refundReference: string | null; refundStatus: string | null; refundRef: string | null } | null, referenceId: string) {
   if (current?.refundReference === referenceId && (current.refundStatus === 'SUCCEEDED' || current.refundStatus === 'FAILED')) {
-    return { status: current.refundStatus, refundId: current.refundRef, sendNotice: false } as const;
+    return { status: current.refundStatus, refundId: current.refundRef, noticeId: undefined as string | undefined } as const;
   }
   return null;
 }
@@ -40,11 +42,14 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ orderId: string }> }
 ) {
-  const admin = await getAdminSession();
-  if (!admin) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  if (admin.role !== 'ADMIN' && admin.role !== 'FINANCE') {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  const access = await requireAdminAccess(['ADMIN', 'FINANCE']);
+  if (!access.ok) {
+    return NextResponse.json(
+      { error: access.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: access.status }
+    );
   }
+  const { admin } = access;
 
   let body: { reason?: unknown };
   try {
@@ -63,7 +68,7 @@ export async function POST(
     include: {
       user: true,
       product: true,
-      items: { select: { subscriptionId: true } },
+      items: { select: { productNameSnapshot: true, planNameSnapshot: true, quantity: true, subscriptionId: true } },
       payments: { where: { status: 'SUCCEEDED' }, orderBy: { paidAt: 'desc' }, take: 1 },
     },
   });
@@ -81,24 +86,37 @@ export async function POST(
 
   // Every attempt keeps its own reference so late callbacks cannot finish a later attempt.
   const referenceId = retry ? `refund-${randomUUID()}` : `refund-${order.orderId}`;
-  const claimed = await prisma.order.updateMany({
-    where: {
-      id: order.id,
-      status: 'PAID',
-      refundStatus: order.refundStatus,
-      refundReference: order.refundReference,
-      refundRef: order.refundRef,
-    },
-    data: {
-      refundStatus: 'PENDING',
-      refundAmount: order.amount,
-      refundReason: reason,
-      refundReference: referenceId,
-      refundRef: null,
-      refundFailureCode: null,
-    },
+  const claimed = await prisma.$transaction(async (tx) => {
+    const updated = await tx.order.updateMany({
+      where: {
+        id: order.id,
+        status: 'PAID',
+        refundStatus: order.refundStatus,
+        refundReference: order.refundReference,
+        refundRef: order.refundRef,
+      },
+      data: {
+        refundStatus: 'PENDING',
+        refundAmount: order.amount,
+        refundReason: reason,
+        refundReference: referenceId,
+        refundRef: null,
+        refundFailureCode: null,
+      },
+    });
+    if (updated.count !== 1) return false;
+    await tx.auditLog.create({
+      data: {
+        actorId: admin.userId,
+        action: 'ORDER_REFUND_INITIATED',
+        entityType: 'Order',
+        entityId: order.id,
+        details: { referenceId, amount: order.amount, reason },
+      },
+    });
+    return true;
   });
-  if (claimed.count !== 1) {
+  if (!claimed) {
     return NextResponse.json({ error: 'A refund request is already in progress.' }, { status: 409 });
   }
 
@@ -155,19 +173,17 @@ export async function POST(
       if (updated.count === 0) {
         return settledRefund(await tx.order.findUnique({ where: { id: order.id }, select: refundFields }), referenceId);
       }
+      let noticeId: string | undefined;
       if (status === 'SUCCEEDED') {
-        await tx.payment.update({ where: { id: payment.id }, data: { status: 'REFUNDED' } });
-        await tx.entitlement.updateMany({
-          where: { orderId: order.id, status: 'ACTIVE' },
-          data: { status: 'REVOKED', revokedAt: new Date() },
+        await applyRefundSuccess(tx, order, payment.id, refundId);
+        noticeId = await queueRefundNotice(tx, order.id, {
+          orderId: order.orderId,
+          to: order.user.email,
+          name: order.user.name ?? 'Customer',
+          productName: orderLineSummary(order),
+          amount: order.amount,
+          reason,
         });
-        const refundSubscriptionIds = orderSubscriptionIds(order);
-        if (refundSubscriptionIds.length > 0) {
-          await tx.subscription.updateMany({
-            where: { id: { in: refundSubscriptionIds }, status: { in: ['ACTIVE', 'PAST_DUE'] } },
-            data: { status: 'CANCELED', canceledAt: new Date(), cancelAtPeriodEnd: false },
-          });
-        }
       }
       await tx.auditLog.create({
         data: {
@@ -178,7 +194,7 @@ export async function POST(
           details: { referenceId, refundId, amount: order.amount, status, reason, failureCode },
         },
       });
-      return { status, refundId, sendNotice: status === 'SUCCEEDED' };
+      return { status, refundId, noticeId };
     });
   } catch (error) {
     console.error('[admin/refund] Could not record refund result', { orderId, referenceId, status, error });
@@ -189,18 +205,12 @@ export async function POST(
   }
 
   if (!result) return NextResponse.json({ error: 'This refund attempt was superseded.' }, { status: 409 });
-  if (result.sendNotice) {
+  if (result.noticeId) {
+    await publishOrderUpdate(order.orderId, 'REFUNDED');
     try {
-      await sendRefundNotice({
-        orderId: order.orderId,
-        to: order.user.email,
-        name: order.user.name ?? 'Customer',
-        productName: order.planNameSnapshot ?? order.product.name,
-        amount: order.amount,
-        reason,
-      });
+      await retryEmailLog(result.noticeId);
     } catch (error) {
-      console.error('[admin/refund] Refund succeeded but its notice could not be recorded', { orderId, error });
+      console.error('[admin/refund] Refund succeeded but its notice could not be delivered', { orderId, error });
     }
   }
   return refundResponse(result.status, result.refundId);

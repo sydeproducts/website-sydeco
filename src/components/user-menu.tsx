@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import { ChevronDown, LogIn, LogOut, Package, Receipt } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
 import { linkFocus } from '@/lib/ui';
 import { cn } from '@/lib/utils';
 
@@ -15,11 +15,11 @@ const menuRowClass = cn(
   linkFocus
 );
 
+/** Header account control: renders Sign In link when anonymous/loading or user menu when authenticated. */
 export default function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
   const { data: session, status } = useSession();
   const locale = useLocale();
   const t = useTranslations('auth');
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -32,29 +32,17 @@ export default function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open]);
 
-  if (status === 'loading') {
-    return (
-      <div
-        aria-hidden="true"
-        className="h-11 w-11 border border-sy-hairline bg-sy-surface animate-pulse min-[1440px]:w-24"
-      />
-    );
-  }
-
-  if (!session?.user) {
+  if (status === 'loading' || !session?.user) {
     return (
       <Button
-        type="button"
+        asChild
         variant="outline"
-        aria-label={t('signIn')}
-        onClick={() => {
-          onNavigate?.();
-          router.push(`/${locale}/login`);
-        }}
-        className="border-sy-hairline px-3 min-[1440px]:px-4"
+        className="border-sy-control-line px-3 min-[1440px]:px-4"
       >
-        <LogIn aria-hidden className="size-4 text-sy-accent-text" />
-        <span className="hidden min-[1440px]:inline">{t('signIn')}</span>
+        <Link href="/login" aria-label={t('signIn')} onClick={onNavigate}>
+          <LogIn aria-hidden className="size-4 text-sy-accent-text" />
+          <span className="hidden min-[1440px]:inline">{t('signIn')}</span>
+        </Link>
       </Button>
     );
   }
@@ -84,7 +72,7 @@ export default function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
         aria-haspopup="menu"
         aria-expanded={open}
         className={cn(
-          'inline-flex h-11 items-center gap-2 border border-sy-hairline bg-sy-paper px-2.5 text-nav text-sy-ink transition-colors motion-reduce:transition-none hover:bg-sy-wash active:bg-sy-surface',
+          'inline-flex h-11 items-center gap-2 border border-sy-control-line bg-sy-paper px-2.5 text-nav text-sy-ink transition-colors motion-reduce:transition-none hover:bg-sy-wash active:bg-sy-surface',
           linkFocus
         )}
       >
@@ -123,33 +111,31 @@ export default function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
             </p>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="/orders"
             role="menuitem"
             onClick={() => {
               setOpen(false);
               onNavigate?.();
-              router.push(`/${locale}/orders`);
             }}
             className={menuRowClass}
           >
             <Receipt aria-hidden className="size-4 text-sy-accent-text" />
             <span>{t('myOrders')}</span>
-          </button>
+          </Link>
 
-          <button
-            type="button"
+          <Link
+            href="/products"
             role="menuitem"
             onClick={() => {
               setOpen(false);
               onNavigate?.();
-              router.push(`/${locale}/products`);
             }}
             className={menuRowClass}
           >
             <Package aria-hidden className="size-4 text-sy-accent-text" />
             <span>{t('browseProducts')}</span>
-          </button>
+          </Link>
 
           <button
             type="button"

@@ -16,10 +16,6 @@ const nextConfig: NextConfig = {
         value: 'on'
       },
       {
-        key: 'X-XSS-Protection',
-        value: '1; mode=block'
-      },
-      {
         key: 'X-Frame-Options',
         value: 'SAMEORIGIN'
       },
@@ -115,6 +111,21 @@ const nextConfig: NextConfig = {
             value: 'nosniff'
           }
         ]
+      },
+      {
+        // Blog API proxy responses are public and edge-cacheable. Declared after
+        // the generic /api rule so this Cache-Control wins over `no-store`.
+        source: '/api/blogs/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, stale-while-revalidate=600'
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          }
+        ]
       }
     ];
   },
@@ -123,12 +134,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'via.placeholder.com',
         port: '',
         pathname: '/**',
       },

@@ -12,8 +12,7 @@ import { priceLines } from '@/lib/bundles';
 export const CART_STORAGE_KEY = 'sydeco.cart.v1';
 export const MAX_CART_LINES = 10;
 /**
- * One line is one prepaid period. Buying two of the same plan would create two
- * QRIS charges for the same order, so the quantity is fixed at one.
+ * One line is one prepaid period or licence, so the quantity is fixed at one.
  */
 export const MAX_LINE_QUANTITY = 1;
 
@@ -47,7 +46,11 @@ export function resolveCartLines(items: CartItem[]): CartLine[] {
   }
 
   const prices = priceLines(
-    lines.map((line) => ({ productSlug: line.plan.productSlug, lineAmount: line.lineAmount }))
+    lines.map((line) => ({
+      productSlug: line.plan.productSlug,
+      planCode: line.plan.code,
+      lineAmount: line.lineAmount,
+    }))
   );
   return lines.map((line, index) =>
     prices[index].bundleCode

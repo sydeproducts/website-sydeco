@@ -2,14 +2,23 @@ import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from '@/lib/prisma';
-import { env } from '@/lib/env';
+
+/** Whether all environment variables required for database-backed Google OAuth are provisioned. */
+export function isAuthConfigured(): boolean {
+  return Boolean(
+    process.env.DATABASE_URL &&
+      process.env.AUTH_SECRET &&
+      process.env.AUTH_GOOGLE_ID &&
+      process.env.AUTH_GOOGLE_SECRET
+  );
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   providers: [
     Google({
-      clientId: env.AUTH_GOOGLE_ID,
-      clientSecret: env.AUTH_GOOGLE_SECRET,
+      clientId: process.env.AUTH_GOOGLE_ID ?? '',
+      clientSecret: process.env.AUTH_GOOGLE_SECRET ?? '',
       authorization: {
         params: {
           prompt: 'select_account',
@@ -35,5 +44,5 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return session;
     },
   },
-  trustHost: true,
+  trustHost: process.env.AUTH_TRUST_HOST !== 'false',
 });

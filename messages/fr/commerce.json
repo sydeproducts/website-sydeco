@@ -26,7 +26,20 @@
     "pending": "En cours",
     "failed": "Échec du remboursement",
     "refundStatus": "Statut du remboursement",
-    "noOrders": "Aucune commande payée ou remboursée pour le moment."
+    "noOrders": "Aucune commande payée ou remboursée pour le moment.",
+    "confirmRefund": "Confirmer le remboursement",
+    "cancelRefund": "Annuler",
+    "resendEmail": "Renvoyer l'e-mail",
+    "resendingEmail": "Envoi…",
+    "emailResent": "Envoyé",
+    "emailsTitle": "E-mails de reçu et de remboursement",
+    "reasons": {
+      "REQUESTED_BY_CUSTOMER": "Demandé par le client",
+      "DUPLICATE": "Paiement en double",
+      "CANCELLATION": "Annulation de commande",
+      "FRAUDULENT": "Transaction frauduleuse",
+      "OTHERS": "Autre"
+    }
   },
   "orders": {
     "title": "Mes Commandes",
@@ -53,6 +66,7 @@
     "statusPaid": "Payé",
     "statusExpired": "Expiré",
     "statusFailed": "Échoué",
+    "statusRefunded": "Remboursé",
     "waiting": "Préparation de votre code QR...",
     "scanHint": "Ouvrez GoPay, OVO, DANA, ShopeePay ou votre application bancaire et scannez le code QR ci-dessus.",
     "retry": "Réessayer",
@@ -86,6 +100,8 @@
     "orderTotal": "Total",
     "backToCart": "Retour au panier",
     "orderExpired": "Cette commande a expiré. Recommencez depuis votre panier.",
+    "orderFailed": "Cette tentative de paiement a échoué. Créez une nouvelle commande depuis votre panier.",
+    "orderRefunded": "Cette commande a été remboursée.",
     "qrLapsed": "Ce code QR a expiré. Créez-en un nouveau pour continuer à payer cette commande.",
     "newQr": "Créer un nouveau code QR",
     "startNewOrder": "Nouvelle commande",

@@ -19,12 +19,14 @@ import { retryEmailLog, MAX_EMAIL_ATTEMPTS } from '@/lib/mailer';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** Cap per run so a large backlog cannot exceed the function timeout. */
-const BATCH_SIZE = 50;
+/** Cap per run and wall-clock budget so a large backlog cannot exceed the function timeout. */
+const BATCH_SIZE = 15;
+const MAX_RUNTIME_MS = 20_000;
 
 export async function GET(request: NextRequest) {
   if (!isCronAuthorized(request)) return unauthorizedCronResponse();
 
+  const startedAt = Date.now();
   const now = new Date();
 
   const due = await prisma.emailLog.findMany({
@@ -47,6 +49,7 @@ export async function GET(request: NextRequest) {
   let failed = 0;
 
   for (const row of due) {
+    if (Date.now() - startedAt >= MAX_RUNTIME_MS) break;
     try {
       const status = await retryEmailLog(row.id);
       if (status === 'SENT') sent++;
@@ -62,7 +65,8 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  console.log('[cron] retry-emails', { processed: due.length, sent, pending, failed });
+  const processed = sent + pending + failed;
+  console.log('[cron] retry-emails', { processed, sent, pending, failed });
 
-  return NextResponse.json({ processed: due.length, sent, pending, failed });
+  return NextResponse.json({ processed, sent, pending, failed });
 }

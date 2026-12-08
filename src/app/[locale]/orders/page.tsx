@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ArrowRight } from 'lucide-react';
@@ -7,14 +7,27 @@ import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatRupiah } from '@/lib/format';
+import { Link } from '@/i18n/navigation';
+import { formatRupiah, formatWibDate } from '@/lib/format';
 import { orderLineSummary } from '@/lib/order-lines';
 import { prisma } from '@/lib/prisma';
+import { pageMetadata } from '@/lib/site';
 import { linkFocus } from '@/lib/ui';
 import { cn } from '@/lib/utils';
 
+export const dynamic = 'force-dynamic';
+
 interface OrdersPageProps {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('orders');
+  return pageMetadata({
+    title: t('title'),
+    description: t('subtitle'),
+    noIndex: true,
+  });
 }
 
 const STATUS_BADGE: Record<string, 'tls' | 'default' | 'blocked' | 'outline'> = {
@@ -66,7 +79,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
             <p className="text-title text-sy-ink">{t('empty')}</p>
             <div className="mt-6">
               <Button asChild>
-                <Link href={`/${locale}/products`}>
+                <Link href="/products">
                   {t('browseProducts')}
                   <ArrowRight aria-hidden className="size-4" />
                 </Link>
@@ -88,13 +101,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
                       {orderLineSummary(order)}
                     </p>
                     <p className="mt-1 font-mono text-mono-data text-sy-muted">
-                      {order.orderId} ·{' '}
-                      {order.createdAt.toLocaleString('id-ID', {
-                        timeZone: 'Asia/Jakarta',
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      })}{' '}
-                      WIB
+                      {order.orderId} · {formatWibDate(order.createdAt, locale)}
                     </p>
                   </div>
 
@@ -117,7 +124,7 @@ export default async function OrdersPage({ params }: OrdersPageProps) {
                   {order.status === 'PENDING' && (
                     <div className="md:justify-self-end">
                       <Link
-                        href={`/${locale}/checkout/${order.orderId}`}
+                        href={`/checkout/${order.orderId}`}
                         className={cn(
                           'group inline-flex min-h-11 items-center gap-2 text-button text-sy-accent-text hover:underline underline-offset-4',
                           linkFocus

@@ -5,8 +5,10 @@ import { auth } from '@/auth';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 import { Button } from '@/components/ui/button';
-import { getRoleLandingPath } from '@/lib/auth-routing';
+import { getRoleLandingPath, safeNextPath } from '@/lib/auth-routing';
 import { getCurrentUserAccess } from '@/lib/user-access';
+
+export const dynamic = 'force-dynamic';
 
 interface AuthContinuePageProps {
   params: Promise<{ locale: string }>;
@@ -17,7 +19,8 @@ interface AuthContinuePageProps {
 export default async function AuthContinuePage({ params, searchParams }: AuthContinuePageProps) {
   const [{ locale }, { next }, session] = await Promise.all([params, searchParams, auth()]);
   if (!session?.user?.id) {
-    redirect(`/${locale}/login?next=${encodeURIComponent('/auth/continue')}`);
+    const safeNext = safeNextPath(next);
+    redirect(`/${locale}/login${safeNext ? `?next=${encodeURIComponent(safeNext)}` : ''}`);
   }
 
   const access = await getCurrentUserAccess();

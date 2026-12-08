@@ -56,12 +56,26 @@ export function Engine({ setup }: { setup?: () => void }) {
 
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
+      if (
+        url.pathname.startsWith("/api/") ||
+        url.pathname.toLowerCase().endsWith(".pdf")
+      ) {
+        return;
+      }
 
       // Same-page hash navigation: scroll smoothly on the Lenis clock without curtain.
       if (url.pathname === window.location.pathname) {
         if (url.hash) {
           e.preventDefault();
           scrollToTarget(url.hash);
+          let targetId = "";
+          try {
+            targetId = decodeURIComponent(url.hash.slice(1));
+          } catch {
+            targetId = url.hash.slice(1);
+          }
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) targetEl.focus({ preventScroll: true });
           if (window.location.hash !== url.hash) {
             history.pushState(null, "", url.hash);
           }

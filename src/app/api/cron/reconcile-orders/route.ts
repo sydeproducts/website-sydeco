@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { env } from '@/lib/env';
 import { isCronAuthorized, unauthorizedCronResponse } from '@/lib/cron-auth';
 import { getPaymentRequestStatus, getRefundForReference } from '@/lib/xendit';
-import { POST as processWebhook } from '@/app/api/payments/webhook/route';
+import { settleReconciledPayment, settleReconciledRefund } from '@/lib/order-settlement';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -11,22 +10,18 @@ export const runtime = 'nodejs';
 const BATCH_SIZE = 50;
 const MIN_AGE_MS = 5 * 60_000;
 const MAX_AGE_MS = 7 * 24 * 60 * 60_000;
+const MAX_RUNTIME_MS = 20_000;
+const REFUND_NOT_FOUND_TIMEOUT_MS = 60 * 60_000;
 
-async function replayWebhook(event: string, data: Record<string, unknown>) {
-  const response = await processWebhook(new NextRequest('https://internal.syde.co/api/payments/webhook', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-callback-token': env.XENDIT_CALLBACK_TOKEN },
-    body: JSON.stringify({ event, data }),
-  }));
-  if (!response.ok) throw new Error(`Webhook processor rejected ${event} (HTTP ${response.status})`);
-}
-
-async function reconcilePayments(staleBefore: Date, createdAfter: Date) {
+async function reconcilePayments(staleBefore: Date, createdAfter: Date, deadlineMs: number) {
   const candidates = await prisma.payment.findMany({
     where: {
       provider: 'XENDIT',
       providerRequestId: { not: null },
-      status: { in: ['PENDING', 'EXPIRED'] },
+      OR: [
+        { status: 'PENDING' },
+        { status: 'EXPIRED', reconciledAt: null },
+      ],
       createdAt: { gt: createdAfter },
       updatedAt: { lt: staleBefore },
       order: { status: { in: ['PENDING', 'EXPIRED'] } },
@@ -40,6 +35,7 @@ async function reconcilePayments(staleBefore: Date, createdAfter: Date) {
   let reconciled = 0;
   let failed = 0;
   for (const payment of candidates) {
+    if (Date.now() >= deadlineMs) break;
     if (!payment.providerRequestId) continue;
     try {
       // Rotate before I/O so pending replies and provider errors also release the front of the queue.
@@ -65,24 +61,33 @@ async function reconcilePayments(staleBefore: Date, createdAfter: Date) {
         continue;
       }
 
-      let event = '';
-      if (status.status === 'SUCCEEDED') event = 'payment.capture';
-      else if (status.status === 'FAILED') event = 'payment.failure';
-      else if (status.status === 'EXPIRED') event = 'payment.expiry';
-      else if (status.status === 'CANCELED') event = 'payment.cancellation';
-      else continue;
+      if (
+        status.status !== 'SUCCEEDED' &&
+        status.status !== 'FAILED' &&
+        status.status !== 'EXPIRED' &&
+        status.status !== 'CANCELED'
+      ) {
+        continue;
+      }
 
-      await replayWebhook(event, {
-        payment_id: status.latest_payment_id ?? status.payment_id ?? payment.providerPaymentId,
-        payment_request_id: payment.providerRequestId,
-        reference_id: payment.order.orderId,
+      await settleReconciledPayment({
+        paymentRequestId: payment.providerRequestId,
+        orderId: payment.order.orderId,
+        providerPaymentId: status.latest_payment_id ?? status.payment_id ?? payment.providerPaymentId,
         status: status.status,
-        request_amount: status.request_amount,
+        requestAmount: status.request_amount,
         captures: status.captures,
         currency: status.currency,
-        channel_code: status.channel_code,
-        failure_code: status.failure_code,
+        channelCode: status.channel_code,
+        failureCode: status.failure_code,
       });
+
+      if (status.status === 'EXPIRED' || status.status === 'FAILED' || status.status === 'CANCELED') {
+        await prisma.payment.updateMany({
+          where: { id: payment.id },
+          data: { reconciledAt: new Date() },
+        });
+      }
       reconciled++;
     } catch (error) {
       failed++;
@@ -97,7 +102,7 @@ async function reconcilePayments(staleBefore: Date, createdAfter: Date) {
   return { scanned: candidates.length, checked, reconciled, failed };
 }
 
-async function reconcileRefunds(staleBefore: Date) {
+async function reconcileRefunds(staleBefore: Date, deadlineMs: number) {
   const candidates = await prisma.order.findMany({
     where: { status: 'PAID', refundStatus: 'PENDING', refundReference: { not: null }, updatedAt: { lt: staleBefore } },
     select: {
@@ -112,6 +117,7 @@ async function reconcileRefunds(staleBefore: Date) {
   });
   const stats = { scanned: candidates.length, checked: 0, reconciled: 0, failed: 0 };
   for (const order of candidates) {
+    if (Date.now() >= deadlineMs) break;
     const referenceId = order.refundReference;
     if (!referenceId) continue;
     try {
@@ -124,7 +130,22 @@ async function reconcileRefunds(staleBefore: Date) {
       if (!payment?.providerPaymentId || payment.provider !== 'XENDIT') throw new Error('Successful Xendit payment is missing');
       const refund = await getRefundForReference(payment.providerPaymentId, referenceId);
       stats.checked++;
-      if (!refund) continue;
+      if (!refund) {
+        const initiationLog = await prisma.auditLog?.findFirst({
+          where: { entityType: 'Order', entityId: order.id, action: 'ORDER_REFUND_INITIATED' },
+          orderBy: { createdAt: 'desc' },
+          select: { createdAt: true },
+        });
+        // Anchor timeout on immutable AuditLog.createdAt so queue rotation of order.updatedAt never resets the clock.
+        const initiatedAt = initiationLog?.createdAt ?? order.updatedAt;
+        if (Date.now() - initiatedAt.getTime() > REFUND_NOT_FOUND_TIMEOUT_MS) {
+          await prisma.order.updateMany({
+            where: { id: order.id, status: 'PAID', refundStatus: 'PENDING', refundReference: referenceId },
+            data: { refundStatus: 'FAILED', refundFailureCode: 'REFUND_NOT_FOUND_AT_PROVIDER' },
+          });
+        }
+        continue;
+      }
       if (!refund.refund_id || (order.refundRef && order.refundRef !== refund.refund_id) ||
           refund.reference_id !== referenceId || refund.payment_id !== payment.providerPaymentId ||
           refund.amount !== order.refundAmount || refund.amount !== order.amount || refund.amount !== payment.amount ||
@@ -133,9 +154,15 @@ async function reconcileRefunds(staleBefore: Date) {
       }
       if (refund.status === 'PENDING') continue;
       if (refund.status !== 'SUCCEEDED' && refund.status !== 'FAILED') throw new Error('Unrecognized refund status');
-      await replayWebhook(refund.status === 'SUCCEEDED' ? 'refund.succeeded' : 'refund.failed', {
-        refund_id: refund.refund_id, reference_id: referenceId, payment_id: payment.providerPaymentId,
-        status: refund.status, amount: refund.amount, currency: refund.currency, failure_code: refund.failure_code,
+
+      await settleReconciledRefund({
+        refundId: refund.refund_id,
+        referenceId,
+        providerPaymentId: payment.providerPaymentId,
+        status: refund.status,
+        amount: refund.amount,
+        currency: refund.currency,
+        failureCode: refund.failure_code,
       });
       stats.reconciled++;
     } catch (error) {
@@ -149,10 +176,11 @@ async function reconcileRefunds(staleBefore: Date) {
 export async function GET(request: NextRequest) {
   if (!isCronAuthorized(request)) return unauthorizedCronResponse();
 
+  const deadlineMs = Date.now() + MAX_RUNTIME_MS;
   const staleBefore = new Date(Date.now() - MIN_AGE_MS);
   const [payments, refunds] = await Promise.all([
-    reconcilePayments(staleBefore, new Date(Date.now() - MAX_AGE_MS)),
-    reconcileRefunds(staleBefore),
+    reconcilePayments(staleBefore, new Date(Date.now() - MAX_AGE_MS), deadlineMs),
+    reconcileRefunds(staleBefore, deadlineMs),
   ]);
   const summary = { ...payments, refunds };
   console.info('[cron] reconcile-orders completed', summary);

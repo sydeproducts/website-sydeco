@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
-import { checkRateLimitDistributed, getClientIP, securityHeaders } from '@/lib/security';
+import { checkRateLimitDistributed, securityHeaders } from '@/lib/security';
 import { MAX_CART_LINES, MAX_LINE_QUANTITY, cartKey } from '@/lib/cart';
 import { priceLines } from '@/lib/bundles';
 
@@ -29,18 +29,24 @@ function parseItems(body: unknown): RequestedItem[] | null {
     const slug = productSlug.trim();
     const code = planCode.trim();
     if (!slug || slug.length > 100 || !code || code.length > 100) return null;
-    const qty = typeof quantity === 'number' ? quantity : Number(quantity);
-    if (!Number.isSafeInteger(qty) || qty < 1 || qty > MAX_LINE_QUANTITY) return null;
+    if (
+      typeof quantity !== 'number' ||
+      !Number.isSafeInteger(quantity) ||
+      quantity < 1 ||
+      quantity > MAX_LINE_QUANTITY
+    ) {
+      return null;
+    }
     const key = cartKey({ productSlug: slug, planCode: code });
     if (seen.has(key)) return null;
     seen.add(key);
-    items.push({ productSlug: slug, planCode: code, quantity: qty });
+    items.push({ productSlug: slug, planCode: code, quantity });
   }
   return items;
 }
 
-type PlanOffer = NonNullable<Awaited<ReturnType<typeof prisma.productPlan.findFirst>>> & {
-  product: { name: string };
+type PlanOffer = Awaited<ReturnType<typeof prisma.productPlan.findMany>>[number] & {
+  product: { name: string; slug: string };
 };
 
 interface ResolvedLine {
@@ -58,22 +64,27 @@ interface ResolvedLine {
 async function resolveLines(
   requested: RequestedItem[]
 ): Promise<{ lines: ResolvedLine[] } | { error: string; status: number }> {
-  const offers = await Promise.all(
-    requested.map((item) =>
-      prisma.productPlan.findFirst({
-        where: {
-          code: item.planCode,
-          active: true,
-          product: { slug: item.productSlug, active: true },
-        },
-        include: { product: true },
-      })
-    )
+  const offers = await prisma.productPlan.findMany({
+    where: {
+      active: true,
+      product: { active: true },
+      OR: requested.map((item) => ({
+        code: item.planCode,
+        product: { slug: item.productSlug, active: true },
+      })),
+    },
+    include: { product: true },
+  });
+  const offerByKey = new Map(
+    offers.map((offer) => [
+      cartKey({ productSlug: offer.product.slug, planCode: offer.code }),
+      offer,
+    ])
   );
 
   const lines: ResolvedLine[] = [];
-  for (const [index, item] of requested.entries()) {
-    const offer = offers[index];
+  for (const item of requested) {
+    const offer = offerByKey.get(cartKey(item));
     if (!offer) {
       return { error: 'Salah satu paket belum tersedia untuk pembayaran online.', status: 404 };
     }
@@ -92,7 +103,11 @@ async function resolveLines(
   }
 
   const prices = priceLines(
-    lines.map((line) => ({ productSlug: line.item.productSlug, lineAmount: line.amount }))
+    lines.map((line) => ({
+      productSlug: line.item.productSlug,
+      planCode: line.offer.code,
+      lineAmount: line.amount,
+    }))
   );
   return {
     lines: lines.map((line, index) => ({ ...line, amount: prices[index].amount })),
@@ -113,8 +128,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const clientIP = getClientIP(request);
-  const rateLimit = await checkRateLimitDistributed(`checkout:${clientIP}`, CHECKOUT_RATE_LIMIT);
+  const rateLimit = await checkRateLimitDistributed(
+    `checkout:user:${session.user.id}`,
+    CHECKOUT_RATE_LIMIT
+  );
   if (!rateLimit.success) {
     return NextResponse.json(
       { error: 'Terlalu banyak permintaan checkout. Coba lagi nanti.' },
@@ -159,7 +176,7 @@ export async function POST(request: NextRequest) {
     const total = lines.reduce((sum, line) => sum + line.amount, 0);
 
     const user = await prisma.user.findUnique({ where: { id: session.user.id } });
-    if (!user || user.email !== session.user.email) {
+    if (!user || user.email.trim().toLowerCase() !== session.user.email.trim().toLowerCase()) {
       return NextResponse.json({ error: 'Akun pengguna tidak dapat diverifikasi.' }, { status: 401, headers: securityHeaders });
     }
 
@@ -176,6 +193,7 @@ export async function POST(request: NextRequest) {
           purchaseTypeSnapshot: lines[0].offer.purchaseType,
           amount: total,
           status: 'PENDING',
+          expiresAt: new Date(Date.now() + 24 * 60 * 60_000),
         },
       });
 

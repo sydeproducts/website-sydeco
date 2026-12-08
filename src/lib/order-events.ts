@@ -1,4 +1,5 @@
 import 'server-only';
+import { randomUUID } from 'crypto';
 import { Client, Pool } from 'pg';
 
 /**
@@ -11,9 +12,10 @@ import { Client, Pool } from 'pg';
  */
 type OrderListener = (status: string) => void;
 interface OrderEventBus { listeners: Map<string, Set<OrderListener>> }
-interface OrderUpdateMessage { orderId: string; status: string }
+interface OrderUpdateMessage { orderId: string; status: string; instanceId?: string }
 
 const CHANNEL = 'sydeco_order_updates';
+const INSTANCE_ID = randomUUID();
 const globalForEvents = globalThis as unknown as {
   __orderEventBus?: OrderEventBus;
   __orderNotificationPool?: Pool;
@@ -55,13 +57,23 @@ function notificationPool(): Pool | null {
   return globalForEvents.__orderNotificationPool;
 }
 
+function clearSubscriberState(client?: Client) {
+  if (!client || globalForEvents.__orderNotificationClient === client) {
+    globalForEvents.__orderNotificationClient = undefined;
+    globalForEvents.__orderSubscriberPromise = undefined;
+  }
+}
+
 /** Publishes locally immediately and broadcasts through PostgreSQL if enabled. */
 export async function publishOrderUpdate(orderId: string, status: string): Promise<void> {
   publishLocally(orderId, status);
   const pool = notificationPool();
   if (!pool) return;
   try {
-    await pool.query('SELECT pg_notify($1, $2)', [CHANNEL, JSON.stringify({ orderId, status } satisfies OrderUpdateMessage)]);
+    await pool.query('SELECT pg_notify($1, $2)', [
+      CHANNEL,
+      JSON.stringify({ orderId, status, instanceId: INSTANCE_ID } satisfies OrderUpdateMessage),
+    ]);
   } catch (error) {
     console.error('[order-events] cross-instance publish failed; SSE database recheck remains active:', error);
   }
@@ -83,19 +95,27 @@ export async function startOrderSubscriber(): Promise<void> {
       if (message.channel !== CHANNEL || !message.payload) return;
       try {
         const update = JSON.parse(message.payload) as OrderUpdateMessage;
+        if (update.instanceId === INSTANCE_ID) return;
         publishLocally(update.orderId, update.status);
       } catch (error) {
         console.error('[order-events] invalid PostgreSQL notification payload:', error);
       }
     });
-    client.on('error', (error) => console.error('[order-events] PostgreSQL subscriber error:', error));
+    client.on('error', (error) => {
+      console.error('[order-events] PostgreSQL subscriber error:', error);
+      clearSubscriberState(client);
+      void client.end().catch(() => undefined);
+    });
+    client.on('end', () => {
+      clearSubscriberState(client);
+    });
     try {
       await client.connect();
       await client.query(`LISTEN ${CHANNEL}`);
       console.info('[order-events] PostgreSQL cross-instance subscriber is listening.');
     } catch (error) {
       console.error('[order-events] PostgreSQL subscriber failed; SSE database recheck remains active:', error);
-      globalForEvents.__orderNotificationClient = undefined;
+      clearSubscriberState(client);
       await client.end().catch(() => undefined);
     }
   })();

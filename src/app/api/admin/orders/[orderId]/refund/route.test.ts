@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { XenditRefundRejectedError } from '@/lib/xendit';
 
 const mocks = vi.hoisted(() => ({
-  admin: vi.fn(),
+  requireAdminAccess: vi.fn(),
   prisma: {
     order: { findUnique: vi.fn(), updateMany: vi.fn(), update: vi.fn() },
     payment: { update: vi.fn() },
@@ -14,16 +14,22 @@ const mocks = vi.hoisted(() => ({
     $transaction: vi.fn(),
   },
   createRefund: vi.fn(),
-  notice: vi.fn(),
+  queueRefundNotice: vi.fn(),
+  retryEmailLog: vi.fn(),
+  publish: vi.fn(),
 }));
 
-vi.mock('@/lib/admin', () => ({ getAdminSession: mocks.admin }));
+vi.mock('@/lib/admin', () => ({ requireAdminAccess: mocks.requireAdminAccess }));
 vi.mock('@/lib/prisma', () => ({ prisma: mocks.prisma }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/xendit', async importOriginal => ({
   ...await importOriginal<typeof import('@/lib/xendit')>(), createRefund: mocks.createRefund,
 }));
-vi.mock('@/lib/mailer', () => ({ sendRefundNotice: mocks.notice }));
+vi.mock('@/lib/mailer', () => ({
+  queueRefundNotice: mocks.queueRefundNotice,
+  retryEmailLog: mocks.retryEmailLog,
+}));
+vi.mock('@/lib/order-events', () => ({ publishOrderUpdate: mocks.publish }));
 
 import { POST } from '@/app/api/admin/orders/[orderId]/refund/route';
 
@@ -46,7 +52,7 @@ function post() {
 
 beforeEach(() => {
   vi.resetAllMocks();
-  mocks.admin.mockResolvedValue({ userId: 'admin-1', role: 'ADMIN' });
+  mocks.requireAdminAccess.mockResolvedValue({ ok: true, admin: { userId: 'admin-1', email: 'admin@syde.co', role: 'ADMIN' } });
   mocks.prisma.order.findUnique.mockResolvedValue(order);
   mocks.prisma.order.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.order.update.mockResolvedValue({});
@@ -57,18 +63,19 @@ beforeEach(() => {
   mocks.prisma.auditLog.create.mockResolvedValue({});
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback(mocks.prisma));
   mocks.createRefund.mockResolvedValue({ refund_id: 'rfd-test', reference_id: 'refund-SYD-1', payment_id: 'py-original', status: 'PENDING', amount: 50000, currency: 'IDR' });
-  mocks.notice.mockResolvedValue('SENT');
+  mocks.queueRefundNotice.mockResolvedValue('email-log-1');
+  mocks.retryEmailLog.mockResolvedValue('SENT');
 });
 afterEach(() => vi.restoreAllMocks());
 
 describe('POST /api/admin/orders/:orderId/refund', () => {
   it('requires an admin session', async () => {
-    mocks.admin.mockResolvedValue(null);
+    mocks.requireAdminAccess.mockResolvedValue({ ok: false, status: 401 });
     expect((await POST(request(), { params: Promise.resolve({ orderId: 'SYD-1' }) })).status).toBe(401);
   });
 
   it('rejects support role', async () => {
-    mocks.admin.mockResolvedValue({ userId: 'support-1', role: 'SUPPORT' });
+    mocks.requireAdminAccess.mockResolvedValue({ ok: false, status: 403 });
     expect((await POST(request(), { params: Promise.resolve({ orderId: 'SYD-1' }) })).status).toBe(403);
   });
 
@@ -115,7 +122,8 @@ describe('POST /api/admin/orders/:orderId/refund', () => {
     });
     expect(mocks.prisma.payment.update).not.toHaveBeenCalled();
     expect(mocks.prisma.entitlement.updateMany).not.toHaveBeenCalled();
-    expect(mocks.notice).not.toHaveBeenCalled();
+    expect(mocks.queueRefundNotice).not.toHaveBeenCalled();
+    expect(mocks.retryEmailLog).not.toHaveBeenCalled();
   });
 
   it('creates a fresh reference after each confirmed failure and claims the exact failed attempt', async () => {
@@ -143,20 +151,29 @@ describe('POST /api/admin/orders/:orderId/refund', () => {
     expect(mocks.createRefund).not.toHaveBeenCalled();
   });
 
-  it('keeps a committed refund successful when recording its email fails', async () => {
+  it('keeps a committed refund successful when delivering its queued notice fails', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     mocks.createRefund.mockResolvedValue({ refund_id: 'rfd-complete', status: 'SUCCEEDED' });
-    mocks.notice.mockRejectedValue(new Error('email log unavailable'));
+    mocks.retryEmailLog.mockRejectedValue(new Error('SMTP unavailable'));
 
     const response = await post();
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true, status: 'SUCCEEDED', refundId: 'rfd-complete' });
     expect(mocks.prisma.payment.update).toHaveBeenCalledWith({ where: { id: 'payment-1' }, data: { status: 'REFUNDED' } });
-    expect(mocks.prisma.auditLog.create.mock.calls.map(([args]) => args.data.action)).toEqual(['ORDER_REFUND_REQUESTED']);
-    expect(mocks.notice).toHaveBeenCalledOnce();
+    expect(mocks.prisma.auditLog.create.mock.calls.map(([args]) => args.data.action)).toEqual([
+      'ORDER_REFUND_INITIATED',
+      'ORDER_REFUND_REQUESTED',
+    ]);
+    expect(mocks.queueRefundNotice).toHaveBeenCalledWith(
+      mocks.prisma,
+      'db-order',
+      expect.objectContaining({ orderId: 'SYD-1', productName: 'Product' })
+    );
+    expect(mocks.publish).toHaveBeenCalledWith('SYD-1', 'REFUNDED');
+    expect(mocks.retryEmailLog).toHaveBeenCalledWith('email-log-1');
   });
 
-  it.each(['ambiguous', 'pending'])('returns the terminal webhook result when the HTTP response was %s', async outcome => {
+  it.each(['ambiguous', 'pending'])('returns the terminal webhook result when the HTTP response was %s while preserving ORDER_REFUND_INITIATED', async outcome => {
     mocks.prisma.order.findUnique.mockResolvedValueOnce(order).mockResolvedValueOnce({
       refundReference: 'refund-SYD-1', refundStatus: 'SUCCEEDED', refundRef: 'rfd-complete',
     });
@@ -166,7 +183,9 @@ describe('POST /api/admin/orders/:orderId/refund', () => {
     const response = await post();
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true, status: 'SUCCEEDED', refundId: 'rfd-complete' });
-    expect(mocks.notice).not.toHaveBeenCalled();
+    expect(mocks.prisma.auditLog.create.mock.calls.map(([args]) => args.data.action)).toEqual(['ORDER_REFUND_INITIATED']);
+    expect(mocks.queueRefundNotice).not.toHaveBeenCalled();
+    expect(mocks.retryEmailLog).not.toHaveBeenCalled();
     expect(mocks.prisma.payment.update).not.toHaveBeenCalled();
   });
 
@@ -179,15 +198,17 @@ describe('POST /api/admin/orders/:orderId/refund', () => {
     expect((await post()).status).toBe(409);
     expect(mocks.prisma.order.updateMany.mock.calls[1][0].where).toMatchObject({ refundReference: 'refund-SYD-1', refundStatus: 'PENDING' });
     expect(mocks.prisma.entitlement.updateMany).not.toHaveBeenCalled();
-    expect(mocks.notice).not.toHaveBeenCalled();
+    expect(mocks.queueRefundNotice).not.toHaveBeenCalled();
   });
 
   it('requests reconciliation when a known response cannot be committed', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    mocks.prisma.$transaction.mockRejectedValue(new Error('transaction rolled back'));
+    mocks.prisma.$transaction
+      .mockImplementationOnce(async (callback) => callback(mocks.prisma))
+      .mockRejectedValueOnce(new Error('transaction rolled back'));
     const response = await post();
     expect(response.status).toBe(503);
     expect(await response.json()).toMatchObject({ code: 'REFUND_RECONCILIATION_REQUIRED' });
-    expect(mocks.notice).not.toHaveBeenCalled();
+    expect(mocks.queueRefundNotice).not.toHaveBeenCalled();
   });
 });

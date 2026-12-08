@@ -3,6 +3,8 @@ import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { securityHeaders } from '@/lib/security';
 
+const noStoreHeaders = { ...securityHeaders, 'Cache-Control': 'no-store' };
+
 /**
  * Returns the current user's order history.
  */
@@ -11,7 +13,7 @@ export async function GET() {
   if (!session?.user?.id) {
     return NextResponse.json(
       { error: 'Unauthorized' },
-      { status: 401, headers: securityHeaders }
+      { status: 401, headers: noStoreHeaders }
     );
   }
 
@@ -25,9 +27,18 @@ export async function GET() {
       status: true,
       paidAt: true,
       createdAt: true,
+      planNameSnapshot: true,
       product: { select: { name: true, slug: true } },
+      items: {
+        select: {
+          productNameSnapshot: true,
+          planNameSnapshot: true,
+          quantity: true,
+          lineAmount: true,
+        },
+      },
     },
   });
 
-  return NextResponse.json({ orders }, { headers: securityHeaders });
+  return NextResponse.json({ orders }, { headers: noStoreHeaders });
 }

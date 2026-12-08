@@ -1,3 +1,4 @@
+import 'server-only';
 import nodemailer from 'nodemailer';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
@@ -10,18 +11,25 @@ import { orderLineSummary } from '@/lib/order-lines';
 export const MAX_EMAIL_ATTEMPTS = 5;
 const DELIVERY_LEASE_MS = 10 * 60_000;
 
-const transporter = nodemailer.createTransport({
-  host: env.SMTP_HOST,
-  port: env.SMTP_PORT,
-  secure: env.SMTP_PORT === 465,
-  connectionTimeout: 30_000,
-  greetingTimeout: 30_000,
-  socketTimeout: 60_000,
-  auth: {
-    user: env.SMTP_USER,
-    pass: env.SMTP_PASS,
-  },
-});
+let cachedTransporter: nodemailer.Transporter | null = null;
+
+function getTransporter(): nodemailer.Transporter {
+  if (!cachedTransporter) {
+    cachedTransporter = nodemailer.createTransport({
+      host: env.SMTP_HOST,
+      port: env.SMTP_PORT,
+      secure: env.SMTP_PORT === 465,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+      auth: {
+        user: env.SMTP_USER,
+        pass: env.SMTP_PASS,
+      },
+    });
+  }
+  return cachedTransporter;
+}
 
 export type EmailStatus = 'PENDING' | 'SENT' | 'FAILED' | 'SKIPPED';
 
@@ -34,6 +42,10 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function sanitizeSubject(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
 }
 
 function toMessage(error: unknown): string {
@@ -70,17 +82,17 @@ interface ReceiptContent {
  * same email from the order without creating a second log row.
  */
 export function buildReceiptContent(input: PaymentReceiptInput): ReceiptContent {
-  const subject = `Pembayaran Berhasil — ${input.productName} (${input.orderId})`;
+  const subject = sanitizeSubject(`Pembayaran Berhasil — ${input.productName} (${input.orderId})`);
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;color:#111827">
-      <h2 style="color:#2563eb;border-bottom:2px solid #2563eb;padding-bottom:10px;margin-bottom:24px">
+      <h2 style="color:#088898;border-bottom:2px solid #088898;padding-bottom:10px;margin-bottom:24px">
         Pembayaran Berhasil
       </h2>
       <p>Halo <strong>${escapeHtml(input.name)}</strong>,</p>
       <p>Terima kasih. Pembayaran Anda telah kami terima dan pesanan Anda sedang diproses.</p>
 
-      <table style="width:100%;background:#f8fafc;border-radius:8px;padding:16px;border-collapse:separate;border-spacing:0 8px">
+      <table style="width:100%;background:#f8fafc;border-radius:0;border:1px solid #e5e7eb;padding:16px;border-collapse:separate;border-spacing:0 8px">
         <tr>
           <td style="padding:4px 12px;color:#6b7280;font-size:14px">Order ID</td>
           <td style="padding:4px 12px;font-weight:600">${escapeHtml(input.orderId)}</td>
@@ -105,7 +117,7 @@ export function buildReceiptContent(input: PaymentReceiptInput): ReceiptContent 
 
       <p style="margin-top:24px">
         Simpan email ini sebagai bukti pembayaran. Jika ada pertanyaan, balas email ini
-        atau hubungi <a href="mailto:info@syde.co" style="color:#2563eb">info@syde.co</a>.
+        atau hubungi <a href="mailto:info@syde.co" style="color:#088898">info@syde.co</a>.
       </p>
 
       <p style="font-size:13px;color:#6b7280;margin-top:32px;border-top:1px solid #e5e7eb;padding-top:16px">
@@ -166,6 +178,7 @@ async function notifyPermanentFailure(logId: string, orderId: string, to: string
         error,
         hint: `Resend manually: POST /api/admin/emails/${logId}/resend`,
       }),
+      signal: AbortSignal.timeout(5_000),
     });
   } catch (alertError) {
     console.error('[mailer] failed to send permanent-failure alert:', toMessage(alertError));
@@ -182,8 +195,16 @@ async function queueBillingEmail(
   const dedupeKey = kind === 'PAYMENT_RECEIPT' ? `receipt:${orderId}` : `refund:${orderId}`;
   const log = await tx.emailLog.upsert({
     where: { dedupeKey },
-    create: { orderId, kind, dedupeKey, to, subject, status: 'PENDING', nextRetryAt: new Date() },
-    update: { dedupeKey },
+    create: {
+      orderId,
+      kind,
+      dedupeKey,
+      to,
+      subject: sanitizeSubject(subject),
+      status: 'PENDING',
+      nextRetryAt: new Date(),
+    },
+    update: {},
     select: { id: true },
   });
   return log.id;
@@ -197,14 +218,7 @@ export function queuePaymentReceipt(
   return queueBillingEmail(tx, orderDbId, 'PAYMENT_RECEIPT', input.to, buildReceiptContent(input).subject);
 }
 
-export async function sendPaymentReceipt(input: PaymentReceiptInput): Promise<EmailStatus> {
-  const order = await prisma.order.findUnique({ where: { orderId: input.orderId }, select: { id: true } });
-  if (!order) throw new Error(`Order ${input.orderId} tidak ditemukan; email struk tidak dikirim`);
-  const logId = await queuePaymentReceipt(prisma, order.id, input);
-  return retryEmailLog(logId);
-}
-
-interface RefundNoticeInput {
+export interface RefundNoticeInput {
   orderId: string;
   to: string;
   name: string;
@@ -214,8 +228,40 @@ interface RefundNoticeInput {
 }
 
 export function buildRefundContent(input: RefundNoticeInput) {
-  const subject = `Refund Berhasil — ${input.orderId}`;
-  const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#111827"><h2>Refund Berhasil</h2><p>Halo <strong>${escapeHtml(input.name)}</strong>, refund untuk pesanan ${escapeHtml(input.orderId)} telah selesai.</p><p>Produk: ${escapeHtml(input.productName)}<br>Jumlah: ${formatRupiah(input.amount)}<br>Alasan: ${escapeHtml(input.reason)}</p><p>Waktu dana masuk ke rekening atau aplikasi pembayaran mengikuti proses bank atau penyedia pembayaran Anda.</p><p>Jika ada pertanyaan, hubungi info@syde.co.</p></div>`;
+  const subject = sanitizeSubject(`Refund Berhasil — ${input.orderId}`);
+  const html = `
+    <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;color:#111827">
+      <h2 style="color:#088898;border-bottom:2px solid #088898;padding-bottom:10px;margin-bottom:24px">
+        Refund Berhasil
+      </h2>
+      <p>Halo <strong>${escapeHtml(input.name)}</strong>,</p>
+      <p>Refund untuk pesanan <strong>${escapeHtml(input.orderId)}</strong> telah selesai diproses.</p>
+
+      <table style="width:100%;background:#f8fafc;border-radius:0;border:1px solid #e5e7eb;padding:16px;border-collapse:separate;border-spacing:0 8px">
+        <tr>
+          <td style="padding:4px 12px;color:#6b7280;font-size:14px">Order ID</td>
+          <td style="padding:4px 12px;font-weight:600">${escapeHtml(input.orderId)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 12px;color:#6b7280;font-size:14px">Produk</td>
+          <td style="padding:4px 12px;font-weight:600">${escapeHtml(input.productName)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 12px;color:#6b7280;font-size:14px">Jumlah</td>
+          <td style="padding:4px 12px;font-weight:600">${formatRupiah(input.amount)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 12px;color:#6b7280;font-size:14px">Alasan</td>
+          <td style="padding:4px 12px;font-weight:600">${escapeHtml(input.reason)}</td>
+        </tr>
+      </table>
+
+      <p style="margin-top:24px">Waktu dana masuk ke rekening atau aplikasi pembayaran mengikuti proses bank atau penyedia pembayaran Anda.</p>
+      <p>Jika ada pertanyaan, hubungi <a href="mailto:info@syde.co" style="color:#088898">info@syde.co</a>.</p>
+      <p style="font-size:13px;color:#6b7280;margin-top:32px;border-top:1px solid #e5e7eb;padding-top:16px">
+        Email ini dikirim otomatis oleh sistem PT. Sydeco.
+      </p>
+    </div>`;
   const text = [
     'Refund Berhasil',
     `Halo ${input.name}, refund untuk pesanan ${input.orderId} telah selesai.`,
@@ -227,10 +273,18 @@ export function buildRefundContent(input: RefundNoticeInput) {
   return { subject, html, text };
 }
 
+export function queueRefundNotice(
+  tx: Prisma.TransactionClient,
+  orderDbId: string,
+  input: RefundNoticeInput
+): Promise<string> {
+  return queueBillingEmail(tx, orderDbId, 'REFUND_NOTICE', input.to, buildRefundContent(input).subject);
+}
+
 export async function sendRefundNotice(input: RefundNoticeInput): Promise<EmailStatus> {
   const order = await prisma.order.findUnique({ where: { orderId: input.orderId }, select: { id: true } });
   if (!order) throw new Error(`Order ${input.orderId} tidak ditemukan; email refund tidak dikirim`);
-  const logId = await queueBillingEmail(prisma, order.id, 'REFUND_NOTICE', input.to, buildRefundContent(input).subject);
+  const logId = await queueRefundNotice(prisma, order.id, input);
   return retryEmailLog(logId);
 }
 
@@ -264,7 +318,7 @@ export async function retryEmailLog(logId: string): Promise<EmailStatus> {
   const content = log.kind === 'REFUND_NOTICE'
     ? buildRefundContent({
         ...recipient,
-        productName: order.planNameSnapshot ?? order.product.name,
+        productName: orderLineSummary(order),
         amount: order.refundAmount ?? order.amount,
         reason: order.refundReason ?? 'OTHERS',
       })
@@ -278,7 +332,7 @@ export async function retryEmailLog(logId: string): Promise<EmailStatus> {
   const attempts = log.attempts + 1;
   const ownedLease = { id: log.id, status: 'PENDING', nextRetryAt: leaseUntil };
   try {
-    await transporter.sendMail({ from: `"Sydeco Billing" <${env.SMTP_USER}>`, to: log.to, ...content });
+    await getTransporter().sendMail({ from: `"Sydeco Billing" <${env.SMTP_USER}>`, to: log.to, ...content });
   } catch (error) {
     const message = toMessage(error);
     const status = attempts >= MAX_EMAIL_ATTEMPTS ? 'FAILED' : 'PENDING';

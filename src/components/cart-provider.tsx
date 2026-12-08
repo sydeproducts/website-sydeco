@@ -4,9 +4,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 import {
@@ -28,7 +27,7 @@ interface CartContextValue {
   lines: CartLine[];
   count: number;
   total: number;
-  /** False until localStorage has been read, so the UI never flashes an empty cart. */
+  /** Kept for compatibility; always true with useSyncExternalStore. */
   ready: boolean;
   add: (item: CartItem) => void;
   remove: (key: string) => void;
@@ -36,35 +35,87 @@ interface CartContextValue {
   has: (key: string) => boolean;
 }
 
+const EMPTY_ITEMS: CartItem[] = [];
+const CART_CHANGE_EVENT = 'sydeco-cart-change';
+
+let cachedRaw: string | null | undefined;
+let cachedItems: CartItem[] = EMPTY_ITEMS;
+let storageWritable = true;
+
+function safeGetItem(key: string): string | null | undefined {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return undefined;
+  }
+}
+
+function safeSetItem(key: string, value: string): boolean {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function getServerSnapshot(): CartItem[] {
+  return EMPTY_ITEMS;
+}
+
+function getSnapshot(): CartItem[] {
+  if (typeof window === 'undefined') return EMPTY_ITEMS;
+  const raw = safeGetItem(CART_STORAGE_KEY);
+  if (raw === undefined) return cachedItems;
+  if (!storageWritable && cachedRaw !== undefined) return cachedItems;
+  if (raw === cachedRaw) return cachedItems;
+  cachedRaw = raw;
+  cachedItems = raw === null ? EMPTY_ITEMS : parseCart(raw);
+  return cachedItems;
+}
+
+function subscribe(listener: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== null && event.key !== CART_STORAGE_KEY) return;
+    listener();
+  };
+  const onCartChange = () => listener();
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(CART_CHANGE_EVENT, onCartChange);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(CART_CHANGE_EVENT, onCartChange);
+  };
+}
+
+function writeCart(next: CartItem[]): void {
+  const raw = serializeCart(next);
+  cachedRaw = raw;
+  cachedItems = next;
+  if (typeof window !== 'undefined') {
+    if (!safeSetItem(CART_STORAGE_KEY, raw)) {
+      storageWritable = false;
+    }
+    window.dispatchEvent(new CustomEvent(CART_CHANGE_EVENT));
+  }
+}
+
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [ready, setReady] = useState(false);
+  const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
-    setItems(parseCart(window.localStorage.getItem(CART_STORAGE_KEY)));
-    setReady(true);
+  const add = useCallback((item: CartItem) => {
+    writeCart(addCartItem(getSnapshot(), item));
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    window.localStorage.setItem(CART_STORAGE_KEY, serializeCart(items));
-  }, [items, ready]);
-
-  // Keep tabs in sync: a second tab adding an item must not be overwritten.
-  useEffect(() => {
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== CART_STORAGE_KEY) return;
-      setItems(parseCart(event.newValue));
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+  const remove = useCallback((key: string) => {
+    writeCart(removeCartItem(getSnapshot(), key));
   }, []);
 
-  const add = useCallback((item: CartItem) => setItems((current) => addCartItem(current, item)), []);
-  const remove = useCallback((key: string) => setItems((current) => removeCartItem(current, key)), []);
-  const clear = useCallback(() => setItems([]), []);
+  const clear = useCallback(() => {
+    writeCart(EMPTY_ITEMS);
+  }, []);
 
   const value = useMemo<CartContextValue>(() => {
     const lines = resolveCartLines(items);
@@ -73,13 +124,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines,
       count: cartCount(items),
       total: cartTotal(lines),
-      ready,
+      ready: true,
       add,
       remove,
       clear,
       has: (key: string) => items.some((item) => cartKey(item) === key),
     };
-  }, [items, ready, add, remove, clear]);
+  }, [items, add, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -5,12 +5,13 @@ const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
   prisma: {
     order: { findUnique: vi.fn() },
-    payment: { create: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
+    payment: { create: vi.fn(), findUnique: vi.fn(), updateMany: vi.fn() },
     $queryRaw: vi.fn(),
     $transaction: vi.fn(),
   },
   rateLimit: vi.fn(),
   createPayment: vi.fn(),
+  renderQrDataUrl: vi.fn(),
 }));
 
 vi.mock('@/auth', () => ({ auth: mocks.auth }));
@@ -25,6 +26,9 @@ vi.mock('@/lib/xendit', () => ({
   extractQrString: (result: { qr?: string }) => result.qr ?? null,
   extractVirtualAccountNumber: (result: { va?: string }) => result.va ?? null,
   extractExpiresAt: (result: { expiresAt?: string }) => (result.expiresAt ? new Date(result.expiresAt) : null),
+}));
+vi.mock('@/lib/qr', () => ({
+  renderQrDataUrl: mocks.renderQrDataUrl,
 }));
 
 import { POST } from '@/app/api/orders/[orderId]/payments/route';
@@ -67,8 +71,8 @@ beforeEach(() => {
   mocks.rateLimit.mockResolvedValue({ success: true, remaining: 9, resetTime: Date.now() + 60_000 });
   mocks.prisma.order.findUnique.mockResolvedValue(order());
   mocks.prisma.payment.create.mockResolvedValue({ id: 'payment-db-id' });
-  mocks.prisma.payment.update.mockResolvedValue({});
-  mocks.prisma.payment.updateMany.mockResolvedValue({ count: 0 });
+  mocks.prisma.payment.findUnique.mockResolvedValue({ providerRequestId: 'pr-test' });
+  mocks.prisma.payment.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.$queryRaw.mockResolvedValue([{ id: 'order-db-id' }]);
   mocks.prisma.$transaction.mockImplementation(async (callback) => callback({
     $queryRaw: mocks.prisma.$queryRaw,
@@ -76,6 +80,7 @@ beforeEach(() => {
     payment: mocks.prisma.payment,
   }));
   mocks.createPayment.mockResolvedValue(providerResult());
+  mocks.renderQrDataUrl.mockImplementation(async (qr: string) => `data:image/png;base64,mock-${qr}`);
 });
 
 describe('POST /api/orders/:orderId/payments', () => {
@@ -120,15 +125,20 @@ describe('POST /api/orders/:orderId/payments', () => {
   it('creates the QRIS request on demand and stores the QR', async () => {
     const response = await post();
     expect(response.status).toBe(200);
+    expect(mocks.rateLimit).toHaveBeenCalledWith('pay:user:user-id', expect.any(Object));
     expect(mocks.createPayment).toHaveBeenCalledWith(expect.objectContaining({
       orderId: 'SYD-test', amount: 4_700_000, email: 'user@example.test', channelCode: 'QRIS',
     }));
-    expect(mocks.prisma.payment.update).toHaveBeenCalledWith({
-      where: { id: 'payment-db-id' },
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith({
+      where: { id: 'payment-db-id', status: { in: ['PENDING', 'FAILED'] }, providerRequestId: null },
       data: expect.objectContaining({ status: 'PENDING', providerRequestId: 'pr-test', qrString: '000201-test-qr' }),
     });
     expect(await response.json()).toMatchObject({
-      orderId: 'SYD-test', amount: 4_700_000, qrString: '000201-test-qr', reused: false,
+      orderId: 'SYD-test',
+      amount: 4_700_000,
+      qrString: '000201-test-qr',
+      qrDataUrl: 'data:image/png;base64,mock-000201-test-qr',
+      reused: false,
     });
   });
 
@@ -141,8 +151,8 @@ describe('POST /api/orders/:orderId/payments', () => {
     expect(mocks.createPayment).toHaveBeenCalledWith(expect.objectContaining({
       channelCode: 'BCA_VIRTUAL_ACCOUNT', displayName: 'PT Sydeco',
     }));
-    expect(mocks.prisma.payment.update).toHaveBeenCalledWith({
-      where: { id: 'payment-db-id' },
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith({
+      where: { id: 'payment-db-id', status: { in: ['PENDING', 'FAILED'] }, providerRequestId: null },
       data: expect.objectContaining({ virtualAccountNumber: '381659999490731', qrString: null }),
     });
     expect(await response.json()).toMatchObject({
@@ -212,7 +222,11 @@ describe('POST /api/orders/:orderId/payments', () => {
     }));
     const response = await post();
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ qrString: '000201-live-qr', reused: true });
+    expect(await response.json()).toMatchObject({
+      qrString: '000201-live-qr',
+      qrDataUrl: 'data:image/png;base64,mock-000201-live-qr',
+      reused: true,
+    });
     expect(mocks.createPayment).not.toHaveBeenCalled();
   });
 
@@ -232,16 +246,80 @@ describe('POST /api/orders/:orderId/payments', () => {
     expect(mocks.createPayment).toHaveBeenCalledOnce();
   });
 
-  it('reuses an unclaimed pending payment row instead of creating another', async () => {
+  it('reuses an unclaimed pending payment row older than 30s instead of creating another', async () => {
     mocks.prisma.order.findUnique.mockResolvedValue(order({
       payments: [{
         id: 'payment-unclaimed', status: 'PENDING', providerRequestId: null, channel: 'QRIS',
         qrString: null, virtualAccountNumber: null, expiresAt: null, amount: 4_700_000,
+        createdAt: new Date(Date.now() - 60_000),
       }],
     }));
     await post();
     expect(mocks.prisma.payment.create).not.toHaveBeenCalled();
-    expect(mocks.prisma.payment.update).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'payment-unclaimed' } }));
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: 'payment-unclaimed', status: { in: ['PENDING', 'FAILED'] }, providerRequestId: null },
+    }));
+  });
+
+  it('returns 409 when an unclaimed pending payment for the same channel is in progress', async () => {
+    mocks.prisma.order.findUnique.mockResolvedValue(order({
+      payments: [{
+        id: 'payment-inflight', status: 'PENDING', providerRequestId: null, channel: 'QRIS',
+        qrString: null, virtualAccountNumber: null, expiresAt: null, amount: 4_700_000,
+        createdAt: new Date(Date.now() - 5_000),
+      }],
+    }));
+    const response = await post();
+    expect(response.status).toBe(409);
+    expect(mocks.createPayment).not.toHaveBeenCalled();
+  });
+
+  it('retires an unclaimed pending payment from another channel when switching methods', async () => {
+    mocks.prisma.order.findUnique.mockResolvedValue(order({
+      payments: [{
+        id: 'payment-other-unclaimed', status: 'PENDING', providerRequestId: null, channel: 'QRIS',
+        qrString: null, virtualAccountNumber: null, expiresAt: null, amount: 4_700_000,
+        createdAt: new Date(Date.now() - 5_000),
+      }],
+    }));
+    mocks.createPayment.mockResolvedValue(providerResult({
+      channel_code: 'BCA_VIRTUAL_ACCOUNT', qr: undefined, va: '381659999490731',
+    }));
+    const response = await post('SYD-test', { method: 'VIRTUAL_ACCOUNT', bank: 'BCA' });
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.payment.updateMany).toHaveBeenCalledWith({
+      where: { id: { in: ['payment-other-unclaimed'] }, status: 'PENDING' },
+      data: { status: 'EXPIRED' },
+    });
+    expect(mocks.prisma.payment.create).toHaveBeenCalledOnce();
+  });
+
+  it('returns 409 if the unclaimed payment was retired during a concurrent channel switch', async () => {
+    mocks.prisma.payment.updateMany.mockResolvedValueOnce({ count: 0 });
+    mocks.prisma.payment.findUnique.mockResolvedValueOnce({ providerRequestId: null });
+    const response = await post();
+    expect(response.status).toBe(409);
+  });
+
+  it('refuses an expired pending order', async () => {
+    mocks.prisma.order.findUnique.mockResolvedValue(order({ expiresAt: past }));
+    const response = await post();
+    expect(response.status).toBe(409);
+    expect(mocks.createPayment).not.toHaveBeenCalled();
+  });
+
+  it('rejects a QRIS response that only contains a virtual account number', async () => {
+    mocks.createPayment.mockResolvedValue(providerResult({ qr: undefined, va: '381659999490731' }));
+    const response = await post('SYD-test', { method: 'QRIS' });
+    expect(response.status).toBe(502);
+  });
+
+  it('rejects a virtual account response that only contains a QR string', async () => {
+    mocks.createPayment.mockResolvedValue(providerResult({
+      channel_code: 'BCA_VIRTUAL_ACCOUNT', qr: '000201-unexpected', va: undefined,
+    }));
+    const response = await post('SYD-test', { method: 'VIRTUAL_ACCOUNT', bank: 'BCA' });
+    expect(response.status).toBe(502);
   });
 
   it('marks the attempt failed and keeps the order pending when the provider fails', async () => {

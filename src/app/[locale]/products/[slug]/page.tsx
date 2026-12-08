@@ -108,15 +108,7 @@ export default async function ProductDetailPage({
         <Screen>
           <div className="grid grid-cols-1 items-start gap-10 pt-10 pb-20 lg:grid-cols-[51%_49%]">
             <div className="max-w-[588px]">
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="w-fit rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-label uppercase text-sy-muted">
-                  {archangel?.category ?? product.category}
-                </p>
-                <span className="font-mono text-mono-caps uppercase text-sy-muted">
-                  {t("bySydeco")}
-                </span>
-              </div>
-              <h1 className="mt-6 text-display text-sy-ink">{product.name}</h1>
+              <h1 className="text-display text-sy-ink">{product.name}</h1>
               <p className="mt-6 max-w-[519px] text-lead text-sy-muted">
                 {archangel?.description ?? product.longDescription}
               </p>
@@ -167,8 +159,16 @@ export default async function ProductDetailPage({
                   </a>
                 )}
               </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <p className="w-fit rounded-chip bg-sy-surface px-2 py-1 font-mono text-mono-label uppercase text-sy-muted">
+                  {archangel?.category ?? product.category}
+                </p>
+                <span className="font-mono text-mono-caps uppercase text-sy-muted">
+                  {t("bySydeco")}
+                </span>
+              </div>
               {bundled && (
-                <p className="mt-8 font-mono text-mono-caps uppercase text-sy-accent-text">
+                <p className="mt-6 font-mono text-mono-caps uppercase text-sy-accent-text">
                   {t("bundled")}
                 </p>
               )}
@@ -388,7 +388,7 @@ export default async function ProductDetailPage({
             <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-3">
               <Button asChild>
                 <Link href={demoHref(slug)}>
-                  {isContactSales || isInPreparation
+                  {isSalesOnly
                     ? t("contactSales")
                     : t("requestDemo")}
                 </Link>

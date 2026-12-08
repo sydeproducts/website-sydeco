@@ -1,9 +1,6 @@
 name: prod-cron
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
-    - cron: '30 3 * * *'
   workflow_dispatch:
     inputs:
       endpoint:
@@ -19,7 +16,7 @@ on:
           - prune-webhooks
 
 concurrency:
-  group: prod-cron-${{ github.event.schedule || 'manual' }}
+  group: prod-cron-manual
   cancel-in-progress: false
 
 permissions:
@@ -36,8 +33,6 @@ jobs:
         env:
           APP_BASE_URL: ${{ secrets.PROD_APP_URL }}
           CRON_SECRET: ${{ secrets.PROD_CRON_SECRET }}
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
           DISPATCH_ENDPOINT: ${{ inputs.endpoint }}
         run: |
           set -euo pipefail
@@ -47,21 +42,14 @@ jobs:
             exit 0
           fi
 
-          if [[ "${EVENT_NAME:-}" == "workflow_dispatch" ]]; then
-            endpoint="${DISPATCH_ENDPOINT:-all}"
-            if [[ "$endpoint" != "all" ]]; then
-              bash scripts/cron-runner.sh "$endpoint"
-              exit 0
-            fi
-            endpoints=(retry-emails expire-orders reconcile-orders prune-webhooks)
-          elif [[ "${SCHEDULE_CRON:-}" == "30 3 * * *" ]]; then
-            endpoints=(prune-webhooks)
-          else
-            endpoints=(retry-emails expire-orders reconcile-orders)
+          endpoint="${DISPATCH_ENDPOINT:-all}"
+          if [[ "$endpoint" != "all" ]]; then
+            bash scripts/cron-runner.sh "$endpoint"
+            exit 0
           fi
 
           rc=0
-          for ep in "${endpoints[@]}"; do
+          for ep in retry-emails expire-orders reconcile-orders prune-webhooks; do
             bash scripts/cron-runner.sh "$ep" || rc=$?
           done
           exit "$rc"

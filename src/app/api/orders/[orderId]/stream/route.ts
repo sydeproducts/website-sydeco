@@ -18,7 +18,8 @@ export const runtime = 'nodejs';
 
 const DB_RECHECK_MS = 10_000;
 const HEARTBEAT_MS = 20_000;
-const MAX_STREAM_MS = 15 * 60 * 1000; // hard cap: 15 minutes
+const MAX_STREAM_MS = process.env.NETLIFY === 'true' ? 20_000 : 15 * 60 * 1000;
+const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
 
 export async function GET(
   request: NextRequest,
@@ -41,10 +42,33 @@ export async function GET(
   }
 
   const encoder = new TextEncoder();
+  let cleanup: (() => void) | undefined;
 
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
       let closed = false;
+      const timers: {
+        unsubscribe?: () => void;
+        recheck?: ReturnType<typeof setInterval>;
+        heartbeat?: ReturnType<typeof setInterval>;
+        max?: ReturnType<typeof setTimeout>;
+      } = {};
+
+      const close = () => {
+        if (closed) return;
+        closed = true;
+        if (timers.recheck) clearInterval(timers.recheck);
+        if (timers.heartbeat) clearInterval(timers.heartbeat);
+        if (timers.max) clearTimeout(timers.max);
+        timers.unsubscribe?.();
+        request.signal.removeEventListener('abort', close);
+        try {
+          controller.close();
+        } catch {
+          // already closed
+        }
+      };
+      cleanup = close;
 
       const send = (event: string, data: unknown) => {
         if (closed) return;
@@ -53,63 +77,53 @@ export async function GET(
             encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
           );
         } catch {
-          closed = true;
-        }
-      };
-
-      const close = () => {
-        if (closed) return;
-        closed = true;
-        clearInterval(recheckTimer);
-        clearInterval(heartbeatTimer);
-        clearTimeout(maxTimer);
-        unsubscribe();
-        try {
-          controller.close();
-        } catch {
-          // already closed
+          close();
         }
       };
 
       // Initial snapshot
       send('status', { status: order.status });
+      if (TERMINAL_STATUSES.has(order.status)) {
+        close();
+        return;
+      }
 
       // 1) Instant push from the webhook (same process)
-      const unsubscribe = subscribeOrder(orderId, (status) => {
+      timers.unsubscribe = subscribeOrder(orderId, (status) => {
         send('status', { status });
-        if (status === 'PAID' || status === 'EXPIRED' || status === 'FAILED' || status === 'REFUNDED') {
+        if (TERMINAL_STATUSES.has(status)) {
           close();
         }
       });
 
       // 2) Database fallback for multi-instance deployments
       let lastStatus = order.status;
-      const recheckTimer = setInterval(async () => {
+      let checking = false;
+      timers.recheck = setInterval(async () => {
+        if (closed || checking) return;
+        checking = true;
         try {
           const fresh = await prisma.order.findUnique({
             where: { orderId },
             select: { status: true },
           });
-          if (!fresh) return;
+          if (!fresh || closed) return;
           if (fresh.status !== lastStatus) {
             lastStatus = fresh.status;
             send('status', { status: fresh.status });
-            if (
-              fresh.status === 'PAID' ||
-              fresh.status === 'EXPIRED' ||
-              fresh.status === 'FAILED' ||
-              fresh.status === 'REFUNDED'
-            ) {
+            if (TERMINAL_STATUSES.has(fresh.status)) {
               close();
             }
           }
         } catch (error) {
           console.error('[sse] recheck failed:', error);
+        } finally {
+          checking = false;
         }
       }, DB_RECHECK_MS);
 
       // 3) Heartbeat keeps proxies from closing the connection
-      const heartbeatTimer = setInterval(() => {
+      timers.heartbeat = setInterval(() => {
         if (closed) return;
         try {
           controller.enqueue(encoder.encode(': ping\n\n'));
@@ -119,10 +133,17 @@ export async function GET(
       }, HEARTBEAT_MS);
 
       // 4) Hard cap
-      const maxTimer = setTimeout(close, MAX_STREAM_MS);
+      timers.max = setTimeout(close, MAX_STREAM_MS);
 
       // 5) Client disconnected
-      request.signal.addEventListener('abort', close);
+      if (request.signal.aborted) {
+        close();
+      } else {
+        request.signal.addEventListener('abort', close);
+      }
+    },
+    cancel() {
+      cleanup?.();
     },
   });
 

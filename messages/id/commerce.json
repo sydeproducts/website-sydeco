@@ -26,7 +26,20 @@
     "pending": "Sedang diproses",
     "failed": "Refund gagal",
     "refundStatus": "Status refund",
-    "noOrders": "Belum ada pesanan lunas atau refund."
+    "noOrders": "Belum ada pesanan lunas atau refund.",
+    "confirmRefund": "Konfirmasi refund",
+    "cancelRefund": "Batal",
+    "resendEmail": "Kirim ulang email",
+    "resendingEmail": "Mengirim…",
+    "emailResent": "Terkirim",
+    "emailsTitle": "Email struk & refund",
+    "reasons": {
+      "REQUESTED_BY_CUSTOMER": "Diminta oleh pelanggan",
+      "DUPLICATE": "Pembayaran ganda",
+      "CANCELLATION": "Pembatalan pesanan",
+      "FRAUDULENT": "Transaksi penipuan",
+      "OTHERS": "Lainnya"
+    }
   },
   "orders": {
     "title": "Pesanan Saya",
@@ -53,6 +66,7 @@
     "statusPaid": "Lunas",
     "statusExpired": "Kedaluwarsa",
     "statusFailed": "Gagal",
+    "statusRefunded": "Dana dikembalikan",
     "waiting": "Menyiapkan kode QR Anda...",
     "scanHint": "Buka GoPay, OVO, DANA, ShopeePay, atau aplikasi mobile banking Anda dan pindai kode QR di atas.",
     "retry": "Coba lagi",
@@ -86,6 +100,8 @@
     "orderTotal": "Total",
     "backToCart": "Kembali ke keranjang",
     "orderExpired": "Pesanan ini sudah kedaluwarsa. Mulai checkout baru dari keranjang Anda.",
+    "orderFailed": "Upaya pembayaran ini gagal. Mulai pesanan baru dari keranjang Anda.",
+    "orderRefunded": "Pesanan ini telah dikembalikan dananya.",
     "qrLapsed": "Kode QR ini sudah kedaluwarsa. Buat kode QR baru untuk tetap membayar pesanan yang sama.",
     "newQr": "Buat kode QR baru",
     "startNewOrder": "Buat pesanan baru",

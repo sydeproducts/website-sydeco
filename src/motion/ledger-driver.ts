@@ -1,7 +1,6 @@
 // One driver module for the Sovereign Ledger:
 //   - Header scroll-register hairline driven by Lenis scroll progress
 //   - Live Archangel Threat Monitor cycle + pointer spotlight on GSAP ticker
-//   - Dark-band datasheet odometers triggered once on viewport entry
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -164,48 +163,6 @@ function initThreatMonitor(): (() => void) | void {
   };
 }
 
-function initOdometers() {
-  if (prefersReducedMotion()) return;
-
-  document.querySelectorAll<HTMLElement>("[data-odometer]").forEach((el) => {
-    const value = el.dataset.odometer ?? "";
-    const chars = Array.from(value);
-    if (chars.length === 0) return;
-
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 86%",
-      once: true,
-      onEnter: () => {
-        el.textContent = "";
-        chars.forEach((char, index) => {
-          const span = document.createElement("span");
-          const digit = /\d/.test(char) ? Number(char) : null;
-          if (digit === null) {
-            span.textContent = char;
-            el.appendChild(span);
-            return;
-          }
-          span.dataset.digit = "";
-          span.setAttribute("aria-hidden", "true");
-          const strip = document.createElement("i");
-          for (let d = 0; d <= 9; d++) {
-            const cell = document.createElement("span");
-            cell.textContent = String(d);
-            strip.appendChild(cell);
-          }
-          strip.style.setProperty("--d", String(digit));
-          strip.style.transitionDuration = `${420 + index * 140}ms`;
-          span.appendChild(strip);
-          el.appendChild(span);
-        });
-        el.getBoundingClientRect();
-        el.classList.add("sy-entered");
-      },
-    });
-  });
-}
-
 export function startLedgerDriver() {
   onPage(() => {
     const cleanups: (() => void)[] = [];
@@ -213,7 +170,6 @@ export function startLedgerDriver() {
     if (ruleCleanup) cleanups.push(ruleCleanup);
     const monitorCleanup = initThreatMonitor();
     if (monitorCleanup) cleanups.push(monitorCleanup);
-    initOdometers();
 
     return () => {
       cleanups.forEach((fn) => fn());

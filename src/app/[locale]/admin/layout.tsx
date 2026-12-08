@@ -2,6 +2,8 @@ import { auth } from '@/auth';
 import { getCurrentUserAccess, isAdminRole } from '@/lib/user-access';
 import { redirect } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 interface AdminLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;

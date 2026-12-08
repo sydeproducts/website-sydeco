@@ -71,4 +71,13 @@ describe('cart model', () => {
     expect(cartTotal(lines)).toBe(4_700_000 + 250_000);
     expect(cartCount([archangel, analyzer])).toBe(2);
   });
+
+  it('passes planCode to bundle pricing so renewals do not trigger first-year packages', () => {
+    const lines = resolveCartLines([
+      { productSlug: 'mini-fw-ai-legal', planCode: 'renewal', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
+    ]);
+    expect(cartTotal(lines)).toBe(28_000_000);
+    expect(lines.every((line) => line.bundleCode === undefined)).toBe(true);
+  });
 });

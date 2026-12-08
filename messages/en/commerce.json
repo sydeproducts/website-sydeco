@@ -26,7 +26,20 @@
     "pending": "Processing",
     "failed": "Refund failed",
     "refundStatus": "Refund status",
-    "noOrders": "No paid or refunded orders yet."
+    "noOrders": "No paid or refunded orders yet.",
+    "confirmRefund": "Confirm refund",
+    "cancelRefund": "Cancel",
+    "resendEmail": "Resend email",
+    "resendingEmail": "Sending…",
+    "emailResent": "Sent",
+    "emailsTitle": "Receipt & refund emails",
+    "reasons": {
+      "REQUESTED_BY_CUSTOMER": "Requested by customer",
+      "DUPLICATE": "Duplicate payment",
+      "CANCELLATION": "Order cancellation",
+      "FRAUDULENT": "Fraudulent transaction",
+      "OTHERS": "Other"
+    }
   },
   "orders": {
     "title": "My Orders",
@@ -53,6 +66,7 @@
     "statusPaid": "Paid",
     "statusExpired": "Expired",
     "statusFailed": "Failed",
+    "statusRefunded": "Refunded",
     "waiting": "Preparing your QR code...",
     "scanHint": "Open GoPay, OVO, DANA, ShopeePay, or your mobile banking app and scan the QR code above.",
     "retry": "Try again",
@@ -86,6 +100,8 @@
     "orderTotal": "Total",
     "backToCart": "Back to cart",
     "orderExpired": "This order has expired. Start a new checkout from your cart.",
+    "orderFailed": "This payment attempt failed. Start a new order from your cart.",
+    "orderRefunded": "This order has been refunded.",
     "qrLapsed": "This QR code has expired. Create a new one to keep paying for the same order.",
     "newQr": "Create a new QR code",
     "startNewOrder": "Start a new order",

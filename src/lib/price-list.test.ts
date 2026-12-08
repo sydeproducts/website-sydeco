@@ -77,10 +77,38 @@ describe('price list 2026-10', () => {
 
   it('keeps the split exact for an odd package price', () => {
     const prices = priceLines([
-      { productSlug: 'mini-fw-ai-legal', lineAmount: 18_000_000 },
-      { productSlug: 'sydecloud', lineAmount: 19_000_000 },
+      { productSlug: 'mini-fw-ai-legal', planCode: 'first-year', lineAmount: 18_000_000 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', lineAmount: 19_000_000 },
     ]);
     expect(prices.reduce((sum, p) => sum + p.amount, 0)).toBe(25_000_000);
     expect(prices.every((p) => p.amount > 0)).toBe(true);
+  });
+
+  it('does not apply the MiniFW + Sydecloud package price to an annual renewal', () => {
+    const lines = resolveCartLines([
+      { productSlug: 'mini-fw-ai-legal', planCode: 'renewal', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
+    ]);
+    expect(cartTotal(lines)).toBe(28_000_000);
+    expect(lines.every((line) => line.bundleCode === undefined)).toBe(true);
+  });
+
+  it('prices a cart with both renewal and first-year MiniFW + Sydecloud independently of line order', () => {
+    const renewalFirst = resolveCartLines([
+      { productSlug: 'mini-fw-ai-legal', planCode: 'renewal', quantity: 1 },
+      { productSlug: 'mini-fw-ai-legal', planCode: 'first-year', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
+    ]);
+    const firstYearFirst = resolveCartLines([
+      { productSlug: 'mini-fw-ai-legal', planCode: 'first-year', quantity: 1 },
+      { productSlug: 'mini-fw-ai-legal', planCode: 'renewal', quantity: 1 },
+      { productSlug: 'sydecloud', planCode: 'lifetime', quantity: 1 },
+    ]);
+
+    expect(cartTotal(renewalFirst)).toBe(34_000_000);
+    expect(cartTotal(firstYearFirst)).toBe(34_000_000);
+    expect(renewalFirst.find((l) => l.plan.code === 'renewal')?.bundleCode).toBeUndefined();
+    expect(renewalFirst.find((l) => l.plan.code === 'first-year')?.bundleCode).toBe(bundles[0].code);
+    expect(renewalFirst.find((l) => l.plan.productSlug === 'sydecloud')?.bundleCode).toBe(bundles[0].code);
   });
 });

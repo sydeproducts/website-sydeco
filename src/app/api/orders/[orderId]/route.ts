@@ -3,6 +3,8 @@ import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { securityHeaders } from '@/lib/security';
 
+const noStoreHeaders = { ...securityHeaders, 'Cache-Control': 'no-store' };
+
 /**
  * Returns the status of a single order.
  * Only the owner of the order may read it.
@@ -15,7 +17,7 @@ export async function GET(
   if (!session?.user?.id) {
     return NextResponse.json(
       { error: 'Unauthorized' },
-      { status: 401, headers: securityHeaders }
+      { status: 401, headers: noStoreHeaders }
     );
   }
 
@@ -49,7 +51,7 @@ export async function GET(
   if (!order || order.userId !== session.user.id) {
     return NextResponse.json(
       { error: 'Order not found' },
-      { status: 404, headers: securityHeaders }
+      { status: 404, headers: noStoreHeaders }
     );
   }
 
@@ -64,6 +66,6 @@ export async function GET(
       product: order.product,
       items: order.items,
     },
-    { headers: securityHeaders }
+    { headers: noStoreHeaders }
   );
 }

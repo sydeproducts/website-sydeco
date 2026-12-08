@@ -143,43 +143,43 @@
         {
           "name": "Archangel",
           "role": "Pare-feu d'inspection approfondie",
-          "spec": "10 GBPS · 1M SESSIONS",
-          "price": "Rp 4.700.000/MOIS",
+          "spec": "10 Gbps · 1M sessions",
+          "price": "Rp 4.700.000/mois",
           "href": "/products/archangel"
         },
         {
           "name": "Sydecloud",
           "role": "Stockage cloud privé",
-          "spec": "AES-256 · 99.99% DISPO",
-          "price": "RP 19.000.000",
+          "spec": "AES-256 · 99.99% dispo",
+          "price": "Rp 19.000.000",
           "href": "/products/sydecloud"
         },
         {
           "name": "RitAPI",
           "role": "Pare-feu applicatif web",
-          "spec": "<1 MS · 99.9% DÉTECTION",
-          "price": "RP 19.000.000/AN",
+          "spec": "<1 ms · 99.9% détection",
+          "price": "Rp 19.000.000/an",
           "href": "/products/ritapi"
         },
         {
           "name": "MiniFW-AI",
           "role": "Pare-feu adaptés au secteur",
-          "spec": "6 ÉDITIONS · 5 GBPS",
-          "price": "RP 18.000.000",
+          "spec": "6 éditions · 5 Gbps",
+          "price": "Rp 18.000.000",
           "href": "/products/mini-fw-ai"
         },
         {
           "name": "Legal Doc Verifier",
           "role": "Analyse des risques contractuels",
-          "spec": "RAPPORT PDF · HORS LIGNE",
-          "price": "RP 250-500K",
+          "spec": "Rapport PDF · hors ligne",
+          "price": "contacter les ventes",
           "href": "/products/legal-doc-verifier"
         },
         {
           "name": "Deep Learning Machine",
           "role": "Plateforme IA sur site",
-          "spec": "HORS LIGNE · GPU/CPU HYBRIDE",
-          "price": "SUR CONFIG",
+          "spec": "Hors ligne · GPU/CPU hybride",
+          "price": "Sur config",
           "href": "/products/sydeco-deep-learning-machine"
         }
       ],

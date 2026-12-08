@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { isLivePayment, isStalePayment } from '@/lib/payments';
+import {
+  MAX_QRIS_AMOUNT_IDR,
+  VIRTUAL_ACCOUNT_BANKS,
+  isVirtualAccountChannel,
+  qrisAvailable,
+  virtualAccountChannel,
+} from '@/lib/payment-methods';
 
 const now = new Date('2026-01-01T12:00:00Z');
 const future = new Date('2026-01-01T12:15:00Z');
@@ -40,5 +47,37 @@ describe('isStalePayment', () => {
     ['an unexpired QR', { expiresAt: future }],
   ])('rejects %s', (_label, overrides) => {
     expect(isStalePayment(attempt(overrides), now)).toBe(false);
+  });
+});
+
+describe('isVirtualAccountChannel', () => {
+  it('accepts every supported virtual account bank channel', () => {
+    for (const bank of VIRTUAL_ACCOUNT_BANKS) {
+      expect(isVirtualAccountChannel(virtualAccountChannel(bank))).toBe(true);
+    }
+  });
+
+  it.each([
+    'FAKE_VIRTUAL_ACCOUNT',
+    'UNKNOWN_VIRTUAL_ACCOUNT',
+    '_VIRTUAL_ACCOUNT',
+    'QRIS',
+    'bca_virtual_account',
+    '',
+  ])('rejects %s', (channel) => {
+    expect(isVirtualAccountChannel(channel)).toBe(false);
+  });
+});
+
+describe('qrisAvailable', () => {
+  it('accepts positive amounts up to the QRIS limit', () => {
+    expect(qrisAvailable(1)).toBe(true);
+    expect(qrisAvailable(MAX_QRIS_AMOUNT_IDR)).toBe(true);
+  });
+
+  it('rejects zero, negative, and over-limit amounts', () => {
+    expect(qrisAvailable(0)).toBe(false);
+    expect(qrisAvailable(-1)).toBe(false);
+    expect(qrisAvailable(MAX_QRIS_AMOUNT_IDR + 1)).toBe(false);
   });
 });

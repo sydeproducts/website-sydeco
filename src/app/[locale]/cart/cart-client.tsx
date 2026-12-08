@@ -6,9 +6,12 @@ import { useRouter } from 'next/navigation';
 import { Loader2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/components/cart-provider';
+import { Link } from '@/i18n/navigation';
 import { cartKey } from '@/lib/cart';
 import { MAX_QRIS_AMOUNT_IDR } from '@/lib/payment-methods';
 import { formatRupiah } from '@/lib/format';
+import { linkFocus } from '@/lib/ui';
+import { cn } from '@/lib/utils';
 
 export default function CartClient() {
   const t = useTranslations('cart');
@@ -16,6 +19,7 @@ export default function CartClient() {
   const router = useRouter();
   const { lines, total, ready, remove, clear } = useCart();
   const [submitting, setSubmitting] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const overLimit = total > MAX_QRIS_AMOUNT_IDR;
@@ -41,13 +45,14 @@ export default function CartClient() {
         return;
       }
 
-      const data = (await res.json()) as { orderId?: string; error?: string };
-      if (!res.ok || !data.orderId) {
-        setError(data.error ?? t('checkoutFailed'));
+      const data = (await res.json().catch(() => null)) as { orderId?: string; error?: string } | null;
+      if (!res.ok || !data?.orderId) {
+        setError(data?.error ?? t('checkoutFailed'));
         setSubmitting(false);
         return;
       }
 
+      setRedirecting(true);
       clear();
       router.push(`/${locale}/checkout/${data.orderId}`);
     } catch {
@@ -56,11 +61,11 @@ export default function CartClient() {
     }
   }
 
-  if (!ready) {
+  if (!ready || redirecting) {
     return (
       <div className="flex items-center gap-2 text-body-s text-sy-muted">
         <Loader2 aria-hidden className="size-4 animate-spin" />
-        {t('subtitle')}
+        {redirecting ? t('checkout') : t('subtitle')}
       </div>
     );
   }
@@ -70,8 +75,8 @@ export default function CartClient() {
       <div className="border border-sy-hairline bg-sy-paper p-10 text-center">
         <p className="text-title text-sy-ink">{t('empty')}</p>
         <p className="mt-2 text-body-s text-sy-muted">{t('emptyHint')}</p>
-        <Button className="mt-6" onClick={() => router.push(`/${locale}/products`)}>
-          {t('browseProducts')}
+        <Button asChild className="mt-6">
+          <Link href="/products">{t('browseProducts')}</Link>
         </Button>
       </div>
     );
@@ -112,7 +117,10 @@ export default function CartClient() {
                   <button
                     type="button"
                     onClick={() => remove(key)}
-                    className="inline-flex min-h-11 items-center gap-1 px-1 text-body-xs text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-danger active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
+                    className={cn(
+                      'inline-flex min-h-11 items-center gap-1 px-1 text-body-xs text-sy-muted transition-colors motion-reduce:transition-none hover:text-sy-danger active:opacity-80',
+                      linkFocus
+                    )}
                   >
                     <Trash2 aria-hidden className="size-3.5" />
                     {t('remove')}
@@ -126,7 +134,10 @@ export default function CartClient() {
         <button
           type="button"
           onClick={clear}
-          className="mt-4 inline-flex min-h-11 items-center text-body-s text-sy-muted underline-offset-4 hover:underline active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent"
+          className={cn(
+            'mt-4 inline-flex min-h-11 items-center text-body-s text-sy-muted underline-offset-4 hover:underline active:opacity-80',
+            linkFocus
+          )}
         >
           {t('clear')}
         </button>
