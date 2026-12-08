@@ -38,8 +38,12 @@ describe('price list 2026-10', () => {
     }
   });
 
+  it('aligns archangel display price with the IDR checkout plan', () => {
+    expect(getProductBySlug('archangel')?.price).toContain('4.700.000');
+  });
+
   it('keeps locale product registers and homepage stack synced to October 2026 prices', () => {
-    const legacy = /\$199|\$399|by sector|par secteur|per sektor/i;
+    const legacy = /\$199|\$299|\$399|by sector|par secteur|per sektor/i;
     for (const dict of [enProducts, frProducts, idProducts]) {
       for (const reg of dict.productsPage.registers) {
         for (const row of reg.products) {

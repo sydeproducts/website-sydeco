@@ -41,8 +41,15 @@ export const serverSchema = z.object({
       (value) => value.startsWith('postgres://') || value.startsWith('postgresql://'),
       'DATABASE_URL harus berupa connection string PostgreSQL'
     ),
-  // Direct/session URL for production migrations and PostgreSQL notifications.
-  DIRECT_URL: optionalUrl(),
+  // Prisma migrations and PostgreSQL LISTEN/NOTIFY require a direct/session URL.
+  // A pooled DATABASE_URL may still be used for application queries.
+  DIRECT_URL: z
+    .string()
+    .min(1, 'DIRECT_URL wajib diisi')
+    .refine(
+      (value) => value.startsWith('postgres://') || value.startsWith('postgresql://'),
+      'DIRECT_URL harus berupa connection string PostgreSQL'
+    ),
 
   // ---- Auth.js ----
   AUTH_SECRET: z.string().min(32, 'AUTH_SECRET minimal 32 karakter'),

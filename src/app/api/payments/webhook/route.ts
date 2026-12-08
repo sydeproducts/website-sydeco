@@ -317,6 +317,7 @@ export async function POST(request: NextRequest) {
           plan: true,
           product: true,
           items: { include: { plan: true, subscription: true }, orderBy: { createdAt: 'asc' } },
+          payments: { select: { id: true, status: true } },
         },
       });
       const currentPayment = await tx.payment.findUnique({ where: { id: payment.id } });
@@ -335,6 +336,18 @@ export async function POST(request: NextRequest) {
       }
 
       if (outcome === 'SUCCEEDED') {
+        // Never re-fulfill or double-extend subscriptions if the order is already PAID
+        // (for example when two payment attempts for the same order are both settled).
+        if (currentOrder.status === 'PAID') {
+          if (currentPayment.status !== 'SUCCEEDED') {
+            console.error('[webhook] received capture for an already-PAID order; skipping duplicate fulfillment', {
+              orderId: currentOrder.orderId,
+              paymentId: currentPayment.id,
+            });
+          }
+          await tx.webhookEvent.update({ where: { eventId }, data: { processedAt: new Date(), payload: safePayload } });
+          return;
+        }
         if (currentPayment.status !== 'SUCCEEDED') {
           await tx.payment.update({
             where: { id: currentPayment.id },
@@ -456,15 +469,23 @@ export async function POST(request: NextRequest) {
           }
         }
       } else if (outcome === 'FAILED' || outcome === 'EXPIRED' || outcome === 'CANCELED') {
-        const paymentStatus = outcome;
-        await tx.payment.update({
-          where: { id: currentPayment.id },
-          data: {
-            status: paymentStatus,
-            failureCode: typeof data?.failure_code === 'string' ? data.failure_code : null,
-          },
-        });
-        if (currentOrder.status === 'PENDING') {
+        // Switching payment methods (e.g. QRIS -> VA) or retrying after lapse supersedes payment #1;
+        // a delayed expiry/failure webhook for a retired or superseded payment must not overwrite its state or kill an active PENDING order.
+        const paymentWasAlreadyRetired = currentPayment.status !== 'PENDING';
+        if (!paymentWasAlreadyRetired) {
+          await tx.payment.update({
+            where: { id: currentPayment.id },
+            data: {
+              status: outcome,
+              failureCode: typeof data?.failure_code === 'string' ? data.failure_code : null,
+            },
+          });
+        }
+        const hasAnotherPendingPayment = (currentOrder.payments ?? []).some(
+          (candidate) => candidate.id !== currentPayment.id && candidate.status === 'PENDING'
+        );
+
+        if (currentOrder.status === 'PENDING' && !hasAnotherPendingPayment && !paymentWasAlreadyRetired) {
           changedStatus = outcome === 'EXPIRED' ? 'EXPIRED' : 'FAILED';
           await tx.order.update({
             where: { id: currentOrder.id },

@@ -36,33 +36,36 @@ export async function GET(request: NextRequest) {
 
   let expired = 0;
   for (const payment of expiredPayments) {
-    let changed = false;
-    try {
-      changed = await prisma.$transaction(async (tx) => {
-        const orderResult = await tx.order.updateMany({
-          where: { id: payment.orderId, status: 'PENDING' },
-          data: { status: 'EXPIRED' },
-        });
-        if (orderResult.count !== 1) return false;
+    const changed = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${payment.orderId} FOR UPDATE`;
 
-        const paymentResult = await tx.payment.updateMany({
-          where: { id: payment.id, status: 'PENDING', expiresAt: { lt: now } },
-          data: { status: 'EXPIRED' },
-        });
-        if (paymentResult.count !== 1) throw new Error('ORDER_EXPIRY_RACE');
-
-        const subscriptionIds = orderSubscriptionIds(payment.order);
-        if (subscriptionIds.length > 0) {
-          await tx.subscription.updateMany({
-            where: { id: { in: subscriptionIds }, status: 'INCOMPLETE' },
-            data: { status: 'EXPIRED' },
-          });
-        }
-        return true;
+      const paymentResult = await tx.payment.updateMany({
+        where: { id: payment.id, status: 'PENDING', expiresAt: { lt: now } },
+        data: { status: 'EXPIRED' },
       });
-    } catch (error) {
-      if (!(error instanceof Error) || error.message !== 'ORDER_EXPIRY_RACE') throw error;
-    }
+      if (paymentResult.count !== 1) return false;
+
+      // Keep the order PENDING if a newer payment attempt (e.g. method switch or retry) is still active.
+      const otherPending = await tx.payment.count({
+        where: { orderId: payment.orderId, id: { not: payment.id }, status: 'PENDING' },
+      });
+      if (otherPending > 0) return false;
+
+      const orderResult = await tx.order.updateMany({
+        where: { id: payment.orderId, status: 'PENDING' },
+        data: { status: 'EXPIRED' },
+      });
+      if (orderResult.count !== 1) return false;
+
+      const subscriptionIds = orderSubscriptionIds(payment.order);
+      if (subscriptionIds.length > 0) {
+        await tx.subscription.updateMany({
+          where: { id: { in: subscriptionIds }, status: 'INCOMPLETE' },
+          data: { status: 'EXPIRED' },
+        });
+      }
+      return true;
+    });
 
     if (changed) {
       expired++;

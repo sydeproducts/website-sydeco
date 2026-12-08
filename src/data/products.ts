@@ -42,7 +42,7 @@ export const featuredProducts: Product[] = [
     category: "Firewall",
     description: "The intelligent firewall solution with AI-driven threat detection and real-time monitoring.",
     longDescription: "ARCHANGEL© 2.0 Next Generation Firewall is a very sophisticated protection system, much more than simple peripheral protection: It protects in depth against any attack coming from the outside as well as against those coming from within the private network.",
-    price: "$299/month",
+    price: "Rp 4.700.000/month",
     priceIdr: 4700000,
     rating: 4.9,
     reviews: 1250,

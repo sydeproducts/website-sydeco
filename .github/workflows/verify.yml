@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 20
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/sydeco_test
       AUTH_SECRET: ci-secret-that-is-long-enough-for-authentication
       AUTH_GOOGLE_ID: ci-google-client-id
       AUTH_GOOGLE_SECRET: ci-google-client-secret

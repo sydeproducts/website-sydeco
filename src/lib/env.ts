@@ -49,7 +49,7 @@ function buildPhaseEnv(): ServerEnv {
   return {
     NODE_ENV: (process.env.NODE_ENV as ServerEnv['NODE_ENV']) ?? 'production',
     DATABASE_URL: process.env.DATABASE_URL ?? '',
-    DIRECT_URL: process.env.DIRECT_URL,
+    DIRECT_URL: process.env.DIRECT_URL ?? '',
     AUTH_SECRET: process.env.AUTH_SECRET ?? '',
     AUTH_URL: process.env.AUTH_URL,
     AUTH_TRUST_HOST: process.env.AUTH_TRUST_HOST,
