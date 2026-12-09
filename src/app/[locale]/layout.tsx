@@ -54,9 +54,10 @@ export async function generateMetadata({
     },
     icons: {
       icon: [
-        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon.png", type: "image/png", sizes: "192x192" },
         { url: "/favicon.ico", sizes: "any" },
       ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
     openGraph: {
       type: "website",
