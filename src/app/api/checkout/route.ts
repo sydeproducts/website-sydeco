@@ -4,6 +4,7 @@ import { randomUUID } from 'crypto';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { checkRateLimitDistributed, securityHeaders } from '@/lib/security';
+import { rejectCrossOriginMutation } from '@/lib/request-origin';
 import { MAX_CART_LINES, MAX_LINE_QUANTITY, cartKey } from '@/lib/cart';
 import { priceLines } from '@/lib/bundles';
 
@@ -120,6 +121,9 @@ async function resolveLines(
  * POST /api/orders/[orderId]/payments creates the QRIS request on demand.
  */
 export async function POST(request: NextRequest) {
+  const originError = rejectCrossOriginMutation(request, { requireJson: true });
+  if (originError) return originError;
+
   const session = await auth();
   if (!session?.user?.id || !session.user.email) {
     return NextResponse.json(

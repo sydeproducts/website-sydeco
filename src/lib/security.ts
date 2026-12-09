@@ -596,7 +596,6 @@ export async function checkRateLimit(
 // ============================================
 
 export const securityHeaders: Record<string, string> = {
-  'X-XSS-Protection': '1; mode=block',
   'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',

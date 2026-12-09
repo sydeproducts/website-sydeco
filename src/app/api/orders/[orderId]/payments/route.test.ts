@@ -90,6 +90,33 @@ describe('POST /api/orders/:orderId/payments', () => {
     expect(mocks.createPayment).not.toHaveBeenCalled();
   });
 
+  it('rejects cross-origin and non-JSON payment requests', async () => {
+    const crossSite = await POST(
+      new NextRequest('https://syde.co/api/orders/SYD-test/payments', {
+        method: 'POST',
+        headers: {
+          origin: 'https://evil.syde.co',
+          'sec-fetch-site': 'same-site',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ method: 'QRIS' }),
+      }),
+      { params: Promise.resolve({ orderId: 'SYD-test' }) }
+    );
+    expect(crossSite.status).toBe(403);
+    expect(mocks.auth).not.toHaveBeenCalled();
+
+    const plain = await POST(
+      new NextRequest('https://syde.co/api/orders/SYD-test/payments', {
+        method: 'POST',
+        headers: { 'content-type': 'text/plain' },
+        body: JSON.stringify({ method: 'QRIS' }),
+      }),
+      { params: Promise.resolve({ orderId: 'SYD-test' }) }
+    );
+    expect(plain.status).toBe(415);
+  });
+
   it('returns 429 when the limiter blocks the request', async () => {
     mocks.rateLimit.mockResolvedValue({ success: false, remaining: 0, resetTime: Date.now() + 5_000 });
     const response = await post();

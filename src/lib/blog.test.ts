@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOG_STORAGE_BASE, blogThumbnailUrl, renderBlogHtml } from '@/lib/blog';
+import { BLOG_STORAGE_BASE, blogThumbnailUrl, isValidBlogSlug, renderBlogHtml } from '@/lib/blog';
 
 describe('renderBlogHtml', () => {
   it('strips slash-delimited event handlers and invalid img src', () => {
@@ -100,5 +100,19 @@ describe('blogThumbnailUrl', () => {
     expect(blogThumbnailUrl('https://blog.ritapi.io.evil.example/cover.png')).toBeNull();
     expect(blogThumbnailUrl('//evil.example/cover.png')).toBeNull();
     expect(blogThumbnailUrl('javascript:alert(1)')).toBeNull();
+  });
+});
+
+describe('isValidBlogSlug', () => {
+  it('accepts alphanumeric, hyphen, and underscore slugs up to 200 chars', () => {
+    expect(isValidBlogSlug('foundational-doctrine_2026')).toBe(true);
+    expect(isValidBlogSlug('a'.repeat(200))).toBe(true);
+  });
+
+  it('rejects empty, oversized, path-traversal, or query-bearing slugs', () => {
+    expect(isValidBlogSlug('')).toBe(false);
+    expect(isValidBlogSlug('a'.repeat(201))).toBe(false);
+    expect(isValidBlogSlug('../etc/passwd')).toBe(false);
+    expect(isValidBlogSlug('post?foo=bar')).toBe(false);
   });
 });

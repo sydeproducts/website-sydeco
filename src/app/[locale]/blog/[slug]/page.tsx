@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -9,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import {
   blogThumbnailUrl,
   formatIsoDate,
+  isValidBlogSlug,
   renderBlogHtml,
   writerPortrait,
   type ApiBlog,
@@ -23,19 +25,24 @@ interface BlogPostPageProps {
   }>;
 }
 
-async function fetchDetail(slug: string): Promise<ApiBlog | null> {
+const fetchDetail = cache(async (slug: string): Promise<ApiBlog | null> => {
+  if (!isValidBlogSlug(slug)) return null;
   try {
     const res = await fetch(
       `https://blog.ritapi.io/api/blogs/${encodeURIComponent(slug)}`,
-      { next: { revalidate: 300 } }
+      {
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(8_000),
+      }
     );
-    if (!res.ok) return null;
+    const contentType = res.headers.get("content-type") ?? "";
+    if (!res.ok || !contentType.includes("application/json")) return null;
     const json = await res.json();
     return (json?.data as ApiBlog) ?? null;
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata({
   params,

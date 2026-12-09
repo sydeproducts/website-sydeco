@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { subscribeOrder } from '@/lib/order-events';
+import { checkRateLimitDistributed } from '@/lib/security';
 
 /**
  * Server-Sent Events stream for a single order.
@@ -19,6 +20,7 @@ export const runtime = 'nodejs';
 const DB_RECHECK_MS = 10_000;
 const HEARTBEAT_MS = 20_000;
 const MAX_STREAM_MS = process.env.NETLIFY === 'true' ? 20_000 : 15 * 60 * 1000;
+const STREAM_RATE_LIMIT = { windowMs: 60_000, maxRequests: 30 };
 const TERMINAL_STATUSES = new Set(['PAID', 'EXPIRED', 'FAILED', 'REFUNDED']);
 
 export async function GET(
@@ -28,6 +30,20 @@ export async function GET(
   const session = await auth();
   if (!session?.user?.id) {
     return new Response('Unauthorized', { status: 401 });
+  }
+
+  const rateLimit = await checkRateLimitDistributed(
+    `stream:user:${session.user.id}`,
+    STREAM_RATE_LIMIT
+  );
+  if (!rateLimit.success) {
+    return new Response('Too many requests', {
+      status: 429,
+      headers: {
+        'Retry-After': String(Math.max(1, Math.ceil((rateLimit.resetTime - Date.now()) / 1000))),
+        'Cache-Control': 'no-store',
+      },
+    });
   }
 
   const { orderId } = await params;

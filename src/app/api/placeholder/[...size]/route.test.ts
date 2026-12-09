@@ -24,6 +24,7 @@ describe('placeholder image route', () => {
     const res = await call(['800', '400']);
     expect(res.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(res.headers.get('content-security-policy')).toBe("default-src 'none'; sandbox");
   });
 
   it('produces identical bytes for the same size', async () => {

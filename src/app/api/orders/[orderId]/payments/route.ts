@@ -8,6 +8,7 @@ import {
   extractVirtualAccountNumber,
 } from '@/lib/xendit';
 import { checkRateLimitDistributed, securityHeaders } from '@/lib/security';
+import { rejectCrossOriginMutation } from '@/lib/request-origin';
 import { isLivePayment, isStalePayment } from '@/lib/payments';
 import {
   isVirtualAccountBank,
@@ -163,6 +164,9 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ orderId: string }> }
 ) {
+  const originError = rejectCrossOriginMutation(request, { requireJson: true });
+  if (originError) return originError;
+
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: securityHeaders });

@@ -104,6 +104,31 @@ describe('POST /api/checkout', () => {
     expect(await response.json()).toMatchObject({ code: 'AUTH_REQUIRED' });
   });
 
+  it('rejects cross-origin and non-JSON checkout requests before checking auth', async () => {
+    const crossSite = await POST(
+      new NextRequest('https://syde.co/api/checkout', {
+        method: 'POST',
+        headers: {
+          origin: 'https://evil.syde.co',
+          'sec-fetch-site': 'same-site',
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ items: [{ productSlug: 'archangel', planCode: 'monthly', quantity: 1 }] }),
+      })
+    );
+    expect(crossSite.status).toBe(403);
+    expect(mocks.auth).not.toHaveBeenCalled();
+
+    const plain = await POST(
+      new NextRequest('https://syde.co/api/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'text/plain' },
+        body: JSON.stringify({ items: [{ productSlug: 'archangel', planCode: 'monthly', quantity: 1 }] }),
+      })
+    );
+    expect(plain.status).toBe(415);
+  });
+
   it('rejects malformed JSON', async () => {
     const response = await POST(request('{'));
     expect(response.status).toBe(400);

@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { requireAdminAccess } from '@/lib/admin';
 import { resetEmailLogForRetry, retryEmailLog } from '@/lib/mailer';
 import { checkRateLimitDistributed } from '@/lib/security';
+import { rejectCrossOriginMutation } from '@/lib/request-origin';
 
 /**
  * Admin: resend a receipt email (issue #07).
@@ -33,6 +34,9 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const originError = rejectCrossOriginMutation(request, { requireJson: true });
+  if (originError) return originError;
+
   const access = await requireAdminAccess(['ADMIN', 'FINANCE', 'SUPPORT']);
   if (!access.ok) {
     return jsonResponse(

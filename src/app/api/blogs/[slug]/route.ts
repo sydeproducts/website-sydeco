@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isValidBlogSlug } from '@/lib/blog';
 import { 
   checkRateLimitDistributed, 
   getClientIP, 
@@ -13,12 +14,7 @@ const RATE_LIMIT_CONFIG = {
   windowMs: 60 * 1000, // 1 minute
   maxRequests: 100, // Max 100 requests per minute per IP
 };
-
-// Validate slug format (alphanumeric, hyphens, underscores only)
-function isValidSlug(slug: string): boolean {
-  const slugRegex = /^[a-zA-Z0-9_-]+$/;
-  return slugRegex.test(slug) && slug.length >= 1 && slug.length <= 200;
-}
+const ERROR_HEADERS = { ...securityHeaders, 'Cache-Control': 'no-store' };
 
 export async function GET(request: NextRequest, context: { params: Promise<{ slug: string }> }) {
   // Get client IP for rate limiting
@@ -34,7 +30,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ slu
         status: 429,
         headers: {
           'Retry-After': Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000).toString(),
-          ...securityHeaders,
+          ...ERROR_HEADERS,
         }
       }
     );
@@ -43,11 +39,11 @@ export async function GET(request: NextRequest, context: { params: Promise<{ slu
   const { slug } = await context.params;
   
   // Validate slug format to prevent injection attacks
-  if (!isValidSlug(slug)) {
+  if (!isValidBlogSlug(slug)) {
     logValidationFailure(request, 'slug', 'Invalid slug format');
     return NextResponse.json(
       { success: false, message: 'Invalid blog slug format' },
-      { status: 400, headers: securityHeaders }
+      { status: 400, headers: ERROR_HEADERS }
     );
   }
 
@@ -70,14 +66,13 @@ export async function GET(request: NextRequest, context: { params: Promise<{ slu
       });
       return NextResponse.json(
         { success: false, message: 'Failed to fetch blog detail' },
-        { status: res.ok ? 502 : res.status, headers: securityHeaders }
+        { status: res.ok ? 502 : res.status, headers: ERROR_HEADERS }
       );
     }
     const data = await res.json();
     return NextResponse.json(data, { 
       status: res.status,
       headers: {
-        'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
         'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
         ...securityHeaders,
       }
@@ -93,7 +88,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ slu
     });
     return NextResponse.json(
       { success: false, message: 'Failed to fetch blog detail' }, 
-      { status: 500, headers: securityHeaders }
+      { status: 500, headers: ERROR_HEADERS }
     );
   }
 }

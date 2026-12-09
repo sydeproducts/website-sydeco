@@ -10,6 +10,12 @@ export type ApiBlog = {
 };
 
 export const BLOG_STORAGE_BASE = "https://blog.ritapi.io/storage/";
+const BLOG_SLUG_RE = /^[a-zA-Z0-9_-]{1,200}$/;
+
+/** Validates a blog slug before forwarding it to upstream blog APIs. */
+export function isValidBlogSlug(slug: string): boolean {
+  return BLOG_SLUG_RE.test(slug);
+}
 
 const STRIP_WITH_CONTENT_TAGS = new Set([
   "script",

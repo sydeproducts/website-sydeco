@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 // Check if HSTS should be enabled (only after HTTPS is fully configured)
 const enableHSTS = process.env.ENABLE_HSTS === 'true';
+const isProd = process.env.NODE_ENV === 'production';
 
 const nextConfig: NextConfig = {
   // Security headers configuration
@@ -36,7 +37,7 @@ const nextConfig: NextConfig = {
         key: 'Content-Security-Policy',
         value: [
           "default-src 'self'",
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Next.js requires these
+          isProd ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: https: blob:",
           "font-src 'self' data:",
@@ -64,8 +65,9 @@ const nextConfig: NextConfig = {
         headers: baseSecurityHeaders
       },
       {
-        // Additional security for API routes
-        source: '/api/:path*',
+        // Additional security for API routes (exclude blogs & placeholder so those
+        // route handlers can emit status-aware Cache-Control: public on 200, no-store on errors).
+        source: '/api/((?!blogs|placeholder).*)',
         headers: [
           {
             key: 'Cache-Control',
@@ -97,29 +99,13 @@ const nextConfig: NextConfig = {
         ]
       },
       {
-        // Placeholder images are deterministic per size, so they are the one API
-        // route that SHOULD be cached. Declared after the generic /api rule so
-        // this Cache-Control wins over `no-store`.
+        // Placeholder images are deterministic SVGs; lock down CSP here so the
+        // global /:path* CSP cannot overwrite the route handler's sandbox header.
         source: '/api/placeholder/:path*',
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff'
-          }
-        ]
-      },
-      {
-        // Blog API proxy responses are public and edge-cacheable. Declared after
-        // the generic /api rule so this Cache-Control wins over `no-store`.
-        source: '/api/blogs/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=300, stale-while-revalidate=600'
+            key: 'Content-Security-Policy',
+            value: "default-src 'none'; sandbox"
           },
           {
             key: 'X-Content-Type-Options',
@@ -151,12 +137,6 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
-    // `/api/placeholder/{w}/{h}` serves an SVG. next/image refuses to optimise
-    // SVG unless this is enabled, and the accompanying CSP keeps the SVG inert
-    // (no scripts, no external fetches) so it cannot be used as an XSS vector.
-    dangerouslyAllowSVG: true,
-    contentDispositionType: 'attachment',
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   // Additional security configurations
   poweredByHeader: false, // Remove X-Powered-By header
