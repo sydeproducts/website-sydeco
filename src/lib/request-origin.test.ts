@@ -19,10 +19,11 @@ describe('rejectCrossOriginMutation', () => {
     expect(res).toBeNull();
   });
 
-  it('respects x-forwarded-proto and x-forwarded-host behind reverse proxies', () => {
+  it('respects x-forwarded-proto and x-forwarded-host behind loopback proxies', () => {
     const res = rejectCrossOriginMutation(
       post(
         {
+          host: '127.0.0.1:3000',
           origin: 'https://www.syde.co',
           'sec-fetch-site': 'same-origin',
           'x-forwarded-proto': 'https',
@@ -34,6 +35,23 @@ describe('rejectCrossOriginMutation', () => {
       { requireJson: true }
     );
     expect(res).toBeNull();
+  });
+
+  it('ignores spoofed x-forwarded-host when Host is already a non-loopback public host', () => {
+    const res = rejectCrossOriginMutation(
+      post(
+        {
+          host: 'sydeco-server.tail244657.ts.net',
+          'x-forwarded-host': 'evil.example',
+          'x-forwarded-proto': 'https',
+          origin: 'https://evil.example',
+          'content-type': 'application/json',
+        },
+        'http://127.0.0.1:3000/api/checkout'
+      ),
+      { requireJson: true }
+    );
+    expect(res?.status).toBe(403);
   });
 
   it('rejects sibling-subdomain same-site requests via Sec-Fetch-Site', () => {

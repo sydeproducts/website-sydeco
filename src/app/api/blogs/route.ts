@@ -20,6 +20,7 @@ const RATE_LIMIT_CONFIG = {
 // Allowed values for validation
 const ALLOWED_LANGUAGES = ['en', 'fr', 'id', ''];
 const MAX_PER_PAGE = 50;
+const ERROR_HEADERS = { ...securityHeaders, 'Cache-Control': 'no-store' };
 
 export async function GET(request: NextRequest) {
   // Get client IP for rate limiting
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest) {
         status: 429,
         headers: {
           'Retry-After': Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000).toString(),
-          ...securityHeaders,
+          ...ERROR_HEADERS,
         }
       }
     );
@@ -61,7 +62,7 @@ export async function GET(request: NextRequest) {
     logValidationFailure(request, 'lang', 'Invalid language value');
     return NextResponse.json(
       { success: false, message: 'Invalid language parameter' },
-      { status: 400, headers: securityHeaders }
+      { status: 400, headers: ERROR_HEADERS }
     );
   }
 
@@ -70,7 +71,7 @@ export async function GET(request: NextRequest) {
     logValidationFailure(request, 'title', 'Title exceeds max length');
     return NextResponse.json(
       { success: false, message: 'Invalid title parameter' },
-      { status: 400, headers: securityHeaders }
+      { status: 400, headers: ERROR_HEADERS }
     );
   }
 
@@ -97,7 +98,7 @@ export async function GET(request: NextRequest) {
       });
       return NextResponse.json(
         { success: false, message: 'Failed to fetch blogs' },
-        { status: res.ok ? 502 : res.status, headers: securityHeaders }
+        { status: res.ok ? 502 : res.status, headers: ERROR_HEADERS }
       );
     }
     const data = await res.json();
@@ -119,7 +120,7 @@ export async function GET(request: NextRequest) {
     });
     return NextResponse.json(
       { success: false, message: 'Failed to fetch blogs' }, 
-      { status: 500, headers: securityHeaders }
+      { status: 500, headers: ERROR_HEADERS }
     );
   }
 }

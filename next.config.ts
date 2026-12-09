@@ -65,8 +65,9 @@ const nextConfig: NextConfig = {
         headers: baseSecurityHeaders
       },
       {
-        // Additional security for API routes
-        source: '/api/:path*',
+        // Additional security for API routes (exclude blogs & placeholder so those
+        // route handlers can emit status-aware Cache-Control: public on 200, no-store on errors).
+        source: '/api/((?!blogs|placeholder).*)',
         headers: [
           {
             key: 'Cache-Control',
@@ -98,29 +99,13 @@ const nextConfig: NextConfig = {
         ]
       },
       {
-        // Placeholder images are deterministic per size, so they are the one API
-        // route that SHOULD be cached. Declared after the generic /api rule so
-        // this Cache-Control wins over `no-store`.
+        // Placeholder images are deterministic SVGs; lock down CSP here so the
+        // global /:path* CSP cannot overwrite the route handler's sandbox header.
         source: '/api/placeholder/:path*',
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff'
-          }
-        ]
-      },
-      {
-        // Blog API proxy responses are public and edge-cacheable. Declared after
-        // the generic /api rule so this Cache-Control wins over `no-store`.
-        source: '/api/blogs/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=300, stale-while-revalidate=600'
+            key: 'Content-Security-Policy',
+            value: "default-src 'none'; sandbox"
           },
           {
             key: 'X-Content-Type-Options',

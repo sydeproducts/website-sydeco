@@ -16,9 +16,25 @@ function normalizeOrigin(value: string): string | null {
   }
 }
 
+function isLoopbackHost(host: string): boolean {
+  const lower = host.toLowerCase();
+  return (
+    lower === 'localhost' ||
+    lower.startsWith('localhost:') ||
+    lower === '127.0.0.1' ||
+    lower.startsWith('127.0.0.1:') ||
+    lower === '[::1]' ||
+    lower.startsWith('[::1]:')
+  );
+}
+
 function expectedRequestOrigin(request: NextRequest): string | null {
+  const rawHost = request.headers.get('host')?.trim();
   const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
-  const host = forwardedHost || request.headers.get('host')?.trim() || request.nextUrl.host;
+  // Only trust X-Forwarded-Host on Netlify or when Host is a loopback upstream address,
+  // preventing spoofed X-Forwarded-Host headers from overriding Host behind nginx.
+  const trustForwardedHost = process.env.NETLIFY === 'true' || !rawHost || isLoopbackHost(rawHost);
+  const host = (trustForwardedHost ? forwardedHost : undefined) || rawHost || request.nextUrl.host;
   const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
   const proto = (forwardedProto || request.nextUrl.protocol.replace(/:$/, '') || 'https').toLowerCase();
   if (!host || (proto !== 'http' && proto !== 'https')) {

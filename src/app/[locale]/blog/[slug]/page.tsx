@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import {
   blogThumbnailUrl,
   formatIsoDate,
+  isValidBlogSlug,
   renderBlogHtml,
   writerPortrait,
   type ApiBlog,
@@ -24,10 +25,8 @@ interface BlogPostPageProps {
   }>;
 }
 
-const SLUG_RE = /^[a-zA-Z0-9_-]{1,200}$/;
-
 const fetchDetail = cache(async (slug: string): Promise<ApiBlog | null> => {
-  if (!SLUG_RE.test(slug)) return null;
+  if (!isValidBlogSlug(slug)) return null;
   try {
     const res = await fetch(
       `https://blog.ritapi.io/api/blogs/${encodeURIComponent(slug)}`,

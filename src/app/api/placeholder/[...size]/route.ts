@@ -57,7 +57,7 @@ export async function GET(
   if (!Array.isArray(size) || size.length !== 2) {
     return NextResponse.json(
       { error: 'Expected /api/placeholder/{width}/{height}' },
-      { status: 400 },
+      { status: 400, headers: { 'Cache-Control': 'no-store' } },
     );
   }
 
@@ -67,7 +67,7 @@ export async function GET(
   if (width === null || height === null) {
     return NextResponse.json(
       { error: `Width and height must be integers between ${MIN_DIMENSION} and ${MAX_DIMENSION}` },
-      { status: 400 },
+      { status: 400, headers: { 'Cache-Control': 'no-store' } },
     );
   }
 
