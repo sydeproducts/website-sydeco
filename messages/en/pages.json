@@ -1,0 +1,506 @@
+{
+  "aboutPage": {
+    "h2": "The record of the house",
+    "lead": "Sovereign security and AI, built in Indonesia, run on your ground.",
+    "partnersTitle": "Partners",
+    "partnersLead": "Institutions collaborating with PT SYDECO on sovereign cybersecurity and AI.",
+    "hero": {
+      "badge": "About PT. Sydeco",
+      "title": "Trusted Cybersecurity Partner\nSince 2013",
+      "description": "We are dedicated to protecting businesses from evolving cyber threats through comprehensive security solutions, expert consultation, and sovereign on-premise technology."
+    },
+    "mission": {
+      "badge": "Our Purpose",
+      "title": "Mission & Vision",
+      "missionTitle": "Our Mission",
+      "missionContent": "To provide innovative and robust cybersecurity solutions that safeguard organizations against evolving digital threats, ensuring data integrity, privacy, and peace of mind.",
+      "visionTitle": "Our Vision",
+      "visionContent": "To be a global leader in cybersecurity, enabling organizations to protect critical operations with sovereign, verifiable security infrastructure.",
+      "achievementsTitle": "Our Achievements",
+      "achievementsDescription": "Proven track record of excellence in cybersecurity solutions and client satisfaction"
+    },
+    "timeline": {
+      "badge": "Our Journey",
+      "title": "Security milestones since 2013"
+    },
+    "board": {
+      "badge": "Board of Directors",
+      "title": "Leadership & Governance",
+      "description": "Our Board of Directors consists of experienced leaders and industry experts who provide strategic guidance and governance to ensure PT. Sydeco's continued growth and success."
+    },
+    "values": {
+      "badge": "Our Values",
+      "title": "What Drives Us Forward",
+      "securityFirst": {
+        "title": "Security First",
+        "description": "We prioritize security in every solution we deliver, ensuring the highest level of protection for our clients."
+      },
+      "excellence": {
+        "title": "Excellence",
+        "description": "We strive for excellence in all our services, continuously improving our capabilities and expertise."
+      },
+      "clientFocus": {
+        "title": "Client Focus",
+        "description": "Our clients' success is our success. We build long-term partnerships based on trust and results."
+      },
+      "integrity": {
+        "title": "Integrity",
+        "description": "We conduct business with the highest ethical standards and transparency in all our interactions."
+      }
+    }
+  },
+  "servicesPage": {
+    "proofLine": "Every engagement runs on your infrastructure. Nothing leaves your walls.",
+    "hero": {
+      "badge": "Our Services",
+      "title": "Comprehensive\nCybersecurity Solutions",
+      "description": "Protect your business with our comprehensive suite of cybersecurity services designed to defend against evolving threats and ensure business continuity."
+    },
+    "mainServices": {
+      "title": "Core Security Services",
+      "description": "Our flagship cybersecurity services provide comprehensive protection for your digital infrastructure.",
+      "keyFeatures": "Key Features:",
+      "learnMore": "Learn More"
+    },
+    "additionalServices": {
+      "badge": "Additional Services",
+      "title": "Specialized Security Solutions"
+    },
+    "process": {
+      "badge": "Our Process",
+      "title": "How We Secure Your Business",
+      "description": "Our proven methodology ensures comprehensive security implementation tailored to your specific business needs."
+    },
+    "cta": {
+      "title": "Ready to Secure Your Business?",
+      "description": "Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.",
+      "contactSales": "Contact Sales Team"
+    }
+  },
+  "privacyPage": {
+    "hero": {
+      "badge": "Privacy Policy",
+      "title": "Privacy Policy\nPT. Sydeco",
+      "description": "We value your privacy and are committed to protecting the personal information you provide to us. This privacy policy explains how we collect, use, and protect your data."
+    },
+    "sections": {
+      "informationCollection": {
+        "title": "Information Collection",
+        "content": "We collect information that you voluntarily provide when using our services, such as your name, email address, phone number, and company information. We may also automatically collect technical information, including IP addresses, browser types, and website usage patterns."
+      },
+      "informationUsage": {
+        "title": "Information Usage",
+        "content": "The information collected is used to provide cybersecurity services, deliver customer support, send product updates, and improve our service quality. We will not sell or rent your personal information to third parties without your consent."
+      },
+      "dataProtection": {
+        "title": "Data Protection",
+        "content": "We implement appropriate technical and organizational security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Your data is stored on secure servers with enterprise-grade encryption."
+      },
+      "dataSharing": {
+        "title": "Data Sharing",
+        "content": "We do not share your personal information with third parties, except when necessary to provide the services you requested, comply with legal obligations, or with your explicit consent. Business partners who work with us are required to maintain the same data protection standards."
+      },
+      "cookies": {
+        "title": "Cookies and Tracking Technologies",
+        "content": "Our website uses cookies to enhance user experience, analyze website traffic, and provide relevant content. You can configure your browser to reject cookies, but this may affect website functionality."
+      },
+      "userRights": {
+        "title": "User Rights",
+        "content": "You have the right to access, update, or delete your personal information that we store. You may also request restrictions on data processing or object to certain data processing. To exercise these rights, please contact us using the contact information provided."
+      },
+      "updates": {
+        "title": "Policy Updates",
+        "content": "This privacy policy may be updated from time to time to reflect changes in our practices or legal requirements. We will notify you of significant changes via email or notice on our website."
+      },
+      "contact": {
+        "title": "Contact",
+        "content": "If you have questions or concerns about this privacy policy or our data protection practices, please contact us at privacy@sydeco.co.id or through the contact information available on our website."
+      }
+    }
+  },
+  "termsPage": {
+    "hero": {
+      "badge": "Terms & Conditions",
+      "title": "Terms & Conditions\nPT. Sydeco",
+      "description": "By using PT. Sydeco services, you agree to the following terms and conditions. Please read carefully before using our services."
+    },
+    "sections": {
+      "serviceTerms": {
+        "title": "Service Terms",
+        "content": "PT. Sydeco cybersecurity services are provided according to specifications agreed upon in the service contract. We are committed to delivering high-quality services in accordance with industry standards and cybersecurity best practices."
+      },
+      "userResponsibilities": {
+        "title": "User Responsibilities",
+        "content": "Users are responsible for providing accurate information, maintaining the confidentiality of access credentials, and using services for their intended purpose. Users must also promptly report security incidents or suspected breaches to our team."
+      },
+      "intellectualProperty": {
+        "title": "Intellectual Property Rights",
+        "content": "All products, services, technologies, and materials provided by PT. Sydeco are protected by intellectual property rights. Users are not permitted to copy, modify, or distribute our materials without written permission."
+      },
+      "limitation": {
+        "title": "Limitation of Liability",
+        "content": "PT. Sydeco is not liable for indirect, incidental, or consequential damages that may arise from the use of our services. Our liability is limited to the value of the service contract agreed upon."
+      },
+      "confidentiality": {
+        "title": "Confidentiality",
+        "content": "Both parties agree to maintain the confidentiality of sensitive information obtained during service delivery. This information shall not be disclosed to third parties without written consent from the information owner."
+      },
+      "termination": {
+        "title": "Service Termination",
+        "content": "The service contract may be terminated by either party with written notice according to the period agreed upon in the contract. Termination does not affect rights and obligations that have arisen before the termination date."
+      },
+      "governingLaw": {
+        "title": "Governing Law",
+        "content": "These terms and conditions are governed by the laws of the Republic of Indonesia. Any disputes arising will be resolved through consultation, and if no agreement is reached, through arbitration or competent courts in Jakarta."
+      },
+      "updates": {
+        "title": "Changes to Terms & Conditions",
+        "content": "PT. Sydeco reserves the right to modify these terms and conditions with 30 days' notice. Changes will take effect after the notice period ends. Use of services after changes indicates acceptance of the new terms and conditions."
+      }
+    }
+  },
+  "supportPage": {
+    "hero": {
+      "badge": "Customer Support",
+      "title": "Support Center\nPT. Sydeco",
+      "description": "Our expert support team is ready to help you 24/7 with technical questions, implementation guidance, and cybersecurity support you need."
+    },
+    "contactMethods": {
+      "title": "Contact Methods",
+      "description": "Choose the contact method that best suits your needs",
+      "emergency": {
+        "title": "Emergency Support",
+        "description": "For critical security incidents requiring immediate response",
+        "phone": "+62 274 123-4567",
+        "availability": "24/7"
+      },
+      "technical": {
+        "title": "Technical Support",
+        "description": "Technical assistance for product implementation and configuration",
+        "email": "support@sydeco.co.id",
+        "availability": "Monday-Friday, 08:00-18:00 WIB"
+      },
+      "sales": {
+        "title": "Sales Support",
+        "description": "Product information, pricing, and security solution consultation",
+        "email": "sales@sydeco.co.id",
+        "phone": "+62 274 987-6543",
+        "availability": "Monday-Friday, 09:00-17:00 WIB"
+      }
+    },
+    "supportTypes": {
+      "title": "Support Types",
+      "items": {
+        "incident": {
+          "title": "Incident Response",
+          "description": "Emergency response for security incidents and data breaches"
+        },
+        "maintenance": {
+          "title": "System Maintenance",
+          "description": "Routine maintenance and security system updates"
+        },
+        "consultation": {
+          "title": "Security Consultation",
+          "description": "Risk assessment and security improvement recommendations"
+        },
+        "training": {
+          "title": "Training & Education",
+          "description": "Team training and cybersecurity awareness programs"
+        }
+      }
+    },
+    "sla": {
+      "title": "Service Level Agreement (SLA)",
+      "description": "Our commitment to providing high-quality support",
+      "levels": {
+        "critical": {
+          "title": "Critical",
+          "responseTime": "< 30 minutes",
+          "description": "System down, major security incident"
+        },
+        "high": {
+          "title": "High",
+          "responseTime": "< 2 hours",
+          "description": "Functionality impaired, security threat"
+        },
+        "medium": {
+          "title": "Medium",
+          "responseTime": "< 8 hours",
+          "description": "Performance issues, configuration questions"
+        },
+        "low": {
+          "title": "Low",
+          "responseTime": "< 24 hours",
+          "description": "General questions, information requests"
+        }
+      }
+    },
+    "resources": {
+      "title": "Support Resources",
+      "items": {
+        "documentation": {
+          "title": "Technical Documentation",
+          "description": "Complete implementation and usage guides for products",
+          "link": "#"
+        },
+        "knowledgeBase": {
+          "title": "Knowledge Base",
+          "description": "Solution articles and frequently asked questions",
+          "link": "#"
+        },
+        "tutorials": {
+          "title": "Video Tutorials",
+          "description": "Step-by-step video guides for various product features",
+          "link": "#"
+        },
+        "community": {
+          "title": "Community Forum",
+          "description": "Discuss with other users and share experiences",
+          "link": "#"
+        }
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "freeBadge": "Free guide - English version",
+      "badge": "Cybersecurity for Indonesia",
+      "title": "A National Guide to Digital Safety for Individuals, SMEs, Companies, Schools and Government",
+      "subtitle": "Written for Indonesia, with real threats, real examples and practical checklists, available free of charge in English.",
+      "note": "This guide is non-commercial. It is a contribution to help Indonesian families, businesses, schools, hospitals and government become safer in the digital era.",
+      "byline": "By Patrick Houyoux - President and Founder, PT SYDECO",
+      "meta": {
+        "badge1": "Made in Indonesia",
+        "badge2": "For citizens, SMEs and institutions",
+        "badge3": "Updated for 2025 threats"
+      }
+    },
+    "cta": {
+      "downloadEnglish": "Download English PDF",
+      "seeInside": "See what is inside"
+    },
+    "audiences": {
+      "title": "Who is this guide for?",
+      "footer": "Use it as an awareness tool, a training reference, or a conversation starter with your IT team, board, partners or regulators.",
+      "individuals": {
+        "title": "Individuals and families",
+        "description": "Protect WhatsApp, social media, payments and personal identity every day."
+      },
+      "smes": {
+        "title": "SMEs and businesses",
+        "description": "Reduce ransomware, fraud and API abuse risks with simple, actionable steps."
+      },
+      "schools": {
+        "title": "Schools and hospitals",
+        "description": "Safeguard students, patients, staff and critical digital services."
+      },
+      "government": {
+        "title": "Government and smart city leaders",
+        "description": "Strengthen digital sovereignty and public trust with local capabilities."
+      }
+    },
+    "outline": {
+      "badge": "Inside the guide",
+      "title": "What is inside the guide?",
+      "subtitle": "A practical roadmap for Indonesia, from personal hygiene to national considerations.",
+      "part1": {
+        "title": "Part 1 - Why cybersecurity matters",
+        "body": "The digital explosion in Indonesia, common myths, and what is really at stake for society."
+      },
+      "part2": {
+        "title": "Part 2 - Protecting yourself",
+        "body": "Smartphones, laptops, Wi-Fi, WhatsApp, social media, email and identity protection."
+      },
+      "part3": {
+        "title": "Part 3 - Protecting SMEs and businesses",
+        "body": "Ransomware, cloud risks, vendor risks, and the growing API attack surface."
+      },
+      "part4": {
+        "title": "Part 4 - Protecting enterprises and government",
+        "body": "Zero Trust, SOC, SIEM, IDS and IPS, insider threats, incident response and continuity."
+      },
+      "part5": {
+        "title": "Part 5 - The cyber threat landscape in Indonesia",
+        "body": "WhatsApp abuse, courier scams, deepfakes, credential stuffing and data breaches."
+      },
+      "part6": {
+        "title": "Part 6 - Checklists for everyone",
+        "body": "Simple, actionable checklists for citizens, SMEs, enterprises, schools, hospitals and government."
+      },
+      "part7": {
+        "title": "Part 7 - How Indonesian technology can help",
+        "body": "Why local cybersecurity matters, and how SYDECO's technologies support digital sovereignty."
+      },
+      "part8": {
+        "title": "Part 8 - Conclusion and next steps",
+        "body": "What Indonesia can do now as individuals, as organisations and as a nation."
+      },
+      "languages": {
+        "title": "Languages",
+        "body": "Full English version for international partners, boards and investors. Bahasa Indonesia version coming soon."
+      }
+    },
+    "reasons": {
+      "badge": "Why now",
+      "title": "Why release this now?",
+      "attacks": {
+        "title": "Rising attacks",
+        "description": "Indonesia is seeing more ransomware, fraud, data theft and API exploitation. Many victims are small organisations that thought they were too small to be targeted."
+      },
+      "gap": {
+        "title": "Awareness gap",
+        "description": "Technology adoption is fast, but cybersecurity understanding is not keeping up. This guide is designed to close that gap in plain language."
+      },
+      "sovereignty": {
+        "title": "Digital sovereignty",
+        "description": "Relying fully on foreign vendors is risky long term. Indonesia needs its own knowledge, tools and capabilities, built locally."
+      }
+    },
+    "about": {
+      "badge": "About the author and SYDECO",
+      "title": "About the author and SYDECO",
+      "author": {
+        "label": "Author",
+        "name": "Patrick Houyoux",
+        "role": "President and Founder, PT SYDECO",
+        "bio": "Patrick combines legal, strategic and technical experience to build practical cybersecurity tools for Indonesia. This guide is part of a broader effort to support safer digital adoption across the country."
+      },
+      "company": {
+        "label": "About PT SYDECO",
+        "body1": "PT SYDECO is an Indonesian cybersecurity company that designs and builds its own technologies, including ARCHANGEL 2.0, MiniFW-AI sector editions and RitAPI for API protection.",
+        "body2": "All core technologies are engineered in Indonesia to strengthen national digital resilience and reduce dependency on foreign vendors."
+      }
+    },
+    "share": {
+      "badge": "Download and share",
+      "title": "Download and share",
+      "subtitle": "You are encouraged to share this guide freely with:",
+      "targets": {
+        "schools": "Schools, universities and training institutions",
+        "smes": "SMEs, professional associations and chambers of commerce",
+        "health": "Hospitals, clinics and health networks",
+        "government": "Local government, agencies and critical infrastructure operators"
+      },
+      "note": "No registration required. The goal is awareness, education and protection for everyone in Indonesia."
+    },
+    "statement": {
+      "h1": "Cybersecurity\nfor Indonesia.",
+      "lead": "A national guide to digital safety, from Indonesia's own security house.",
+      "readGuide": "Read the guide",
+      "requestDemo": "Request a demo",
+      "proofLine": "PT SYDECO · FREE PDF · MADE IN INDONESIA",
+      "downloadPdf": "Download PDF"
+    }
+  },
+  "doctrinePage": {
+    "h2": "AI Doctrine",
+    "lead": "How Sydeco's intelligence is allowed to work.",
+    "articlesHead": "CONSTITUTIONAL TEXTS",
+    "articles": [
+      {
+        "lang": "en",
+        "code": "EN · V1.0",
+        "title": "Foundational Doctrine and Preliminary Principles for a Future Constitution of New Intelligences",
+        "date": "JULY 2026"
+      },
+      {
+        "lang": "fr",
+        "code": "FR · V1.0",
+        "title": "Doctrine fondatrice et principes préalables d'une future Constitution des Nouvelles Intelligences",
+        "date": "JUILLET 2026"
+      }
+    ],
+    "charterTitle": "AI is advisory. Authority is human.",
+    "charterLabel": "RISKIPSO CHARTER · IN PREPARATION",
+    "principles": [
+      {
+        "num": "01",
+        "title": "Advisory only",
+        "body": "Sydeco AI observes and recommends. It never acts alone."
+      },
+      {
+        "num": "02",
+        "title": "Bounded and reversible",
+        "body": "Every automated action stays inside isolated, reversible bounds."
+      },
+      {
+        "num": "03",
+        "title": "Dual human key",
+        "body": "A requester never approves their own action."
+      },
+      {
+        "num": "04",
+        "title": "Evidence kept",
+        "body": "Each decision writes a cryptographic hash to the audit trail."
+      },
+      {
+        "num": "05",
+        "title": "Sovereign by default",
+        "body": "Models run on-prem. Nothing leaves your walls."
+      }
+    ]
+  },
+  "blogPage": {
+    "h2": "Field notes",
+    "lead": "From the Sydeco blog.",
+    "latestLabel": "LATEST ENTRY",
+    "readEntry": "READ ENTRY",
+    "archiveHead": "ALL ENTRIES",
+    "loading": "LOADING FIELD NOTES...",
+    "emptyLabel": "NO ENTRIES PUBLISHED",
+    "emptyBody": "No field notes are available for this locale right now. Check back as new publications arrive."
+  },
+  "demoPage": {
+    "h2": "Request a demo",
+    "lead": "Tell us what to show you.",
+    "preferEmail": "Prefer email?",
+    "preferWhatsapp": "Prefer WhatsApp?",
+    "whatsappCta": "Chat on WhatsApp",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Rina Kusuma"
+      },
+      "email": {
+        "label": "Work email",
+        "placeholder": "name@agency.example"
+      },
+      "organisation": {
+        "label": "Organisation",
+        "placeholder": "Ministry, hospital or company name"
+      },
+      "message": {
+        "label": "What should the demo cover?",
+        "placeholder": "Which instruments should we show you?",
+        "prefill": "We would like a walkthrough of {productName} for our environment."
+      }
+    },
+    "errors": {
+      "name": "Enter your name (at least 2 characters).",
+      "email": "Enter a full work email, like name@agency.example.",
+      "organisation": "Enter your organisation name.",
+      "message": "Describe what you would like to see (at least 10 characters).",
+      "expired": "Security token refreshed. Please submit your request again.",
+      "rateLimit": "Too many requests from this address. Please wait a few minutes and try again.",
+      "server": "Could not send your request. Please try again or email support@sydeco.co.id.",
+      "network": "Network error. Check your connection and try again."
+    },
+    "submit": "Request a demo",
+    "submitting": "Sending request...",
+    "successLabel": "REQUEST RECEIVED",
+    "successTitle": "Your demo request has been recorded.",
+    "successBody": "We have received your message. You can also reach our team directly at support@sydeco.co.id.",
+    "sendAnother": "Send another request",
+    "productLabel": "Product",
+    "next": {
+      "title": "What happens next",
+      "step1": "Your request goes by email to the Sydeco team.",
+      "step2": "We reply to the work email you give us.",
+      "step3": "The demo is scoped to the product and organisation you name."
+    },
+    "privacy": {
+      "text": "We do not sell or rent your details. See our",
+      "link": "privacy policy"
+    }
+  }
+}

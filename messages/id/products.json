@@ -1,0 +1,383 @@
+{
+  "productsPage": {
+    "h2": "Setiap instrumen",
+    "lead": "Enam belas produk dalam enam register, satu stack.",
+    "registers": [
+      {
+        "head": "Firewall",
+        "products": [
+          {
+            "slug": "archangel",
+            "spec": "10 Gbps",
+            "price": "Rp 4.700.000/bulan",
+            "description": "Firewall jaringan dengan deteksi ancaman berbasis AI dan pemantauan real-time."
+          },
+          {
+            "slug": "mini-fw-ai-establishments",
+            "spec": "5 Gbps",
+            "price": "Rp 18.000.000",
+            "description": "Kebijakan jaringan untuk toko, hotel, dan kampus."
+          },
+          {
+            "slug": "mini-fw-ai-financial",
+            "spec": "5 Gbps",
+            "price": "Rp 18.000.000",
+            "description": "Kontrol untuk kantor cabang, ATM, dan sistem perbankan."
+          },
+          {
+            "slug": "mini-fw-ai-government",
+            "spec": "5 Gbps",
+            "price": "Rp 18.000.000",
+            "description": "Segmentasi dan kontrol akses ketat untuk jaringan pemerintah."
+          },
+          {
+            "slug": "mini-fw-ai-hospital",
+            "spec": "5 Gbps",
+            "price": "Rp 18.000.000",
+            "description": "Perlindungan jaringan klinis dan perangkat medis terhubung."
+          },
+          {
+            "slug": "mini-fw-ai-legal",
+            "spec": "5 Gbps",
+            "price": "Rp 18.000.000",
+            "description": "Perlindungan berkas rahasia dan alur pencarian bukti elektronik."
+          },
+          {
+            "slug": "mini-fw-ai-school",
+            "spec": "5 Gbps",
+            "price": "Rp 18.000.000",
+            "description": "Profil terpisah untuk lab, ruang kelas, dan Wi-Fi tamu."
+          }
+        ],
+        "id": "firewalls"
+      },
+      {
+        "head": "AI & dokumen",
+        "products": [
+          {
+            "slug": "sydeco-deep-learning-machine",
+            "spec": "on-prem",
+            "price": "hubungi penjualan",
+            "description": "Platform AI on-premise untuk analisis dokumen, pertahanan siber, dan dukungan keputusan."
+          },
+          {
+            "slug": "sydeco-light-machine-learning-engine",
+            "spec": "CPU saja",
+            "price": "hubungi penjualan",
+            "description": "Mesin ML offline yang dirancang untuk eksekusi lokal pada perangkat keras CPU standar."
+          },
+          {
+            "slug": "legal-doc-verifier",
+            "spec": "laporan PDF",
+            "price": "hubungi penjualan",
+            "description": "Verifikasi klausul hukum dan inspeksi risiko dokumen secara offline."
+          },
+          {
+            "slug": "contract-risk-analyzer",
+            "spec": "skor risiko",
+            "description": "Penilaian risiko kontrak dan laporan PDF."
+          }
+        ],
+        "id": "ai-and-documents"
+      },
+      {
+        "head": "Cloud",
+        "products": [
+          {
+            "slug": "sydecloud",
+            "spec": "AES-256",
+            "price": "Rp 19.000.000",
+            "description": "Penyimpanan cloud privat dengan enkripsi AES-256 dan kedaulatan data penuh."
+          }
+        ],
+        "id": "cloud"
+      },
+      {
+        "head": "Keamanan aplikasi",
+        "products": [
+          {
+            "slug": "ritapi",
+            "spec": "<1 ms",
+            "price": "Rp 19.000.000/thn",
+            "description": "Firewall aplikasi web dengan inspeksi sub-milidetik dan pemantauan perilaku."
+          },
+          {
+            "slug": "ritapi-v-sentinel",
+            "spec": "1M req/s",
+            "price": "Rp 2.000.000/bulan",
+            "description": "Sentinel API inline untuk pertahanan bot, deteksi anomali, dan kontrol laju."
+          }
+        ],
+        "id": "application-security"
+      },
+      {
+        "head": "Tata kelola",
+        "products": [
+          {
+            "slug": "riskipso",
+            "spec": "SOC-AI-SOAR",
+            "price": "dalam persiapan",
+            "description": "Respons keamanan terpandu kebijakan dengan persetujuan ganda manusia."
+          }
+        ],
+        "id": "governance"
+      },
+      {
+        "head": "Paket",
+        "products": [
+          {
+            "slug": "all-in-one",
+            "spec": "4 produk",
+            "price": "$799/bulan",
+            "description": "Paket 4 komponen: Archangel + MiniFW-AI, Sydecloud, SP One, dan SST."
+          }
+        ],
+        "id": "bundles"
+      }
+    ],
+    "proofLine": "Harga dan spesifikasi dari lembar data produk. Edisi sektor hadir dengan kebijakan yang telah ditetapkan.",
+    "airGappedBadge": "On-prem · Air-gapped",
+    "cta": {
+      "title": "Siap Melindungi Bisnis Anda?",
+      "description": "Hubungi ahli kami untuk menemukan produk keamanan siber yang sempurna untuk kebutuhan unik organisasi Anda.",
+      "requestDemo": "Minta Demo",
+      "exploreServices": "Lihat layanan"
+    }
+  },
+  "productDetail": {
+    "breadcrumb": {
+      "home": "Beranda",
+      "products": "Produk"
+    },
+    "requestDemo": "Minta demo",
+    "readDatasheet": "Baca lembar data",
+    "whatItDoes": "Apa yang dilakukannya",
+    "specifications": "Spesifikasi",
+    "bundled": "Termasuk dalam All In One",
+    "bySydeco": "oleh Sydeco",
+    "contactSales": "Hubungi penjualan",
+    "whatsappSales": "WhatsApp penjualan",
+    "presentationTitle": "Presentasi {productName}",
+    "features": {
+      "title": "Fitur Utama",
+      "description": "Temukan apa yang membuat {productName} solusi sempurna untuk kebutuhan keamanan siber Anda."
+    },
+    "benefits": {
+      "title": "Manfaat Bisnis",
+      "description": "Lihat bagaimana {productName} dapat mengubah operasi bisnis dan postur keamanan Anda."
+    },
+    "bundleSection": {
+      "title": "Produk dalam paket",
+      "description": "Paket keamanan ini mencakup {count} produk untuk perlindungan jaringan, penyimpanan cloud privat, proteksi sistem, dan transmisi terenkripsi."
+    },
+    "cta": {
+      "title": "Siap Untuk Memulai?",
+      "description": "Minta demonstrasi {productName} untuk infrastruktur organisasi Anda.",
+      "buyNow": "Beli Sekarang"
+    },
+    "allProducts": "Lihat semua produk",
+    "monthlyFrom": "Mulai {price}/bulan",
+    "yearlyFrom": "Mulai {price}/tahun",
+    "inPreparation": "Dalam persiapan",
+    "archangel": {
+      "category": "Firewall",
+      "description": "Archangel 2.0 adalah firewall generasi berikutnya. Firewall ini melindungi jaringan secara berlapis dari serangan yang berasal dari luar maupun dari dalam jaringan privat.",
+      "specs": {
+        "Throughput": [
+          "Laju data"
+        ],
+        "Concurrent Sessions": [
+          "Sesi simultan"
+        ],
+        "VPN Tunnels": [
+          "Terowongan VPN"
+        ],
+        "Users": [
+          "Pengguna",
+          "Tidak terbatas"
+        ],
+        "High Availability": [
+          "Ketersediaan tinggi",
+          "Aktif/pasif dan aktif/aktif"
+        ],
+        "Form Factor": [
+          "Bentuk perangkat",
+          "Pemasangan rak 1U"
+        ],
+        "Power Consumption": [
+          "Konsumsi daya"
+        ],
+        "Operating Temperature": [
+          "Suhu operasi",
+          "0 °C hingga 40 °C"
+        ]
+      },
+      "features": [
+        "Deteksi ancaman dan perlindungan berbasis AI",
+        "Pemantauan dan perlindungan jaringan real-time",
+        "Perlindungan firewall lanjutan",
+        "Sistem pencegahan intrusi",
+        "Pusat operasi keamanan 24/7",
+        "Pemindaian lalu lintas",
+        "Inspeksi paket mendalam",
+        "Pemblokiran berdasarkan lokasi",
+        "Kontrol aplikasi",
+        "Dukungan VPN",
+        "NIDS / HIDS / IPS / DPI"
+      ],
+      "benefits": [
+        "Mendeteksi dan merespons ancaman secara real-time",
+        "Meningkatkan kinerja jaringan melalui pengelolaan lalu lintas yang cerdas",
+        "Mengurangi biaya operasional melalui respons ancaman otomatis",
+        "Mendukung upaya kepatuhan",
+        "Menyesuaikan perlindungan seiring pertumbuhan organisasi"
+      ]
+    },
+    "readEnglishDatasheet": "Baca lembar data (bahasa Inggris)"
+  },
+  "contractRiskAnalyzer": {
+    "category": "AI hukum",
+    "lead": "Tinjau kontrak dengan AI. Temukan klausul berbahaya, tidak adil, atau hilang, lihat skor risiko keseluruhan, dan ekspor laporan PDF.",
+    "example": {
+      "title": "Kontrak pengadaan",
+      "label": "Contoh ilustratif",
+      "score": "Skor risiko",
+      "verdict": "Risiko sedang. Peninjauan disarankan.",
+      "missing": "Klausul hilang",
+      "harmful": "Klausul berbahaya",
+      "safe": "Klausul aman",
+      "result": "Laporan PDF siap"
+    },
+    "figures": {
+      "report": "Format laporan",
+      "score": "Penilaian risiko",
+      "onPrem": "On-prem",
+      "deployment": "Opsi penerapan"
+    },
+    "capabilities": {
+      "title": "Kemampuan utama",
+      "lead": "Tinjau dokumen, periksa klausul yang ditandai, dan bagikan hasilnya.",
+      "items": [
+        {
+          "title": "Unggah kontrak",
+          "description": "Unggah kontrak PDF atau DOCX untuk diproses secara otomatis."
+        },
+        {
+          "title": "Skor risiko otomatis",
+          "description": "Lihat skor keseluruhan berdasarkan analisis kontrak."
+        },
+        {
+          "title": "Klausul hilang",
+          "description": "Temukan ketentuan penting yang belum tercantum dalam kontrak."
+        },
+        {
+          "title": "Klausul berbahaya dan tidak adil",
+          "description": "Tandai ketentuan yang berpotensi merugikan salah satu pihak."
+        },
+        {
+          "title": "Laporan PDF",
+          "description": "Ekspor ringkasan risiko, temuan terperinci, dan rekomendasi."
+        },
+        {
+          "title": "Analisis multibahasa",
+          "description": "Analisis kontrak dalam bahasa Indonesia, Inggris, dan bahasa lain yang didukung."
+        }
+      ]
+    },
+    "useCases": {
+      "title": "Siapa yang menggunakannya",
+      "lead": "Untuk tim yang rutin meninjau kontrak.",
+      "items": [
+        {
+          "title": "Firma hukum",
+          "description": "Temukan klausul bermasalah dalam kontrak klien."
+        },
+        {
+          "title": "Tim pengadaan",
+          "description": "Tinjau kontrak pemasok sebelum penandatanganan."
+        },
+        {
+          "title": "Manajemen risiko",
+          "description": "Pantau potensi risiko dalam portofolio kontrak."
+        },
+        {
+          "title": "Instansi pemerintah",
+          "description": "Tinjau kontrak pengadaan publik berdasarkan ketentuan yang berlaku."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Paket dan harga",
+      "period": "per bulan",
+      "view": "Lihat harga",
+      "lead": "Bandingkan paket bulanan berdasarkan volume kontrak dan kebutuhan peninjauan.",
+      "enterprise": "Perlu memproses lebih banyak kontrak atau memasang sistem di infrastruktur sendiri?",
+      "starter": {
+        "description": "Untuk individu dan tim kecil yang mulai menggunakan AI untuk meninjau kontrak.",
+        "features": [
+          "Hingga 10 kontrak per bulan",
+          "Skor risiko otomatis",
+          "Deteksi klausul hilang",
+          "Deteksi klausul berbahaya",
+          "Laporan PDF standar",
+          "Dukungan bahasa Indonesia dan Inggris"
+        ]
+      },
+      "professional": {
+        "description": "Untuk firma hukum, tim pengadaan, dan organisasi yang meninjau kontrak dalam jumlah besar.",
+        "features": [
+          "Kontrak tidak terbatas",
+          "Skor risiko otomatis",
+          "Deteksi semua jenis klausul bermasalah yang didukung",
+          "Laporan PDF terperinci",
+          "Analisis yurisdiksi dan regulasi",
+          "Dukungan multibahasa penuh",
+          "Pemrosesan massal",
+          "Dukungan teknis prioritas"
+        ]
+      }
+    },
+    "specifications": {
+      "title": "Spesifikasi teknis",
+      "lead": "Format dokumen, mode pemrosesan, dan opsi penerapan.",
+      "rows": [
+        {
+          "label": "Format masukan",
+          "value": "PDF, DOCX"
+        },
+        {
+          "label": "Keluaran",
+          "value": "Laporan PDF"
+        },
+        {
+          "label": "Bahasa",
+          "value": "Multibahasa"
+        },
+        {
+          "label": "Mode pemrosesan",
+          "value": "Online dan offline"
+        },
+        {
+          "label": "Penilaian risiko",
+          "value": "Otomatis (AI)"
+        },
+        {
+          "label": "Penerapan",
+          "value": "On-prem atau cloud"
+        },
+        {
+          "label": "Analisis massal",
+          "value": "Paket Professional"
+        },
+        {
+          "label": "Keamanan data",
+          "value": "Enkripsi menyeluruh"
+        }
+      ]
+    },
+    "closing": {
+      "title": "Lihat cara kerja analisis kontrak",
+      "lead": "Minta demo untuk melihat skor risiko, klausul yang ditandai, dan laporan PDF."
+    }
+  }
+}

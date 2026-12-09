@@ -1,0 +1,182 @@
+{
+  "navigation": {
+    "about": "Tentang kami",
+    "blog": "Blog",
+    "services": "Layanan",
+    "products": "Produk",
+    "sectors": "Sektor",
+    "aiDoctrine": "Doktrin AI",
+    "allProducts": "Semua produk",
+    "allMiniFwAi": "Semua MiniFW-AI",
+    "ritapiVSentinel": "RitAPI V-Sentinel",
+    "lightmlEngine": "Sydeco LightML Engine",
+    "deepLearningMachine": "Sydeco Deep Learning Machine",
+    "artificialIntelligence": "Kecerdasan buatan",
+    "minifwAi": "MiniFW-AI",
+    "miniFwAiGovernment": "MiniFW-AI Government",
+    "miniFwAiFinancial": "MiniFW-AI Financial",
+    "miniFwAiHospital": "MiniFW-AI Hospital",
+    "miniFwAiSchool": "MiniFW-AI School",
+    "miniFwAiLegal": "MiniFW-AI Legal",
+    "miniFwAiEstablishments": "MiniFW-AI Establishments",
+    "requestDemo": "Minta demo",
+    "menu": "Menu",
+    "closeMenu": "Tutup menu",
+    "englishVersion": "Versi bahasa Inggris",
+    "frenchVersion": "Versi bahasa Prancis"
+  },
+  "products": {
+    "all-in-one": "All In One",
+    "archangel": "Archangel",
+    "sydecloud": "Sydecloud",
+    "ritapi": "RitAPI",
+    "legaldocverifier": "Legal Doc Verifier",
+    "contractriskanalyzer": "Contract Risk Analyzer",
+    "riskipso": "RISKIPSO dalam persiapan"
+  },
+  "footer": {
+    "privacyPolicy": "Kebijakan privasi",
+    "termsConditions": "Syarat dan ketentuan penggunaan",
+    "license": "Lisensi",
+    "headProducts": "Produk",
+    "headSectors": "Sektor",
+    "headCompany": "Perusahaan",
+    "headContact": "Kontak",
+    "sectorGovernment": "Pemerintah",
+    "sectorFinancial": "Keuangan",
+    "sectorHospital": "Rumah sakit",
+    "sectorSchool": "Sekolah",
+    "sectorLegal": "Hukum",
+    "sectorEstablishments": "Institusi",
+    "supportEmail": "support@sydeco.co.id",
+    "legalLine": "© {year} PT SYDECO",
+    "colophonTag": "INDONESIA · ON-PREM · SEJAK 2013",
+    "backToTop": "Kembali ke atas",
+    "deploymentHead": "PENEMPATAN",
+    "deploymentSpec": "On-Prem · Cloud Privat · Air-Gapped",
+    "securitySpec": "SOC 24/7 · AES-256"
+  },
+  "common": {
+    "loading": "Memuat...",
+    "readMore": "Baca Selengkapnya",
+    "getStarted": "Mulai Sekarang",
+    "learnMore": "Pelajari Lebih Lanjut",
+    "contactUs": "Hubungi Kami"
+  },
+  "services": {
+    "title": "Layanan Kami",
+    "subtitle": "Solusi keamanan komprehensif untuk bisnis Anda"
+  },
+  "meta": {
+    "title": "PT. Sydeco - Solusi Keamanan Terpercaya",
+    "description": "PT. Sydeco sebagai penyedia solusi keamanan terpercaya, kami menawarkan berbagai solusi keamanan untuk melindungi aset digital Anda dari ancaman siber yang berkembang."
+  },
+  "breadcrumb": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "products": "Produk",
+    "blog": "Blog"
+  },
+  "cta": {
+    "preTitle": "Amankan digital",
+    "preSubtitle": "infrastruktur Anda hari ini",
+    "title": "Siap Mengamankan\nBisnis Anda?",
+    "description": "Hubungi ahli keamanan siber kami untuk mendiskusikan kebutuhan keamanan Anda dan temukan bagaimana kami dapat melindungi aset digital Anda.",
+    "button": "Hubungi kami",
+    "stats": {
+      "monitoring": {
+        "value": "24/7",
+        "label": "Pemantauan Keamanan"
+      },
+      "certification": {
+        "value": "ISO",
+        "label": "27001 Bersertifikat"
+      },
+      "detection": {
+        "value": "99%",
+        "label": "Tingkat Deteksi Ancaman"
+      }
+    }
+  },
+  "contactForm": {
+    "title": "Hubungi Ahli\nKami",
+    "formTitle": "Hubungi Kami\nHari Ini",
+    "namePlaceholder": "Nama Anda",
+    "emailPlaceholder": "Email Anda",
+    "subjectPlaceholder": "Subjek",
+    "messagePlaceholder": "Pesan Anda",
+    "submitButton": "Kirim Pesan",
+    "backgroundText": "KONTAK",
+    "tagline": "Dukungan Ahli Sejak 2013",
+    "successMessage": "Pesan berhasil dikirim! Kami akan segera menghubungi Anda.",
+    "errorMessage": "Gagal mengirim pesan. Silakan coba lagi.",
+    "sendingMessage": "Mengirim...",
+    "networkError": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi."
+  },
+  "servicesSection": {
+    "badge": "Layanan Kami",
+    "title": "Layanan\nKeamanan Siber\nKomprehensif",
+    "services": {
+      "networkSecurity": {
+        "title": "Keamanan Jaringan",
+        "description": "Perlindungan firewall canggih dan pemantauan jaringan untuk melindungi infrastruktur Anda."
+      },
+      "dataEncryption": {
+        "title": "Enkripsi Data",
+        "description": "Solusi enkripsi end-to-end yang melindungi data sensitif di semua platform."
+      },
+      "threatMonitoring": {
+        "title": "Pemantauan Ancaman",
+        "description": "Pusat operasi keamanan 24/7 dengan deteksi dan respons ancaman real-time."
+      },
+      "incidentResponse": {
+        "title": "Respons Insiden",
+        "description": "Respons insiden cepat dan analisis forensik untuk meminimalkan pelanggaran keamanan."
+      },
+      "securityTraining": {
+        "title": "Pelatihan Keamanan",
+        "description": "Pelatihan kesadaran keamanan siber komprehensif untuk tim dan karyawan Anda."
+      }
+    }
+  },
+  "team": {
+    "badge": "Tentang Kami",
+    "title": "Mitra keamanan siber terpercaya selama lebih dari {years} tahun keunggulan keamanan",
+    "years": "15",
+    "description1": "Kami berkomitmen pada keamanan, inovasi, dan melindungi aset digital Anda.",
+    "description2": "Perusahaan kami mengkhususkan diri dalam memberikan solusi keamanan siber komprehensif yang disesuaikan untuk memenuhi kebutuhan beragam perusahaan, dari layanan keuangan hingga kesehatan.",
+    "stats": {
+      "uptime": {
+        "value": "99.9%",
+        "label": "Jaminan uptime keamanan"
+      },
+      "monitoring": {
+        "value": "24/7",
+        "label": "Cakupan pemantauan ancaman"
+      }
+    },
+    "qualityBadge": "Bersertifikat ISO 27001",
+    "experienceBadge": "Tahun Keamanan",
+    "securityExcellence": "Keunggulan Keamanan",
+    "securityApproach": "Pendekatan mengutamakan keamanan dalam semua operasi",
+    "members": {
+      "johnAnderson": {
+        "name": "John Anderson",
+        "role": "Arsitek Keamanan"
+      },
+      "sarahWilson": {
+        "name": "Sarah Wilson",
+        "role": "Manajer SOC"
+      },
+      "michaelChen": {
+        "name": "Michael Chen",
+        "role": "Penetration Tester"
+      },
+      "emmaRodriguez": {
+        "name": "Emma Rodriguez",
+        "role": "Petugas Kepatuhan"
+      }
+    }
+  }
+}

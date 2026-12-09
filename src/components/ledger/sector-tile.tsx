@@ -28,7 +28,7 @@ export function SectorTile({
           : ({ "--sd": `${reveal}ms` } as CSSProperties)
       }
       className={cn(
-        "group grid gap-y-3 pt-6 pb-10 text-sy-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent",
+        "group grid gap-y-3 bg-transparent px-3 -mx-3 pt-6 pb-10 text-sy-ink transition-colors hover:bg-sy-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sy-accent",
         reveal === undefined ? "border-t border-sy-hairline" : "sy-rule-t"
       )}
     >
@@ -37,7 +37,7 @@ export function SectorTile({
         <div className="flex size-6 shrink-0 items-center justify-center">
           <ArrowRight
             aria-hidden
-            className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+            className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
           />
         </div>
       </div>

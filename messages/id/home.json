@@ -1,0 +1,262 @@
+{
+  "hero": {
+    "slides": {
+      "ai": {
+        "title": "Kecerdasan Buatan",
+        "subtitle": "PT SYDECO",
+        "tagline": "telah membuat AI sendiri",
+        "description": "SYDECO Light Machine Learning Engine & SYDECO Deep Machine Learning.",
+        "features": "Kecerdasan Buatan",
+        "stepTitle": "Kecerdasan Buatan"
+      },
+      "securing": {
+        "title": "Mengamankan",
+        "subtitle": "Masa Depan",
+        "tagline": "Solusi Keamanan Siber Canggih",
+        "description": "Layanan keamanan IT komprehensif yang melindungi aset digital Anda dari ancaman siber yang berkembang.",
+        "features": "Pemantauan ancaman 24/7 dan protokol keamanan canggih",
+        "stepTitle": "Penilaian Ancaman"
+      },
+      "protecting": {
+        "title": "Melindungi",
+        "subtitle": "Aset",
+        "tagline": "Framework Keamanan Perusahaan",
+        "description": "Infrastruktur keamanan yang kuat dengan teknologi terdepan dan intelijen ancaman ahli.",
+        "features": "Sistem pertahanan berlapis untuk perlindungan menyeluruh",
+        "stepTitle": "Implementasi Keamanan"
+      },
+      "defending": {
+        "title": "Mempertahankan",
+        "subtitle": "Keunggulan",
+        "tagline": "Pemantauan Keamanan Berkelanjutan",
+        "description": "Deteksi ancaman real-time dan respons insiden memastikan bisnis Anda tetap aman.",
+        "features": "Pemantauan proaktif dan protokol respons insiden yang cepat",
+        "stepTitle": "Respons Ancaman"
+      }
+    },
+    "cta": "Hubungi kami",
+    "learnMore": "Pelajari Lebih Lanjut Tentang Proses Kami",
+    "security": "Keamanan",
+    "ctaButtons": {
+      "primary": {
+        "text": "Hubungi kami",
+        "url": "https://sydeco.taplink.id/",
+        "type": "external"
+      },
+      "secondary": {
+        "text": "Pelajari Lebih Lanjut Tentang Proses Kami",
+        "url": "/about",
+        "type": "internal"
+      },
+      "contact": {
+        "text": "Hubungi Kami",
+        "url": "#contact",
+        "type": "anchor"
+      },
+      "demo": {
+        "text": "Minta Demo",
+        "url": "#contact-form",
+        "type": "anchor"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "h1": "Pertahanan siber\nberdaulat dan AI\nuntuk institusi",
+      "lead": "Firewall, cloud privat, dan AI dokumen yang berjalan di dalam infrastruktur Anda: online, offline, atau terisolasi.",
+      "primaryButton": "Minta demo",
+      "linkButton": "Jelajahi stack →",
+      "proofLine": "SOC 24/7 · ON-PREM ATAU CLOUD PRIVAT · AES-256",
+      "console": {
+        "title": "ARCHANGEL · MONITOR ANCAMAN",
+        "stageTag": "REGISTER PAKET AKTIF",
+        "inspectHint": "PILIH ALIRAN UNTUK INSPEKSI",
+        "dpiLabel": "DPI AKTIF",
+        "colHeads": [
+          "Sumber → tujuan",
+          "Putusan"
+        ],
+        "verdictLabels": {
+          "PASS": "LOLOS",
+          "TLS": "TLS",
+          "BLOCKED": "DIBLOKIR"
+        },
+        "rows": [
+          {
+            "flow": "10.42.1.8 → 157.240.16.35 : 443",
+            "verdict": "TLS",
+            "eventTitle": "Koneksi terenkripsi terverifikasi",
+            "eventMeta": "TLS 1.3 · KELUAR · KLIEN-18",
+            "eventBody": "Sertifikat tervalidasi dan SNI diperiksa; sesi berjalan dengan inspeksi inline."
+          },
+          {
+            "flow": "10.42.7.14 → 91.214.6.38 : 8443",
+            "verdict": "BLOCKED",
+            "flagged": true,
+            "eventTitle": "Ancaman ditahan",
+            "eventMeta": "DPI · C2 BEACON · FINANCE-PC-04",
+            "eventBody": "Inspeksi mendalam menghentikan panggilan keluar ke host command-and-control yang diketahui."
+          },
+          {
+            "flow": "10.42.2.31 → 10.42.0.9 : 445",
+            "verdict": "PASS",
+            "eventTitle": "Akses internal diizinkan",
+            "eventMeta": "SMB · VLAN INTERNAL · VAULT-09",
+            "eventBody": "Pertukaran berkas diizinkan antar-host terautentikasi di jaringan lokal Anda."
+          },
+          {
+            "flow": "10.42.9.5 → 45.60.11.90 : 8443",
+            "verdict": "BLOCKED",
+            "eventTitle": "Upaya eksfiltrasi ditolak",
+            "eventMeta": "DPI · ATURAN ANOMALI · REGISTRY-05",
+            "eventBody": "Archangel memutus sinyal TLS tidak lazim yang mencoba keluar dari subnet inti."
+          },
+          {
+            "flow": "10.42.3.77 → 172.64.14.9 : 443",
+            "verdict": "TLS",
+            "eventTitle": "Sesi diperiksa inline",
+            "eventMeta": "TLS 1.3 · GERBANG CLOUD · HOST-77",
+            "eventBody": "Inspeksi zero-copy memverifikasi keutuhan handshake dengan latensi minimal."
+          },
+          {
+            "flow": "10.42.4.12 → 10.42.0.2 : 53",
+            "verdict": "PASS",
+            "eventTitle": "Kueri DNS diselesaikan lokal",
+            "eventMeta": "DNS · RESOLVER ON-PREM · CORE-02",
+            "eventBody": "Permintaan DNS dijawab di dalam jaringan berdaulat tanpa penerusan eksternal."
+          }
+        ],
+        "sampleChip": "Contoh ilustratif",
+        "flowsLabel": "Semua aliran",
+        "summary": "6 aliran · 2 diblokir"
+      },
+      "eventCard": {
+        "title": "Ancaman ditahan",
+        "meta": "DPI · C2 BEACON · FINANCE-PC-04",
+        "body": "Inspeksi mendalam menghentikan panggilan keluar ke host command-and-control yang diketahui."
+      }
+    },
+    "stack": {
+      "h2": "Stack Sydeco",
+      "lead": "Enam instrumen, diterapkan di infrastruktur Anda sendiri, dilisensikan per bulan.",
+      "rows": [
+        {
+          "name": "Archangel",
+          "role": "Firewall inspeksi mendalam",
+          "spec": "10 Gbps · 1M sesi",
+          "price": "Rp 4.700.000/bulan",
+          "href": "/products/archangel"
+        },
+        {
+          "name": "Sydecloud",
+          "role": "Penyimpanan cloud privat",
+          "spec": "AES-256 · 99.99% uptime",
+          "price": "Rp 19.000.000",
+          "href": "/products/sydecloud"
+        },
+        {
+          "name": "RitAPI",
+          "role": "Firewall aplikasi web",
+          "spec": "<1 ms · 99.9% deteksi",
+          "price": "Rp 19.000.000/thn",
+          "href": "/products/ritapi"
+        },
+        {
+          "name": "MiniFW-AI",
+          "role": "Firewall yang disesuaikan per sektor",
+          "spec": "6 edisi · 5 Gbps",
+          "price": "Rp 18.000.000",
+          "href": "/products/mini-fw-ai"
+        },
+        {
+          "name": "Legal Doc Verifier",
+          "role": "Analisis risiko kontrak",
+          "spec": "Laporan PDF · offline",
+          "price": "hubungi penjualan",
+          "href": "/products/legal-doc-verifier"
+        },
+        {
+          "name": "Deep Learning Machine",
+          "role": "Platform AI on-premise",
+          "spec": "Offline · GPU/CPU hibrid",
+          "price": "Sesuai konfig",
+          "href": "/products/sydeco-deep-learning-machine"
+        }
+      ],
+      "proofLine": "Setiap instrumen berjalan on-premise atau di cloud privat Anda. Tidak ada komunikasi ke luar."
+    },
+    "sectors": {
+      "h2": "MiniFW-AI, disetel untuk sektor Anda",
+      "lead": "Enam edisi dengan kebijakan prabawaan, diterapkan tanpa tim spesialis.",
+      "tiles": [
+        {
+          "title": "Pemerintahan",
+          "body": "Segmentasi zero-trust untuk kantor dan layanan publik.",
+          "label": "EDISI PEMERINTAHAN",
+          "href": "/products/mini-fw-ai-government"
+        },
+        {
+          "title": "Keuangan",
+          "body": "Templat cabang, ATM, dan back-office.",
+          "label": "EDISI KEUANGAN",
+          "href": "/products/mini-fw-ai-financial"
+        },
+        {
+          "title": "Rumah Sakit",
+          "body": "Jaringan klinis dan perangkat terhubung.",
+          "label": "EDISI RUMAH SAKIT",
+          "href": "/products/mini-fw-ai-hospital"
+        },
+        {
+          "title": "Sekolah",
+          "body": "Laboratorium, ruang kelas, dan Wi-Fi tamu.",
+          "label": "EDISI SEKOLAH",
+          "href": "/products/mini-fw-ai-school"
+        },
+        {
+          "title": "Hukum",
+          "body": "Perkara rahasia dan alur kerja e-discovery.",
+          "label": "EDISI HUKUM",
+          "href": "/products/mini-fw-ai-legal"
+        },
+        {
+          "title": "Institusi",
+          "body": "Toko, hotel, dan kampus.",
+          "label": "EDISI INSTITUSI",
+          "href": "/products/mini-fw-ai-establishments"
+        }
+      ]
+    },
+    "figures": {
+      "h2": "Apa yang diukur instrumen",
+      "lead": "Dari lembar data produk. Tanpa proyeksi.",
+      "items": [
+        {
+          "figure": "99.9%",
+          "caption": "SERANGAN WEB DIBLOKIR",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "10 Gbps",
+          "caption": "THROUGHPUT DIINSPEKSI",
+          "source": "ARCHANGEL"
+        },
+        {
+          "figure": "<1 ms",
+          "caption": "LATENSI TAMBAHAN",
+          "source": "RITAPI"
+        },
+        {
+          "figure": "24/7",
+          "caption": "CAKUPAN SOC",
+          "source": "SYDECO"
+        }
+      ]
+    },
+    "close": {
+      "word": "SYDECO",
+      "lead": "Pertahanan siber, dibangun di Indonesia.",
+      "primaryButton": "Minta demo"
+    }
+  }
+}

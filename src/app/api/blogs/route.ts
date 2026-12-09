@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { 
-  checkRateLimit, 
+  checkRateLimitDistributed, 
   getClientIP, 
   securityHeaders,
   isValidLength,
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
   const clientIP = getClientIP(request);
   
   // Check rate limit
-  const rateLimitResult = await checkRateLimit(`blogs:${clientIP}`, RATE_LIMIT_CONFIG);
+  const rateLimitResult = await checkRateLimitDistributed(`blogs:${clientIP}`, RATE_LIMIT_CONFIG);
   if (!rateLimitResult.success) {
     logRateLimitEvent(request, clientIP, true);
     return NextResponse.json(
@@ -84,10 +84,22 @@ export async function GET(request: NextRequest) {
   try {
     const res = await fetch(url.toString(), { 
       next: { revalidate: 300 },
+      signal: AbortSignal.timeout(8_000),
       headers: {
         'User-Agent': 'Sydeco-Website/1.0',
       }
     });
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      console.error('[api/blogs] upstream error or non-JSON response', {
+        status: res.status,
+        contentType,
+      });
+      return NextResponse.json(
+        { success: false, message: 'Failed to fetch blogs' },
+        { status: res.ok ? 502 : res.status, headers: securityHeaders }
+      );
+    }
     const data = await res.json();
     return NextResponse.json(data, { 
       status: res.status,
@@ -98,6 +110,7 @@ export async function GET(request: NextRequest) {
       }
     });
   } catch (error) {
+    console.error('[api/blogs] failed to fetch blogs:', error);
     securityLogger.logWithRequest(request, {
       level: 'error',
       event: 'BLOG_API_ERROR',

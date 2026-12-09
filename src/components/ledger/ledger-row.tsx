@@ -51,7 +51,7 @@ export function LedgerRow({
       <span className="col-start-2 row-span-2 row-start-1 flex size-6 items-center justify-center min-[768px]:col-start-3 min-[768px]:row-span-1">
         <ArrowRight
           aria-hidden
-          className="size-[18px] text-sy-accent transition-transform group-hover:translate-x-0.5"
+          className="size-[18px] text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
         />
       </span>
     </Link>

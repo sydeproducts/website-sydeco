@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme {
   /* House colors → bg-sy-*, text-sy-*, border-sy-* utilities */
@@ -78,7 +75,7 @@
   --text-label: 14px;
   --text-label--line-height: 20px;
   --text-label--font-weight: 500;
-  /* uppercase is not a text-token property in Tailwind: pair `uppercase` with text-mono-label / text-mono-chip / text-mono-caps (uppercase comes from the style, never typed copy) */
+  /* uppercase is not a text-token property in Tailwind: pair `uppercase` with text-mono-label / text-mono-chip / text-mono-caps */
   --text-mono-label: 12px;
   --text-mono-label--line-height: 16px;
   --text-mono-label--letter-spacing: 0.3px;
@@ -109,14 +106,10 @@
   --ease-house: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* The house step is the default, so a bare transition-* utility is already on-system */
   --default-transition-duration: 120ms;
   --default-transition-timing-function: var(--ease-house);
 }
 
-/* Responsive type (DESIGN.md "Responsive"): phones scale Display to 40/42, H2 to 30/34 and
-   Display Close to 64/62. Overriding the tokens keeps every page on-system with no
-   per-component override; letter-spacing scales with the size. */
 @media (width < 768px) {
   :root {
     --text-h2: 30px;
@@ -156,7 +149,6 @@
   --radius-xl: 0px;
 }
 
-/* Site wrap side margins — one source, deterministic cascade (px-5/md/lg/min-[1440px] variant chains lose to lg: in output order) */
 @utility wrap-pad {
   padding-inline: 20px;
   @media (width >= 768px) {
@@ -172,7 +164,6 @@
 
 :root,
 [data-product] {
-  /* shadcn slots, declared here so a product zone re-resolves them */
   --background: var(--color-sy-bg);
   --foreground: var(--color-sy-ink);
   --card: var(--color-sy-paper);
@@ -238,13 +229,135 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    background-color: var(--color-sy-bg);
+    background-image:
+      linear-gradient(to right, rgba(217, 222, 222, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 222, 222, 0.45) 1px, transparent 1px);
+    background-size: 240px 160px;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: transparent;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-sy-ink);
+    color: var(--color-sy-paper);
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
   }
 }
 
+/* Single shared WebGL background canvas behind page content; falls back cleanly to html bg. */
+#gl {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.gl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+header {
+  position: relative;
+  z-index: 20;
+}
+#main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+#main > section.bg-sy-bg,
+main > section.bg-sy-bg {
+  background-color: transparent;
+}
+
 /* ---------------------------------------------------------------------------
-   Motion — DESIGN.md §Motion, mechanism from .impeccable/motion/specimen.html
+   Accessibility + Engine Foundation (Lenis, Curtain, Skip Link)
+   --------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  left: 20px;
+  top: 16px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--color-sy-ink);
+  color: var(--color-sy-paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  transform: translateY(-220%);
+  transition: transform 180ms var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-sy-accent);
+  outline-offset: 2px;
+}
+
+#main:focus {
+  outline: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+/* GSAP owns transforms on .curtain__panel; never set CSS transform here */
+.curtain__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--color-sy-inv-bg);
+  color: var(--color-sy-inv-ink);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 32px 24px;
+}
+@media (width >= 1024px) {
+  .curtain__panel {
+    padding: 48px 120px;
+  }
+}
+.curtain__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-sy-accent);
+  transform-origin: left center;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — One-Clock Engine + Sovereign Ledger Micro-interactions
    --------------------------------------------------------------------------- */
 :root {
   --dur-step: 0.12s;
@@ -253,47 +366,32 @@
   --dur-loop: 2.5s;
 }
 
-/* hero entrance: once on load, staggered 100ms */
-[data-enter] {
+/* Hidden-until-revealed gated on .js.motion so no-JS & reduced-motion show everything immediately */
+.js.motion [data-reveal] {
   opacity: 0;
-  animation: sy-rise var(--dur-arrival) var(--ease-out) both;
-}
-[data-enter="1"] { animation-delay: 0s; }
-[data-enter="2"] { animation-delay: 0.1s; }
-[data-enter="3"] { animation-delay: 0.2s; }
-[data-enter="5"] { animation-delay: 0.3s; }
-[data-enter="7"] { animation-delay: 0.3s; }
-[data-enter="8"] { animation-delay: 0.55s; }
-@keyframes sy-rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* scroll entrances: the observer adds .is-visible; gated on .js so no script means nothing hidden */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(28px);
   transition:
     opacity var(--dur-arrival) var(--ease-out),
     transform var(--dur-arrival) var(--ease-out),
     background-color var(--dur-step) var(--ease-house);
   transition-delay: var(--sd, 0ms), var(--sd, 0ms), 0s;
 }
-.js [data-reveal].is-visible {
+.js.motion [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
-.js [data-rule] {
+
+.js.motion [data-rule] {
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 0.4s var(--ease-out);
+  transition: transform 0.45s var(--ease-out);
   transition-delay: var(--sd, 0ms);
 }
-.js [data-rule].is-visible {
+.js.motion [data-rule].is-visible {
   transform: scaleX(1);
 }
 
-/* hairlines drawn by the row or tile itself, scaleX from the left */
+/* Hairlines drawn by the row or tile itself, scaleX from the left */
 .sy-rule,
 .sy-rule-t {
   position: relative;
@@ -308,78 +406,201 @@
   background: var(--color-sy-hairline);
   transform: scaleX(1);
   transform-origin: 0 50%;
-  transition: transform 0.4s var(--ease-out);
+  transition: transform 0.45s var(--ease-out);
   transition-delay: var(--sd, 0ms);
 }
 .sy-rule::after { bottom: 0; }
 .sy-rule-t::after { top: 0; }
-.js .sy-rule:not(.is-visible)::after,
-.js .sy-rule-t:not(.is-visible)::after {
+.js.motion .sy-rule:not(.is-visible)::after,
+.js.motion .sy-rule-t:not(.is-visible)::after {
   transform: scaleX(0);
 }
 
-/* the console cycle: one 2.5s period, pauses under the pointer */
-.sy-loop {
-  animation-duration: var(--dur-loop);
-  animation-iteration-count: infinite;
-  animation-fill-mode: both;
-  animation-timing-function: var(--ease-out);
+/* Primary interactive motion treatments ("Rule, register, and lock") */
+.sy-btn-wipe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 120ms var(--ease-house);
 }
-@keyframes sy-sweep {
-  0% { transform: translateX(-100%); opacity: 0; }
-  10% { opacity: 1; }
-  12% { transform: translateX(0); }
-  88% { opacity: 1; }
-  90% { opacity: 0; }
-  100% { transform: translateX(-100%); opacity: 0; }
+.sy-btn-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-hover-bg, var(--color-sy-accent-hover));
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 260ms var(--ease-out);
 }
-@keyframes sy-land {
-  0% { opacity: 0; transform: translateY(-8px); }
-  12% { opacity: 1; transform: translateY(0); }
-  88% { opacity: 1; }
-  90%, 100% { opacity: 0; }
+@media (hover: hover) {
+  .sy-btn-wipe:hover::before {
+    clip-path: inset(0 0% 0 0);
+  }
 }
-@keyframes sy-sweep-2 {
-  0%, 48% { transform: translateX(-100%); opacity: 0; }
-  52% { opacity: 1; }
-  54% { transform: translateX(0); }
-  92% { opacity: 1; }
-  94% { opacity: 0; }
-  100% { transform: translateX(-100%); opacity: 0; }
+.sy-btn-wipe:focus-visible::before,
+.sy-btn-wipe:active::before {
+  clip-path: inset(0 0% 0 0);
 }
-@keyframes sy-land-2 {
-  0%, 48% { opacity: 0; transform: translateY(-8px); }
-  54% { opacity: 1; transform: translateY(0); }
-  92% { opacity: 1; }
-  94%, 100% { opacity: 0; }
+.sy-btn-wipe:active {
+  transform: translateY(1px);
 }
-@keyframes sy-dip-1 { 0%, 60% { opacity: 1; } 61% { opacity: 0; } 72%, 100% { opacity: 1; } }
-@keyframes sy-dip-2 { 0%, 70% { opacity: 1; } 71% { opacity: 0; } 82%, 100% { opacity: 1; } }
-@keyframes sy-dip-3 { 0%, 80% { opacity: 1; } 81% { opacity: 0; } 92%, 100% { opacity: 1; } }
-@keyframes sy-dip-4 { 0%, 90% { opacity: 1; } 91% { opacity: 0; } 99%, 100% { opacity: 1; } }
-@keyframes sy-pulse { 0%, 36% { opacity: 1; } 44% { opacity: 0.4; } 52%, 100% { opacity: 1; } }
+
+/* Nav & Locale hairline rule draw */
+.sy-nav-rule {
+  background-image: linear-gradient(currentColor 0 0);
+  background-position: left calc(100% - 8px);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  transition: color 180ms var(--ease-house), background-size 280ms var(--ease-out), translate 200ms var(--ease-out);
+}
+@media (hover: hover) {
+  .sy-nav-rule:hover {
+    background-size: 100% 1px;
+    translate: 0 -1px;
+  }
+}
+.sy-nav-rule:focus-visible,
+.sy-nav-rule[aria-current="page"],
+.sy-nav-rule[aria-current="true"],
+.sy-nav-rule[aria-expanded="true"] {
+  background-size: 100% 1px;
+}
+
+/* Navbar vertical mechanical label roll + sliding vernier rule */
+.sy-nav-roll {
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.35;
+}
+.sy-nav-roll > span {
+  position: relative;
+  display: block;
+  transition: translate 320ms var(--ease-out);
+}
+.sy-nav-roll > span::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 110%;
+  width: 100%;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .group\/nav:hover .sy-nav-roll > span {
+    translate: 0 -110%;
+  }
+}
+.group\/nav:focus-visible .sy-nav-roll > span {
+  translate: 0 -110%;
+}
+
+.sy-nav-vernier {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 1px;
+  background-color: var(--color-sy-accent);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 180ms var(--ease-house);
+}
+
+@keyframes sy-sheet-unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+}
+
+/* Ledger index dropdown panel: flat paper + clip-path unfold along the rule */
+.sy-nav-sheet {
+  animation: sy-sheet-unfold 260ms var(--ease-out) both;
+}
+
+/* Mobile collapsible products register */
+.sy-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out);
+}
+.sy-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.sy-accordion > div {
+  overflow: hidden;
+}
+
+/* Footer register link rule draw */
+.sy-footer-link {
+  background-image: linear-gradient(var(--color-sy-accent) 0 0);
+  background-position: left calc(100% - 8px);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  transition: color 180ms var(--ease-house), background-size 260ms var(--ease-out), translate 180ms var(--ease-out);
+}
+@media (hover: hover) {
+  .sy-footer-link:hover {
+    background-size: 100% 1px;
+    translate: 2px 0;
+  }
+}
+.sy-footer-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Brand mark hairline register on hover */
+.sy-logo-link {
+  position: relative;
+  transition: translate 200ms var(--ease-out);
+}
+.sy-logo-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--color-sy-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-out);
+}
+@media (hover: hover) {
+  .sy-logo-link:hover {
+    translate: 0 -1px;
+  }
+  .sy-logo-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+.sy-logo-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Threat monitor elements driven by ledger-driver.ts */
 .sy-wash {
   position: absolute;
   inset: 0;
   background: var(--color-sy-wash);
-  transform: translateX(-100%);
   opacity: 0;
   pointer-events: none;
 }
-.sy-f1 .sy-wash { animation-name: sy-sweep; }
-.sy-f1 .sy-chip { animation-name: sy-land; }
-.sy-f2 .sy-wash { animation-name: sy-sweep-2; }
-.sy-f2 .sy-chip { animation-name: sy-land-2; }
-.sy-l1 { animation-name: sy-dip-1; }
-.sy-l2 { animation-name: sy-dip-2; }
-.sy-l3 { animation-name: sy-dip-3; }
-.sy-l4 { animation-name: sy-dip-4; }
-.sy-dpi { animation-name: sy-pulse; }
-[data-stage]:hover .sy-loop { animation-play-state: paused; }
+[data-stage-paused="true"] .sy-threat .sy-wash {
+  opacity: 0 !important;
+  transition: opacity 150ms var(--ease-house);
+}
 
-/* cursor spotlight: transform-only, soft-light, no repaints */
 .sy-spotlight {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 420px;
   height: 420px;
   border-radius: 50%;
@@ -387,19 +608,22 @@
   opacity: 0.85;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
   transform: translate3d(-100px, -100px, 0);
-  transition: transform 0.18s var(--ease-house);
   mix-blend-mode: soft-light;
 }
 
-/* dark-band figures: odometer strips, rightmost spins longest */
+/* Dark-band figures: odometer strips with explicit 1.25em cell height so digits never collide */
 [data-odometer] {
+  --odometer-step: 1.25em;
   display: flex;
   overflow: hidden;
-  height: var(--text-figure--line-height, 1lh);
+  height: var(--odometer-step);
+  line-height: var(--odometer-step) !important;
 }
 [data-odometer] > span {
   display: block;
   position: relative;
+  height: var(--odometer-step);
+  line-height: var(--odometer-step);
   white-space: pre;
 }
 [data-odometer] > span[data-digit] {
@@ -407,7 +631,8 @@
   text-align: center;
 }
 [data-odometer] i {
-  display: block;
+  display: flex;
+  flex-direction: column;
   position: absolute;
   left: 0;
   right: 0;
@@ -415,70 +640,109 @@
   font-style: normal;
   transform: translateY(0);
 }
+[data-odometer] i > span {
+  display: grid;
+  place-items: center;
+  height: var(--odometer-step);
+  line-height: var(--odometer-step);
+}
 .sy-entered i {
-  /* the strip rests on the real digit: line advance × digit, from the type token */
-  transform: translateY(calc(var(--d, 0) * var(--text-figure--line-height, 1lh) * -1));
+  transform: translateY(calc(var(--d, 0) * -10%));
   transition-property: transform;
   transition-timing-function: var(--ease-out);
 }
 
-/* hero exits with a parallax drift; transform-only, static when unsupported */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    [data-parallax="stage"] {
-      animation: sy-drift-stage linear both;
-      animation-timeline: scroll();
-      animation-range: 0vh 90vh;
-    }
-    [data-parallax="text"] {
-      animation: sy-drift-text linear both;
-      animation-timeline: scroll();
-      animation-range: 0vh 90vh;
-    }
-    @keyframes sy-drift-stage { to { transform: translateY(-6%); } }
-    @keyframes sy-drift-text { to { transform: translateY(-3%); } }
-  }
-}
-
-/* mobile sheet: lock the page below lg, released by the same breakpoint that hides the sheet */
+/* Mobile sheet scroll lock */
 @media (width < 1024px) {
   body:has([data-mobile-sheet-open="true"]) {
     overflow: hidden;
   }
 }
 
-/* reduced motion: loop, spotlight and drift stop; entrances and rules render open; hover feedback stays */
+/* Reduced motion: zero transforms/loops, instant visible content, hover color/line preserved */
 @media (prefers-reduced-motion: reduce) {
   [data-enter] {
-    animation: none;
-    opacity: 1;
-  }
-  .sy-loop {
-    animation: none;
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .sy-threat .sy-wash { opacity: 0; }
   .sy-flagged .sy-wash { opacity: 1; transform: none; }
+  .sy-event-rule { transform: scaleX(1) !important; }
   .sy-spotlight { display: none; }
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js.motion [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .js [data-rule] {
+  .js [data-rule],
+  .js.motion [data-rule] {
     transform: scaleX(1);
     transition: none;
   }
   .js .sy-rule:not(.is-visible)::after,
-  .js .sy-rule-t:not(.is-visible)::after {
+  .js .sy-rule-t:not(.is-visible)::after,
+  .js.motion .sy-rule:not(.is-visible)::after,
+  .js.motion .sy-rule-t:not(.is-visible)::after {
     transform: scaleX(1);
     transition: none;
   }
+  .sy-btn-wipe::before {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  @media (hover: hover) {
+    .sy-btn-wipe:hover::before {
+      opacity: 1;
+    }
+    .sy-nav-rule:hover,
+    .sy-logo-link:hover {
+      translate: none;
+    }
+    .group\/nav:hover .sy-nav-roll > span {
+      translate: none;
+    }
+    .group\/nav:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  .sy-nav-roll > span,
+  .sy-nav-vernier,
+  .sy-accordion {
+    transition: none;
+    translate: none !important;
+  }
+  .sy-nav-sheet {
+    animation: none;
+  }
+  .sy-nav-roll > span::after {
+    display: none;
+  }
+  .group\/nav:focus-visible .sy-nav-roll > span {
+    translate: none;
+  }
+  .group\/nav:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .sy-btn-wipe:focus-visible::before {
+    opacity: 1;
+  }
+  .sy-btn-wipe:active {
+    transform: none;
+  }
   [data-odometer] i {
     transition: none !important;
-    transform: translateY(
-      calc(var(--d, 0) * var(--text-figure--line-height, 1lh) * -1)
-    ) !important;
+    transform: translateY(calc(var(--d, 0) * -10%)) !important;
   }
+}
+
+/* Ruled stage background for hero console surface */
+.sy-stage-surface {
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 23px, rgba(194, 219, 221, 0.55) 23px 24px),
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 65%),
+    linear-gradient(135deg, #edf4f5, #d2e7e9);
 }

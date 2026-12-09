@@ -1,142 +1,280 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type PointerEvent,
+} from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { Link, usePathname } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, ChevronDown, Menu } from "lucide-react";
+
+import { CartLink } from "@/components/cart-link";
 import LocaleSwitch from "@/components/locale-switch";
+import MobileMenuDialog, {
+  type DoctrineEntry,
+  type RegisterEntry,
+} from "@/components/mobile-menu-dialog";
+import { Button } from "@/components/ui/button";
+import UserMenu from "@/components/user-menu";
 import { DEMO_HREF, doctrineHref } from "@/i18n/locale";
+import { Link, usePathname } from "@/i18n/navigation";
 import { linkFocus } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-type MenuGroup = {
-  head?: string;
-  links: { name: string; href: string }[];
-};
+type NavKey = "products" | "sectors" | "doctrine" | "about";
+type OpenSheet = "products-hover" | "products" | "doctrine-hover" | "doctrine" | null;
 
-// One renderer for the desktop dropdown and the mobile sheet: the class sets are the
-// only difference, so a link change is a one-site edit and the ring comes for free.
-function MenuList({
-  groups,
-  pathname,
-  containerClassName,
-  itemClassName,
-  headClassName = "",
+function NavLabel({ children }: { children: string }) {
+  return (
+    <span className="sy-nav-roll">
+      <span data-text={children}>{children}</span>
+    </span>
+  );
+}
+
+function ProductsLedgerSheet({
+  allProductsLabel,
+  registers,
+  totalCount,
   onNavigate,
 }: {
-  groups: MenuGroup[];
-  pathname: string;
-  containerClassName: string;
-  itemClassName: string;
-  headClassName?: string;
-  onNavigate?: () => void;
+  allProductsLabel: string;
+  registers: RegisterEntry[];
+  totalCount: number;
+  onNavigate: () => void;
 }) {
+  const lastRowStart = registers.length - (registers.length % 2 === 0 ? 2 : 1);
+
   return (
-    <div className={containerClassName}>
-      {groups.map((group, index) => (
-        <Fragment key={group.head ?? index}>
-          {group.head && <p className={headClassName}>{group.head}</p>}
-          {group.links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={onNavigate}
-              className={cn(
-                itemClassName,
-                linkFocus,
-                pathname === link.href
-                  ? "text-sy-ink"
-                  : "text-sy-muted hover:text-sy-ink"
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </Fragment>
-      ))}
+    <div
+      id="navbar-products"
+      className="sy-nav-sheet absolute left-0 top-full -mt-px z-50 w-[520px] max-w-[calc(100vw-2rem)]"
+    >
+      <div className="border border-sy-hairline bg-sy-paper">
+        <Link
+          href="/products"
+          onClick={onNavigate}
+          className={cn(
+            "group flex min-h-12 items-center justify-between border-b border-sy-hairline bg-sy-surface px-5 py-3 transition-colors motion-reduce:transition-none hover:bg-sy-wash",
+            linkFocus
+          )}
+        >
+          <span className="text-title-s text-sy-ink">{allProductsLabel}</span>
+          <span className="inline-flex items-center gap-3 font-mono text-mono-chip tabular-nums uppercase text-sy-accent-text">
+            <span>{String(totalCount).padStart(2, "0")}</span>
+            <ArrowRight
+              aria-hidden
+              className="size-4 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
+            />
+          </span>
+        </Link>
+
+        <div className="grid grid-cols-2">
+          {registers.map((reg, index) => {
+            const leadSpec = reg.products[0]?.spec ?? "";
+            const isRightCol = index % 2 === 1;
+            const hasBottomBorder = index < lastRowStart;
+
+            return (
+              <Link
+                key={reg.id}
+                href={`/products#${reg.id}`}
+                onClick={onNavigate}
+                className={cn(
+                  "group flex min-h-14 flex-col justify-between gap-1 px-5 py-3.5 text-sy-ink transition-colors motion-reduce:transition-none hover:bg-sy-wash",
+                  isRightCol && "border-l border-sy-hairline",
+                  hasBottomBorder && "border-b border-sy-hairline",
+                  linkFocus
+                )}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-nav font-medium text-sy-ink">{reg.head}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-mono-chip tabular-nums text-sy-accent-text">
+                    <span>{String(reg.products.length).padStart(2, "0")}</span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 text-sy-accent opacity-0 -translate-x-1 transition-[opacity,transform] duration-150 motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                    />
+                  </span>
+                </span>
+                {leadSpec && (
+                  <span className="font-mono text-mono-data text-sy-muted">
+                    {leadSpec}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
 
-const dropdownItem = "block px-4 py-2 text-nav transition-colors hover:bg-sy-wash";
-const dropdownHead =
-  "border-t border-sy-hairline px-4 pt-3 pb-1 text-mono-caps uppercase text-sy-muted";
-const sheetItem = "block py-2 pl-4 text-body-s transition-colors";
-const sheetHead = "pt-3 pl-4 text-mono-caps uppercase text-sy-muted";
-// the doctrine rows are spaced by their container, not by their own padding
-const sheetDoctrineItem = "block pl-4 text-body-s transition-colors";
+function DoctrineLedgerSheet({
+  overviewLabel,
+  links,
+  pathname,
+  onNavigate,
+}: {
+  overviewLabel: string;
+  links: DoctrineEntry[];
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  return (
+    <div
+      id="doctrine-ledger-sheet"
+      className="sy-nav-sheet absolute left-0 top-full -mt-px z-50 w-72"
+    >
+      <div className="divide-y divide-sy-hairline border border-sy-hairline bg-sy-paper">
+        <Link
+          href="/ai-doctrine"
+          onClick={onNavigate}
+          aria-current={pathname === "/ai-doctrine" ? "page" : undefined}
+          className={cn(
+            "group flex min-h-12 items-center justify-between gap-3 bg-sy-surface px-4 py-3 text-sy-ink transition-colors motion-reduce:transition-none hover:bg-sy-wash",
+            linkFocus
+          )}
+        >
+          <span className="text-title-s text-sy-ink">{overviewLabel}</span>
+          <ArrowRight
+            aria-hidden
+            className="size-4 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
+          />
+        </Link>
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={onNavigate}
+            className={cn(
+              "group flex min-h-12 items-center justify-between gap-3 px-4 py-3 transition-colors motion-reduce:transition-none hover:bg-sy-wash",
+              linkFocus,
+              pathname === link.href ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
+            )}
+          >
+            <span className="text-nav">{link.name}</span>
+            <span className="inline-flex items-center gap-2 font-mono text-mono-chip uppercase text-sy-accent-text">
+              <span>{link.tag}</span>
+              <ArrowRight
+                aria-hidden
+                className="size-3.5 text-sy-accent transition-transform motion-reduce:transition-none group-hover:translate-x-1"
+              />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
+function isRegisterEntry(value: unknown): value is RegisterEntry {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Partial<RegisterEntry>;
+  return (
+    typeof candidate.id === "string" &&
+    typeof candidate.head === "string" &&
+    Array.isArray(candidate.products)
+  );
+}
+
+/** Primary site header with desktop ledger sheets, vernier underline, and mobile menu dialog. */
 export default function Navbar() {
   const t = useTranslations();
   const pathname = usePathname();
   const locale = useLocale();
-  const [openMenu, setOpenMenu] = useState<"products-hover" | "products" | "doctrine" | null>(null);
+  const [openSheet, setOpenSheet] = useState<OpenSheet>(null);
+  const [hoveredKey, setHoveredKey] = useState<NavKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileProducts, setMobileProducts] = useState(false);
-  const mobileDialog = useRef<HTMLDialogElement>(null);
+
   const openDropdown = useRef<HTMLDivElement>(null);
-  const productsOpen = openMenu === "products" || openMenu === "products-hover";
+  const navRef = useRef<HTMLElement>(null);
+  const vernierRef = useRef<HTMLSpanElement>(null);
 
-  const productLinks = [
-    { name: t("navigation.allProducts"), href: "/products" },
-    { name: t("navigation.allMiniFwAi"), href: "/products/mini-fw-ai" },
-    { name: t("products.all-in-one"), href: "/products/all-in-one" },
-    { name: t("products.archangel"), href: "/products/archangel" },
-    { name: t("products.sydecloud"), href: "/products/sydecloud" },
-    { name: t("products.ritapi"), href: "/products/ritapi" },
-    { name: t("navigation.ritapiVSentinel"), href: "/products/ritapi-v-sentinel" },
-    { name: t("products.legaldocverifier"), href: "/products/legal-doc-verifier" },
-    { name: t("products.contractriskanalyzer"), href: "/products/contract-risk-analyzer" },
-    { name: t("products.riskipso"), href: "/products/riskipso" },
+  const productsOpen = openSheet === "products" || openSheet === "products-hover";
+  const doctrineOpen = openSheet === "doctrine" || openSheet === "doctrine-hover";
+
+  const rawRegisters = t.raw("productsPage.registers");
+  const registers: RegisterEntry[] = Array.isArray(rawRegisters)
+    ? rawRegisters.filter(isRegisterEntry)
+    : [];
+  const totalProducts = registers.reduce((sum, r) => sum + r.products.length, 0);
+
+  const doctrineLinks: DoctrineEntry[] = [
+    { name: t("navigation.englishVersion"), href: doctrineHref("en"), tag: "EN · V1.0" },
+    { name: t("navigation.frenchVersion"), href: doctrineHref("fr"), tag: "FR · V1.0" },
   ];
-
-  const aiProductLinks = [
-    { name: t("navigation.lightmlEngine"), href: "/products/sydeco-light-machine-learning-engine" },
-    { name: t("navigation.deepLearningMachine"), href: "/products/sydeco-deep-learning-machine" },
-  ];
-
-  const miniProductLinks = [
-    { name: t("navigation.miniFwAiGovernment"), href: "/products/mini-fw-ai-government" },
-    { name: t("navigation.miniFwAiFinancial"), href: "/products/mini-fw-ai-financial" },
-    { name: t("navigation.miniFwAiHospital"), href: "/products/mini-fw-ai-hospital" },
-    { name: t("navigation.miniFwAiSchool"), href: "/products/mini-fw-ai-school" },
-    { name: t("navigation.miniFwAiLegal"), href: "/products/mini-fw-ai-legal" },
-    { name: t("navigation.miniFwAiEstablishments"), href: "/products/mini-fw-ai-establishments" },
-  ];
-
-  const doctrineLinks = [
-    { name: t("navigation.englishVersion"), href: doctrineHref("en") },
-    { name: t("navigation.frenchVersion"), href: doctrineHref("fr") },
-  ];
-
-  const productGroups: MenuGroup[] = [
-    { links: productLinks },
-    { head: t("navigation.artificialIntelligence"), links: aiProductLinks },
-    { head: t("navigation.minifwAi"), links: miniProductLinks },
-  ];
-
-  const doctrineGroups: MenuGroup[] = [{ links: doctrineLinks }];
 
   const sectorsActive = pathname === "/products/mini-fw-ai";
   const productsActive = pathname.startsWith("/products") && !sectorsActive;
   const doctrineActive = pathname.startsWith("/ai-doctrine");
   const aboutActive = pathname.startsWith("/about");
 
-  const closeMobile = () => mobileDialog.current?.close();
+  const activeKey: NavKey | null = productsActive
+    ? "products"
+    : sectorsActive
+      ? "sectors"
+      : doctrineActive
+        ? "doctrine"
+        : aboutActive
+          ? "about"
+          : null;
+
+  const syncVernier = useCallback((key: NavKey | null) => {
+    const nav = navRef.current;
+    const bar = vernierRef.current;
+    if (!nav || !bar) return;
+    const target = key ? nav.querySelector<HTMLElement>(`[data-nav-key="${key}"]`) : null;
+    if (!target) {
+      bar.style.opacity = "0";
+      bar.style.transform = "translate3d(0px, 0, 0) scaleX(0)";
+      return;
+    }
+    const navRect = nav.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    bar.style.opacity = "1";
+    bar.style.transform = `translate3d(${targetRect.left - navRect.left}px, 0, 0) scaleX(${targetRect.width})`;
+  }, []);
+
+  const vernierTargetKey: NavKey | null =
+    hoveredKey ?? (productsOpen ? "products" : doctrineOpen ? "doctrine" : activeKey);
+  const vernierTargetKeyRef = useRef<NavKey | null>(vernierTargetKey);
+
+  useEffect(() => {
+    vernierTargetKeyRef.current = vernierTargetKey;
+    syncVernier(vernierTargetKey);
+  }, [vernierTargetKey, syncVernier, locale]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const onResize = () => syncVernier(vernierTargetKeyRef.current);
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(() => {
+      if (!cancelled) syncVernier(vernierTargetKeyRef.current);
+    });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("resize", onResize);
+    };
+  }, [syncVernier]);
 
   const leaveDropdown = (event: PointerEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(document.activeElement)) setOpenMenu(null);
+    if (!event.currentTarget.contains(document.activeElement)) setOpenSheet(null);
   };
   const blurDropdown = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpenSheet(null);
   };
 
   useEffect(() => {
     const dismiss = () => {
-      setOpenMenu(null);
-      mobileDialog.current?.close();
+      setOpenSheet(null);
+      setHoveredKey(null);
+      setMobileOpen(false);
     };
     dismiss();
     const desktop = window.matchMedia("(min-width: 64rem)");
@@ -149,9 +287,9 @@ export default function Navbar() {
   }, [pathname, locale]);
 
   useEffect(() => {
-    if (!openMenu) return;
+    if (!openSheet) return;
     const dismissOutside = (event: globalThis.PointerEvent) => {
-      if (!openDropdown.current?.contains(event.target as Node)) setOpenMenu(null);
+      if (!openDropdown.current?.contains(event.target as Node)) setOpenSheet(null);
     };
     const dismissOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -159,7 +297,7 @@ export default function Navbar() {
       if (dropdown?.contains(document.activeElement)) {
         dropdown.querySelector<HTMLElement>("button, a")?.focus();
       }
-      setOpenMenu(null);
+      setOpenSheet(null);
     };
     document.addEventListener("pointerdown", dismissOutside);
     document.addEventListener("keydown", dismissOnEscape);
@@ -167,152 +305,187 @@ export default function Navbar() {
       document.removeEventListener("pointerdown", dismissOutside);
       document.removeEventListener("keydown", dismissOnEscape);
     };
-  }, [openMenu]);
+  }, [openSheet]);
 
   return (
     <header className="relative bg-sy-bg">
-      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-sy-hairline wrap-pad">
-        <Link href="/" className={cn("justify-self-start", linkFocus)}>
+      <div className="relative mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center gap-2 xl:gap-5 border-b border-sy-hairline wrap-pad">
+        <div
+          aria-hidden="true"
+          data-scroll-rule
+          className="pointer-events-none absolute inset-x-5 -bottom-px h-px origin-left scale-x-0 bg-sy-accent md:inset-x-10 lg:inset-x-16 min-[1440px]:inset-x-[120px]"
+        />
+
+        <Link
+          href="/"
+          className={cn(
+            "sy-logo-link inline-flex min-h-11 shrink-0 items-center justify-self-start",
+            linkFocus
+          )}
+        >
           <Image
             src="/logo-sydeco-horizontal-2x.png"
             alt="Sydeco"
             width={132}
             height={32}
             priority
-            className="h-8 w-auto"
+            className="h-8 w-auto shrink-0 max-w-none"
           />
         </Link>
 
-        <nav className="hidden items-center gap-10 lg:flex">
+        <nav
+          ref={navRef}
+          aria-label="Primary"
+          onPointerLeave={() => setHoveredKey(null)}
+          className="relative hidden h-full items-center justify-self-center gap-1.5 whitespace-nowrap lg:flex xl:gap-7"
+        >
+          <span ref={vernierRef} aria-hidden="true" className="sy-nav-vernier opacity-0" />
+
           <div
-            className="relative"
+            className="relative flex h-full items-center"
             ref={productsOpen ? openDropdown : undefined}
             onPointerEnter={(event) => {
-              if (event.pointerType === "mouse" && !productsOpen) setOpenMenu("products-hover");
+              setHoveredKey("products");
+              if (event.pointerType === "mouse" && !productsOpen) setOpenSheet("products-hover");
             }}
             onPointerLeave={leaveDropdown}
             onBlur={blurDropdown}
           >
             <button
               type="button"
+              data-nav-key="products"
               aria-expanded={productsOpen}
               aria-controls="navbar-products"
-              onClick={() => setOpenMenu(openMenu === "products" ? null : "products")}
+              onFocus={() => setHoveredKey("products")}
+              onBlur={() => setHoveredKey(null)}
+              onClick={() => setOpenSheet(openSheet === "products" ? null : "products")}
               className={cn(
-                "flex h-11 items-center gap-1 text-nav transition-colors",
+                "group/nav flex h-11 items-center gap-1.5 px-1 text-nav transition-colors motion-reduce:transition-none",
                 linkFocus,
                 productsActive || productsOpen
                   ? "text-sy-ink"
                   : "text-sy-muted hover:text-sy-ink"
               )}
             >
-              {t("navigation.products")}
+              <NavLabel>{t("navigation.products")}</NavLabel>
               <ChevronDown
                 aria-hidden
                 className={cn(
-                  "h-3 w-3 transition-transform duration-[var(--dur-state)]",
+                  "h-3 w-3 text-sy-accent transition-transform duration-[var(--dur-state)] motion-reduce:transition-none",
                   productsOpen && "rotate-180"
                 )}
               />
             </button>
 
-            <div
-              id="navbar-products"
-              className={cn(
-                "absolute left-0 top-full z-50 pt-2",
-                productsOpen ? "block" : "hidden"
-              )}
-            >
-              <MenuList
-                groups={productGroups}
-                pathname={pathname}
-                containerClassName="max-h-[calc(100vh-7rem)] w-72 overflow-y-auto border border-sy-hairline bg-sy-paper"
-                itemClassName={dropdownItem}
-                headClassName={dropdownHead}
+            {productsOpen && (
+              <ProductsLedgerSheet
+                allProductsLabel={t("navigation.allProducts")}
+                registers={registers}
+                totalCount={totalProducts}
+                onNavigate={() => setOpenSheet(null)}
               />
-            </div>
+            )}
           </div>
 
           <Link
             href="/products/mini-fw-ai"
+            data-nav-key="sectors"
+            aria-current={sectorsActive ? "page" : undefined}
+            onPointerEnter={() => setHoveredKey("sectors")}
+            onFocus={() => setHoveredKey("sectors")}
+            onBlur={() => setHoveredKey(null)}
             className={cn(
-              "flex h-11 items-center text-nav transition-colors",
+              "group/nav flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors motion-reduce:transition-none",
               linkFocus,
               sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
             )}
           >
-            {t("navigation.sectors")}
+            <NavLabel>{t("navigation.sectors")}</NavLabel>
           </Link>
 
           <div
-            className="relative"
-            ref={openMenu === "doctrine" ? openDropdown : undefined}
+            className="relative flex h-full items-center"
+            ref={doctrineOpen ? openDropdown : undefined}
             onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") setOpenMenu("doctrine");
+              setHoveredKey("doctrine");
+              if (event.pointerType === "mouse" && !doctrineOpen) setOpenSheet("doctrine-hover");
             }}
             onPointerLeave={leaveDropdown}
             onBlur={blurDropdown}
           >
-            <Link
-              href={doctrineHref(locale)}
-              onFocus={() => setOpenMenu("doctrine")}
+            <button
+              type="button"
+              data-nav-key="doctrine"
+              aria-expanded={doctrineOpen}
+              aria-controls="doctrine-ledger-sheet"
+              onFocus={() => setHoveredKey("doctrine")}
+              onBlur={() => setHoveredKey(null)}
+              onClick={() => setOpenSheet(openSheet === "doctrine" ? null : "doctrine")}
               className={cn(
-                "flex h-11 items-center text-nav transition-colors",
+                "group/nav flex h-11 min-w-11 items-center justify-center gap-1 px-1.5 text-nav transition-colors motion-reduce:transition-none",
                 linkFocus,
-                doctrineActive || openMenu === "doctrine"
+                doctrineActive || doctrineOpen
                   ? "text-sy-ink"
                   : "text-sy-muted hover:text-sy-ink"
               )}
             >
-              {t("navigation.aiDoctrine")}
-            </Link>
-
-            <div
-              className={cn(
-                "absolute left-0 top-full z-50 pt-2",
-                openMenu === "doctrine" ? "block" : "hidden"
-              )}
-            >
-              <MenuList
-                groups={doctrineGroups}
-                pathname={pathname}
-                containerClassName="w-64 border border-sy-hairline bg-sy-paper"
-                itemClassName={dropdownItem}
+              <NavLabel>{t("navigation.aiDoctrine")}</NavLabel>
+              <ChevronDown
+                aria-hidden
+                className={cn(
+                  "h-3 w-3 text-sy-accent transition-transform duration-[var(--dur-state)] motion-reduce:transition-none",
+                  doctrineOpen && "rotate-180"
+                )}
               />
-            </div>
+            </button>
+
+            {doctrineOpen && (
+              <DoctrineLedgerSheet
+                overviewLabel={t("navigation.aiDoctrine")}
+                links={doctrineLinks}
+                pathname={pathname}
+                onNavigate={() => setOpenSheet(null)}
+              />
+            )}
           </div>
 
           <Link
             href="/about"
+            data-nav-key="about"
+            aria-current={aboutActive ? "page" : undefined}
+            onPointerEnter={() => setHoveredKey("about")}
+            onFocus={() => setHoveredKey("about")}
+            onBlur={() => setHoveredKey(null)}
             className={cn(
-              "flex h-11 items-center text-nav transition-colors",
+              "group/nav flex h-11 min-w-11 items-center justify-center px-1.5 text-nav transition-colors motion-reduce:transition-none",
               linkFocus,
               aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
             )}
           >
-            {t("navigation.about")}
+            <NavLabel>{t("navigation.about")}</NavLabel>
           </Link>
         </nav>
 
-        <div className="flex items-center justify-self-end gap-8">
-          <div className="hidden items-center gap-8 lg:flex">
+        <div className="flex items-center justify-self-end gap-2 xl:gap-3">
+          <div className="hidden items-center gap-1 lg:flex xl:gap-3">
             <LocaleSwitch />
-            <Button asChild>
-              <a href={DEMO_HREF}>{t("navigation.requestDemo")}</a>
+            <CartLink />
+            <UserMenu />
+            <Button asChild className="px-3 min-[1440px]:px-6">
+              <Link href={DEMO_HREF}>{t("navigation.requestDemo")}</Link>
             </Button>
           </div>
 
           <Button
             variant="outline"
             size="icon"
-            className="border-sy-hairline lg:hidden"
+            className="lg:hidden"
             aria-label={t("navigation.menu")}
             aria-expanded={mobileOpen}
             aria-haspopup="dialog"
             aria-controls="navbar-mobile"
             onClick={(event) => {
               event.currentTarget.focus();
-              mobileDialog.current?.showModal();
               setMobileOpen(true);
             }}
           >
@@ -321,126 +494,18 @@ export default function Navbar() {
         </div>
       </div>
 
-      <dialog
-        id="navbar-mobile"
-        ref={mobileDialog}
-        aria-label={t("navigation.menu")}
-        data-mobile-sheet-open={mobileOpen}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-sy-bg text-sy-ink open:flex"
-        onClose={() => {
-          setMobileOpen(false);
-          setMobileProducts(false);
-        }}
-      >
-        <div className="flex h-20 shrink-0 items-center justify-between border-b border-sy-hairline wrap-pad">
-          <Link href="/" className={linkFocus} onClick={closeMobile}>
-            <Image
-              src="/logo-sydeco-horizontal-2x.png"
-              alt="Sydeco"
-              width={132}
-              height={32}
-              className="h-8 w-auto"
-            />
-          </Link>
-          <Button
-            variant="outline"
-            size="icon"
-            className="border-sy-hairline"
-            aria-label={t("navigation.closeMenu")}
-            onClick={closeMobile}
-          >
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto wrap-pad">
-          <div className="border-b border-sy-hairline">
-            <button
-              type="button"
-              aria-expanded={mobileProducts}
-              onClick={() => setMobileProducts(!mobileProducts)}
-              className={cn(
-                "flex w-full items-center justify-between py-4 text-left text-title-s transition-colors",
-                linkFocus,
-                productsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
-              )}
-            >
-              {t("navigation.products")}
-              <ChevronDown
-                aria-hidden
-                className={cn(
-                  "h-4 w-4 transition-transform duration-[var(--dur-state)]",
-                  mobileProducts && "rotate-180"
-                )}
-              />
-            </button>
-            {mobileProducts && (
-              <MenuList
-                groups={productGroups}
-                pathname={pathname}
-                containerClassName="pb-3"
-                itemClassName={sheetItem}
-                headClassName={sheetHead}
-                onNavigate={closeMobile}
-              />
-            )}
-          </div>
-
-          <Link
-            href="/products/mini-fw-ai"
-            onClick={closeMobile}
-            className={cn(
-              "block border-b border-sy-hairline py-4 text-title-s transition-colors",
-              linkFocus,
-              sectorsActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
-            )}
-          >
-            {t("navigation.sectors")}
-          </Link>
-
-          <div className="border-b border-sy-hairline py-4">
-            <Link
-              href={doctrineHref(locale)}
-              onClick={closeMobile}
-              className={cn(
-                "block text-title-s transition-colors",
-                linkFocus,
-                doctrineActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
-              )}
-            >
-              {t("navigation.aiDoctrine")}
-            </Link>
-            <MenuList
-              groups={doctrineGroups}
-              pathname={pathname}
-              containerClassName="mt-2 space-y-2"
-              itemClassName={sheetDoctrineItem}
-              onNavigate={closeMobile}
-            />
-          </div>
-
-          <Link
-            href="/about"
-            onClick={closeMobile}
-            className={cn(
-              "block border-b border-sy-hairline py-4 text-title-s transition-colors",
-              linkFocus,
-              aboutActive ? "text-sy-ink" : "text-sy-muted hover:text-sy-ink"
-            )}
-          >
-            {t("navigation.about")}
-          </Link>
-        </div>
-
-        <div className="shrink-0 space-y-5 border-t border-sy-hairline py-5 wrap-pad">
-          <LocaleSwitch />
-          <Button asChild className="w-full">
-            <a href={DEMO_HREF} onClick={closeMobile}>
-              {t("navigation.requestDemo")}
-            </a>
-          </Button>
-        </div>
-      </dialog>
+      <MobileMenuDialog
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        registers={registers}
+        totalProducts={totalProducts}
+        doctrineLinks={doctrineLinks}
+        productsActive={productsActive}
+        sectorsActive={sectorsActive}
+        doctrineActive={doctrineActive}
+        aboutActive={aboutActive}
+        pathname={pathname}
+      />
     </header>
   );
 }

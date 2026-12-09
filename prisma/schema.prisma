@@ -1,0 +1,401 @@
+// Prisma schema for PT. Sydeco
+// Auth.js (NextAuth v5) + Product catalog + QRIS orders
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Direct (non-pooled) connection used by the Prisma CLI for migrations and
+  // by PostgreSQL LISTEN/NOTIFY for cross-instance order events.
+  // Prisma requires this variable to be present and non-empty: a missing or
+  // blank DIRECT_URL fails `prisma validate` / `migrate` with P1012.
+  // In local development set it to the same value as DATABASE_URL.
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================
+// AUTH.JS MODELS
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  role          UserRole  @default(CUSTOMER)
+  accounts      Account[]
+  sessions      Session[]
+  orders        Order[]
+  subscriptions Subscription[]
+  entitlements  Entitlement[]
+  auditLogs     AuditLog[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  FINANCE
+  SUPPORT
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================
+// PRODUCT CATALOG (source of truth for price)
+// ============================================
+
+model Product {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  priceIdr  Int      @default(0) // Legacy catalog field; purchasable prices belong to ProductPlan.
+  currency  String   @default("IDR")
+  active    Boolean  @default(false)
+  plans     ProductPlan[]
+  orders    Order[]
+  orderItems OrderItem[]
+  subscriptions Subscription[]
+  entitlements Entitlement[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// A product can have one-time purchase offers and/or recurring plans.
+// SUBSCRIPTION plans describe the billing period; QRIS renewals are manual
+// unless a future provider integration explicitly supports recurring charges.
+model ProductPlan {
+  id                String       @id @default(cuid())
+  productId         String
+  code              String
+  name              String
+  description       String?      @db.Text
+  purchaseType      PurchaseType
+  priceIdr          Int
+  currency          String       @default("IDR")
+  intervalUnit      PlanInterval?
+  intervalCount     Int?
+  accessDurationDays Int?
+  featureKeys       String[]     @default([])
+  quotas            Json?
+  active            Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  product       Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  orders        Order[]
+  orderItems    OrderItem[]
+  subscriptions Subscription[]
+  entitlements  Entitlement[]
+
+  @@unique([productId, code])
+  @@index([productId, active])
+  @@index([purchaseType, active])
+}
+
+enum PurchaseType {
+  ONE_TIME
+  SUBSCRIPTION
+}
+
+enum PlanInterval {
+  DAY
+  WEEK
+  MONTH
+  YEAR
+}
+
+// ============================================
+// ORDERS / PAYMENTS
+// ============================================
+
+enum OrderStatus {
+  PENDING
+  PAID
+  EXPIRED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+  CANCELED
+  REFUNDED
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  EXPIRED
+}
+
+enum EntitlementStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  orderId    String      @unique // public order id sent to gateway
+  userId     String
+  productId  String
+  planId     String?
+  subscriptionId String?
+  planNameSnapshot String?
+  purchaseTypeSnapshot PurchaseType?
+  amount     Int // snapshot of price at checkout time
+  status     OrderStatus @default(PENDING)
+  qrString   String?     @db.Text // Legacy checkout field; new payment attempts belong to Payment.
+  gatewayRef String?     // Legacy checkout field; new provider refs belong to Payment.
+  expiresAt  DateTime?   // Legacy checkout field; new expiry belongs to Payment.
+  paidAt     DateTime?
+  refundedAt DateTime?
+  refundAmount Int?
+  refundReason String? @db.Text
+  refundRef String? @unique // Xendit refund_id
+  refundReference String? @unique // merchant reference_id; also prevents duplicate requests
+  refundStatus String? // PENDING | SUCCEEDED | FAILED
+  refundFailureCode String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  user    User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product Product    @relation(fields: [productId], references: [id])
+  plan    ProductPlan? @relation(fields: [planId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  payments Payment[]
+  items   OrderItem[]
+  entitlements Entitlement[]
+  emails  EmailLog[]
+
+  @@index([userId, status])
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([status, refundStatus, updatedAt])
+  @@index([planId])
+  @@index([subscriptionId, createdAt])
+}
+
+// One line of a cart checkout. An order may hold several items; each item
+// carries its own price snapshot and its own entitlement after payment.
+// Legacy single-product orders keep their productId/planId columns and have
+// no OrderItem rows, so both shapes must stay readable.
+model OrderItem {
+  id                  String       @id @default(cuid())
+  orderId             String
+  productId           String
+  planId              String
+  subscriptionId      String?
+  productNameSnapshot String
+  planNameSnapshot    String
+  purchaseTypeSnapshot PurchaseType
+  unitAmount          Int
+  quantity            Int          @default(1)
+  lineAmount          Int
+  createdAt           DateTime     @default(now())
+
+  order        Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan         ProductPlan  @relation(fields: [planId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  entitlement  Entitlement?
+
+  @@index([orderId])
+  @@index([planId])
+  @@index([subscriptionId])
+}
+
+// One order can have multiple payment attempts (for example, an expired QRIS
+// attempt followed by a new one). Provider-specific IDs belong here.
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  provider          String        @default("XENDIT")
+  channel           String        @default("QRIS")
+  status            PaymentStatus @default(PENDING)
+  amount            Int
+  currency          String        @default("IDR")
+  providerPaymentId String?       @unique
+  providerRequestId String?       @unique
+  qrString          String?       @db.Text
+  // Set instead of qrString when the channel is a virtual account.
+  virtualAccountNumber String?
+  expiresAt         DateTime?
+  paidAt            DateTime?
+  failureCode       String?
+  reconciledAt      DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  order  Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  events WebhookEvent[]
+
+  @@index([orderId, createdAt])
+  @@index([status, expiresAt])
+  @@index([status, updatedAt])
+  @@index([status, reconciledAt, updatedAt])
+}
+
+// Billing lifecycle for recurring products. Each renewal is a separate order
+// and payment; the provider QRIS flow does not imply automatic debit.
+model Subscription {
+  id                String             @id @default(cuid())
+  userId            String
+  productId         String
+  planId            String
+  status            SubscriptionStatus @default(INCOMPLETE)
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  cancelAtPeriodEnd  Boolean            @default(false)
+  canceledAt         DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product     Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan        ProductPlan   @relation(fields: [planId], references: [id], onDelete: Restrict)
+  orders      Order[]
+  orderItems  OrderItem[]
+  entitlements Entitlement[]
+
+  @@index([userId, status])
+  @@index([status, currentPeriodEnd])
+}
+
+// Records the access granted by a successfully fulfilled order. One-time
+// purchases and subscription periods both produce entitlement history rows.
+// Cart orders grant one entitlement per OrderItem; legacy single-product
+// orders keep their one entitlement keyed by orderId.
+model Entitlement {
+  id             String            @id @default(cuid())
+  userId         String
+  productId      String
+  planId         String?
+  orderId        String
+  orderItemId    String?           @unique
+  subscriptionId String?
+  status         EntitlementStatus @default(ACTIVE)
+  startsAt       DateTime           @default(now())
+  endsAt         DateTime?
+  revokedAt      DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product      Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan         ProductPlan?  @relation(fields: [planId], references: [id], onDelete: SetNull)
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  orderItem    OrderItem?    @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status, endsAt])
+  @@index([productId, status])
+  @@index([orderId])
+  @@index([subscriptionId, startsAt])
+}
+
+model EmailLog {
+  id          String    @id @default(cuid())
+  orderId     String
+  kind        String    @default("PAYMENT_RECEIPT")
+  dedupeKey   String?   @unique
+  to          String
+  subject     String
+  status      String // PENDING | SENT | FAILED | SKIPPED
+  error       String?   @db.Text
+  attempts    Int       @default(0) // number of delivery attempts already made
+  nextRetryAt DateTime? // null when SENT, FAILED, or SKIPPED
+  sentAt      DateTime? // set only when the email was actually delivered
+  createdAt   DateTime  @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  // Drives the retry cron: "PENDING rows whose nextRetryAt has passed".
+  @@index([status, nextRetryAt])
+}
+
+// ============================================
+// WEBHOOK IDEMPOTENCY
+// ============================================
+
+model WebhookEvent {
+  id        String   @id @default(cuid())
+  eventId   String   @unique // "<payment_id>:<event>:<payment_status>"
+  paymentId String?
+  payload   Json
+  processedAt DateTime?
+  processingError String? @db.Text
+  createdAt DateTime @default(now())
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([paymentId, createdAt])
+  @@index([createdAt])
+}
+
+// Admin authorization is attached to User.role; this records sensitive
+// back-office actions for accountability and later review.
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([action, createdAt])
+}

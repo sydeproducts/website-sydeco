@@ -1,0 +1,150 @@
+{
+  "source": "Figma file udllRQs3OotAJlx6ylKxOp, page 'Homepage v2 — Desktop 1440', section 2223:2282 ('SYDECO — Inner pages · The Sovereign Ledger v1'), extracted 2026-11-26 via Desktop Bridge. Frame origins (page-absolute, subtract from x/y to get frame-relative): landing (2700,120), about (4300,120), catalog (5900,120), productDetail (2700,1260), services (4300,1260), doctrine (5900,1260), blog (2700,2400), legal (4300,2400), demo (5900,2400). All frames 1440×900, One Screen Rule; titles sit at header+40 (frame-relative y≈120); type styles map as in homepage-copy.json. Chrome (nav/footer) identical to the homepage — not repeated per frame.",
+  "designerNotes": {
+    "landing": "word-is-the-layout: the campaign title set huge · motion: statement entrance once, no loop",
+    "about": "milestones from about/page.tsx · leadership: HOUYOUX, Ali Agus · motion: rows reveal on scroll",
+    "catalog": "all 16 products from products.ts, grouped by register · motion: groups reveal on scroll",
+    "productDetail": "Archangel as the template ×16 · specs verbatim from the datasheet · motion: spec rows staggered · source: products.ts",
+    "services": "left statement, right four service registers · from services/page.tsx · motion: register reveal",
+    "doctrine": "articles from the RISKIPSO charter (advisory, bounded, dual-key, evidence, sovereign) · one dark band",
+    "blog": "entries load from /api/blogs at runtime — empty state shown is real · motion: rows reveal",
+    "legal": "one template for license, privacy, terms · existing policy copy flows in Body · max 68ch · copy exists in the codebase",
+    "demo": "Input/Field spec incl. the error state from DESIGN.md · no invented commitments · sends to /api/contact · rate-limited · no newsletter · 'What happens' block left out until approved copy exists"
+  },
+  "landing": {
+    "h1": "Cybersecurity\nfor Indonesia.",
+    "lead": "A national guide to digital safety — from the country's own security house.",
+    "buttons": ["Read the guide", "Request a demo →"],
+    "note": "Campaign statement page — word-is-the-layout (Display-scale title centered on the statement). 'Read the guide' target: the guide content is the landing page's own scroll or the blog — confirm at plan time from existing landing/page.tsx content."
+  },
+  "about": {
+    "h2": "The record of the house",
+    "lead": "Sovereign security and AI, built in Indonesia, run on your ground.",
+    "milestones": [
+      { "year": "2016", "event": "SmartCooperative \"Saving & Loan\" launches", "label": "LAUNCH" },
+      { "year": "CEBIT", "event": "CeBIT Hanover participant", "label": "EXHIBITION" },
+      { "year": "COMMUNICASIA", "event": "CommunicAsia Singapore participant", "label": "EXHIBITION" },
+      { "year": "ARCHANGEL LINE", "event": "Next-generation firewall with antivirus, AI and VPN server", "label": "PRODUCT" },
+      { "year": "PQC", "event": "Post-quantum encryption without keys", "label": "RESEARCH" },
+      { "year": "E2E", "event": "Professional messenger, zero-trust end to end", "label": "PRODUCT" }
+    ],
+    "leadership": [
+      { "name": "Patrick HOUYOUX, LL.M.", "role": "President-Director & major shareholder" },
+      { "name": "Prof. Dr. Ir. Ali Agus, DAA., DEA., IPU., ASEAN Eng.", "role": "Commissioner and shareholder" }
+    ],
+    "note": "Milestone rows: year chip (Mono Label) left, event (Body-S) center, label (Mono Chip) right — ledger-row geometry. LEADERSHIP block: label + two name/role pairs side by side (Title + Body-S)."
+  },
+  "catalog": {
+    "h2": "Every instrument",
+    "lead": "Sixteen products in six registers, one stack.",
+    "registers": [
+      { "head": "FIREWALLS", "products": [
+        { "name": "Archangel", "spec": "10 Gbps", "price": "$299/mo", "href": "/products/archangel" },
+        { "name": "MiniFW-AI", "spec": "six sector editions", "price": "by sector", "href": "/products/mini-fw-ai" }
+      ]},
+      { "head": "AI & DOCUMENTS", "products": [
+        { "name": "Deep Learning Machine", "spec": "on-prem", "price": "contact sales", "href": "/products/sydeco-deep-learning-machine" },
+        { "name": "LightML Engine", "spec": "CPU-only", "price": "contact sales", "href": "/products/sydeco-light-machine-learning-engine" },
+        { "name": "Legal Doc Verifier", "spec": "PDF report", "price": "contact sales", "href": "/products/legal-doc-verifier" },
+        { "name": "Contract Risk Analyzer", "spec": "risk score", "price": "Rp 250–500k", "href": "/products/contract-risk-analyzer" }
+      ]},
+      { "head": "CLOUD", "products": [
+        { "name": "Sydecloud", "spec": "AES-256", "price": "$199/mo", "href": "/products/sydecloud" }
+      ]},
+      { "head": "APPLICATION SECURITY", "products": [
+        { "name": "RitAPI", "spec": "<1 ms", "price": "$399/mo", "href": "/products/ritapi" },
+        { "name": "RitAPI V-Sentinel", "spec": "1M req/s", "price": "contact sales", "href": "/products/ritapi-v-sentinel" }
+      ]},
+      { "head": "GOVERNANCE", "products": [
+        { "name": "RISKIPSO", "spec": "SOC-AI-SOAR", "price": "in preparation", "href": "/products/riskipso" }
+      ]},
+      { "head": "BUNDLES", "products": [
+        { "name": "All In One", "spec": "four products", "price": "$799/mo", "href": "/products/all-in-one" }
+      ]}
+    ],
+    "proofLine": "Prices and specs from product datasheets. Sector editions ship preset policies.",
+    "note": "Two-column ledger (halves at wrap-0 and wrap-732): registers flow down the columns (FIREWALLS+AI&DOCUMENTS+CLOUD left, APPLICATION SECURITY+GOVERNANCE+BUNDLES right per frame). Row: name (Title-s SemiBold) + spec (Mono Data) + price (Mono Label) + arrow — compact ledger rows (~41px pitch, tighter than the 88px homepage rows)."
+  },
+  "productDetail": {
+    "registerChip": "FIREWALL",
+    "h1": "Archangel",
+    "lead": "Archangel protects in depth against attacks from outside and inside the private network — AI-driven detection on a 1U rackmount.",
+    "priceLine": "FROM $299/MO",
+    "buttons": ["Request a demo", "Read the datasheet →"],
+    "bundleLabel": "BUNDLED IN ALL IN ONE",
+    "whatItDoes": { "head": "WHAT IT DOES", "chips": ["AI THREAT DETECTION", "DEEP PACKET INSPECTION", "INTRUSION PREVENTION", "GEOLOCATION BLOCKING", "NIDS/HIDS/IPS/DPI", "VPN SUPPORT"] },
+    "specifications": { "head": "SPECIFICATIONS", "rows": [
+      { "label": "Throughput", "value": "10 Gbps" },
+      { "label": "Concurrent sessions", "value": "1,000,000" },
+      { "label": "VPN tunnels", "value": "5,000" },
+      { "label": "Users", "value": "Unlimited" },
+      { "label": "High availability", "value": "Active-passive & active-active" },
+      { "label": "Form factor", "value": "1U rackmount" },
+      { "label": "Power", "value": "150 W" },
+      { "label": "Operating temp", "value": "0–40°C" }
+    ]},
+    "note": "Template ×16, driven by products.ts. Left half: register chip (Mono Label), Display h1, Lead, price line (Mono Label uppercase), primary button + 'Read the datasheet →' link, WHAT IT DOES chips (Mono Chip), BUNDLED label. Right half (from wrap+732): the spec sheet as a paper datasheet card (Card shadow, spec labels Mono Data left / values Mono Label right) on the product-wash stage with the product plate — per DESIGN.md §Product brands. Whole main content wrapped in [data-product=<slug>] zone. Specs verbatim from the datasheet (products.ts)."
+  },
+  "services": {
+    "leadLabel": "FOUR REGISTERS",
+    "h2": "Services",
+    "lead": "Assessment, protection, response and training from the house that builds the instruments.",
+    "cta": "Talk to the team →",
+    "proofLine": "Every engagement runs on your infrastructure. Nothing leaves your walls.",
+    "registers": [
+      { "head": "CLOUD SECURITY", "items": ["Cloud security assessment", "Cloud compliance management", "Cloud access security broker"] },
+      { "head": "DATA PROTECTION", "items": ["Data encryption & protection", "Data loss prevention", "Key management systems"] },
+      { "head": "INCIDENT RESPONSE", "items": ["Emergency response team", "Incident containment", "Digital forensics"] },
+      { "head": "PEOPLE", "items": ["Employee security training", "Compliance training", "Executive security briefings"] }
+    ],
+    "note": "Split: left statement (label, H2, lead, CTA, proof line), right half the four registers as ruled lists (Mono Caps heads, Body-S items with arrows)."
+  },
+  "doctrine": {
+    "h2": "AI Doctrine",
+    "lead": "How Sydeco's intelligence is allowed to work.",
+    "featuredArticle": {
+      "title": "AI is advisory. Authority is human.",
+      "label": "RISKIPSO CHARTER · IN PREPARATION",
+      "principles": [
+        { "num": "01", "title": "Advisory only", "body": "Sydeco AI observes and recommends. It never acts alone." },
+        { "num": "02", "title": "Bounded and reversible", "body": "Every automated action stays inside isolated, reversible bounds." },
+        { "num": "03", "title": "Dual human key", "body": "A requester never approves their own action." },
+        { "num": "04", "title": "Evidence kept", "body": "Each decision writes a cryptographic hash to the audit trail." },
+        { "num": "05", "title": "Sovereign by default", "body": "Models run on-prem. Nothing leaves your walls." }
+      ]
+    },
+    "note": "One dark band on this page (the Single Band Rule's one band): the charter's five principles render as an inv-* band — num (Mono Data, Band Grey), title (Title, Band Paper), body (Body-S, Band Grey). The two existing constitution articles (EN/FR) remain the long-form pages; this frame is the doctrine index — links to the articles from here."
+  },
+  "blog": {
+    "h2": "Field notes",
+    "lead": "From the Sydeco blog.",
+    "latestLabel": "LATEST ENTRY",
+    "latestStructure": { "note": "title in Title style, standfirst in Body, date in Mono Data; the newest post renders here" },
+    "readEntry": "READ ENTRY →",
+    "rowStructure": { "date": "YYYY-MM-DD (Mono Data, left)", "title": "post title (Body-S ink)", "arrow": "right", "note": "repeats per post, newest first, ruled, one line each" },
+    "note": "Entries load from /api/blogs at runtime — the frame's entry texts are placeholders, NOT copy. The empty state shown in the frame is the real empty state (no invented entries; PRODUCT.md forbids them)."
+  },
+  "legal": {
+    "h2ByExample": "Terms of use",
+    "lastUpdatedLabel": "LAST UPDATED — FROM THE POLICY PAGE",
+    "sectionStructure": { "number": "n. (Mono Data)", "title": "H3", "body": "Body 16/26, max 68ch, prose in Instrument Sans never mono" },
+    "note": "One template for license, privacy-policy, terms-of-use: H2 = the page's own title, the last-updated line from the policy page, numbered sections with existing copy flowing in. No invented legal text."
+  },
+  "demo": {
+    "h2": "Request a demo",
+    "lead": "Tell us what to show you.",
+    "preferEmail": "Prefer email? sales@sydeco.example →",
+    "fields": [
+      { "label": "Name", "placeholder": "name@agency.example → NOTE: frame shows an email placeholder on Name — likely a frame artifact; use a name placeholder (e.g. 'Rina Kusuma') since DESIGN.md forbids .example addresses only for email fields. Confirm at plan time." },
+      { "label": "Work email", "placeholder": "it-security@agency", "error": "Enter a full work email, like name@agency.example." },
+      { "label": "Organisation", "placeholder": "name@agency.example → same frame artifact; use an org name placeholder." },
+      { "label": "What should the demo cover?", "placeholder": "(textarea — frame reuses the field placeholder; draft a neutral placeholder at plan time, e.g. 'Which instruments should we show you?')" }
+    ],
+    "submit": "Request a demo",
+    "openItems": [
+      "The frame's 'Prefer email? sales@sydeco.example' reuses the .example placeholder — apply the homepage ruling: the real address already used site-wide (support@sydeco.co.id), unless a sales inbox exists.",
+      "No 'What happens' block until approved copy exists (designer note).",
+      "Form sends to /api/contact (CSRF + honeypot + rate-limit already live); no newsletter."
+    ]
+  }
+}

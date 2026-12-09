@@ -1,0 +1,182 @@
+{
+  "navigation": {
+    "about": "À propos",
+    "blog": "Blog",
+    "services": "Services",
+    "products": "Produits",
+    "sectors": "Secteurs",
+    "aiDoctrine": "Doctrine IA",
+    "allProducts": "Tous les produits",
+    "allMiniFwAi": "Tous les MiniFW-AI",
+    "ritapiVSentinel": "RitAPI V-Sentinel",
+    "lightmlEngine": "Sydeco LightML Engine",
+    "deepLearningMachine": "Sydeco Deep Learning Machine",
+    "artificialIntelligence": "Intelligence artificielle",
+    "minifwAi": "MiniFW-AI",
+    "miniFwAiGovernment": "MiniFW-AI Government",
+    "miniFwAiFinancial": "MiniFW-AI Financial",
+    "miniFwAiHospital": "MiniFW-AI Hospital",
+    "miniFwAiSchool": "MiniFW-AI School",
+    "miniFwAiLegal": "MiniFW-AI Legal",
+    "miniFwAiEstablishments": "MiniFW-AI Establishments",
+    "requestDemo": "Demander une démo",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "englishVersion": "Version anglaise",
+    "frenchVersion": "Version française"
+  },
+  "products": {
+    "all-in-one": "All In One",
+    "archangel": "Archangel",
+    "sydecloud": "Sydecloud",
+    "ritapi": "RitAPI",
+    "legaldocverifier": "Legal Doc Verifier",
+    "contractriskanalyzer": "Contract Risk Analyzer",
+    "riskipso": "RISKIPSO en préparation"
+  },
+  "footer": {
+    "privacyPolicy": "Politique de confidentialité",
+    "termsConditions": "Conditions d'utilisation",
+    "license": "Licence",
+    "headProducts": "Produits",
+    "headSectors": "Secteurs",
+    "headCompany": "Entreprise",
+    "headContact": "Contact",
+    "sectorGovernment": "Gouvernement",
+    "sectorFinancial": "Finance",
+    "sectorHospital": "Hôpital",
+    "sectorSchool": "École",
+    "sectorLegal": "Juridique",
+    "sectorEstablishments": "Établissements",
+    "supportEmail": "support@sydeco.co.id",
+    "legalLine": "© {year} PT SYDECO",
+    "colophonTag": "INDONÉSIE · ON-PREM · DEPUIS 2013",
+    "backToTop": "Haut de page",
+    "deploymentHead": "DÉPLOIEMENT",
+    "deploymentSpec": "On-Prem · Cloud Privé · Réseau Isolé",
+    "securitySpec": "SOC 24/7 · AES-256"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "readMore": "Lire Plus",
+    "getStarted": "Commencer",
+    "learnMore": "En Savoir Plus",
+    "contactUs": "Nous Contacter"
+  },
+  "services": {
+    "title": "Nos Services",
+    "subtitle": "Solutions de sécurité complètes pour votre entreprise"
+  },
+  "meta": {
+    "title": "PT. Sydeco - Solutions de Sécurité de Confiance",
+    "description": "PT. Sydeco en tant que fournisseur de solutions de sécurité de confiance, nous proposons une large gamme de solutions de sécurité pour protéger vos actifs numériques contre les cybermenaces évolutives."
+  },
+  "breadcrumb": {
+    "home": "Accueil",
+    "about": "À Propos",
+    "services": "Services",
+    "products": "Produits",
+    "blog": "Blog"
+  },
+  "cta": {
+    "preTitle": "Sécurisez votre",
+    "preSubtitle": "infrastructure numérique aujourd'hui",
+    "title": "Prêt à Sécuriser\nVotre Entreprise?",
+    "description": "Contactez nos experts en cybersécurité pour discuter de vos besoins de sécurité et découvrir comment nous pouvons protéger vos actifs numériques.",
+    "button": "Prendre contact",
+    "stats": {
+      "monitoring": {
+        "value": "24/7",
+        "label": "Surveillance de Sécurité"
+      },
+      "certification": {
+        "value": "ISO",
+        "label": "27001 Certifié"
+      },
+      "detection": {
+        "value": "99%",
+        "label": "Taux de Détection des Menaces"
+      }
+    }
+  },
+  "contactForm": {
+    "title": "Contactez Nos\nExperts",
+    "formTitle": "Contactez-Nous\nAujourd'hui",
+    "namePlaceholder": "Votre Nom",
+    "emailPlaceholder": "Votre Email",
+    "subjectPlaceholder": "Sujet",
+    "messagePlaceholder": "Votre Message",
+    "submitButton": "Envoyer le Message",
+    "backgroundText": "CONTACT",
+    "tagline": "Support Expert Depuis 2013",
+    "successMessage": "Message envoyé avec succès ! Nous vous recontacterons bientôt.",
+    "errorMessage": "Échec de l'envoi du message. Veuillez réessayer.",
+    "sendingMessage": "Envoi en cours...",
+    "networkError": "Erreur réseau. Veuillez vérifier votre connexion et réessayer."
+  },
+  "servicesSection": {
+    "badge": "Nos Services",
+    "title": "Services de\nCybersécurité\nComplets",
+    "services": {
+      "networkSecurity": {
+        "title": "Sécurité Réseau",
+        "description": "Protection pare-feu avancée et surveillance réseau pour protéger votre infrastructure."
+      },
+      "dataEncryption": {
+        "title": "Chiffrement des Données",
+        "description": "Solutions de chiffrement de bout en bout protégeant les données sensibles sur toutes les plateformes."
+      },
+      "threatMonitoring": {
+        "title": "Surveillance des Menaces",
+        "description": "Centre d'opérations de sécurité 24/7 avec détection et réponse aux menaces en temps réel."
+      },
+      "incidentResponse": {
+        "title": "Réponse aux Incidents",
+        "description": "Réponse rapide aux incidents et analyse judiciaire pour minimiser les violations de sécurité."
+      },
+      "securityTraining": {
+        "title": "Formation en Sécurité",
+        "description": "Formation complète de sensibilisation à la cybersécurité pour votre équipe et vos employés."
+      }
+    }
+  },
+  "team": {
+    "badge": "À Propos de Nous",
+    "title": "Partenaire de cybersécurité de confiance depuis plus de {years} années d'excellence en sécurité",
+    "years": "15",
+    "description1": "Nous nous engageons dans la sécurité, l'innovation et la protection de vos actifs numériques.",
+    "description2": "Notre entreprise se spécialise dans la fourniture de solutions de cybersécurité complètes adaptées aux divers besoins des entreprises, des services financiers aux soins de santé.",
+    "stats": {
+      "uptime": {
+        "value": "99.9%",
+        "label": "Garantie de disponibilité sécurisée"
+      },
+      "monitoring": {
+        "value": "24/7",
+        "label": "Couverture de surveillance des menaces"
+      }
+    },
+    "qualityBadge": "Certifié ISO 27001",
+    "experienceBadge": "Années de Sécurité",
+    "securityExcellence": "Excellence en Sécurité",
+    "securityApproach": "Approche axée sur la sécurité dans toutes les opérations",
+    "members": {
+      "johnAnderson": {
+        "name": "John Anderson",
+        "role": "Architecte de Sécurité"
+      },
+      "sarahWilson": {
+        "name": "Sarah Wilson",
+        "role": "Gestionnaire SOC"
+      },
+      "michaelChen": {
+        "name": "Michael Chen",
+        "role": "Testeur de Pénétration"
+      },
+      "emmaRodriguez": {
+        "name": "Emma Rodriguez",
+        "role": "Responsable de Conformité"
+      }
+    }
+  }
+}

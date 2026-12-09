@@ -1,0 +1,182 @@
+{
+  "navigation": {
+    "about": "About",
+    "blog": "Blog",
+    "services": "Services",
+    "products": "Products",
+    "sectors": "Sectors",
+    "aiDoctrine": "AI Doctrine",
+    "allProducts": "All Products",
+    "allMiniFwAi": "All MiniFW-AI",
+    "ritapiVSentinel": "RitAPI V-Sentinel",
+    "lightmlEngine": "Sydeco LightML Engine",
+    "deepLearningMachine": "Sydeco Deep Learning Machine",
+    "artificialIntelligence": "Artificial intelligence",
+    "minifwAi": "MiniFW-AI",
+    "miniFwAiGovernment": "MiniFW-AI Government",
+    "miniFwAiFinancial": "MiniFW-AI Financial",
+    "miniFwAiHospital": "MiniFW-AI Hospital",
+    "miniFwAiSchool": "MiniFW-AI School",
+    "miniFwAiLegal": "MiniFW-AI Legal",
+    "miniFwAiEstablishments": "MiniFW-AI Establishments",
+    "requestDemo": "Request a demo",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "englishVersion": "English version",
+    "frenchVersion": "French version"
+  },
+  "products": {
+    "all-in-one": "All In One",
+    "archangel": "Archangel",
+    "sydecloud": "Sydecloud",
+    "ritapi": "RitAPI",
+    "legaldocverifier": "Legal Doc Verifier",
+    "contractriskanalyzer": "Contract Risk Analyzer",
+    "riskipso": "RISKIPSO in preparation"
+  },
+  "footer": {
+    "privacyPolicy": "Privacy policy",
+    "termsConditions": "Terms of use",
+    "license": "License",
+    "headProducts": "Products",
+    "headSectors": "Sectors",
+    "headCompany": "Company",
+    "headContact": "Contact",
+    "sectorGovernment": "Government",
+    "sectorFinancial": "Financial",
+    "sectorHospital": "Hospital",
+    "sectorSchool": "School",
+    "sectorLegal": "Legal",
+    "sectorEstablishments": "Establishments",
+    "supportEmail": "support@sydeco.co.id",
+    "legalLine": "© {year} PT SYDECO",
+    "colophonTag": "INDONESIA · ON-PREM · SINCE 2013",
+    "backToTop": "Return to top",
+    "deploymentHead": "DEPLOYMENT",
+    "deploymentSpec": "On-Prem · Private Cloud · Air-Gapped",
+    "securitySpec": "24/7 SOC · AES-256"
+  },
+  "common": {
+    "loading": "Loading...",
+    "readMore": "Read More",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Comprehensive security solutions for your business"
+  },
+  "meta": {
+    "title": "PT. Sydeco - Trusted Security Solutions",
+    "description": "PT. Sydeco as a trusted security solutions provider, we offer a wide range of security solutions to protect your digital assets from evolving cyber threats."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "products": "Products",
+    "blog": "Blog"
+  },
+  "cta": {
+    "preTitle": "Secure your digital",
+    "preSubtitle": "infrastructure today",
+    "title": "Ready To Secure\nYour Business?",
+    "description": "Get in touch with our cybersecurity experts to discuss your security needs and discover how we can protect your digital assets.",
+    "button": "Get in touch",
+    "stats": {
+      "monitoring": {
+        "value": "24/7",
+        "label": "Security Monitoring"
+      },
+      "certification": {
+        "value": "ISO",
+        "label": "27001 Certified"
+      },
+      "detection": {
+        "value": "99%",
+        "label": "Threat Detection Rate"
+      }
+    }
+  },
+  "contactForm": {
+    "title": "Get In Touch\nWith Our Experts",
+    "formTitle": "Contact Us\nToday",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "subjectPlaceholder": "Subject",
+    "messagePlaceholder": "Your Message",
+    "submitButton": "Send Message",
+    "backgroundText": "CONTACT",
+    "tagline": "Expert Support Since 2013",
+    "successMessage": "Message sent successfully! We'll get back to you soon.",
+    "errorMessage": "Failed to send message. Please try again.",
+    "sendingMessage": "Sending...",
+    "networkError": "Network error. Please check your connection and try again."
+  },
+  "servicesSection": {
+    "badge": "Our Services",
+    "title": "Comprehensive\nCybersecurity\nServices",
+    "services": {
+      "networkSecurity": {
+        "title": "Network Security",
+        "description": "Advanced firewall protection and network monitoring to safeguard your infrastructure."
+      },
+      "dataEncryption": {
+        "title": "Data Encryption",
+        "description": "End-to-end encryption solutions protecting sensitive data across all platforms."
+      },
+      "threatMonitoring": {
+        "title": "Threat Monitoring",
+        "description": "24/7 security operations center with real-time threat detection and response."
+      },
+      "incidentResponse": {
+        "title": "Incident Response",
+        "description": "Rapid incident response and forensic analysis to minimize security breaches."
+      },
+      "securityTraining": {
+        "title": "Security Training",
+        "description": "Comprehensive cybersecurity awareness training for your team and employees."
+      }
+    }
+  },
+  "team": {
+    "badge": "About Us",
+    "title": "Trusted cybersecurity partner for over {years} years of security excellence",
+    "years": "15",
+    "description1": "We're committed to security, innovation, and protecting your digital assets.",
+    "description2": "Our company specializes in delivering comprehensive cybersecurity solutions tailored to meet the diverse needs of enterprises, from financial services to healthcare.",
+    "stats": {
+      "uptime": {
+        "value": "99.9%",
+        "label": "Security uptime guarantee"
+      },
+      "monitoring": {
+        "value": "24/7",
+        "label": "Threat monitoring coverage"
+      }
+    },
+    "qualityBadge": "ISO 27001 Certified",
+    "experienceBadge": "Years Security",
+    "securityExcellence": "Security Excellence",
+    "securityApproach": "Security-first approach in all operations",
+    "members": {
+      "johnAnderson": {
+        "name": "John Anderson",
+        "role": "Security Architect"
+      },
+      "sarahWilson": {
+        "name": "Sarah Wilson",
+        "role": "SOC Manager"
+      },
+      "michaelChen": {
+        "name": "Michael Chen",
+        "role": "Penetration Tester"
+      },
+      "emmaRodriguez": {
+        "name": "Emma Rodriguez",
+        "role": "Compliance Officer"
+      }
+    }
+  }
+}

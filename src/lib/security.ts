@@ -1,3 +1,6 @@
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { isIP } from 'node:net';
+
 /**
  * Security utilities for the application
  * Contains validation, sanitization, rate limiting, CSRF protection, and security logging
@@ -91,6 +94,7 @@ class SecurityAlertTracker {
       'CSRF_TOKEN_INVALID': this.config.alertThresholds.csrfFailures,
       'XSS_ATTEMPT_DETECTED': this.config.alertThresholds.xssAttempts,
       'VALIDATION_FAILED': this.config.alertThresholds.validationFailures,
+      'PAYMENT_AMOUNT_MISMATCH': 1,
     };
     return thresholdMap[eventType];
   }
@@ -159,6 +163,7 @@ class SecurityAlertTracker {
       'CSRF_INVALID': 'high',
       'CSRF_TOKEN_INVALID': 'high',
       'XSS_ATTEMPT_DETECTED': 'critical',
+      'PAYMENT_AMOUNT_MISMATCH': 'critical',
     };
     return severityMap[eventType] || 'medium';
   }
@@ -240,26 +245,34 @@ const LEVEL_PRIORITY: Record<SecurityEventLevel, number> = {
   critical: 4,
 };
 
+function validIP(value: string | undefined): string | null {
+  return value && isIP(value) !== 0 ? value : null;
+}
+
 /**
  * Internal function for IP extraction (used by logger before getClientIP is available)
  */
 function getClientIPInternal(request: Request): string {
+  const nfIP = validIP(request.headers.get('x-nf-client-connection-ip')?.trim());
+  const cfIP = validIP(request.headers.get('cf-connecting-ip')?.trim());
+  const realIP = validIP(request.headers.get('x-real-ip')?.trim());
+
+  if (process.env.NETLIFY === 'true' && nfIP) return nfIP;
+  if (cfIP) return cfIP;
+  if (realIP) return realIP;
+  if (nfIP) return nfIP;
+
   const forwardedFor = request.headers.get('x-forwarded-for');
   if (forwardedFor) {
-    const ips = forwardedFor.split(',').map(ip => ip.trim());
-    return ips[0] || 'unknown';
+    const ips = forwardedFor
+      .split(',')
+      .map((ip) => ip.trim())
+      .filter((ip) => isIP(ip) !== 0);
+    if (ips.length > 0) {
+      return ips[ips.length - 1];
+    }
   }
-  
-  const realIP = request.headers.get('x-real-ip');
-  if (realIP) {
-    return realIP;
-  }
-  
-  const cfConnectingIP = request.headers.get('cf-connecting-ip');
-  if (cfConnectingIP) {
-    return cfConnectingIP;
-  }
-  
+
   return 'unknown';
 }
 
@@ -276,7 +289,7 @@ class SecurityLogger {
     this.config = {
       enabled: process.env.NODE_ENV !== 'test',
       minLevel: (process.env.SECURITY_LOG_LEVEL as SecurityEventLevel) || 'info',
-      logToConsole: process.env.NODE_ENV !== 'production',
+      logToConsole: true,
       logToFile: false,
       logEndpoint: process.env.SECURITY_LOG_ENDPOINT,
       ...config,
@@ -421,14 +434,6 @@ export function isValidLength(str: string, min: number, max: number): boolean {
   return str.length >= min && str.length <= max;
 }
 
-/**
- * Validates name format (letters, spaces, hyphens, apostrophes only)
- */
-export function isValidName(name: string): boolean {
-  const nameRegex = /^[a-zA-Z\s\-'À-ÿ\u0100-\u017F]+$/;
-  return nameRegex.test(name) && isValidLength(name, 2, 100);
-}
-
 // ============================================
 // INPUT SANITIZATION
 // ============================================
@@ -481,19 +486,24 @@ interface RateLimitEntry {
   resetTime: number;
 }
 
-// In-memory store for rate limiting
+// In-memory store for rate limiting (bounded to prevent unbounded growth under spray)
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
 const rateLimitStore = new Map<string, RateLimitEntry>();
+
+function pruneRateLimitStore(now: number): void {
+  for (const [key, entry] of rateLimitStore.entries()) {
+    if (now > entry.resetTime) {
+      rateLimitStore.delete(key);
+    }
+  }
+}
 
 // Clean up expired entries periodically
 if (typeof setInterval !== 'undefined') {
-  setInterval(() => {
-    const now = Date.now();
-    for (const [key, entry] of rateLimitStore.entries()) {
-      if (now > entry.resetTime) {
-        rateLimitStore.delete(key);
-      }
-    }
+  const rateLimitCleanupTimer = setInterval(() => {
+    pruneRateLimitStore(Date.now());
   }, 60000);
+  (rateLimitCleanupTimer as unknown as { unref?: () => void }).unref?.();
 }
 
 export interface RateLimitConfig {
@@ -521,6 +531,18 @@ export async function checkRateLimit(
   let entry = rateLimitStore.get(key);
   
   if (!entry || now > entry.resetTime) {
+    if (entry) {
+      rateLimitStore.delete(key);
+    } else if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+      pruneRateLimitStore(now);
+      if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+        const oldestKey = rateLimitStore.keys().next().value;
+        if (oldestKey !== undefined) {
+          rateLimitStore.delete(oldestKey);
+        }
+      }
+    }
+
     entry = {
       count: 1,
       resetTime: now + config.windowMs
@@ -569,49 +591,6 @@ export async function checkRateLimit(
   };
 }
 
-/**
- * Synchronous rate limit check for simpler use cases
- */
-export function checkRateLimitSync(
-  identifier: string,
-  config: RateLimitConfig
-): RateLimitResult {
-  const now = Date.now();
-  const key = `rate_limit:${identifier}`;
-  
-  let entry = rateLimitStore.get(key);
-  
-  if (!entry || now > entry.resetTime) {
-    entry = {
-      count: 1,
-      resetTime: now + config.windowMs
-    };
-    rateLimitStore.set(key, entry);
-    
-    return {
-      success: true,
-      remaining: config.maxRequests - 1,
-      resetTime: entry.resetTime
-    };
-  }
-  
-  if (entry.count >= config.maxRequests) {
-    return {
-      success: false,
-      remaining: 0,
-      resetTime: entry.resetTime
-    };
-  }
-  
-  entry.count++;
-  
-  return {
-    success: true,
-    remaining: config.maxRequests - entry.count,
-    resetTime: entry.resetTime
-  };
-}
-
 // ============================================
 // SECURITY HEADERS
 // ============================================
@@ -623,24 +602,6 @@ export const securityHeaders: Record<string, string> = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
-
-export const cspDirectives = {
-  'default-src': ["'self'"],
-  'script-src': ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
-  'style-src': ["'self'", "'unsafe-inline'"],
-  'img-src': ["'self'", 'data:', 'https:', 'blob:'],
-  'font-src': ["'self'", 'data:'],
-  'connect-src': ["'self'", 'https://blog.ritapi.io'],
-  'frame-ancestors': ["'none'"],
-  'base-uri': ["'self'"],
-  'form-action': ["'self'"],
-};
-
-export function generateCSP(): string {
-  return Object.entries(cspDirectives)
-    .map(([directive, sources]) => `${directive} ${sources.join(' ')}`)
-    .join('; ');
-}
 
 // ============================================
 // HONEYPOT DETECTION
@@ -655,139 +616,61 @@ export function isHoneypotTriggered(honeypotValue?: string): boolean {
 // ============================================
 
 export function secureCompare(a: string, b: string): boolean {
-  if (a.length !== b.length) {
-    return false;
-  }
-  
-  let result = 0;
-  for (let i = 0; i < a.length; i++) {
-    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  
-  return result === 0;
+  const aBytes = Buffer.from(a);
+  const bBytes = Buffer.from(b);
+  return aBytes.length === bBytes.length && timingSafeEqual(aBytes, bBytes);
 }
 
 // ============================================
 // CSRF PROTECTION
 // ============================================
 
-const csrfTokenStore = new Map<string, { token: string; expires: number }>();
+const STATELESS_CSRF_TTL_MS = 60 * 60 * 1000;
+let processBootKey: string | null = null;
 
-if (typeof setInterval !== 'undefined') {
-  setInterval(() => {
-    const now = Date.now();
-    for (const [key, entry] of csrfTokenStore.entries()) {
-      if (now > entry.expires) {
-        csrfTokenStore.delete(key);
-      }
-    }
-  }, 300000);
-}
-
-function generateSecureToken(length: number = 32): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  const randomValues = new Uint32Array(length);
-  crypto.getRandomValues(randomValues);
-  
-  let token = '';
-  for (let i = 0; i < length; i++) {
-    token += chars[randomValues[i] % chars.length];
+function getStatelessCsrfSecret(): string {
+  const configured = process.env.AUTH_SECRET || process.env.CRON_SECRET;
+  if (configured) return configured;
+  if (!processBootKey) {
+    processBootKey = randomBytes(32).toString('hex');
   }
-  return token;
+  return processBootKey;
 }
 
-export interface CSRFConfig {
-  tokenLength?: number;
-  expiresIn?: number;
-  cookieName?: string;
+function hmacSha256Hex(secret: string, message: string): string {
+  return createHmac('sha256', secret).update(message).digest('hex');
 }
 
-const DEFAULT_CSRF_CONFIG: Required<CSRFConfig> = {
-  tokenLength: 32,
-  expiresIn: 60 * 60 * 1000,
-  cookieName: 'csrf_token',
-};
-
-export function generateCSRFToken(
-  sessionId: string,
-  config: CSRFConfig = {}
-): string {
-  const { tokenLength, expiresIn } = { ...DEFAULT_CSRF_CONFIG, ...config };
-  
-  const token = generateSecureToken(tokenLength);
-  const expires = Date.now() + expiresIn;
-  
-  csrfTokenStore.set(sessionId, { token, expires });
-  
-  securityLogger.log({
-    level: 'debug',
-    event: 'CSRF_TOKEN_GENERATED',
-    message: 'New CSRF token generated',
-    data: { sessionId: sessionId.substring(0, 10) + '...' },
-    timestamp: new Date().toISOString(),
-  });
-  
-  return token;
+/** Issues a stateless HMAC-SHA256 signed CSRF token valid for 1 hour. */
+export function createStatelessCsrfToken(): string {
+  const issuedAt = Date.now().toString();
+  const nonce = randomBytes(16).toString('hex');
+  const payload = `${issuedAt}.${nonce}`;
+  const sig = hmacSha256Hex(getStatelessCsrfSecret(), payload);
+  return `${payload}.${sig}`;
 }
 
-export function validateCSRFToken(sessionId: string, token: string): boolean {
-  const entry = csrfTokenStore.get(sessionId);
-  
-  if (!entry) {
-    securityLogger.log({
-      level: 'warn',
-      event: 'CSRF_TOKEN_NOT_FOUND',
-      message: 'CSRF token not found for session',
-      data: { sessionId: sessionId.substring(0, 10) + '...' },
-      timestamp: new Date().toISOString(),
-    });
+/** Verifies a stateless double-submit CSRF token against its cookie pair and HMAC signature. */
+export function verifyStatelessCsrfToken(token: string, cookieToken: string | undefined): boolean {
+  if (!token || !cookieToken) return false;
+  if (!secureCompare(token, cookieToken)) return false;
+
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+
+  const [issuedAtStr, nonce, sig] = parts;
+  if (!issuedAtStr || !nonce || !sig) return false;
+
+  const issuedAt = Number(issuedAtStr);
+  if (!Number.isInteger(issuedAt) || issuedAt <= 0) return false;
+
+  const now = Date.now();
+  if (issuedAt > now + 60_000 || now - issuedAt > STATELESS_CSRF_TTL_MS) {
     return false;
   }
-  
-  if (Date.now() > entry.expires) {
-    csrfTokenStore.delete(sessionId);
-    securityLogger.log({
-      level: 'warn',
-      event: 'CSRF_TOKEN_EXPIRED',
-      message: 'CSRF token expired',
-      data: { sessionId: sessionId.substring(0, 10) + '...' },
-      timestamp: new Date().toISOString(),
-    });
-    return false;
-  }
-  
-  const isValid = secureCompare(entry.token, token);
-  
-  if (!isValid) {
-    securityLogger.log({
-      level: 'warn',
-      event: 'CSRF_TOKEN_INVALID',
-      message: 'Invalid CSRF token provided',
-      data: { sessionId: sessionId.substring(0, 10) + '...' },
-      timestamp: new Date().toISOString(),
-    });
-  }
-  
-  return isValid;
-}
 
-export function invalidateCSRFToken(sessionId: string): void {
-  csrfTokenStore.delete(sessionId);
-}
-
-export function getCSRFSessionId(request: Request): string {
-  const ip = getClientIP(request);
-  const userAgent = request.headers.get('user-agent') || 'unknown';
-  
-  let hash = 0;
-  const str = `${ip}:${userAgent}`;
-  for (let i = 0; i < str.length; i++) {
-    const char = str.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash;
-  }
-  
-  return `csrf_${Math.abs(hash).toString(36)}`;
+  const expectedSig = hmacSha256Hex(getStatelessCsrfSecret(), `${issuedAtStr}.${nonce}`);
+  return secureCompare(sig, expectedSig);
 }
 
 // ============================================
@@ -856,123 +739,8 @@ export function logSecuritySuccess(request: Request, action: string): void {
 }
 
 // ============================================
-// REQUEST BODY SIZE LIMITS
-// ============================================
-
-/**
- * Request body size limit configuration
- */
-export interface BodySizeLimitConfig {
-  maxSizeBytes: number;
-  errorMessage?: string;
-}
-
-/**
- * Default body size limits for different content types
- */
-export const DEFAULT_BODY_LIMITS = {
-  json: 100 * 1024,        // 100KB for JSON
-  form: 500 * 1024,        // 500KB for form data
-  multipart: 5 * 1024 * 1024, // 5MB for file uploads
-  default: 100 * 1024,     // 100KB default
-};
-
-/**
- * Check if request body exceeds size limit
- * Returns null if OK, error message if exceeded
- */
-export async function checkBodySizeLimit(
-  request: Request,
-  config?: Partial<BodySizeLimitConfig>
-): Promise<{ ok: true; body: string } | { ok: false; error: string }> {
-  const contentType = request.headers.get('content-type') || '';
-  const contentLength = request.headers.get('content-length');
-  
-  // Determine max size based on content type
-  let maxSize = config?.maxSizeBytes || DEFAULT_BODY_LIMITS.default;
-  if (contentType.includes('application/json')) {
-    maxSize = config?.maxSizeBytes || DEFAULT_BODY_LIMITS.json;
-  } else if (contentType.includes('multipart/form-data')) {
-    maxSize = config?.maxSizeBytes || DEFAULT_BODY_LIMITS.multipart;
-  } else if (contentType.includes('application/x-www-form-urlencoded')) {
-    maxSize = config?.maxSizeBytes || DEFAULT_BODY_LIMITS.form;
-  }
-
-  // Quick check using Content-Length header
-  if (contentLength) {
-    const declaredSize = parseInt(contentLength, 10);
-    if (declaredSize > maxSize) {
-      securityLogger.log({
-        level: 'warn',
-        event: 'BODY_SIZE_EXCEEDED',
-        category: 'INPUT_VALIDATION',
-        message: `Request body size (${declaredSize} bytes) exceeds limit (${maxSize} bytes)`,
-        data: { declaredSize, maxSize, contentType },
-        timestamp: new Date().toISOString(),
-      });
-      
-      return {
-        ok: false,
-        error: config?.errorMessage || `Request body too large. Maximum size is ${Math.round(maxSize / 1024)}KB`,
-      };
-    }
-  }
-
-  // Read and validate actual body
-  try {
-    const body = await request.text();
-    const actualSize = new TextEncoder().encode(body).length;
-    
-    if (actualSize > maxSize) {
-      securityLogger.log({
-        level: 'warn',
-        event: 'BODY_SIZE_EXCEEDED',
-        category: 'INPUT_VALIDATION',
-        message: `Actual request body size (${actualSize} bytes) exceeds limit (${maxSize} bytes)`,
-        data: { actualSize, maxSize, contentType },
-        timestamp: new Date().toISOString(),
-      });
-      
-      return {
-        ok: false,
-        error: config?.errorMessage || `Request body too large. Maximum size is ${Math.round(maxSize / 1024)}KB`,
-      };
-    }
-    
-    return { ok: true, body };
-  } catch {
-    return {
-      ok: false,
-      error: 'Failed to read request body',
-    };
-  }
-}
-
-/**
- * Validate request body size from already-read content
- */
-export function validateBodySize(
-  body: string | object,
-  maxSizeBytes: number = DEFAULT_BODY_LIMITS.default
-): boolean {
-  const bodyStr = typeof body === 'string' ? body : JSON.stringify(body);
-  const size = new TextEncoder().encode(bodyStr).length;
-  return size <= maxSizeBytes;
-}
-
-// ============================================
 // REDIS RATE LIMITING (PRODUCTION-READY)
 // ============================================
-
-/**
- * Redis Rate Limiter Configuration
- */
-export interface RedisRateLimitConfig {
-  redisUrl: string;
-  keyPrefix?: string;
-  connectionTimeout?: number;
-  maxRetries?: number;
-}
 
 /**
  * Redis Rate Limiter Interface
@@ -1026,9 +794,14 @@ export async function checkRateLimitDistributed(
       
       const currentCount = await redisClient.incr(key);
       
-      // Set expiry on first request
+      // Set expiry on first request; clean up on failure so the key is not stranded with -1 TTL
       if (currentCount === 1) {
-        await redisClient.expire(key, windowSeconds);
+        try {
+          await redisClient.expire(key, windowSeconds);
+        } catch (expireError) {
+          await redisClient.del(key).catch(() => {});
+          throw expireError;
+        }
       }
       
       if (currentCount > config.maxRequests) {
@@ -1058,6 +831,7 @@ export async function checkRateLimitDistributed(
       };
     } catch (error) {
       // Fallback to in-memory on Redis error
+      console.error('[security] distributed rate limit unavailable; using per-instance fallback', error);
       securityLogger.log({
         level: 'error',
         event: 'REDIS_ERROR',
@@ -1071,38 +845,4 @@ export async function checkRateLimitDistributed(
   
   // Fallback to in-memory rate limiting
   return checkRateLimit(identifier, config);
-}
-
-// ============================================
-// ENHANCED SECURITY EVENT HELPERS
-// ============================================
-
-export async function logRateLimitEventWithAlert(request: Request, identifier: string, blocked: boolean): Promise<void> {
-  logRateLimitEvent(request, identifier, blocked);
-  
-  if (blocked) {
-    await securityAlertTracker.trackEvent('RATE_LIMIT_EXCEEDED', {
-      identifier: identifier.substring(0, 20),
-      ip: getClientIP(request),
-    });
-  }
-}
-
-export async function logXSSAttemptWithAlert(request: Request, field: string, payload: string): Promise<void> {
-  logXSSAttempt(request, field, payload);
-  
-  await securityAlertTracker.trackEvent('XSS_ATTEMPT_DETECTED', {
-    field,
-    ip: getClientIP(request),
-  });
-}
-
-export async function logCSRFEventWithAlert(request: Request, valid: boolean): Promise<void> {
-  logCSRFEvent(request, valid);
-  
-  if (!valid) {
-    await securityAlertTracker.trackEvent('CSRF_TOKEN_INVALID', {
-      ip: getClientIP(request),
-    });
-  }
 }

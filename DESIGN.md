@@ -453,7 +453,7 @@ Figma sheet 07 holds these, and the section "Product page template · one layout
 ### Navigation
 - **Header:** 80px on `bg` with a hairline below. The horizontal logo (32px) on the left, four destinations centered (Nav style, current page in ink, the rest muted, 40 apart), and the locale switch plus the primary button on the right. No sticky glass, no shadow, no blur.
 - **Locale switch:** Mono Label `EN · FR · ID`, current locale in ink, middle-dot separators in both header and footer.
-- **Footer:** hairline, four Footer Columns of 3 grid columns each (Mono Caps head, Body S links in ink, underline on hover), hairline, then the legal line in Mono Data with the locale switch on the right.
+- **Footer:** hairline, horizontal colophon bar (horizontal logo, Mono Caps identity tag, and square "Return to top" control on the Lenis clock), four hairline-ruled Footer Columns of 3 grid columns each (Mono Caps head + entry count, Body S links with teal rule draw + right-arrow hover feedback, deployment specs under Contact), hairline, then the legal line in Mono Data with the locale switch on the right.
 - **Mobile:** provisional. Logo and a square menu button; the menu opens as a full-height `bg` sheet with the same list, ruled by hairlines.
 
 ### Stat Figure (signature)
@@ -496,3 +496,15 @@ One moment per screen, and nothing moves that isn't reporting something. The tim
 - **Don't** put kickers, eyebrows or section numbers above headings.
 - **Don't** put shadows on controls, rows, tiles or sections.
 - **Don't** put captions under images or phone numbers in a real format in mockups.
+
+## Concept Card & Motion Engine (Awwwards Architecture)
+
+- **Idea:** Sydeco's site is an institutional security ledger where every product is a line item, every figure cites its datasheet, and the live Archangel instrument inspects network flows on a single calibrated clock.
+- **Metaphor:** An in-house sovereign ledger and telemetry register, written on cool paper in charcoal ink and ruled with 1px hairlines.
+- **Signature:** Live Archangel Threat Monitor (GSAP-driven inspection sweep, non-blanking verdict lock, EventCard readout, and pointer stage spotlight) paired with a ledger-sheet route curtain (`#curtain`) and odometer datasheet band.
+- **Emotion:** Authoritative, unhurried, and verifiable within the first three seconds: nothing phones home, nothing is decorative.
+- **Motion verb:** Rule, register, and lock (`scaleX` hairline draws, `expo.out` vertical settle, edge-to-edge ink sheet fills on primary controls, and calibrated odometer rolls).
+- **Screenshot:** Desktop hero (`1440×900`): left column Display copy, action bar, and 3-column hairline proof register aligned to the grid baseline; right column lit ruled stage (`rounded-stage`) symmetrically framing the interactive Archangel packet register and overlapping Event Card.
+- **Theatre scaling:** No blocking fullscreen `#loader` on initial visit (`loaderMs: null`). Enterprise buyers orient immediately under 1s LCP while `data-intro` choreography plays on arrival. Continuous motion lives in the live console instrument (`idleMotion: true`) and the `#curtain` route transitions between pages.
+- **One-clock engine:** `src/engine/` drives Lenis smooth scroll, GSAP `SplitText` (`data-split`), block/rule reveals (`data-reveal`, `data-rule`, `.sy-rule`), scroll parallax (`data-parallax`), header scroll-register hairline (`[data-scroll-rule]`), dark-band odometers (`[data-odometer]`), the Archangel console cycle, and a persistent OGL WebGL Cool Paper ledger field (`#gl`, `src/engine/gl/`, `src/motion/ledger-bg-shader.ts`) on `gsap.ticker`, reverting cleanly on every route navigation via `src/engine/next.tsx` and disabling GL cleanly under `prefers-reduced-motion` or Save-Data.
+- **Genericness check:** Rejected floating 3D blobs, generic card grids, color-only nav/button hovers, and blocking 2.5s loaders; replaced button and nav hovers with ledger-sheet ink wipes and hairline rule draws in the concept's own verb.
