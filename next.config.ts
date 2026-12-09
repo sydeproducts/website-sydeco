@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 // Check if HSTS should be enabled (only after HTTPS is fully configured)
 const enableHSTS = process.env.ENABLE_HSTS === 'true';
+const isProd = process.env.NODE_ENV === 'production';
 
 const nextConfig: NextConfig = {
   // Security headers configuration
@@ -36,7 +37,7 @@ const nextConfig: NextConfig = {
         key: 'Content-Security-Policy',
         value: [
           "default-src 'self'",
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval'", // Next.js requires these
+          isProd ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: https: blob:",
           "font-src 'self' data:",
@@ -151,12 +152,6 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
-    // `/api/placeholder/{w}/{h}` serves an SVG. next/image refuses to optimise
-    // SVG unless this is enabled, and the accompanying CSP keeps the SVG inert
-    // (no scripts, no external fetches) so it cannot be used as an XSS vector.
-    dangerouslyAllowSVG: true,
-    contentDispositionType: 'attachment',
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   // Additional security configurations
   poweredByHeader: false, // Remove X-Powered-By header

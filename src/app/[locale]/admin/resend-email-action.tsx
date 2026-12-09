@@ -24,6 +24,8 @@ export default function ResendEmailAction({ emailId }: ResendEmailActionProps) {
     try {
       const response = await fetch(`/api/admin/emails/${encodeURIComponent(emailId)}/resend`, {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
       });
       const result = (await response.json().catch(() => null)) as { error?: string } | null;
       if (!response.ok) {

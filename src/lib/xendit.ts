@@ -68,18 +68,33 @@ export interface XenditPaymentRequest {
   updated: string;
 }
 
+function summarizeProviderError(body: string): string {
+  try {
+    const parsed = JSON.parse(body) as { error_code?: unknown; message?: unknown };
+    const code = typeof parsed?.error_code === 'string' ? parsed.error_code.slice(0, 64) : '';
+    const message = typeof parsed?.message === 'string' ? parsed.message.slice(0, 120) : '';
+    if (code && message) return `${code}: ${message}`;
+    if (code) return code;
+    if (message) return message;
+    return 'provider error';
+  } catch {
+    // Fall back to truncated plain text summary.
+  }
+  return body.replace(/[\r\n]+/g, ' ').trim().slice(0, 120) || 'empty response';
+}
+
 export async function getPaymentRequestStatus(paymentRequestId: string): Promise<XenditPaymentRequest> {
   const res = await xenditFetch(`/v3/payment_requests/${encodeURIComponent(paymentRequestId)}`, {
     method: 'GET',
   });
   const responseText = await res.text();
   if (!res.ok) {
-    throw new Error(`Xendit get payment request failed (${res.status}): ${responseText}`);
+    throw new Error(`Xendit get payment request failed (${res.status}): ${summarizeProviderError(responseText)}`);
   }
   try {
     return JSON.parse(responseText) as XenditPaymentRequest;
   } catch {
-    throw new Error(`Xendit returned non-JSON payment request status: ${responseText.slice(0, 200)}`);
+    throw new Error(`Xendit returned non-JSON payment request status (${res.status})`);
   }
 }
 
@@ -191,7 +206,7 @@ export async function createRefund(input: {
     return refund;
   } catch (error) {
     if (error instanceof SyntaxError) {
-      throw new Error(`Xendit returned non-JSON refund response: ${responseText.slice(0, 200)}`);
+      throw new Error(`Xendit returned non-JSON refund response (${res.status})`);
     }
     throw error;
   }
@@ -243,13 +258,13 @@ export async function createPaymentRequest(
   const text = await res.text();
 
   if (!res.ok) {
-    throw new Error(`Xendit create payment request failed (${res.status}): ${text}`);
+    throw new Error(`Xendit create payment request failed (${res.status}): ${summarizeProviderError(text)}`);
   }
 
   try {
     return JSON.parse(text) as XenditPaymentRequest;
   } catch {
-    throw new Error(`Xendit returned non-JSON response: ${text.slice(0, 200)}`);
+    throw new Error(`Xendit returned non-JSON response (${res.status})`);
   }
 }
 

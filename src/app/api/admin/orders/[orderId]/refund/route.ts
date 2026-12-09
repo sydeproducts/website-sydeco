@@ -7,6 +7,10 @@ import { queueRefundNotice, retryEmailLog } from '@/lib/mailer';
 import { orderLineSummary } from '@/lib/order-lines';
 import { applyRefundSuccess } from '@/lib/order-settlement';
 import { publishOrderUpdate } from '@/lib/order-events';
+import { rejectCrossOriginMutation } from '@/lib/request-origin';
+import { checkRateLimitDistributed } from '@/lib/security';
+
+const REFUND_RATE_LIMIT = { maxRequests: 10, windowMs: 60_000 };
 
 const REASONS = new Set<XenditRefundReason>([
   'FRAUDULENT',
@@ -42,14 +46,31 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ orderId: string }> }
 ) {
+  const originError = rejectCrossOriginMutation(request, { requireJson: true });
+  if (originError) return originError;
+
   const access = await requireAdminAccess(['ADMIN', 'FINANCE']);
   if (!access.ok) {
     return NextResponse.json(
       { error: access.status === 401 ? 'Unauthorized' : 'Forbidden' },
-      { status: access.status }
+      { status: access.status, headers: { 'Cache-Control': 'no-store' } }
     );
   }
   const { admin } = access;
+
+  const rateLimit = await checkRateLimitDistributed(`admin-refund:${admin.userId}`, REFUND_RATE_LIMIT);
+  if (!rateLimit.success) {
+    return NextResponse.json(
+      { error: 'Too many refund requests. Please try again later.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil((rateLimit.resetTime - Date.now()) / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
+  }
 
   let body: { reason?: unknown };
   try {

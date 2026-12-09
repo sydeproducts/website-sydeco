@@ -22,6 +22,8 @@ function getTransporter(): nodemailer.Transporter {
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,
       socketTimeout: 15_000,
+      disableFileAccess: true,
+      disableUrlAccess: true,
       auth: {
         user: env.SMTP_USER,
         pass: env.SMTP_PASS,

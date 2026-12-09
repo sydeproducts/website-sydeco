@@ -216,6 +216,8 @@ export async function POST(request: NextRequest) {
       secure: smtpPort === 465, // 465 uses implicit TLS; 587 uses STARTTLS
       connectionTimeout: 10_000,
       socketTimeout: 15_000,
+      disableFileAccess: true,
+      disableUrlAccess: true,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,

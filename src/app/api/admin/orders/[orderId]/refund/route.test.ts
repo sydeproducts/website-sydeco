@@ -17,11 +17,16 @@ const mocks = vi.hoisted(() => ({
   queueRefundNotice: vi.fn(),
   retryEmailLog: vi.fn(),
   publish: vi.fn(),
+  rateLimit: vi.fn(),
 }));
 
 vi.mock('@/lib/admin', () => ({ requireAdminAccess: mocks.requireAdminAccess }));
 vi.mock('@/lib/prisma', () => ({ prisma: mocks.prisma }));
 vi.mock('server-only', () => ({}));
+vi.mock('@/lib/security', () => ({
+  checkRateLimitDistributed: mocks.rateLimit,
+  securityHeaders: {},
+}));
 vi.mock('@/lib/xendit', async importOriginal => ({
   ...await importOriginal<typeof import('@/lib/xendit')>(), createRefund: mocks.createRefund,
 }));
@@ -53,6 +58,7 @@ function post() {
 beforeEach(() => {
   vi.resetAllMocks();
   mocks.requireAdminAccess.mockResolvedValue({ ok: true, admin: { userId: 'admin-1', email: 'admin@syde.co', role: 'ADMIN' } });
+  mocks.rateLimit.mockResolvedValue({ success: true, remaining: 9, resetTime: Date.now() + 60_000 });
   mocks.prisma.order.findUnique.mockResolvedValue(order);
   mocks.prisma.order.updateMany.mockResolvedValue({ count: 1 });
   mocks.prisma.order.update.mockResolvedValue({});
@@ -77,6 +83,33 @@ describe('POST /api/admin/orders/:orderId/refund', () => {
   it('rejects support role', async () => {
     mocks.requireAdminAccess.mockResolvedValue({ ok: false, status: 403 });
     expect((await POST(request(), { params: Promise.resolve({ orderId: 'SYD-1' }) })).status).toBe(403);
+  });
+
+  it('rejects cross-origin and non-JSON refund requests before checking admin auth', async () => {
+    const crossSite = new NextRequest('https://syde.co/api/admin/orders/SYD-1/refund', {
+      method: 'POST',
+      headers: {
+        origin: 'https://sub.syde.co',
+        'sec-fetch-site': 'same-site',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ reason: 'REQUESTED_BY_CUSTOMER' }),
+    });
+    expect((await POST(crossSite, { params: Promise.resolve({ orderId: 'SYD-1' }) })).status).toBe(403);
+    expect(mocks.requireAdminAccess).not.toHaveBeenCalled();
+
+    const plainText = new NextRequest('https://syde.co/api/admin/orders/SYD-1/refund', {
+      method: 'POST',
+      headers: { 'content-type': 'text/plain' },
+      body: JSON.stringify({ reason: 'REQUESTED_BY_CUSTOMER' }),
+    });
+    expect((await POST(plainText, { params: Promise.resolve({ orderId: 'SYD-1' }) })).status).toBe(415);
+  });
+
+  it('returns 429 when admin refund rate limit is exceeded', async () => {
+    mocks.rateLimit.mockResolvedValue({ success: false, remaining: 0, resetTime: Date.now() + 10_000 });
+    expect((await post()).status).toBe(429);
+    expect(mocks.createRefund).not.toHaveBeenCalled();
   });
 
   it('rejects an order that is not paid', async () => {

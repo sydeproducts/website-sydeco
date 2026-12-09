@@ -77,7 +77,6 @@ export async function GET(request: NextRequest, context: { params: Promise<{ slu
     return NextResponse.json(data, { 
       status: res.status,
       headers: {
-        'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
         'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
         ...securityHeaders,
       }

@@ -56,9 +56,38 @@ describe('createPaymentRequest', () => {
     expect(body.request_amount).toBe(19000000);
   });
 
-  it('throws with provider status for an Xendit error', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('invalid request', { status: 422 })));
-    await expect(createPaymentRequest({ orderId: 'order-test', amount: 10000, email: 'a@example.test', name: 'A', idempotencyKey: 'payment-db-id', channelCode: 'QRIS' })).rejects.toThrow('failed (422)');
+  it('throws with provider status for an Xendit error without dumping sensitive JSON fields', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            error_code: 'API_VALIDATION_ERROR',
+            message: 'Invalid channel',
+            metadata: { customer_email: 'secret-customer@example.test' },
+          }),
+          { status: 422 }
+        )
+      )
+    );
+    let caught: unknown;
+    try {
+      await createPaymentRequest({
+        orderId: 'order-test',
+        amount: 10000,
+        email: 'a@example.test',
+        name: 'A',
+        idempotencyKey: 'payment-db-id',
+        channelCode: 'QRIS',
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(Error);
+    const message = (caught as Error).message;
+    expect(message).toContain('failed (422)');
+    expect(message).toContain('API_VALIDATION_ERROR');
+    expect(message).not.toContain('secret-customer@example.test');
   });
 
   it('creates a refund with the original payment ID and unique merchant reference', async () => {
